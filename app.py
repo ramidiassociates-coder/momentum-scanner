@@ -482,10 +482,15 @@ def _flat(html: str) -> str:
     return "".join(l.strip() for l in html.splitlines() if l.strip())
 
 
+import theme as theme_mod
+
+_N_MAIN_TABS = 12  # 11 tabs + About; the backdrop follows the selected one
 st.markdown(
-    THEME_CSS + _flat(f"""
+    THEME_CSS + "<style>" + theme_mod.backdrop_css(_N_MAIN_TABS) + theme_mod.cards_css() + theme_mod.EXTRA_CSS
+    + "</style>" + _flat(f"""
     <div class="aasha-hero">
       {_hero_chart_svg()}
+      {theme_mod.sparkles_html()}
       <div class="inner">
         <div class="aasha-title">Aasha Signals</div>
         <div class="aasha-sub">by Ramidi <span><i>· </i>NSE momentum, swing setups, funds and derivatives</span></div>
@@ -496,6 +501,7 @@ st.markdown(
     """),
     unsafe_allow_html=True,
 )
+_ticker_slot = st.empty()
 _mob = st.toggle("📱 Mobile view", value=PHONE, help="Compact layout for phones: short tab names, key columns only, "
                  "smaller charts. Bookmark the page after turning it on to keep it.")
 if _mob != PHONE:
@@ -514,6 +520,8 @@ if PHONE:
         .chip {font-size:0.7rem !important; padding:3px 8px !important}
         .aasha-chips {gap:5px !important; margin-top:10px !important}
         .stTabs [role="tab"] {padding:5px 10px !important}
+        .tk {font-size:0.78rem !important; margin:0 14px !important}
+        .stApp {background-attachment:scroll !important}
         [data-testid="stMetric"] {padding:8px 10px !important}
         .aasha-footer {font-size:0.72rem;padding:4px 0}
         h1 {font-size:1.45rem !important} h2 {font-size:1.2rem !important} h3 {font-size:1.05rem !important}
@@ -534,11 +542,12 @@ if PHONE:
                     "asleep it takes about 30 seconds to wake up the first time.")
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
-_labels = (["Market", "Picks", "Swing", "Search", "Technical", "F&O", "Commodities", "Funds", "Live", "History",
-            "Guide"]
+_labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
+            "💰 Funds", "🔴 Live", "📅 History", "📘 Guide"]
            if PHONE else
-           ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Derivatives",
-            "Commodities", "Mutual funds", "Live tracker", "Consistency history", "How it works"])
+           ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "🔍 Stock search", "📐 Technical analysis",
+            "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🔴 Live tracker", "📅 Consistency history",
+            "📘 How it works"])
 if "unsubscribe" in st.query_params:
     import hmac as _hmac
     import notify
@@ -557,7 +566,7 @@ if "unsubscribe" in st.query_params:
     else:
         st.error("This unsubscribe link isn't valid.")
 
-_tabs = st.tabs(_labels + (["About"] if SHOW_ABOUT else []))
+_tabs = st.tabs(_labels + (["👤 About"] if SHOW_ABOUT else []))
 (tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
  tab_how) = _tabs[:11]
 tab_about = _tabs[11] if SHOW_ABOUT else None
@@ -576,6 +585,13 @@ with tab_mkt:
     except Exception as e:
         idx_t, sec_t = pd.DataFrame(), pd.DataFrame()
         st.warning(f"Market data not available: {e}")
+    try:
+        _tk_rows = [(r["name"], r["level"], r["1D"]) for _, r in pd.concat([idx_t, sec_t]).iterrows()
+                    if pd.notna(r.get("level"))]
+        if _tk_rows:
+            _ticker_slot.markdown(theme_mod.ticker_html(_tk_rows), unsafe_allow_html=True)
+    except Exception:
+        pass
     if not idx_t.empty:
         cols_ = st.columns(len(idx_t))
         for i, (_, r) in enumerate(idx_t.iterrows()):

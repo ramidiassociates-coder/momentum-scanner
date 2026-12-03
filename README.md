@@ -226,3 +226,12 @@ Hero header with an animated rising-chart backdrop and today's market chips (moo
 gold-on-navy theme, Inter font, pill-style tabs, card-style metrics, rounded tables/charts/expanders, and a
 matching chart theme. Same layout and features on PC and in Mobile view; animations switch off for people who
 turn on "reduce motion".
+
+## v13: grand look
+
+Full-screen chart backdrop that changes with each tab (candlesticks for Market, rising lines for Picks, swing
+waves, magnifier for Search, RSI/MACD for Technical, payoff curves for F&O, gold bars for Commodities, growth
+curves and coins for Funds, heartbeat for Live, heat-map calendar for History, formulas for Guide, scales for
+About), behind a dark overlay so text stays readable. Vivid blue-purple-saffron hero with a glowing animated
+border and sparkles, a scrolling index ticker, colourful metric cards, gradient headings and tab icons
+(`theme.py`, pure SVG/CSS).
