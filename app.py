@@ -20,6 +20,7 @@ import scanner
 ROOT = Path(__file__).parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 LATEST = scanner.RESULTS_DIR / "latest.csv"
+RESULTS_BT = scanner.RESULTS_DIR / "rating_backtest.csv"
 
 st.set_page_config(page_title="Aasha Signals", page_icon=str(ROOT / "assets" / "icon.png"), layout="wide")
 
@@ -118,6 +119,39 @@ def price_chart(df: pd.DataFrame, title: str) -> go.Figure:
     return fig
 
 
+RATING_STYLE = {"BUY": (st.success, "🟢"), "HOLD": (st.warning, "🟡"), "SELL": (st.error, "🔴"),
+                "N/A": (st.info, "⚪")}
+
+
+def rating_card(df: pd.DataFrame, sym: str, title: str = "Technical rating", show_reasons: bool = True,
+                expanded: bool = False) -> dict:
+    """Big BUY/HOLD/SELL box with the scorecard behind it."""
+    import technical as ta_mod
+    r = ta_mod.rating(df)
+    box, icon = RATING_STYLE.get(r["rating"], (st.info, "⚪"))
+    score = f" (score {r['score']:+d} of ±{r['max']})" if r.get("score") is not None else ""
+    since = f" · {r['rating']} for {r['since_days']} trading days" if r.get("since_days") else ""
+    box(f"## {icon} {sym}: {r['rating']}\n**{title}{score}{since}.** {r['summary']}")
+    if show_reasons and r["reasons"]:
+        with st.expander("Why this rating (every check, in plain words)", expanded=expanded):
+            for name_, pts_, max_, why_ in r["reasons"]:
+                mark = "✅" if pts_ > 0 else "❌" if pts_ < 0 else "➖"
+                st.markdown(f"{mark} **{name_}** ({pts_:+d} of {max_}) — {why_}")
+            st.caption(f"BUY = score {ta_mod.BUY_AT:+d} or more, SELL = {ta_mod.SELL_AT:+d} or less, otherwise HOLD. "
+                       f"A BUY becomes HOLD when the price is more than {ta_mod.STRETCH_EMA50:.0%} above its 50-day "
+                       f"EMA or RSI is above {ta_mod.STRETCH_RSI} (don't chase).")
+            bt = RESULTS_BT
+            if bt.exists():
+                b = pd.read_csv(bt)
+                if not b.empty and "avg_20d" in b:
+                    st.caption("How this rating worked in the past on liquid NSE stocks (average return over the "
+                               "next 20 / 60 trading days after costs): " + "; ".join(
+                                   f"{x.rating}: {x.avg_20d:+.1%} / {x.avg_60d:+.1%}, up {x.pct_up_60d:.0%} of the time"
+                                   for x in b.itertuples()))
+            st.caption(ta_mod.DISCLAIMER)
+    return r
+
+
 def fmt_cr(x) -> str:
     if not x:
         return "-"
@@ -127,7 +161,8 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- sidebar
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
-SHARED_FILES = ["latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv"]
+SHARED_FILES = ["latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
+                "rating_backtest.csv"]
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -209,9 +244,9 @@ st.markdown(
 )
 st.caption("Momentum, swing setups, fundamentals and commodities for NSE stocks")
 
-tab_mkt, tab_picks, tab_swing, tab_detail, tab_comm, tab_mf, tab_live, tab_hist = st.tabs(
-    ["Market", "Momentum picks", "Swing trades", "Stock search", "Commodities", "Mutual funds", "Live tracker",
-     "Consistency history"])
+tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_comm, tab_mf, tab_live, tab_hist = st.tabs(
+    ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Commodities",
+     "Mutual funds", "Live tracker", "Consistency history"])
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -392,6 +427,99 @@ with tab_mf:
                            f"{meta_f.get('fund_house', row_f.amc)}. Expense ratio isn't in the free AMFI NAV data; "
                            "check the scheme's factsheet.")
 
+with tab_ta:
+    import technical as ta_mod
+
+    @st.cache_data(ttl=3600, show_spinner=False)
+    def ta_options() -> list[str]:
+        lst = ROOT / "data" / "nse_equity_list.csv"
+        if not lst.exists():
+            lst = ROOT / "nse_equity_list.csv"
+        if not lst.exists():
+            return [""]
+        u = pd.read_csv(lst)
+        return [""] + sorted(f"{a} — {b}  [{a}.NS]" for a, b in zip(u.symbol, u.name))
+
+    st.subheader("Technical analysis, explained simply")
+    st.caption("Pick any stock: you get a BUY / HOLD / SELL rating from 9 transparent chart checks, and each chart "
+               "below comes with a plain-language note on what it shows and what it says today.")
+    a1, a2 = st.columns([3, 2])
+    pick_ta = a1.selectbox("Type a company name or symbol", ta_options(), key="ta_pick")
+    typed_ta = a2.text_input("...or any ticker (e.g. SGMART, 500325.BO)", key="ta_typed")
+    tk_ta = norm_ticker(typed_ta) if typed_ta else (re.search(r"\[(.+)\]$", pick_ta).group(1) if pick_ta else None)
+    if not tk_ta:
+        st.info("Choose a stock to see its charts and rating.")
+    else:
+        dft = history(tk_ta, "5y")
+        if dft.empty or len(dft) < 60:
+            st.warning(f"No price data for {tk_ta}.")
+        else:
+            sym_ta = tk_ta.split(".")[0]
+            r_ta = rating_card(dft, sym_ta, expanded=True)
+            per_ta = st.radio("Chart period", ["3M", "6M", "1Y", "2Y", "5Y"], index=2, horizontal=True, key="ta_per")
+            n_ta = {"3M": 63, "6M": 126, "1Y": 252, "2Y": 504, "5Y": len(dft)}[per_ta]
+            xi = ta_mod.indicators(dft).iloc[-n_ta:]
+            notes = ta_mod.chart_notes(dft)
+            sup_ta, res_ta = ta_mod.support_resistance(dft)
+            lay = dict(margin=dict(l=10, r=10, t=40, b=10), legend=dict(orientation="h", y=1.08))
+
+            st.markdown("#### 1. Price with moving averages, support and resistance")
+            f1 = go.Figure()
+            f1.add_trace(go.Candlestick(x=xi.index, open=xi.o, high=xi.h, low=xi.l, close=xi.c, name="Price",
+                                        increasing_line_color="#16a34a", decreasing_line_color="#dc2626"))
+            for col_, lab_, clr_ in [("ema20", "20-day EMA", "#f59e0b"), ("ema50", "50-day EMA", "#3b82f6"),
+                                     ("sma200", "200-day average", "#a855f7")]:
+                f1.add_trace(go.Scatter(x=xi.index, y=xi[col_], name=lab_, line=dict(width=1.4, color=clr_)))
+            for lv in sup_ta:
+                f1.add_hline(y=lv, line_dash="dot", line_color="#22c55e",
+                             annotation_text=f"support ₹{lv:,.0f}", annotation_position="bottom right")
+            for lv in res_ta:
+                f1.add_hline(y=lv, line_dash="dot", line_color="#ef4444",
+                             annotation_text=f"resistance ₹{lv:,.0f}", annotation_position="top right")
+            f1.update_layout(height=480, xaxis_rangeslider_visible=False, title=f"{sym_ta} daily", **lay)
+            st.plotly_chart(f1, width="stretch")
+            st.info(notes["price"])
+            st.info(notes["sr"])
+
+            st.markdown("#### 2. Volume")
+            vclr = np.where(xi.c >= xi.c.shift(), "#16a34a", "#dc2626")
+            f2 = go.Figure(go.Bar(x=xi.index, y=xi.v, marker_color=vclr, name="Volume"))
+            f2.add_trace(go.Scatter(x=xi.index, y=xi.vol20, name="20-day average", line=dict(color="#facc15")))
+            f2.update_layout(height=250, **lay)
+            st.plotly_chart(f2, width="stretch")
+            st.info(notes["volume"])
+
+            st.markdown("#### 3. RSI (14-day)")
+            f3 = go.Figure(go.Scatter(x=xi.index, y=xi.rsi14, name="RSI", line=dict(color="#a78bfa")))
+            for lv, clr_ in ((70, "#ef4444"), (50, "#94a3b8"), (30, "#22c55e")):
+                f3.add_hline(y=lv, line_dash="dot", line_color=clr_)
+            f3.update_layout(height=250, yaxis_range=[0, 100], **lay)
+            st.plotly_chart(f3, width="stretch")
+            st.info(notes["rsi"])
+
+            st.markdown("#### 4. MACD")
+            f4 = go.Figure(go.Bar(x=xi.index, y=xi.macd_hist, name="Gap (histogram)",
+                                  marker_color=np.where(xi.macd_hist >= 0, "#16a34a", "#dc2626")))
+            f4.add_trace(go.Scatter(x=xi.index, y=xi.macd, name="MACD", line=dict(color="#3b82f6")))
+            f4.add_trace(go.Scatter(x=xi.index, y=xi.macd_sig, name="Signal", line=dict(color="#f59e0b")))
+            f4.update_layout(height=250, **lay)
+            st.plotly_chart(f4, width="stretch")
+            st.info(notes["macd"])
+
+            st.markdown("#### 5. Rating history")
+            ser = r_ta.get("series")
+            if isinstance(ser, pd.DataFrame):
+                sr_ = ser.iloc[-n_ta:]
+                f5 = go.Figure(go.Scatter(x=sr_.index, y=sr_.score, name="Score", line=dict(color="#facc15")))
+                f5.add_hline(y=ta_mod.BUY_AT, line_dash="dot", line_color="#22c55e", annotation_text="BUY line")
+                f5.add_hline(y=ta_mod.SELL_AT, line_dash="dot", line_color="#ef4444", annotation_text="SELL line")
+                f5.update_layout(height=250, yaxis_range=[-ta_mod.MAX_SCORE - 1, ta_mod.MAX_SCORE + 1], **lay)
+                st.plotly_chart(f5, width="stretch")
+                st.info("**What it shows:** the rating score for every past day. Above the green line it was a BUY, "
+                        "below the red line a SELL. Look at how the price behaved after past crossings to judge how "
+                        "well the rating fits this particular stock.")
+            st.caption(ta_mod.DISCLAIMER)
+
 if not LATEST.exists():
     for t_ in (tab_picks, tab_swing, tab_detail, tab_live, tab_hist):
         with t_:
@@ -470,24 +598,39 @@ with tab_swing:
                     if fc.get("verdict") == "Weak":
                         risky.append(f"Weak fundamentals: {fc.get('fund_notes', '')}")
                     sym_c = tk_c.split(".")[0]
+                    import technical as ta_mod
+                    rt_ = ta_mod.rating(dfc)
                     if risky and (fc.get("genuine") == "High risk" or "Avoid" in chk["verdict"] or last_turn < 1):
-                        st.error(f"## ⚠️ {sym_c}: RISKY — avoid for swing trade\n" +
+                        st.error(f"## ⚠️ {sym_c}: RISKY — avoid (rating: {rt_['rating']})\n" +
                                  "\n".join(f"- {r_}" for r_ in risky))
                     elif chk["setups"]:
-                        st.success(f"## ✅ {sym_c}: GOOD FOR A SWING TRADE TODAY\n"
+                        st.success(f"## ✅ {sym_c}: BUY — swing setup today (rating: {rt_['rating']})\n"
                                    + ("\n".join(f"- Note: {r_}" for r_ in risky) if risky else
                                       "All rules pass and no company red flags."))
                     else:
-                        st.warning(f"## ⏳ {sym_c}: NOT NOW — no swing setup today\n"
-                                   "The stock is not risky by our checks, but there is no tested entry signal yet. "
-                                   "Wait for one of the triggers below." +
-                                   ("\n" + "\n".join(f"- Note: {r_}" for r_ in risky) if risky else ""))
+                        notes_ = ("\n" + "\n".join(f"- Note: {r_}" for r_ in risky)) if risky else ""
+                        if rt_["rating"] == "BUY":
+                            st.success(f"## 🟢 {sym_c}: BUY — trend is up, but no swing trigger today\n"
+                                       f"{rt_['summary']} For a swing trade, the better entry is one of the triggers "
+                                       "below; buying now means a wider stop." + notes_)
+                        elif rt_["rating"] == "SELL":
+                            st.error(f"## 🔴 {sym_c}: SELL — the chart is weak\n{rt_['summary']}" + notes_)
+                        else:
+                            st.warning(f"## 🟡 {sym_c}: HOLD — no swing trade today\n{rt_['summary']} "
+                                       "Not risky by our checks, but no tested entry signal yet." + notes_)
                     for name_, ok_, val_ in chk["checks"]:
                         st.markdown(f"{'✅' if ok_ else '❌'} **{name_}** — {val_}")
                     if rs_c is None:
                         st.caption("RS rating not available (stock not in today's scan), so that rule was skipped.")
                     if chk.get("context"):
                         st.markdown("**Context (not rules):**  \n" + "  \n".join(f"- {c_}" for c_ in chk["context"]))
+                    with st.expander("BUY / HOLD / SELL rating: every check explained"):
+                        rt2_ = rt_
+                        st.markdown(f"**{RATING_STYLE.get(rt2_['rating'], (None, ''))[1]} {rt2_['rating']}**"
+                                    + (f" (score {rt2_['score']:+d} of ±{rt2_['max']})" if rt2_.get('score') is not None else ""))
+                        for name_, pts_, max_, why_ in rt2_["reasons"]:
+                            st.markdown(f"{'✅' if pts_ > 0 else '❌' if pts_ < 0 else '➖'} **{name_}** ({pts_:+d}) — {why_}")
+                        st.caption(ta_mod.DISCLAIMER)
                     if fc.get("genuine"):
                         st.markdown(f"{'✅' if fc['genuine'] == 'Clean' else '⚠️'} **Company check: "
                                     f"{fc['genuine']}** — {fc.get('red_flags', '')}")
@@ -806,6 +949,8 @@ with tab_detail:
             sh = rep.stage_history(full)
             if not sh.empty:
                 st.dataframe(sh.iloc[::-1], hide_index=True, width="stretch")
+
+        rating_card(full, sym, title="Technical rating (medium term, weeks to months)")
 
         import swing as swing_mod
         today_sw, past_sw = swing_mod.analyze(

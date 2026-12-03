@@ -158,3 +158,15 @@ rank inside its category, consistency, rolling 3-year returns, volatility, worst
 Expense ratio is not in the free AMFI data, so check it on the AMC site.
 Past returns don't guarantee future returns. In India, recommending mutual funds to clients
 generally needs an AMFI ARN (distributor) or SEBI RIA registration.
+
+## v7: Technical analysis tab and BUY / HOLD / SELL rating
+
+A new **Technical analysis** tab: pick any stock and see price with 20/50/200-day averages, support and
+resistance, volume, RSI, MACD and the rating history, each with a plain-language note on what it shows today.
+
+The **BUY / HOLD / SELL rating** (also shown in Stock search and the swing checker) is a scorecard of 9 checks:
+200-day trend (±2), golden/death cross, price vs 50 EMA, 20 EMA direction, MACD vs signal, RSI zone,
+6-month return, distance from the 52-week high and up-day vs down-day volume (±1 each).
+Score ≥ +6 is BUY, ≤ −4 is SELL, otherwise HOLD. A BUY becomes HOLD when the price is more than 20% above
+its 50 EMA or RSI is above 80 (don't chase). `python technical.py --backtest` tests the rating on cached NSE
+prices and saves `results/rating_backtest.csv`, which the app shows under each rating. Not investment advice.
