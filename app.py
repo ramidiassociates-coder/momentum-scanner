@@ -918,7 +918,7 @@ rates shown are from a 2-year test on all liquid NSE stocks, after costs.
 ABOUT_TEXT = """
 <div style="padding:16px 18px;border-radius:14px;border:1px solid #475569;background:#0f172a;margin-bottom:12px">
   <div style="font-size:1.5rem;font-weight:800;color:#facc15">CA Santhosh Ramidi</div>
-  <div style="font-size:1rem;color:#e2e8f0;font-weight:600;margin-top:2px">B.Com, Chartered Accountant (ICAI)</div>
+  <div style="font-size:1rem;color:#e2e8f0;font-weight:600;margin-top:2px">CA, DISA (ICAI), LLB, B.Com</div>
   <div style="font-size:0.95rem;color:#cbd5e1;margin-top:2px">Partner, Ramidi &amp; Associates, Chartered Accountants
     (since 2019)</div>
 </div>
