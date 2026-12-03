@@ -1,0 +1,756 @@
+"""Streamlit dashboard for the momentum scanner.
+
+Run:  streamlit run app.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+from pathlib import Path
+
+import pandas as pd
+import plotly.graph_objects as go
+import streamlit as st
+from plotly.subplots import make_subplots
+
+import scanner
+
+ROOT = Path(__file__).parent
+WATCHLIST = ROOT / "data" / "watchlist.json"
+LATEST = scanner.RESULTS_DIR / "latest.csv"
+
+st.set_page_config(page_title="Momentum Scanner", page_icon=str(ROOT / "assets" / "icon.png"), layout="wide")
+
+
+# --------------------------------------------------------------------------- helpers
+def load_watchlist() -> list[str]:
+    if WATCHLIST.exists():
+        return json.loads(WATCHLIST.read_text())
+    return []
+
+
+def save_watchlist(items: list[str]) -> None:
+    WATCHLIST.parent.mkdir(exist_ok=True)
+    WATCHLIST.write_text(json.dumps(sorted(set(items))))
+
+
+def norm_ticker(t: str) -> str:
+    t = t.strip().upper()
+    return t if "." in t or t.startswith("^") else t + ".NS"
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def history(ticker: str, period: str) -> pd.DataFrame:
+    import yfinance as yf
+    df = yf.download(ticker, period=period, interval="1d", auto_adjust=True, progress=False)
+    if isinstance(df.columns, pd.MultiIndex):
+        df.columns = df.columns.get_level_values(0)
+    return df.dropna(subset=["Close"])
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def info(ticker: str) -> dict:
+    import yfinance as yf
+    try:
+        return yf.Ticker(ticker).info or {}
+    except Exception:
+        return {}
+
+
+@st.cache_data(ttl=55, show_spinner=False)
+def live_quotes(tickers: tuple[str, ...]) -> pd.DataFrame:
+    """Latest intraday price (1-minute bars; Yahoo NSE data can lag a few minutes)."""
+    import yfinance as yf
+    if not tickers:
+        return pd.DataFrame()
+    raw = yf.download(list(tickers), period="5d", interval="1m", group_by="ticker",
+                      auto_adjust=True, progress=False, threads=True)
+    daily = yf.download(list(tickers), period="1y", interval="1d", group_by="ticker",
+                        auto_adjust=True, progress=False, threads=True)
+    rows = []
+    for t in tickers:
+        try:
+            m = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
+            d = (daily[t] if isinstance(daily.columns, pd.MultiIndex) else daily).dropna(subset=["Close"])
+            last_day = m.index[-1].date()
+            today = m[m.index.date == last_day]
+            prev_close = d.loc[d.index.date < last_day, "Close"].iloc[-1]
+            hi52 = d.loc[d.index.date < last_day, "High"].iloc[-252:].max()
+            price = today["Close"].iloc[-1]
+            rows.append(dict(
+                ticker=t, price=price, change=price / prev_close - 1,
+                day_high=today["High"].max(), day_low=today["Low"].min(),
+                volume=today["Volume"].sum(), prev_close=prev_close, high_52w=hi52,
+                new_52w_high=bool(today["High"].max() > hi52),
+                updated=m.index[-1].tz_convert("Asia/Kolkata").strftime("%d %b %H:%M")
+                if m.index.tz is not None else str(m.index[-1]),
+            ))
+        except Exception:
+            rows.append(dict(ticker=t))
+    return pd.DataFrame(rows)
+
+
+def price_chart(df: pd.DataFrame, title: str) -> go.Figure:
+    c = df["Close"]
+    fig = make_subplots(rows=2, cols=1, shared_xaxes=True, row_heights=[0.75, 0.25],
+                        vertical_spacing=0.03)
+    fig.add_trace(go.Candlestick(x=df.index, open=df.Open, high=df.High, low=df.Low, close=c,
+                                 name="Price", increasing_line_color="#16a34a",
+                                 decreasing_line_color="#dc2626"), row=1, col=1)
+    for n, label, color, kind in [(20, "20 EMA", "#f59e0b", "ema"), (50, "50 EMA", "#3b82f6", "ema"),
+                                  (200, "200 SMA", "#a855f7", "sma")]:
+        line = c.ewm(span=n, adjust=False).mean() if kind == "ema" else c.rolling(n).mean()
+        fig.add_trace(go.Scatter(x=df.index, y=line, name=label, line=dict(width=1.4, color=color)),
+                      row=1, col=1)
+    fig.add_trace(go.Bar(x=df.index, y=df.Volume, name="Volume", marker_color="#94a3b8"),
+                  row=2, col=1)
+    fig.update_layout(title=title, height=620, xaxis_rangeslider_visible=False,
+                      margin=dict(l=10, r=10, t=40, b=10), legend=dict(orientation="h", y=1.02))
+    return fig
+
+
+def fmt_cr(x) -> str:
+    if not x:
+        return "-"
+    return f"₹{x / 1e7:,.0f} Cr"
+
+
+# --------------------------------------------------------------------------- sidebar
+st.sidebar.title("Scanner settings")
+universe = st.sidebar.radio("Stocks to scan", ["Full NSE list", "Starter list (~300, faster)"])
+min_price = st.sidebar.number_input("Min price (₹)", 0.0, 10000.0, scanner.DEFAULTS["min_price"], 1.0)
+min_turn = st.sidebar.number_input("Min avg daily traded value (₹ Cr)", 0.0, 1000.0,
+                                   scanner.DEFAULTS["min_turnover_cr"], 0.5)
+min_rs = st.sidebar.slider("Min RS rating (1-99)", 1, 99, scanner.DEFAULTS["min_rs_rating"])
+min_tp = st.sidebar.slider("Min trend checks passed (of 8)", 0, 8, scanner.DEFAULTS["min_trend_points"])
+fund_top = st.sidebar.number_input("Fetch fundamentals for up to N picks", 0, 1000, 400, 50,
+                                   help="Sector, brief, ratios, shareholding, verdict, upcoming actions. "
+                                        "About 2 seconds per stock the first time, then cached 3 days.")
+
+if st.sidebar.button("Run scan now", type="primary", width="stretch"):
+    with st.spinner("Downloading prices and scanning. Full NSE takes a few minutes..."):
+        try:
+            scanner.run_scan("starter" if universe.startswith("Starter") else "auto",
+                             {"min_price": min_price, "min_turnover_cr": min_turn,
+                              "min_rs_rating": min_rs, "min_trend_points": min_tp},
+                             fund_top=int(fund_top))
+            st.sidebar.success("Scan complete")
+        except Exception as e:
+            st.sidebar.error(f"Scan failed: {e}")
+
+st.sidebar.subheader("Trade sizing")
+capital = st.sidebar.number_input("Trading capital (₹)", 10000, 100_000_000, 500_000, 50_000)
+risk_pct = st.sidebar.slider("Risk per trade (% of capital)", 0.25, 5.0, 1.0, 0.25) / 100
+st.sidebar.caption("Data: Yahoo Finance, screener.in, NSE (free; prices may lag a few minutes). "
+                   "A screening tool, not investment advice.")
+
+# --------------------------------------------------------------------------- main
+st.title("India Market Scanner")
+st.caption("Momentum, swing setups, fundamentals and commodities for NSE stocks")
+
+tab_mkt, tab_picks, tab_swing, tab_detail, tab_comm, tab_live, tab_hist = st.tabs(
+    ["Market", "Momentum picks", "Swing trades", "Stock search", "Commodities", "Live tracker",
+     "Consistency history"])
+
+STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
+
+with tab_mkt:
+    import market as market_mod
+
+    @st.cache_data(ttl=1800, show_spinner="Loading indices and sectors...")
+    def market_data():
+        return market_mod.overview()[:2]
+
+    try:
+        idx_t, sec_t = market_data()
+    except Exception as e:
+        idx_t, sec_t = pd.DataFrame(), pd.DataFrame()
+        st.warning(f"Market data not available: {e}")
+    if not idx_t.empty:
+        cols_ = st.columns(len(idx_t))
+        for i, (_, r) in enumerate(idx_t.iterrows()):
+            cols_[i].metric(r["name"], f"{r['level']:,.0f}", f"{r['1D']:+.2%} today" if pd.notna(r["1D"]) else None)
+            cols_[i].caption(f"**{r['stage']}**: {r['detail']}")
+    bfile = scanner.RESULTS_DIR / "breadth.json"
+    if bfile.exists():
+        b = json.loads(bfile.read_text())
+        st.subheader(f"Market breadth ({b.get('stocks', 0):,} stocks, {b.get('date', '')})")
+        bc = st.columns(5)
+        bc[0].metric("Above 200-day avg", f"{b['pct_above_200']:.0%}")
+        bc[1].metric("Above 50-day avg", f"{b['pct_above_50']:.0%}")
+        bc[2].metric("Advancing / declining", f"{b['advancers']:,} / {b['decliners']:,}")
+        bc[3].metric("New 52W highs", b["new_highs"])
+        bc[4].metric("New 52W lows", b["new_lows"])
+        mood = ("Healthy: most stocks are in uptrends, momentum setups work best" if b["pct_above_200"] >= 0.6 else
+                "Weak: most stocks are below their 200-day average, be selective and keep stops tight"
+                if b["pct_above_200"] < 0.4 else "Mixed: stick to the strongest sectors and stocks")
+        st.info(f"**Market mood:** {mood}")
+    if not sec_t.empty:
+        st.subheader("Sector strength (sorted by 3-month return)")
+        figs = go.Figure(go.Bar(x=sec_t["name"], y=sec_t["3M"] * 100,
+                                marker_color=["#22c55e" if v >= 0 else "#ef4444" for v in sec_t["3M"]]))
+        figs.update_layout(height=320, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="3M return %")
+        st.plotly_chart(figs, width="stretch")
+        st_ = sec_t[["name", "level", "1D", "1W", "1M", "3M", "6M", "1Y", "stage", "detail"]].copy()
+        for c_ in ["1D", "1W", "1M", "3M", "6M", "1Y"]:
+            st_[c_] = st_[c_] * 100
+        st.dataframe(st_, hide_index=True, width="stretch",
+                     column_config={c_: st.column_config.NumberColumn(c_, format="%+.1f%%")
+                                    for c_ in ["1D", "1W", "1M", "3M", "6M", "1Y"]}
+                     | {"level": st.column_config.NumberColumn("Index", format="%,.0f"),
+                        "name": "Sector", "stage": "Trend", "detail": "Detail"})
+
+with tab_comm:
+    import market as market_mod
+
+    @st.cache_data(ttl=1800, show_spinner="Loading commodities...")
+    def commodity_data():
+        return market_mod.commodities()
+
+    try:
+        com_t, com_d = commodity_data()
+    except Exception as e:
+        com_t, com_d = pd.DataFrame(), {}
+        st.warning(f"Commodity data not available: {e}")
+    if not com_t.empty:
+        st.caption("International futures prices converted to Indian units at today's USD/INR. MCX prices are a "
+                   "few % higher because of import duty and GST; use these for direction and trend.")
+        ct = com_t.copy()
+        for c_ in ["1D", "1W", "1M", "3M", "6M", "1Y"]:
+            ct[c_] = ct[c_] * 100
+        st.dataframe(ct[["commodity", "price_inr", "unit", "1D", "1W", "1M", "3M", "1Y", "stage", "detail",
+                         "swing_setup", "support", "resistance"]], hide_index=True, width="stretch",
+                     column_config={c_: st.column_config.NumberColumn(c_, format="%+.1f%%")
+                                    for c_ in ["1D", "1W", "1M", "3M", "6M", "1Y"]}
+                     | {"price_inr": st.column_config.NumberColumn("Price ₹", format="%,.2f"),
+                        "commodity": "Commodity", "unit": "Unit", "stage": "Trend", "detail": "Detail",
+                        "swing_setup": "Swing setup today",
+                        "support": st.column_config.NumberColumn("Support", format="%,.2f"),
+                        "resistance": st.column_config.NumberColumn("Resistance", format="%,.2f")})
+        pick_c = st.selectbox("Chart", list(com_d.keys()))
+        if pick_c:
+            cdf = com_d[pick_c]
+            row_c = com_t[com_t.commodity == pick_c].iloc[0]
+            STAGE_BOX.get(row_c.stage, st.warning)(f"**{pick_c}: {row_c.stage}** — {row_c.detail}")
+            st.plotly_chart(price_chart(cdf.iloc[-504:], f"{pick_c} ({row_c.unit})"), width="stretch")
+
+if not LATEST.exists():
+    for t_ in (tab_picks, tab_swing, tab_detail, tab_live, tab_hist):
+        with t_:
+            st.info("No scan yet. Click **Run scan now** in the sidebar. The full NSE scan takes about "
+                    "10 minutes the first time (company data is then cached for 3 days).")
+    st.stop()
+
+res = pd.read_csv(LATEST)
+res["qualified"] = ((res.price >= min_price) & (res.turnover_cr >= min_turn)
+                    & (res.rs_rating >= min_rs) & (res.trend_points >= min_tp))
+if "new_today" not in res.columns:
+    res["new_today"] = False
+res["signals"] = res["signals"].fillna("")
+res["symbol"] = res.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+picks = res[res.qualified].sort_values("score", ascending=False)
+
+with tab_swing:
+    SW = scanner.RESULTS_DIR / "swing_latest.csv"
+    if not SW.exists():
+        st.info("No swing scan yet. Click **Run scan now** in the sidebar.")
+    else:
+        import swing as swing_mod
+        sw = pd.read_csv(SW)
+        stats_f = scanner.RESULTS_DIR / "swing_stats.csv"
+        stats = pd.read_csv(stats_f) if stats_f.exists() else pd.DataFrame()
+        st.caption(f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) else '-'}. "
+                   "Win rate = share of past signals (last 2 years) that hit the target before the stop.")
+        if not stats.empty:
+            sc = st.columns(len(stats))
+            for i, r in enumerate(stats.itertuples()):
+                sc[i].metric(r.setup, f"{r.win_rate:.0%} win", f"avg {r.avg_r:+.2f}R over {r.trades:,} trades",
+                             delta_color="normal" if r.avg_r >= 0 else "inverse")
+        w1, w2, w3 = st.columns([3, 1, 1])
+        setups = w1.multiselect("Setups", swing_mod.SETUPS, default=[])
+        min_wr = w2.slider("Min win rate on this stock", 0, 100, 0, 5)
+        hide_risky = w3.checkbox("Hide high-risk companies", value=True)
+        v = sw.copy()
+        if setups:
+            v = v[v.setup.isin(setups)]
+        if min_wr:
+            v = v[(v.own_win_rate.fillna(0) * 100 >= min_wr)]
+        if hide_risky and "genuine" in v.columns:
+            v = v[v.genuine.fillna("") != "High risk"]
+        v["symbol"] = v.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+        v["qty"] = [swing_mod.position_size(capital, risk_pct, e, s_) for e, s_ in zip(v.entry, v.stop)]
+        v["capital_needed"] = v.qty * v.entry
+        for c_ in ["risk_pct", "chg_1d", "own_win_rate", "setup_win_rate"]:
+            if c_ in v.columns:
+                v[c_] = v[c_] * 100
+        cols_sw = [c_ for c_ in ["symbol", "name", "setup", "price", "chg_1d", "entry", "stop", "target",
+                                 "risk_pct", "qty", "capital_needed", "own_trades", "own_win_rate",
+                                 "setup_win_rate", "setup_avg_r", "vol_x", "rsi14", "sector", "genuine",
+                                 "red_flags", "verdict"] if c_ in v.columns]
+        st.dataframe(v[cols_sw], hide_index=True, width="stretch", height=520, column_config={
+            "symbol": "Symbol", "name": "Company", "setup": "Setup",
+            "price": st.column_config.NumberColumn("Close ₹", format="%.2f"),
+            "chg_1d": st.column_config.NumberColumn("Day", format="%+.1f%%"),
+            "entry": st.column_config.NumberColumn("Entry ₹", format="%.2f"),
+            "stop": st.column_config.NumberColumn("Stop-loss ₹", format="%.2f"),
+            "target": st.column_config.NumberColumn("Target ₹", format="%.2f"),
+            "risk_pct": st.column_config.NumberColumn("Risk %", format="%.1f%%"),
+            "qty": st.column_config.NumberColumn("Qty", help="Shares to buy so a stop-out loses your risk %"),
+            "capital_needed": st.column_config.NumberColumn("Capital ₹", format="%,.0f"),
+            "own_trades": st.column_config.NumberColumn("Past signals"),
+            "own_win_rate": st.column_config.NumberColumn("Win rate (this stock)", format="%.0f%%"),
+            "setup_win_rate": st.column_config.NumberColumn("Win rate (all stocks)", format="%.0f%%"),
+            "setup_avg_r": st.column_config.NumberColumn("Avg R (all)", format="%+.2f"),
+            "vol_x": st.column_config.NumberColumn("Vol x avg", format="%.1fx"),
+            "rsi14": st.column_config.NumberColumn("RSI", format="%.0f"),
+            "genuine": "Company check", "red_flags": "Red flags", "verdict": "Fundamentals", "sector": "Sector"})
+        st.download_button("Download swing list (CSV)", v[cols_sw].to_csv(index=False), "swing_setups.csv")
+        with st.expander("How the setups work"):
+            for k_, d_ in swing_mod.DESCRIPTION.items():
+                st.markdown(f"- **{k_}** (hold up to {swing_mod.HOLD_DAYS[k_]} days): {d_}")
+            st.markdown("Target is 2x the risk (1.5x for oversold bounces). Entries marked 'above today's high' "
+                        "only trigger if the price trades above it tomorrow. Win rates are from the last 2 years "
+                        "of daily data; past results don't guarantee future ones.")
+
+with tab_picks:
+    c1, c2, c3, c4, c5 = st.columns(5)
+    c1.metric("Scan date", res.scan_date.iloc[0])
+    c2.metric("Stocks scanned", f"{len(res):,}")
+    c3.metric("Qualify", len(picks))
+    c4.metric("New today", int(picks.new_today.sum()))
+    c5.metric("52W breakouts", int(picks.signals.str.contains("52W").sum()))
+
+    sig_opts = ["52W breakout", "Volume surge", "Stage-2 trend", "Multibagger pace", "Strong week"]
+    f1, f2 = st.columns([3, 1])
+    want = f1.multiselect("Only show stocks with these signals", sig_opts)
+    only_new = f2.checkbox("Only new entries")
+    has_fund = "verdict" in picks.columns
+    if has_fund:
+        g1, g2 = st.columns([3, 1])
+        verdicts = g1.multiselect("Fundamental verdict", ["Strong", "Average", "Weak", "Insufficient data"])
+        show_fund = g2.checkbox("Show fundamentals columns", value=True)
+    else:
+        verdicts, show_fund = [], False
+        st.caption("Fundamentals not fetched yet. Run a scan with 'Fetch fundamentals for top N' above 0.")
+    view = picks
+    for s in want:
+        view = view[view.signals.str.contains(s, regex=False)]
+    if only_new:
+        view = view[view.new_today]
+    if verdicts:
+        view = view[view.verdict.isin(verdicts)]
+    if "genuine" in view.columns and st.checkbox("Hide high-risk companies (red flags)", value=False):
+        view = view[view.genuine.fillna("") != "High risk"]
+    if "deals_90d" in view.columns and st.checkbox("Only stocks with net bulk/block buying (90 days)"):
+        view = view[view.deals_net_cr > 0]
+
+    cols = ["symbol", "name", "price", "chg_1d", "score", "rs_rating", "trend_points", "ret_1m",
+            "ret_3m", "ret_6m", "ret_12m", "ret_3y", "pct_from_high", "vol_ratio", "vol_spike",
+            "adx14", "rsi14", "turnover_cr", "new_today", "signals"]
+    if show_fund:
+        cols = (["symbol", "name", "sector", "brief", "verdict", "fund_notes", "genuine", "red_flags"] + cols[2:-1]
+                + ["mcap_cr", "pe", "roe", "roce", "de", "sales_g3y", "profit_g3y", "promoter",
+                   "promoter_chg_1y", "fii", "fii_chg_1y", "dii", "dii_chg_1y", "mf_pct", "mf_chg_1y",
+                   "mf_schemes", "top_mf", "public", "deals_90d", "deals_net_cr", "last_deal",
+                   "actions", "signals"])
+        cols = [c for c in cols if c in view.columns]
+    show = view[cols].copy()
+    for p in ["chg_1d", "ret_1m", "ret_3m", "ret_6m", "ret_12m", "ret_3y", "pct_from_high"]:
+        show[p] = show[p] * 100
+    pc = lambda label: st.column_config.NumberColumn(label, format="%.1f%%")
+    st.dataframe(
+        show, hide_index=True, width="stretch", height=560,
+        column_config={
+            "symbol": "Symbol", "name": "Company",
+            "price": st.column_config.NumberColumn("Price ₹", format="%.2f"),
+            "chg_1d": pc("Day"), "ret_1m": pc("1M"), "ret_3m": pc("3M"), "ret_6m": pc("6M"),
+            "ret_12m": pc("12M"), "ret_3y": pc("3Y"), "pct_from_high": pc("From 52W high"),
+            "score": st.column_config.ProgressColumn("Score", min_value=0, max_value=100, format="%.0f"),
+            "rs_rating": st.column_config.NumberColumn("RS", help="Momentum rank vs all stocks, 1-99"),
+            "trend_points": st.column_config.NumberColumn("Trend /8"),
+            "vol_ratio": st.column_config.NumberColumn("Vol 20d/100d", format="%.2fx"),
+            "vol_spike": st.column_config.NumberColumn("Vol today/20d", format="%.2fx"),
+            "adx14": st.column_config.NumberColumn("ADX", format="%.0f"),
+            "rsi14": st.column_config.NumberColumn("RSI", format="%.0f"),
+            "turnover_cr": st.column_config.NumberColumn("Traded ₹Cr/day", format="%.1f"),
+            "new_today": st.column_config.CheckboxColumn("New"),
+            "signals": "Signals",
+            "sector": "Sector", "brief": st.column_config.TextColumn("Business", width="medium"),
+            "verdict": st.column_config.TextColumn("Fundamentals", help="Strict verdict, see below"),
+            "fund_notes": st.column_config.TextColumn("Why", width="medium"),
+            "mcap_cr": st.column_config.NumberColumn("MCap ₹Cr", format="%,.0f"),
+            "pe": st.column_config.NumberColumn("P/E", format="%.1f"),
+            "roe": st.column_config.NumberColumn("ROE %", format="%.1f"),
+            "roce": st.column_config.NumberColumn("ROCE %", format="%.1f"),
+            "de": st.column_config.NumberColumn("Debt/Eq", format="%.2f"),
+            "sales_g3y": st.column_config.NumberColumn("Sales 3Y %", format="%.0f"),
+            "profit_g3y": st.column_config.NumberColumn("Profit 3Y %", format="%.0f"),
+            "promoter": st.column_config.NumberColumn("Promoter %", format="%.1f"),
+            "promoter_chg_1y": st.column_config.NumberColumn("Prom Δ1Y", format="%+.1f"),
+            "fii": st.column_config.NumberColumn("FII %", format="%.1f"),
+            "fii_chg_1y": st.column_config.NumberColumn("FII Δ1Y", format="%+.1f"),
+            "dii": st.column_config.NumberColumn("DII %", format="%.1f"),
+            "dii_chg_1y": st.column_config.NumberColumn("DII Δ1Y", format="%+.1f"),
+            "public": st.column_config.NumberColumn("Public %", format="%.1f"),
+            "actions": st.column_config.TextColumn("Upcoming actions", width="medium"),
+            "genuine": st.column_config.TextColumn("Company check", help="Clean / Caution / High risk"),
+            "red_flags": st.column_config.TextColumn("Red flags", width="medium"),
+            "mf_pct": st.column_config.NumberColumn("MF %", format="%.2f",
+                                                    help="Mutual funds holding ≥1% each, latest quarter"),
+            "mf_chg_1y": st.column_config.NumberColumn("MF Δ1Y", format="%+.2f"),
+            "mf_schemes": st.column_config.NumberColumn("MF schemes"),
+            "top_mf": st.column_config.TextColumn("Top funds", width="medium"),
+            "deals_90d": st.column_config.NumberColumn("Bulk/block deals 90d"),
+            "deals_net_cr": st.column_config.NumberColumn("Deals net ₹Cr", format="%+.1f",
+                                                          help="Buy value minus sell value in bulk/block deals"),
+            "last_deal": st.column_config.TextColumn("Latest deal", width="medium"),
+        })
+    st.download_button("Download CSV", view.to_csv(index=False), f"momentum_{res.scan_date.iloc[0]}.csv")
+
+    with st.expander("How the score works"):
+        st.markdown("""
+- **RS rating (35%)**: weighted 3/6/9/12-month return, ranked against every stock scanned (99 = top 1%).
+- **Trend checks (25%)**: price above 150 and 200 SMA, 150 > 200, 200 SMA rising, 50 EMA > 150 SMA,
+  price above 50 EMA, at least 30% above 52-week low, within 25% of 52-week high, RS ≥ your minimum.
+- **Near 52-week high (15%)**, **volume expansion 20d vs 100d (10%)**, **ADX trend strength (10%)**,
+  **share of up months in the last year (5%)**.
+- **Fundamentals verdict (strict)**: 9 checks: ROE ≥ 15%, ROCE ≥ 15%, Debt/Equity ≤ 0.5,
+  3-year sales growth ≥ 12%, 3-year profit growth ≥ 12%, profitable, promoter holding ≥ 50%,
+  promoter not cut by more than 2 points in a year, FII+DII not cut by more than 2 points in a year.
+  **Strong** = at least 7 pass and at most one fails. **Weak** if any red flag: loss-making,
+  Debt/Equity > 1, promoter sold more than 5 points, or 3-year profits shrinking.
+  **Insufficient data** if fewer than 6 checks could be measured. Δ1Y = change in holding over 4 quarters.
+- **Signals**: *52W breakout* (closed at a new 52-week high), *Volume surge* (volume ≥ 2x the 20-day
+  average on an up day), *Stage-2 trend* (all 8 checks), *Multibagger pace* (12-month return ≥ 100% with
+  trend intact), *Strong week* (up more than 5% this week, above 20 EMA).
+""")
+
+with tab_detail:
+    import fundamentals as fund_mod
+    import stock_report as rep
+
+    @st.cache_data(ttl=3600, show_spinner=False)
+    def search_options() -> list[str]:
+        opts = {}
+        lst = ROOT / "data" / "nse_equity_list.csv"
+        if lst.exists():
+            u = pd.read_csv(lst)
+            opts.update({f"{s}.NS": f"{s} — {n}" for s, n in zip(u.symbol, u.name)})
+        for t, n in zip(res.ticker, res.name):
+            opts.setdefault(t, f"{t.split('.')[0]} — {n}" if n != t else t.split(".")[0])
+        return [f"{v}  [{k}]" for k, v in sorted(opts.items(), key=lambda kv: kv[1])]
+
+    @st.cache_data(ttl=6 * 3600, show_spinner=False)
+    def fund_for(tk: str) -> dict:
+        return fund_mod.get_fundamentals([tk], progress=lambda *_: None).get(tk, {})
+
+    @st.cache_data(ttl=6 * 3600, show_spinner=False)
+    def extras_for(sym: str) -> dict:
+        return rep.screener_extras(sym)
+
+    @st.cache_data(ttl=3600, show_spinner=False)
+    def news_for(sym: str) -> pd.DataFrame:
+        return rep.announcements(sym)
+
+    @st.cache_data(ttl=6 * 3600, show_spinner=False)
+    def reaction_for(tk: str, _df: pd.DataFrame) -> pd.DataFrame:
+        return rep.results_reaction(tk, _df)
+
+    def _search():
+        s1, s2 = st.columns([3, 2])
+        opts = search_options()
+        default = next((i for i, o in enumerate(opts) if picks.ticker.head(1).tolist()
+                        and o.endswith(f"[{picks.ticker.iloc[0]}]")), 0)
+        chosen = s1.selectbox("Search a stock (type a name or symbol)", opts, index=default)
+        typed = s2.text_input("...or any ticker, e.g. SGMART or BSE code 512329.BO")
+        tk = norm_ticker(typed) if typed else re.search(r"\[(.+)\]$", chosen).group(1)
+        sym = tk.split(".")[0]
+
+        full = history(tk, "max")
+        if full.empty:
+            st.warning(f"No price data for {tk}. Check the symbol (BSE-only stocks need the BSE code + .BO).")
+            return
+        inf = info(tk)
+        with st.spinner("Fetching fundamentals, peers and announcements..."):
+            f = fund_for(tk)
+            ex = extras_for(sym)
+
+        last, prev = full.Close.iloc[-1], full.Close.iloc[-2]
+        st.header(f"{inf.get('longName') or sym}  ({tk})")
+        hdr = st.columns(5)
+        hdr[0].metric("Price", f"₹{last:,.2f}", f"{last / prev - 1:+.2%}")
+        hdr[1].metric("Sector", f.get("sector") or inf.get("sector") or "-")
+        hdr[2].metric("Industry", (f.get("industry") or inf.get("industry") or "-")[:28])
+        hdr[3].metric("Market cap", f"₹{f['mcap_cr']:,.0f} Cr" if f.get("mcap_cr") else fmt_cr(inf.get("marketCap")))
+        if hdr[4].button("Add to live watchlist", width="stretch"):
+            save_watchlist(load_watchlist() + [tk])
+            st.toast(f"Added {tk}")
+
+        # ---- trend stage
+        ts = rep.trend_stage(full)
+        color = {"Uptrend": st.success, "Downtrend": st.error}.get(ts["stage"], st.warning)
+        color(f"### Trend stage: {ts['stage']}\n{ts['detail']}")
+        t = st.columns(6)
+        t[0].metric("Short term (days)", ts.get("short_term", "-"))
+        t[1].metric("Medium term (weeks)", ts.get("medium_term", "-"))
+        t[2].metric("Long term (months)", ts.get("long_term", "-"))
+        t[3].metric("Support (40d low)", f"₹{ts['support']:,.2f}" if "support" in ts else "-")
+        t[4].metric("Resistance (40d high)", f"₹{ts['resistance']:,.2f}" if "resistance" in ts else "-")
+        t[5].metric("RSI / ADX", f"{ts.get('rsi', 0):.0f} / {ts.get('adx', 0):.0f}")
+        with st.expander("Why this stage, and how it changed over the last year"):
+            for r_ in ts["reasons"]:
+                st.markdown(f"- {r_}")
+            sh = rep.stage_history(full)
+            if not sh.empty:
+                st.dataframe(sh.iloc[::-1], hide_index=True, width="stretch")
+
+        import swing as swing_mod
+        today_sw, past_sw = swing_mod.analyze(full)
+        if today_sw:
+            for z in today_sw:
+                q_ = swing_mod.position_size(capital, risk_pct, z["entry"], z["stop"])
+                st.info(f"**Swing setup today: {z['setup']}** — entry ₹{z['entry']:,.2f}, stop ₹{z['stop']:,.2f}, "
+                        f"target ₹{z['target']:,.2f} (risk {z['risk_pct']:.1%}); {q_:,} shares for your capital/risk.")
+        else:
+            st.caption("No swing setup on this stock today.")
+        if past_sw:
+            ps = swing_mod.summarize_trades(pd.DataFrame(past_sw))
+            ps["win_rate"] *= 100
+            with st.expander("How swing setups worked on this stock (last 2 years)"):
+                st.dataframe(ps, hide_index=True, width="stretch",
+                             column_config={"win_rate": st.column_config.NumberColumn("Win rate", format="%.0f%%"),
+                                            "avg_r": st.column_config.NumberColumn("Avg R", format="%+.2f")})
+        period = st.radio("Chart period", ["6M", "1Y", "2Y", "5Y", "Max"], index=1, horizontal=True)
+        n = {"6M": 126, "1Y": 252, "2Y": 504, "5Y": 1260, "Max": len(full)}[period]
+        fig = price_chart(full.iloc[-n:], f"{sym} daily")
+        if "support" in ts:
+            fig.add_hline(y=ts["support"], line_dash="dot", line_color="#22c55e", row=1, col=1)
+            fig.add_hline(y=ts["resistance"], line_dash="dot", line_color="#ef4444", row=1, col=1)
+        st.plotly_chart(fig, width="stretch")
+
+        sec_bus, sec_fund, sec_peer, sec_deal, sec_past, sec_future = st.tabs(
+            ["Business", "Fundamentals", "Peers", "Bulk & block deals", "Past performance", "Future & plans"])
+
+        with sec_deal:
+            try:
+                import deals as deals_mod
+                dd = deals_mod.for_symbol(sym, 365)
+            except Exception as e:
+                dd = pd.DataFrame()
+                st.caption(f"Deals not available: {e}")
+            if dd.empty:
+                st.info("No bulk or block deals on NSE in the last 12 months.")
+            else:
+                churn = deals_mod.churn_mask(dd)
+                if churn.any():
+                    st.caption(f"{int(churn.sum())} deals are same-day buy+sell by the same client (trading churn, "
+                               "usually high-frequency traders). They are shown but left out of the totals.")
+                raw_val = dd.qty.fillna(0) * dd.price.fillna(0) / 1e7
+                val = raw_val.where(~churn, 0)
+                b_, s_ = val[dd.side == "BUY"].sum(), val[dd.side == "SELL"].sum()
+                k_ = st.columns(3)
+                k_[0].metric("Deals (12 months)", len(dd))
+                k_[1].metric("Bought ₹Cr", f"{b_:,.1f}")
+                k_[2].metric("Sold ₹Cr", f"{s_:,.1f}", f"net {b_ - s_:+,.1f}")
+                show_d = dd.assign(value_cr=raw_val, churn=churn)
+                st.dataframe(show_d[["date", "kind", "side", "client", "qty", "price", "value_cr", "churn"]], hide_index=True,
+                             width="stretch",
+                             column_config={"qty": st.column_config.NumberColumn("Quantity", format="%,.0f"),
+                                            "price": st.column_config.NumberColumn("Price ₹", format="%.2f"),
+                                            "value_cr": st.column_config.NumberColumn("Value ₹Cr", format="%.2f"),
+                                        "churn": st.column_config.CheckboxColumn("Same-day churn")})
+
+        with sec_bus:
+            if f.get("brief"):
+                st.markdown(f"**What it does:** {f['brief']}")
+            if inf.get("longBusinessSummary"):
+                st.write(inf["longBusinessSummary"])
+            if inf.get("website"):
+                st.markdown(f"Website: {inf['website']}")
+            if ex.get("url"):
+                st.markdown(f"Full financials: {ex['url']}")
+
+        with sec_fund:
+            if f.get("verdict"):
+                box = {"Strong": st.success, "Average": st.warning}.get(f["verdict"], st.error)
+                box(f"**Fundamentals: {f['verdict']}** ({f.get('fund_pass')}/{f.get('fund_checked')} strict checks). "
+                    f"{f.get('fund_notes', '')}")
+            if f.get("genuine"):
+                gbox = {"Clean": st.success, "Caution": st.warning}.get(f["genuine"], st.error)
+                gbox(f"**Company check: {f['genuine']}** — {f.get('red_flags', '')}")
+            pct = lambda v: f"{v:.1f}%" if v is not None else "-"
+            grid = [("P/E", f"{f['pe']:.1f}" if f.get("pe") else "-"), ("ROE", pct(f.get("roe"))),
+                    ("ROCE", pct(f.get("roce"))), ("Debt/Equity", f"{f['de']:.2f}" if f.get("de") is not None else "-"),
+                    ("Profit margin", pct(f.get("margin"))), ("Sales growth 3Y", pct(f.get("sales_g3y"))),
+                    ("Profit growth 3Y", pct(f.get("profit_g3y"))), ("Dividend yield", pct(f.get("div_yield"))),
+                    ("Book value", f"₹{f['book_value']:,.1f}" if f.get("book_value") else "-"),
+                    ("P/B", f"{inf['priceToBook']:.1f}" if inf.get("priceToBook") else "-")]
+            g = st.columns(5)
+            for i, (lbl, val) in enumerate(grid):
+                g[i % 5].metric(lbl, val)
+            st.subheader("Shareholding (latest quarter, change over 1 year)")
+            h = st.columns(5)
+            for i, (lbl, key) in enumerate([("Promoter", "promoter"), ("FII", "fii"), ("DII", "dii"), ("Public", "public")]):
+                if f.get(key) is not None:
+                    chg = f.get(key + "_chg_1y")
+                    h[i].metric(lbl, f"{f[key]:.2f}%", f"{chg:+.2f} pts" if chg is not None else None)
+            if f.get("mf_pct") is not None:
+                m_ = st.columns(3)
+                m_[0].metric("Mutual funds", f"{f['mf_pct']:.2f}%",
+                             f"{f['mf_chg_1y']:+.2f} pts in 1Y" if f.get("mf_chg_1y") is not None else None)
+                m_[1].metric("MF schemes holding ≥1%", f.get("mf_schemes", 0))
+                if f.get("top_mf"):
+                    m_[2].markdown("**Top funds**  \n" + f["top_mf"].replace(" | ", "  \n"))
+            if f.get("shareholders"):
+                c_ = f.get("shareholders_chg_1y")
+                h[4].metric("Shareholders", f"{f['shareholders']:,.0f}", f"{c_:+.0%}" if c_ is not None else None)
+            q = ex.get("quarters")
+            if isinstance(q, pd.DataFrame) and not q.empty:
+                st.subheader("Quarterly results (₹ Cr)")
+                st.dataframe(q, width="stretch")
+            p1, p2 = st.columns(2)
+            if f.get("pros"):
+                p1.markdown("**Pros**\n" + "\n".join(f"- {x}" for x in f["pros"]))
+            if f.get("cons"):
+                p2.markdown("**Cons**\n" + "\n".join(f"- {x}" for x in f["cons"]))
+
+        with sec_peer:
+            peers = ex.get("peers")
+            if isinstance(peers, pd.DataFrame) and not peers.empty:
+                st.dataframe(peers, hide_index=True, width="stretch")
+            else:
+                same = res[(res.get("industry") == f.get("industry"))] if "industry" in res.columns and f.get("industry") else pd.DataFrame()
+                if not same.empty:
+                    st.caption("Peers from today's scan in the same industry:")
+                    st.dataframe(same[["ticker", "price", "score", "ret_12m", "verdict"]], hide_index=True)
+                else:
+                    st.info("Peer list not available for this stock.")
+
+        with sec_past:
+            perf = rep.performance(full)
+            pm = st.columns(len(perf))
+            for i, (k_, v_) in enumerate(perf.items()):
+                pm[i].metric(k_, f"{v_:+.0%}" if pd.notna(v_) else "-")
+            yr = rep.yearly_returns(full)
+            figy = go.Figure(go.Bar(x=yr.Year.astype(str), y=yr.Return * 100,
+                                    marker_color=["#22c55e" if v >= 0 else "#ef4444" for v in yr.Return]))
+            figy.update_layout(title="Calendar-year returns (%)", height=320, xaxis_type="category", xaxis_categoryorder="category ascending", margin=dict(l=10, r=10, t=40, b=10))
+            st.plotly_chart(figy, width="stretch")
+            st.subheader("How the stock reacted to quarterly results")
+            rr = reaction_for(tk, full)
+            if rr.empty:
+                st.info("No past result dates found.")
+            else:
+                st.caption(f"Average next-day move {rr['Next day'].mean():+.1%}, next 20 days {rr['Next 20 days'].mean():+.1%}, "
+                           f"up after {int((rr['Next 5 days'] > 0).sum())} of {len(rr)} results (5-day).")
+                show_rr = rr.copy()
+                for col in ["Next day", "Next 5 days", "Next 20 days"]:
+                    show_rr[col] = show_rr[col] * 100
+                st.dataframe(show_rr, hide_index=True, width="stretch",
+                             column_config={c_: st.column_config.NumberColumn(c_, format="%+.1f%%")
+                                            for c_ in ["Next day", "Next 5 days", "Next 20 days"]})
+
+        with sec_future:
+            if f.get("actions"):
+                st.info("**Upcoming:**  \n" + "  \n".join(f["actions"]))
+            av = rep.analyst_view(inf)
+            if av:
+                a_ = st.columns(len(av))
+                for i, (k_, v_) in enumerate(av.items()):
+                    a_[i].metric(k_, f"{v_:,.0f}" if isinstance(v_, (int, float)) else str(v_).title())
+            news = news_for(sym)
+            if not news.empty:
+                strat = news[news.strategic]
+                st.subheader("Strategic moves and plans (last 6 months)")
+                st.caption("Announcements about expansion, capex, orders, acquisitions, fund raising, bonus/split, "
+                           "investor presentations.")
+                if strat.empty:
+                    st.write("None in the last 6 months.")
+                else:
+                    st.dataframe(strat[["date", "subject", "details", "link"]], hide_index=True, width="stretch",
+                                 column_config={"link": st.column_config.LinkColumn("Filing")})
+                with st.expander(f"All announcements ({len(news)})"):
+                    st.dataframe(news[["date", "subject", "details", "link"]], hide_index=True, width="stretch",
+                                 column_config={"link": st.column_config.LinkColumn("Filing")})
+            else:
+                st.caption("NSE announcements not available for this stock.")
+            if ex.get("documents"):
+                st.subheader("Management commentary")
+                st.caption("Concall transcripts and annual reports are where companies explain future strategy.")
+                for d in ex["documents"]:
+                    st.markdown(f"- {d['type']}: [{d['title']}]({d['link']})")
+
+    _search()
+
+with tab_live:
+    wl = load_watchlist()
+    l1, l2 = st.columns([3, 1])
+    add = l1.text_input("Add tickers to watchlist (comma separated)", placeholder="SGMART, RVNL, 512329.BO")
+    if l2.button("Add", width="stretch") and add:
+        save_watchlist(wl + [norm_ticker(x) for x in add.split(",") if x.strip()])
+        st.rerun()
+    include_top = st.checkbox("Also track today's top 10 picks", value=True)
+    alert_pct = st.number_input("Highlight if up more than (%) today", 0.0, 20.0, 3.0, 0.5)
+    if wl:
+        rm = st.multiselect("Remove from watchlist", wl)
+        if rm and st.button("Remove selected"):
+            save_watchlist([w for w in wl if w not in rm])
+            st.rerun()
+
+    track = tuple(dict.fromkeys(wl + (picks.ticker.head(10).tolist() if include_top else [])))
+
+    @st.fragment(run_every=60)
+    def live_table():
+        if not track:
+            st.info("Add tickers above to start tracking.")
+            return
+        q = live_quotes(track)
+        if q.empty or "price" not in q:
+            st.warning("No live data right now.")
+            return
+        q = q.merge(res[["ticker", "price", "score"]].rename(columns={"price": "scan_price"}),
+                    on="ticker", how="left")
+        q["since_scan"] = q.price / q.scan_price - 1
+        alerts = q[(q.change * 100 >= alert_pct) | q.new_52w_high.fillna(False)]
+        for _, a in alerts.iterrows():
+            why = "new 52-week high" if a.new_52w_high else f"up {a.change:.1%} today"
+            st.success(f"**{a.ticker}** ₹{a.price:,.2f}: {why}")
+        q["change"] *= 100
+        q["since_scan"] *= 100
+        st.dataframe(q[["ticker", "price", "change", "since_scan", "day_high", "day_low", "volume",
+                        "high_52w", "new_52w_high", "score", "updated"]],
+                     hide_index=True, width="stretch",
+                     column_config={"price": st.column_config.NumberColumn("Price ₹", format="%.2f"),
+                                    "change": st.column_config.NumberColumn("Today", format="%+.2f%%"),
+                                    "since_scan": st.column_config.NumberColumn("Since scan", format="%+.2f%%"),
+                                    "day_high": st.column_config.NumberColumn("Day high", format="%.2f"),
+                                    "day_low": st.column_config.NumberColumn("Day low", format="%.2f"),
+                                    "high_52w": st.column_config.NumberColumn("52W high", format="%.2f"),
+                                    "new_52w_high": st.column_config.CheckboxColumn("New 52W high"),
+                                    "score": st.column_config.NumberColumn("Scan score", format="%.0f")})
+        st.caption(f"Refreshes every 60 seconds. Last refresh {dt.datetime.now():%H:%M:%S}.")
+
+    live_table()
+
+with tab_hist:
+    files = sorted(scanner.RESULTS_DIR.glob("scan_*.csv"))
+    if len(files) < 2:
+        st.info("Run the scan daily; after a few days this shows which stocks keep qualifying "
+                "(sustained momentum, like SG Mart's run, shows up here day after day).")
+    else:
+        frames = []
+        for f in files[-30:]:
+            d = pd.read_csv(f, usecols=["scan_date", "ticker", "qualified", "score"])
+            frames.append(d[d.qualified])
+        h = pd.concat(frames)
+        days = h.scan_date.nunique()
+        summary = (h.groupby("ticker").agg(days_qualified=("scan_date", "nunique"),
+                                           avg_score=("score", "mean"), last_seen=("scan_date", "max"))
+                   .sort_values(["days_qualified", "avg_score"], ascending=False).reset_index())
+        summary["streak_pct"] = summary.days_qualified / days * 100
+        st.write(f"Across the last {days} scans:")
+        st.dataframe(summary, hide_index=True, width="stretch",
+                     column_config={"streak_pct": st.column_config.ProgressColumn(
+                         "% of scans", min_value=0, max_value=100, format="%.0f%%"),
+                         "avg_score": st.column_config.NumberColumn("Avg score", format="%.0f")})

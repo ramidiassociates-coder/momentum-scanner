@@ -1,0 +1,117 @@
+"""Market overview (indices, sectors, breadth) and commodities in rupees."""
+from __future__ import annotations
+
+import numpy as np
+import pandas as pd
+
+INDICES = {"Nifty 50": "^NSEI", "Bank Nifty": "^NSEBANK", "Nifty Midcap 100": "NIFTY_MIDCAP_100.NS",
+           "Nifty Smallcap 100": "^CNXSC", "India VIX": "^INDIAVIX"}
+SECTORS = {"IT": "^CNXIT", "Bank": "^NSEBANK", "PSU Bank": "^CNXPSUBANK", "Financial Services": "NIFTY_FIN_SERVICE.NS",
+           "Auto": "^CNXAUTO", "Pharma": "^CNXPHARMA", "FMCG": "^CNXFMCG", "Metal": "^CNXMETAL",
+           "Realty": "^CNXREALTY", "Energy": "^CNXENERGY", "Media": "^CNXMEDIA", "Infra": "^CNXINFRA",
+           "PSE": "^CNXPSE", "Commodities": "^CNXCMDT", "Consumption": "^CNXCONSUM"}
+
+# International futures converted to Indian units. MCX prices are a few % higher
+# because of import duty and GST, so treat these as the trend guide, not the MCX quote.
+TROY_OZ_G = 31.1035
+COMMODITIES = {
+    "Gold": ("GC=F", "₹ / 10 g", lambda p, fx: p * fx / TROY_OZ_G * 10),
+    "Silver": ("SI=F", "₹ / kg", lambda p, fx: p * fx / TROY_OZ_G * 1000),
+    "Crude oil (WTI)": ("CL=F", "₹ / barrel", lambda p, fx: p * fx),
+    "Brent crude": ("BZ=F", "₹ / barrel", lambda p, fx: p * fx),
+    "Natural gas": ("NG=F", "₹ / mmBtu", lambda p, fx: p * fx),
+    "Copper": ("HG=F", "₹ / kg", lambda p, fx: p * fx * 2.20462),
+    "Aluminium": ("ALI=F", "₹ / kg", lambda p, fx: p * fx / 1000),
+    "Platinum": ("PL=F", "₹ / 10 g", lambda p, fx: p * fx / TROY_OZ_G * 10),
+}
+INDIAN_ETFS = {"Gold BeES (NSE)": "GOLDBEES.NS", "Silver BeES (NSE)": "SILVERBEES.NS"}
+FX = "USDINR=X"
+
+
+def _download(tickers: list[str], period: str = "3y") -> dict[str, pd.DataFrame]:
+    import yfinance as yf
+    raw = yf.download(tickers, period=period, interval="1d", auto_adjust=True, group_by="ticker",
+                      progress=False, threads=True)
+    out = {}
+    for t in tickers:
+        try:
+            df = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
+            if len(df) > 30:
+                out[t] = df[["Open", "High", "Low", "Close", "Volume"]]
+        except KeyError:
+            pass
+    return out
+
+
+def _rets(c: pd.Series) -> dict:
+    r = lambda n: c.iloc[-1] / c.iloc[-1 - n] - 1 if len(c) > n else np.nan
+    return {"1D": r(1), "1W": r(5), "1M": r(21), "3M": r(63), "6M": r(126), "1Y": r(252)}
+
+
+def overview() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, pd.DataFrame]]:
+    """(indices table, sector table, raw data) with trend stage for each."""
+    from stock_report import trend_stage
+    data = _download(list(dict.fromkeys(list(INDICES.values()) + list(SECTORS.values()))))
+    def table(d: dict) -> pd.DataFrame:
+        rows = []
+        for name, t in d.items():
+            if t not in data:
+                continue
+            df = data[t]
+            ts = trend_stage(df) if len(df) >= 60 else {"stage": "-", "detail": ""}
+            rows.append({"name": name, "ticker": t, "level": float(df.Close.iloc[-1]), **_rets(df.Close),
+                         "stage": ts["stage"], "detail": ts.get("detail", "")})
+        return pd.DataFrame(rows)
+    sec = table(SECTORS)
+    if not sec.empty:
+        sec = sec.sort_values("3M", ascending=False)
+    return table(INDICES), sec, data
+
+
+def breadth(prices: dict[str, pd.DataFrame]) -> dict:
+    """Market breadth from the scanned stocks."""
+    a200 = a50 = hi = lo = adv = n = 0
+    for t, df in prices.items():
+        if t.startswith("^") or len(df) < 200:
+            continue
+        c = df.Close
+        n += 1
+        a200 += c.iloc[-1] > c.rolling(200).mean().iloc[-1]
+        a50 += c.iloc[-1] > c.ewm(span=50, adjust=False).mean().iloc[-1]
+        hi += df.High.iloc[-1] >= df.High.iloc[-252:].max()
+        lo += df.Low.iloc[-1] <= df.Low.iloc[-252:].min()
+        adv += c.iloc[-1] > c.iloc[-2]
+    if not n:
+        return {}
+    return {"stocks": n, "pct_above_200": a200 / n, "pct_above_50": a50 / n, "new_highs": int(hi),
+            "new_lows": int(lo), "advancers": int(adv), "decliners": int(n - adv)}
+
+
+def commodities() -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
+    """Commodity table in rupees with trend stage and today's swing setups."""
+    from stock_report import trend_stage
+    from swing import analyze
+    tick = [v[0] for v in COMMODITIES.values()] + list(INDIAN_ETFS.values()) + [FX]
+    data = _download(tick)
+    fx = data.get(FX)
+    rows, inr = [], {}
+    for name, (t, unit, conv) in COMMODITIES.items():
+        if t not in data or fx is None:
+            continue
+        df = data[t].copy()
+        rate = fx.Close.reindex(df.index).ffill().bfill()
+        for col in ("Open", "High", "Low", "Close"):
+            df[col] = conv(df[col], rate)
+        inr[name] = df
+    for name, t in INDIAN_ETFS.items():
+        if t in data:
+            inr[name] = data[t]
+    for name, df in inr.items():
+        ts = trend_stage(df) if len(df) >= 60 else {"stage": "-", "detail": ""}
+        setups, _ = analyze(df) if len(df) >= 220 else ([], [])
+        unit = COMMODITIES[name][1] if name in COMMODITIES else "₹ / unit"
+        rows.append({"commodity": name, "price_inr": float(df.Close.iloc[-1]), "unit": unit, **_rets(df.Close),
+                     "stage": ts["stage"], "detail": ts.get("detail", ""),
+                     "swing_setup": ", ".join(s["setup"] for s in setups),
+                     "support": ts.get("support"), "resistance": ts.get("resistance")})
+    return pd.DataFrame(rows), inr

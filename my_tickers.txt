@@ -1,0 +1,3 @@
+# Extra tickers to always include in the scan, one per line.
+# NSE: just the symbol (SGMART). BSE-only stocks: BSE code + .BO (e.g. 512329.BO)
+SGMART

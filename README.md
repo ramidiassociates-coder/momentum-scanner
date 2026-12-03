@@ -1,0 +1,138 @@
+# India Market Scanner
+
+Scans every NSE stock once a day and lists the ones in a strong, sustained uptrend, the kind of
+pattern SG Mart showed during its run. A dashboard shows the daily picks, charts, key company info
+and a live tracker that refreshes every minute.
+
+## 1. Install (one time)
+
+You need Python 3.10 or newer (https://www.python.org/downloads/; on Windows tick "Add Python to PATH").
+
+```
+cd momentum-scanner
+pip install -r requirements.txt
+```
+
+## 2. Open the dashboard
+
+```
+streamlit run app.py
+```
+
+Your browser opens at http://localhost:8501. Click **Run scan now** in the sidebar.
+Try **Starter list** first (about 1 minute), then **Full NSE list** (about 2,000+ stocks, 5 to 10 minutes).
+
+Tabs:
+- **Today's picks**: stocks that pass the filters, sorted by score, with signals such as
+  *52W breakout*, *Volume surge*, *Stage-2 trend*, *Multibagger pace*, and a **New** tick for
+  stocks that qualified today but not in the previous scan.
+- **Stock detail**: candlestick chart with 20/50 EMA and 200 SMA, volume, and key info
+  (sector, market cap, P/E, ROE, debt/equity, growth). Type any ticker, e.g. `SGMART`.
+- **Live tracker**: your watchlist plus today's top 10, refreshed every 60 seconds during market
+  hours, with alerts when a stock is up more than your chosen % or hits a new 52-week high.
+- **Consistency history**: after a few days of scans, shows which stocks keep qualifying day after
+  day. Sustained momentum shows up here.
+
+## 3. Run it every day automatically (optional)
+
+The scan without the dashboard: `python scanner.py` (or `python scanner.py --starter`).
+Results are saved in `results/latest.csv` and `results/scan_YYYY-MM-DD.csv`.
+
+- **Windows**: Task Scheduler, Create Basic Task, Daily, 4:15 PM, weekdays, action: `run_daily.bat`.
+- **Mac/Linux**: `crontab -e` and add `15 16 * * 1-5 /full/path/to/run_daily.sh`.
+
+### Telegram alerts (optional)
+Create a bot with @BotFather, get your chat id (message @userinfobot), then set two environment
+variables before running the scan: `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`. Each scan then sends
+you the top 15 picks.
+
+## How stocks are picked
+
+Each stock gets a score out of 100:
+
+| Part | Weight | What it measures |
+|---|---|---|
+| RS rating | 35% | Weighted 3/6/9/12-month return, ranked 1-99 against every stock scanned |
+| Trend checks | 25% | 8 checks: price above 150 & 200 SMA, 150 > 200 SMA, 200 SMA rising, 50 EMA > 150 SMA, price above 50 EMA, 30%+ above 52W low, within 25% of 52W high, RS ≥ minimum |
+| Near 52W high | 15% | Closer to the high scores more |
+| Volume expansion | 10% | 20-day average volume vs 100-day |
+| ADX | 10% | Trend strength |
+| Up months | 5% | Share of the last 12 months that closed higher |
+
+A stock **qualifies** when RS ≥ 70, at least 6 of 8 trend checks pass, price ≥ ₹1 and average daily
+traded value ≥ ₹0.5 crore. All of these can be changed in the sidebar (or with `--min-price`,
+`--min-turnover` on the command line). The minimum price is kept low on purpose so early-stage small
+caps are not filtered out; the traded-value filter keeps out stocks too illiquid to buy or sell.
+
+## Notes
+
+- Data comes free from Yahoo Finance. Intraday prices can lag a few minutes, and occasionally a
+  small cap has gaps. Stocks with less than about 6 months of history (recent IPOs) are skipped.
+- BSE-only stocks: add the BSE code with `.BO` to `my_tickers.txt` (e.g. `512329.BO`). If a
+  symbol shows no data on `.NS`, try its BSE code.
+- The full NSE list is downloaded from NSE's site each run and cached; if that download fails, the
+  scanner uses the last cached copy or the bundled list of ~300 stocks.
+- This is a screening tool: it finds stocks already trending, it does not predict them.
+
+## Desktop icon
+
+- **Windows**: right-click `install_desktop_icon.ps1` > *Run with PowerShell*. A **Momentum Scanner**
+  icon appears on your desktop; double-click it to open the app.
+- **Mac**: in Terminal, `bash install_desktop_icon_mac.sh`. A **Momentum Scanner** app appears on your desktop.
+
+## Fundamentals, shareholding and verdict
+
+For the top picks (100 by default, set in the sidebar or with `--fund-top`), each scan also adds:
+business brief and sector, market cap, P/E, ROE, ROCE, debt/equity, 3-year sales and profit growth,
+promoter / FII / DII / public holding with the change over the last year, upcoming corporate actions
+(dividend, bonus, split, board meetings, results date) and a strict **Strong / Average / Weak** verdict.
+Data comes from screener.in, Yahoo Finance and NSE, and is cached for 3 days.
+Test one stock: `python fundamentals.py SGMART.NS`
+
+## Stock search
+
+The **Stock search** tab: type any NSE company name or symbol (or a BSE code + `.BO`) to see
+- **Trend stage**: Uptrend, Consolidation or Downtrend, with the reason, short/medium/long-term
+  direction, support and resistance (40-day range) and how the stage changed month by month
+- business description, full fundamentals, strict verdict, shareholding changes, quarterly results
+- peers comparison (from screener.in)
+- past performance: returns from 1 week to 5 years, max drawdown, calendar-year returns, and how the
+  price moved after each of the last results
+- future & plans: upcoming corporate actions, analyst targets (where available), recent NSE
+  announcements about expansion, orders, acquisitions or fund raising, and links to concall
+  transcripts and annual reports
+Test one stock from the command line: `python stock_report.py SGMART`
+
+## Mutual funds and bulk/block deals
+
+- **MF %**: total holding of mutual fund schemes that each own at least 1% (screener.in only names
+  holders above 1%), the change over a year, number of schemes and the top 3 funds.
+- **Bulk / block deals**: from NSE, last 90 days in the picks table (count, net buy minus sell in
+  ₹ crore, latest deal) and the last 12 months in Stock search > Bulk & block deals.
+Test: `python deals.py SGMART`
+
+## v5: swing trades, company red flags, commodities, market overview
+
+- **Market** tab: Nifty, Bank Nifty, midcaps, smallcaps and India VIX with their trend stage; market
+  breadth (share of stocks above their 200/50-day averages, new highs vs lows); sector strength.
+- **Swing trades** tab: today's short-term setups (base breakout, pullback to 20 EMA, tight setup near
+  highs, momentum burst, oversold in uptrend), each with entry, stop-loss, target, position size for
+  your capital and risk %, and the setup's 2-year win rate on that stock and across all stocks.
+- **Company check**: Clean / Caution / High risk, from NSE ASM/GSM surveillance lists, promoter pledging,
+  operating cash flow vs profit, promoter selling, institutional presence, micro-cap size and extreme P/E.
+- **Commodities** tab: gold, silver, crude, Brent, natural gas, copper, aluminium, platinum in ₹ (from
+  international futures and USD/INR), plus Gold and Silver BeES, with trend stage and swing setups.
+- The scan now covers the full NSE list and fetches company data for up to 400 picks.
+
+## Share it with friends (free, online)
+
+The repository includes a daily GitHub Action (`.github/workflows/daily-scan.yml`) that runs the full scan
+after market close and saves the results here, so the online app always has fresh picks.
+
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. Click **Create app** > **Deploy a public app from GitHub**.
+3. Repository: `ramidiassociates-coder/momentum-scanner`, branch `main`, main file `app.py`.
+   Under *Advanced settings* pick Python 3.12. Click **Deploy**.
+4. Share the link it gives you (`https://<name>.streamlit.app`).
+
+To run the first scan right away: on GitHub open **Actions** > **Daily scan** > **Run workflow**.
