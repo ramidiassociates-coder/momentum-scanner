@@ -31,6 +31,7 @@ MIN_RS = 80
 MIN_TURNOVER_CR = 5.0        # for a signal to fire
 STATS_MIN_TURNOVER_CR = 1.0  # for a trade to count in the statistics
 COST_PCT = 0.0025            # round trip
+MAX_RISK_PCT = 0.10          # skip setups whose stop is more than 10% below entry
 DESCRIPTION = {
     "Momentum burst": "Up 4% or more on 2x average volume, closing in the top quarter of the day's range, above "
                       "the 50 EMA. Target 3x risk, hold up to 15 days.",
@@ -39,7 +40,7 @@ DESCRIPTION = {
     "Oversold in uptrend": "RSI(2) below 10 while above a rising 200 SMA. Short 2-5 day bounce, target 1.5x risk.",
 }
 FILTER_NOTE = (f"All setups require RS rating ≥ {MIN_RS}, Nifty 50 above its 50 EMA and ≥ ₹{MIN_TURNOVER_CR:.0f} Cr "
-               "daily traded value. Pullback-to-20-EMA and tight-range setups were tested and dropped: no edge "
+               f"daily traded value; setups with a stop more than {MAX_RISK_PCT:.0%} below entry are skipped. Pullback-to-20-EMA and tight-range setups were tested and dropped: no edge "
                "on liquid stocks.")
 
 
@@ -65,7 +66,8 @@ def _indicators(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _signals(x: pd.DataFrame, rs: pd.Series | None, regime: pd.Series | None,
-             min_turnover: float) -> dict[str, pd.Series]:
+             min_turnover: float) -> tuple[dict[str, pd.Series], pd.Series]:
+    """(raw pattern signals, filter mask). Filters: RS, market regime, liquidity."""
     ok = pd.Series(True, index=x.index)
     if rs is not None:
         ok &= rs.reindex(x.index).fillna(0) >= MIN_RS
@@ -74,11 +76,12 @@ def _signals(x: pd.DataFrame, rs: pd.Series | None, regime: pd.Series | None,
     if min_turnover:
         ok &= x.turn >= min_turnover
     base_tight = (x.hi20_prev / x.lo20_prev - 1) <= 0.15
-    return {
-        "Momentum burst": ok & (x.chg >= 0.04) & (x.v >= 2 * x.vol20) & (x.close_pos >= 0.75) & (x.c > x.ema50),
-        "Base breakout": ok & (x.c > x.hi20_prev) & base_tight & (x.v >= 1.5 * x.vol20) & (x.close_pos >= 0.6),
-        "Oversold in uptrend": ok & (x.rsi2 < 10) & (x.c > x.sma200) & x.sma200_up,
+    raw = {
+        "Momentum burst": (x.chg >= 0.04) & (x.v >= 2 * x.vol20) & (x.close_pos >= 0.75) & (x.c > x.ema50),
+        "Base breakout": (x.c > x.hi20_prev) & base_tight & (x.v >= 1.5 * x.vol20) & (x.close_pos >= 0.6),
+        "Oversold in uptrend": (x.rsi2 < 10) & (x.c > x.sma200) & x.sma200_up,
     }
+    return raw, ok
 
 
 def _levels(setup: str, x: pd.DataFrame, i: int) -> tuple[float, float, float]:
@@ -123,27 +126,35 @@ def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = N
     if len(df) < 220:
         return [], []
     x = _indicators(df)
-    sig = _signals(x, rs, regime, min_turnover)
+    raw, ok = _signals(x, rs, regime, min_turnover)
+    okv = ok.fillna(False).values
     today, trades = [], []
     n = len(x)
     start = max(220, n - backtest_days)
-    for setup, s in sig.items():
-        idx = np.flatnonzero(s.fillna(False).values[start:]) + start
-        last_used = -99
+    for setup, s in raw.items():
+        rawv = s.fillna(False).values
+        idx = np.flatnonzero(rawv[start:]) + start
+        last_raw = -99
         for i in idx:
+            # one trade per move: skip signals within 5 bars of an earlier raw signal
+            fresh = i - last_raw >= 5
+            last_raw = i
+            if not okv[i]:
+                continue
             e, st, t = _levels(setup, x, i)
+            if (e - st) / e > MAX_RISK_PCT:
+                continue
             if i == n - 1:
                 today.append(dict(setup=setup, entry=e, stop=st, target=t, risk_pct=(e - st) / e,
                                   rsi14=float(x.rsi14.iloc[i]),
                                   vol_x=float(x.v.iloc[i] / x.vol20.iloc[i]) if x.vol20.iloc[i] else np.nan,
                                   rs=float(rs.reindex(x.index).iloc[-1]) if rs is not None else np.nan))
                 continue
-            if i - last_used < 5:
+            if not fresh:
                 continue
             r = _outcome(x, i, e, st, t, HOLD_DAYS[setup])
             if r is not None:
                 trades.append(dict(setup=setup, date=x.index[i].date(), r=r, turnover=float(x.turn.iloc[i])))
-                last_used = i
     return today, trades
 
 
