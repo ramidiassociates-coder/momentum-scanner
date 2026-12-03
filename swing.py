@@ -24,10 +24,12 @@ import pandas as pd
 
 from scanner import rsi
 
-SETUPS = ["Momentum burst", "Base breakout", "Oversold in uptrend"]
-HOLD_DAYS = {"Momentum burst": 15, "Base breakout": 25, "Oversold in uptrend": 5}
-TARGET_R = {"Momentum burst": 3.0, "Base breakout": 3.0, "Oversold in uptrend": 1.5}
+SETUPS = ["Momentum burst", "Base breakout", "Oversold in uptrend", "RSI bullish divergence"]
+HOLD_DAYS = {"Momentum burst": 15, "Base breakout": 25, "Oversold in uptrend": 5, "RSI bullish divergence": 20}
+TARGET_R = {"Momentum burst": 3.0, "Base breakout": 3.0, "Oversold in uptrend": 1.5, "RSI bullish divergence": 2.0}
 MIN_RS = 80
+# RS filter per setup (the divergence setup is a turn after a pullback, so it uses a softer RS floor)
+SETUP_MIN_RS = {"RSI bullish divergence": 50}
 MIN_TURNOVER_CR = 5.0        # for a signal to fire
 STATS_MIN_TURNOVER_CR = 1.0  # for a trade to count in the statistics
 COST_PCT = 0.0025            # round trip
@@ -38,6 +40,11 @@ DESCRIPTION = {
     "Base breakout": "Closed above a tight 20-day range (≤15% wide) on at least 1.5x average volume. "
                      "Target 3x risk, hold up to 25 days.",
     "Oversold in uptrend": "RSI(2) below 10 while above a rising 200 SMA. Short 2-5 day bounce, target 1.5x risk.",
+    "RSI bullish divergence": "Your checklist: two completed swing lows where price made a lower low but RSI(14) a "
+                              "higher low; confirmed by the first close above the swing high between them, on "
+                              "1.5x+ average volume, not a doji, not stretched more than 3% past the trigger, with "
+                              "a rising 50 EMA and the close above the 20 EMA. Stop below the second low; target 2R "
+                              "(entry must still offer at least 2R). Hold up to 20 days.",
 }
 FILTER_NOTE = (f"All setups require RS rating ≥ {MIN_RS}, Nifty 50 above its 50 EMA and ≥ ₹{MIN_TURNOVER_CR:.0f} Cr "
                f"daily traded value; setups with a stop more than {MAX_RISK_PCT:.0%} below entry are skipped. Pullback-to-20-EMA and tight-range setups were tested and dropped: no edge "
@@ -62,26 +69,79 @@ def _indicators(df: pd.DataFrame) -> pd.DataFrame:
     x["chg"] = c.pct_change()
     rng = h - l
     x["close_pos"] = (c - l) / rng.replace(0, np.nan)
+    x["ema20"] = c.ewm(span=20, adjust=False).mean()
+    x["body"] = (c - df.Open).abs() / rng.replace(0, np.nan)
+    _divergence(x)
     return x
 
 
+def _pivots(s: pd.Series, k: int, low: bool) -> np.ndarray:
+    """Bars that are the lowest (or highest) of k bars on each side; confirmed k bars later."""
+    w = s.rolling(2 * k + 1, center=True)
+    ext = w.min() if low else w.max()
+    return (s == ext).values & s.notna().values
+
+
+def _divergence(x: pd.DataFrame, k: int = 3, max_gap: int = 60, min_gap: int = 5) -> None:
+    """Adds bull_div_level / bull_div_low (bullish) and bear_div (bearish) columns.
+
+    Bullish: the last two confirmed swing lows (within max_gap bars) have price lower-low and
+    RSI(14) higher-low. bull_div_level = highest high between them (the trigger),
+    bull_div_low = the second low (for the stop). Values are known only once the second low
+    is confirmed (k bars after it), so there is no look-ahead.
+    Bearish: last two swing highs have price higher-high and RSI lower-high."""
+    n = len(x)
+    lows = _pivots(x.l, k, True)
+    highs = _pivots(x.h, k, False)
+    lvl = np.full(n, np.nan)
+    low2 = np.full(n, np.nan)
+    bear = np.zeros(n, dtype=bool)
+    lo_idx = np.flatnonzero(lows)
+    hi_idx = np.flatnonzero(highs)
+    L, H, R = x.l.values, x.h.values, x.rsi14.values
+    for a, b in zip(lo_idx[:-1], lo_idx[1:]):
+        if not (min_gap <= b - a <= max_gap):
+            continue
+        if L[b] < L[a] and R[b] > R[a] and not np.isnan(R[a]):
+            start, end = b + k, min(n, b + k + 15)  # actionable for 15 bars after confirmation
+            trig = H[a:b + 1].max()
+            lvl[start:end] = trig
+            low2[start:end] = L[b]
+    for a, b in zip(hi_idx[:-1], hi_idx[1:]):
+        if min_gap <= b - a <= max_gap and H[b] > H[a] and R[b] < R[a] and not np.isnan(R[a]):
+            bear[b + k:min(n, b + k + 15)] = True
+    x["bull_div_level"] = lvl
+    x["bull_div_low"] = low2
+    x["bear_div"] = bear
+
+
 def _signals(x: pd.DataFrame, rs: pd.Series | None, regime: pd.Series | None,
-             min_turnover: float) -> tuple[dict[str, pd.Series], pd.Series]:
-    """(raw pattern signals, filter mask). Filters: RS, market regime, liquidity."""
+             min_turnover: float) -> tuple[dict[str, pd.Series], dict[str, pd.Series]]:
+    """(raw pattern signals, filter mask per setup). Filters: RS, market regime, liquidity."""
     ok = pd.Series(True, index=x.index)
-    if rs is not None:
-        ok &= rs.reindex(x.index).fillna(0) >= MIN_RS
+    rsx = rs.reindex(x.index).fillna(0) if rs is not None else None
     if regime is not None:
         ok &= regime.reindex(x.index).ffill().fillna(False).astype(bool)
     if min_turnover:
         ok &= x.turn >= min_turnover
     base_tight = (x.hi20_prev / x.lo20_prev - 1) <= 0.15
+    lvl = x.bull_div_level
+    raw_div = (lvl.notna() & (x.c > lvl) & (x.c.shift() <= lvl) & (x.c <= lvl * 1.03)
+               & (x.v >= 1.5 * x.vol20) & (x.body >= 0.3)
+               & (x.ema50 > x.ema50.shift(5)) & (x.c > x.ema20))
     raw = {
         "Momentum burst": (x.chg >= 0.04) & (x.v >= 2 * x.vol20) & (x.close_pos >= 0.75) & (x.c > x.ema50),
         "Base breakout": (x.c > x.hi20_prev) & base_tight & (x.v >= 1.5 * x.vol20) & (x.close_pos >= 0.6),
         "Oversold in uptrend": (x.rsi2 < 10) & (x.c > x.sma200) & x.sma200_up,
+        "RSI bullish divergence": raw_div,
     }
-    return raw, ok
+    oks = {}
+    for k_ in raw:
+        m = ok.copy()
+        if rsx is not None:
+            m &= rsx >= SETUP_MIN_RS.get(k_, MIN_RS)
+        oks[k_] = m
+    return raw, oks
 
 
 def _levels(setup: str, x: pd.DataFrame, i: int) -> tuple[float, float, float]:
@@ -93,6 +153,8 @@ def _levels(setup: str, x: pd.DataFrame, i: int) -> tuple[float, float, float]:
         stop = min(stop, entry - 0.5 * atr)
     elif setup == "Momentum burst":
         stop = min(r.l, entry - atr)
+    elif setup == "RSI bullish divergence":
+        stop = min(r.bull_div_low - 0.25 * atr, entry - 0.5 * atr)
     else:
         stop = entry - 2 * atr
     risk = max(entry - stop, entry * 0.005)
@@ -127,12 +189,12 @@ def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = N
     if len(df) < 220:
         return [], []
     x = _indicators(df)
-    raw, ok = _signals(x, rs, regime, min_turnover)
-    okv = ok.fillna(False).values
+    raw, oks = _signals(x, rs, regime, min_turnover)
     today, trades = [], []
     n = len(x)
     start = max(220, n - backtest_days)
     for setup, s in raw.items():
+        okv = oks[setup].fillna(False).values
         rawv = s.fillna(False).values
         idx = np.flatnonzero(rawv[start:]) + start
         last_raw = -99
@@ -143,8 +205,9 @@ def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = N
             if i == n - 1:  # today: keep filtered-out patterns too, with the reason, for the watchlist
                 e, st, t = _levels(setup, x, i)
                 why = []
-                if rs is not None and rs.reindex(x.index).fillna(0).iloc[i] < MIN_RS:
-                    why.append(f"RS below {MIN_RS}")
+                need_rs = SETUP_MIN_RS.get(setup, MIN_RS)
+                if rs is not None and rs.reindex(x.index).fillna(0).iloc[i] < need_rs:
+                    why.append(f"RS below {need_rs}")
                 if regime is not None and not bool(regime.reindex(x.index).ffill().fillna(False).iloc[i]):
                     why.append("Nifty below 50 EMA")
                 if min_turnover and not x.turn.iloc[i] >= min_turnover:
@@ -282,6 +345,28 @@ def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | No
     if min_turn:
         checks.append((f"Liquid (≥ ₹{min_turn:.0f} Cr traded a day)", bool(last.turn >= min_turn),
                        f"₹{last.turn:,.1f} Cr/day"))
+    ema9 = df.Close.ewm(span=9, adjust=False).mean()
+    ema21 = df.Close.ewm(span=21, adjust=False).mean()
+    sma50 = df.Close.rolling(50).mean()
+    context = [f"RSI(14) {last.rsi14:.0f}" + (" (overbought above 70)" if last.rsi14 > 70 else
+                                               " (oversold below 30)" if last.rsi14 < 30 else ""),
+               f"9 EMA {'above' if ema9.iloc[-1] > ema21.iloc[-1] else 'below'} 21 EMA "
+               f"({'short-term bullish' if ema9.iloc[-1] > ema21.iloc[-1] else 'short-term bearish'})",
+               ("Golden cross: 50-day average above 200-day" if sma50.iloc[-1] > last.sma200
+                else "Death cross: 50-day average below 200-day")]
+    xr = (ema9 > ema21).astype(int).diff().iloc[-10:]
+    if (xr > 0).any():
+        context.append("9/21 EMA bullish crossover in the last 10 days")
+    if (xr < 0).any():
+        context.append("9/21 EMA bearish crossover in the last 10 days")
+    if bool(x.bear_div.iloc[-1]):
+        context.append("⚠️ Bearish RSI divergence: price made a higher high but RSI a lower high "
+                       "(momentum weakening; tighten stops)")
+    if pd.notna(x.bull_div_level.iloc[-1]) and x.c.iloc[-1] <= x.bull_div_level.iloc[-1]:
+        context.append(f"Bullish RSI divergence formed: watch for a close above ₹{x.bull_div_level.iloc[-1]:,.2f} "
+                       f"on 1.5x volume to trigger")
+    if pd.notna(last.body) and last.body < 0.1:
+        context.append("Today's candle is a doji (indecision): wait for the next close")
     rs_series = pd.Series(rs_today if rs_today is not None else np.nan, index=df.index[-1:]) \
         if rs_today is not None else None
     today, _ = analyze(df, rs=rs_series, regime=regime, min_turnover=min_turn)
@@ -311,4 +396,4 @@ def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | No
     else:
         verdict = "Not yet: wait for a setup"
     return {"verdict": verdict, "checks": checks, "setups": setups, "watch": watch, "history": hist,
-            "next": nxt}
+            "next": nxt, "context": context}

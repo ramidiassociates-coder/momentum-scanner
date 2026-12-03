@@ -125,7 +125,44 @@ def fmt_cr(x) -> str:
 
 
 # --------------------------------------------------------------------------- sidebar
+# --------------------------------------------------------------------------- shared daily scan
+SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
+SHARED_FILES = ["latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv"]
+
+
+@st.cache_data(ttl=900, show_spinner=False)
+def sync_shared_results(_bust: int = 0) -> str:
+    """Copy the official daily scan (run on GitHub after market close) into results/, so this
+    computer shows exactly what everyone using the online link sees."""
+    import requests
+    try:
+        r = requests.get(SHARED_URL + "latest.csv", timeout=20)
+        if not r.ok:
+            return "shared scan not reachable"
+        remote_date = r.text.split("\n", 2)[1].split(",", 1)[0] if r.text.count("\n") > 1 else ""
+        local_date = ""
+        if LATEST.exists():
+            with open(LATEST, encoding="utf-8") as f:
+                f.readline()
+                local_date = f.readline().split(",", 1)[0]
+        if remote_date < local_date:
+            return f"kept this computer's newer scan ({local_date})"
+        scanner.RESULTS_DIR.mkdir(exist_ok=True)
+        for name in SHARED_FILES:
+            rr = r if name == "latest.csv" else requests.get(SHARED_URL + name, timeout=30)
+            if rr.ok and rr.content:
+                (scanner.RESULTS_DIR / name).write_bytes(rr.content)
+        return f"shared daily scan of {remote_date}"
+    except Exception as e:
+        return f"shared scan not reachable ({e.__class__.__name__})"
+
+
 st.sidebar.title("Scanner settings")
+use_shared = st.sidebar.toggle("Use the shared daily scan", value=True,
+                               help="Shows the same results as the online link (scanned on GitHub every weekday "
+                                    "at 4:45 PM). Turn off to use scans run on this computer.")
+if use_shared:
+    st.sidebar.caption("Data: " + sync_shared_results())
 universe = st.sidebar.radio("Stocks to scan", ["Full NSE list", "Starter list (~300, faster)"])
 min_price = st.sidebar.number_input("Min price (₹)", 0.0, 10000.0, scanner.DEFAULTS["min_price"], 1.0)
 min_turn = st.sidebar.number_input("Min avg daily traded value (₹ Cr)", 0.0, 1000.0,
@@ -143,7 +180,7 @@ if st.sidebar.button("Run scan now", type="primary", width="stretch"):
                              {"min_price": min_price, "min_turnover_cr": min_turn,
                               "min_rs_rating": min_rs, "min_trend_points": min_tp},
                              fund_top=int(fund_top))
-            st.sidebar.success("Scan complete")
+            st.sidebar.success("Scan complete. Turn off 'Use the shared daily scan' to keep showing it.")
         except Exception as e:
             st.sidebar.error(f"Scan failed: {e}")
 
@@ -172,8 +209,8 @@ st.markdown(
 )
 st.caption("Momentum, swing setups, fundamentals and commodities for NSE stocks")
 
-tab_mkt, tab_picks, tab_swing, tab_detail, tab_comm, tab_live, tab_hist = st.tabs(
-    ["Market", "Momentum picks", "Swing trades", "Stock search", "Commodities", "Live tracker",
+tab_mkt, tab_picks, tab_swing, tab_detail, tab_comm, tab_mf, tab_live, tab_hist = st.tabs(
+    ["Market", "Momentum picks", "Swing trades", "Stock search", "Commodities", "Mutual funds", "Live tracker",
      "Consistency history"])
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
@@ -257,6 +294,103 @@ with tab_comm:
             row_c = com_t[com_t.commodity == pick_c].iloc[0]
             STAGE_BOX.get(row_c.stage, st.warning)(f"**{pick_c}: {row_c.stage}** — {row_c.detail}")
             st.plotly_chart(price_chart(cdf.iloc[-504:], f"{pick_c} ({row_c.unit})"), width="stretch")
+
+with tab_mf:
+    import mf as mf_mod
+    st.warning("**Disclaimer:** " + mf_mod.DISCLAIMER)
+
+    @st.cache_data(ttl=6 * 3600, show_spinner="Loading all mutual fund schemes (first time takes a minute)...")
+    def mf_table() -> pd.DataFrame:
+        f_ = scanner.RESULTS_DIR / "mf_latest.csv"
+        if f_.exists():
+            t_ = pd.read_csv(f_, dtype={"code": str})
+            if (dt.date.today() - dt.date.fromisoformat(str(t_.asof.iloc[0]))).days <= 4:
+                return t_
+        return mf_mod.build(save=True)
+
+    @st.cache_data(ttl=6 * 3600, show_spinner=False)
+    def mf_history(code: str):
+        return mf_mod.history(code)
+
+    try:
+        mft = mf_table()
+    except Exception as e:
+        mft = pd.DataFrame()
+        st.error(f"Mutual fund data not available right now: {e}")
+    if not mft.empty:
+        st.caption(f"{len(mft):,} open-ended growth schemes, NAVs as of {mft.asof.iloc[0]} (source: AMFI). "
+                   "Returns above 1 year are yearly (CAGR). Rank = position among funds in the same category and "
+                   "plan. Consistency = average percentile rank over 1, 3 and 5 years (100 = best in category).")
+        cats = sorted(mft.category.dropna().unique())
+        default_cat = next((i for i, c_ in enumerate(cats) if "Flexi Cap" in c_), 0)
+        m1, m2, m3, m4 = st.columns([3, 1, 1, 1])
+        cat = m1.selectbox("Category", cats, index=default_cat)
+        plan = m2.radio("Plan", ["Direct", "Regular"], horizontal=True,
+                        help="Direct plans have lower expenses; Regular plans pay distributor commission.")
+        min_years = m3.selectbox("Min history", ["Any", "3 years", "5 years"], index=1)
+        only_top = m4.checkbox("Top quartile on 1, 3 and 5Y", value=False)
+        mv = mft[(mft.category == cat) & (mft.plan == plan)].copy()
+        if min_years == "3 years":
+            mv = mv[mv["3Y"].notna()]
+        elif min_years == "5 years":
+            mv = mv[mv["5Y"].notna()]
+        if only_top:
+            mv = mv[mv.top_quartile_all.astype(bool)]
+        mv = mv.sort_values(["consistency", "3Y"], ascending=False)
+        show_mf = mv[["name", "amc", "nav", "1M", "3M", "6M", "1Y", "3Y", "5Y", "rank_1Y", "rank_3Y", "rank_5Y",
+                      "peers", "consistency", "code"]].copy()
+        for c_ in ["1M", "3M", "6M", "1Y", "3Y", "5Y"]:
+            show_mf[c_] = show_mf[c_] * 100
+        st.dataframe(show_mf, hide_index=True, width="stretch", height=430, column_config={
+            "name": st.column_config.TextColumn("Scheme", width="large"), "amc": "Fund house",
+            "nav": st.column_config.NumberColumn("NAV ₹", format="%.2f"),
+            **{c_: st.column_config.NumberColumn(c_, format="%.1f%%") for c_ in ["1M", "3M", "6M", "1Y", "3Y", "5Y"]},
+            "rank_1Y": st.column_config.NumberColumn("Rank 1Y", format="%.0f"),
+            "rank_3Y": st.column_config.NumberColumn("Rank 3Y", format="%.0f"),
+            "rank_5Y": st.column_config.NumberColumn("Rank 5Y", format="%.0f"),
+            "peers": st.column_config.NumberColumn("Funds in category"),
+            "consistency": st.column_config.ProgressColumn("Consistency", min_value=0, max_value=100, format="%.0f"),
+            "code": "AMFI code"})
+        st.download_button("Download this list (CSV)", show_mf.to_csv(index=False), "mutual_funds.csv")
+
+        st.subheader("Fund details: risk and rolling returns")
+        pick_f = st.selectbox("Choose a fund", [""] + mv.name.tolist())
+        if pick_f:
+            row_f = mv[mv.name == pick_f].iloc[0]
+            meta_f, nav_f = mf_history(str(row_f.code))
+            if nav_f.empty:
+                st.info("NAV history not available for this scheme.")
+            else:
+                rs_f = mf_mod.risk_stats(nav_f)
+                cat_avg = mv[["1Y", "3Y", "5Y"]].mean()
+                k_ = st.columns(5)
+                for i, lab in enumerate(["1Y", "3Y", "5Y"]):
+                    v_ = row_f[lab]
+                    k_[i].metric(f"{lab} return", f"{v_:.1%}" if pd.notna(v_) else "-",
+                                 f"{v_ - cat_avg[lab]:+.1%} vs category avg" if pd.notna(v_) and pd.notna(cat_avg[lab])
+                                 else None)
+                k_[3].metric("Volatility (3Y)", f"{rs_f.get('volatility_3y', np.nan):.1%}" if rs_f else "-")
+                k_[4].metric("Worst fall", f"{rs_f.get('max_drawdown', np.nan):.1%}" if rs_f else "-")
+                k2 = st.columns(4)
+                k2[0].metric("Sharpe ratio (3Y)", f"{rs_f.get('sharpe_3y', np.nan):.2f}" if rs_f else "-",
+                             help="Return above 6.5% per unit of risk; above 1 is good")
+                if "roll_3Y_median" in rs_f:
+                    k2[1].metric("Rolling 3Y return (median)", f"{rs_f['roll_3Y_median']:.1%}")
+                    k2[2].metric("Rolling 3Y worst / best", f"{rs_f['roll_3Y_min']:.1%} / {rs_f['roll_3Y_max']:.1%}")
+                    k2[3].metric("3Y periods above 10% a year", f"{rs_f['roll_3Y_pct_above_10']:.0%}")
+                fig_f = go.Figure(go.Scatter(x=nav_f.index, y=nav_f.values, line=dict(color="#facc15", width=1.5)))
+                fig_f.update_layout(title=f"NAV — {pick_f}", height=320, margin=dict(l=10, r=10, t=40, b=10))
+                st.plotly_chart(fig_f, width="stretch")
+                rr_f = mf_mod.rolling_series(nav_f, 3)
+                if not rr_f.empty:
+                    fig_r = go.Figure(go.Scatter(x=rr_f.index, y=rr_f.values * 100, fill="tozeroy",
+                                                 line=dict(color="#22c55e", width=1)))
+                    fig_r.update_layout(title="Rolling 3-year return (% a year), every start date", height=280,
+                                        margin=dict(l=10, r=10, t=40, b=10))
+                    st.plotly_chart(fig_r, width="stretch")
+                st.caption(f"Category: {meta_f.get('scheme_category', cat)} · Fund house: "
+                           f"{meta_f.get('fund_house', row_f.amc)}. Expense ratio isn't in the free AMFI NAV data; "
+                           "check the scheme's factsheet.")
 
 if not LATEST.exists():
     for t_ in (tab_picks, tab_swing, tab_detail, tab_live, tab_hist):
@@ -352,6 +486,8 @@ with tab_swing:
                         st.markdown(f"{'✅' if ok_ else '❌'} **{name_}** — {val_}")
                     if rs_c is None:
                         st.caption("RS rating not available (stock not in today's scan), so that rule was skipped.")
+                    if chk.get("context"):
+                        st.markdown("**Context (not rules):**  \n" + "  \n".join(f"- {c_}" for c_ in chk["context"]))
                     if fc.get("genuine"):
                         st.markdown(f"{'✅' if fc['genuine'] == 'Clean' else '⚠️'} **Company check: "
                                     f"{fc['genuine']}** — {fc.get('red_flags', '')}")

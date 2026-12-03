@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:          # never run two scans at once (they would fight over the results files)
+  group: daily-scan
+  cancel-in-progress: false
+
 jobs:
   scan:
     runs-on: ubuntu-latest
@@ -21,11 +25,13 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Run full NSE scan
         run: python scanner.py --top 10
+      - name: Build mutual fund screener
+        run: python mf.py || echo "MF build failed, keeping yesterday's file"
       - name: Save results to the repository
         run: |
           git config user.name "daily-scan-bot"
           git config user.email "actions@users.noreply.github.com"
           git add results/*.csv results/*.json nse_equity_list.csv || true
           git diff --cached --quiet || git commit -m "Daily scan $(date -u +%F)"
-          git pull --rebase origin main
+          git pull --rebase -X theirs origin main   # keep this scan's results if files changed meanwhile
           git push

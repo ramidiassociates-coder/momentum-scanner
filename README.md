@@ -139,3 +139,22 @@ after market close and saves the results here, so the online app always has fres
 4. Share the link it gives you (`https://<name>.streamlit.app`).
 
 To run the first scan right away: on GitHub open **Actions** > **Daily scan** > **Run workflow**.
+
+## v6: same list for everyone, RSI divergence, mutual funds
+
+**Same swing list for everyone.** The online app and the desktop app both read the shared daily scan
+(`results/` in this repo, refreshed by the 4:45 PM IST GitHub Action). The sidebar toggle
+"Use the shared daily scan" is on by default; turn it off only if you want to run a private scan on your PC.
+
+**RSI bullish divergence setup.** Price makes a lower swing low while RSI(14) makes a higher low
+(two completed swings, 5–60 sessions apart). It triggers only when a close breaks above the swing high
+between the two lows, on at least 1.5x the 20-day average volume, with a real candle body (not a doji),
+rising 50 EMA and close above the 20 EMA, and not more than 3% past the trigger. Stop goes under the
+divergence low, target 2R. The swing checker also shows context: RSI level, 9/21 EMA, 50/200 golden or
+death cross, bearish divergence warnings and doji days.
+
+**Mutual fund screener.** Uses free AMFI NAV data for every open-ended growth scheme: 1M to 5Y returns,
+rank inside its category, consistency, rolling 3-year returns, volatility, worst fall and Sharpe ratio.
+Expense ratio is not in the free AMFI data, so check it on the AMC site.
+Past returns don't guarantee future returns. In India, recommending mutual funds to clients
+generally needs an AMFI ARN (distributor) or SEBI RIA registration.
