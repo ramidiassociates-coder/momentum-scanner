@@ -162,7 +162,7 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
 SHARED_FILES = ["latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
-                "rating_backtest.csv", "sector_members.json"]
+                "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv"]
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -414,6 +414,59 @@ with tab_mf:
         st.caption(f"{len(mft):,} open-ended growth schemes, NAVs as of {mft['asof'].iloc[0]} (source: AMFI). "
                    "Returns above 1 year are yearly (CAGR). Rank = position among funds in the same category and "
                    "plan. Consistency = average percentile rank over 1, 3 and 5 years (100 = best in category).")
+        # ---------------- low-risk / steady funds
+        with st.container(border=True):
+            st.subheader("Low-risk and steady funds (for clients who want less risk)")
+            st.markdown("**No mutual fund is risk-free.** These are the steadiest funds in the lower-risk types, "
+                        "picked on 3-year return *and* smoothness: smallest worst fall, lowest volatility and the "
+                        "best worst-case 1-year return over the last 5 years, with at least 3 years of history. "
+                        "Match the group to how long the client can stay invested.")
+            lr_plan = st.radio("Plan", ["Regular", "Direct"], horizontal=True, key="lr_plan",
+                               help="Regular plans are what clients buy through a distributor; Direct plans cost less.")
+            lr_f = scanner.RESULTS_DIR / "mf_lowrisk.csv"
+            lr = pd.DataFrame()
+            if lr_f.exists():
+                lr = pd.read_csv(lr_f, dtype={"code": str})
+                if lr.empty or (dt.date.today() - dt.date.fromisoformat(str(lr["asof"].iloc[0]))).days > 7:
+                    lr = pd.DataFrame()
+            if lr.empty and "lr_built" in st.session_state:
+                lr = st.session_state["lr_built"]
+            if lr.empty:
+                st.info("The low-risk list is built each evening with the daily scan. You can also build it now "
+                        "(checks about 150 funds' full history, takes 1-3 minutes).")
+                if st.button("Build the low-risk list now"):
+                    with st.spinner("Checking fund histories..."):
+                        lr = mf_mod.low_risk(mft, progress=lambda *_: None)
+                    st.session_state["lr_built"] = lr
+            if not lr.empty:
+                lv = lr[lr.plan == lr_plan]
+                for grp_name, gd in lv.groupby("group", sort=True):
+                    st.markdown(f"#### {grp_name}")
+                    st.caption("Risk: " + str(gd.risk_note.iloc[0]))
+                    gshow = gd[["type", "name", "amc", "1Y", "3Y", "5Y", "worst_fall", "worst_1y", "volatility",
+                                "years", "code"]].copy()
+                    for c_ in ["1Y", "3Y", "5Y", "worst_fall", "worst_1y", "volatility"]:
+                        gshow[c_] = gshow[c_] * 100
+                    st.dataframe(gshow, hide_index=True, width="stretch", column_config={
+                        "type": "Type", "name": st.column_config.TextColumn("Scheme", width="large"),
+                        "amc": "Fund house",
+                        **{c_: st.column_config.NumberColumn(c_ + " return", format="%.1f%%")
+                           for c_ in ["1Y", "3Y", "5Y"]},
+                        "worst_fall": st.column_config.NumberColumn("Worst fall (5Y)", format="%.1f%%",
+                                                                    help="Biggest drop from a peak in the last 5 years"),
+                        "worst_1y": st.column_config.NumberColumn("Worst 1-year return", format="%.1f%%",
+                                                                  help="Worst result for anyone who held exactly 1 "
+                                                                       "year, any start date in the last 5 years"),
+                        "volatility": st.column_config.NumberColumn("Volatility", format="%.1f%%"),
+                        "years": st.column_config.NumberColumn("Years of history", format="%.0f"),
+                        "code": "AMFI code"})
+                st.caption("Fund size (AUM) and expense ratio aren't in the free AMFI data: check them in the "
+                           "factsheet before recommending (prefer bigger funds with lower costs). In liquid, "
+                           "overnight and index funds, the higher return mostly reflects a lower expense ratio. "
+                           "In India, recommending funds to clients generally needs an AMFI ARN (distributor) or "
+                           "SEBI RIA registration.")
+
+        st.subheader("All funds by category")
         cats = sorted(mft.category.dropna().unique())
         default_cat = next((i for i, c_ in enumerate(cats) if "Flexi Cap" in c_), 0)
         m1, m2, m3, m4 = st.columns([3, 1, 1, 1])

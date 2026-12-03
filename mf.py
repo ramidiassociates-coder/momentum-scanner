@@ -227,6 +227,85 @@ def rolling_series(nav: pd.Series, years: int = 3) -> pd.Series:
     return ((b / b.shift(252 * years)) ** (1 / years) - 1).dropna()
 
 
+# ------------------------------------------------------------------ low-risk / steady funds
+LOWRISK_OUT = RESULTS / "mf_lowrisk.csv"
+# (group, plain-language risk note, [(label, category substring, optional name regex, exclude regex)])
+LOW_RISK_GROUPS = [
+    ("1. Very safe: park money for days to months",
+     "Lowest risk of all funds. NAV almost never falls; returns are close to savings/FD rates. Small credit risk "
+     "only if a borrower defaults (rare in these funds).",
+     [("Overnight", "Overnight Fund", None, None), ("Liquid", "Liquid Fund", None, None)]),
+    ("2. Arbitrage: low risk, equity taxation",
+     "Low risk: earns the gap between cash and futures prices, so returns are steady but a single month can be "
+     "flat. Best held 3 months or more.",
+     [("Arbitrage", "Arbitrage Fund", None, None)]),
+    ("3. Steady debt: 1 to 3+ years",
+     "Low to moderate risk: NAV can dip for a few weeks when interest rates rise (gilt funds swing the most). "
+     "Banking & PSU and corporate bond funds lend to strong, mostly government-linked borrowers.",
+     [("Banking & PSU", "Banking and PSU", None, None), ("Corporate bond", "Corporate Bond", None, None),
+      ("Gilt", "Gilt Fund", None, "10 year constant|constant maturity")]),
+    ("4. Mild equity: 3 to 5+ years",
+     "Moderate risk. Conservative hybrid funds hold 10-25% in shares and usually fall 5-10% at worst. Large cap and "
+     "Nifty 50 index funds are equity: they can fall 25-35% in a crash, so only for 5+ years.",
+     [("Conservative hybrid", "Conservative Hybrid", None, None),
+      ("Large cap", "Large Cap Fund", None, None),
+      ("Nifty 50 index", "Index Funds", r"nifty\s*50\b", r"next|equal|value|quality|momentum|alpha|low vol|"
+                                                            r"dividend|shariah|enhanced|arbitrage|\d+\s*:\s*\d+")]),
+]
+
+
+def low_risk(df: pd.DataFrame | None = None, per_type: int = 3, candidates: int = 8,
+             plans: tuple[str, ...] = ("Direct", "Regular"), progress=print) -> pd.DataFrame:
+    """Steadiest funds in each low-risk type, chosen on returns AND smoothness.
+
+    For each type: take funds with at least 3 years of history, keep the `candidates` best by 3Y return
+    (in liquid, overnight and index funds a higher return mostly means a lower expense ratio), fetch daily
+    NAVs, and rank on 3Y return, worst fall, volatility and the worst 1-year rolling return.
+    """
+    df = df if df is not None else build(save=False)
+    rows = []
+    for group, note, types in LOW_RISK_GROUPS:
+        for label, cat_sub, name_re, excl_re in types:
+            for plan in plans:
+                c = df[df.category.fillna("").str.contains(cat_sub, case=False, regex=False)
+                       & (df.plan == plan) & df["3Y"].notna()]
+                if name_re:
+                    c = c[c.name.str.contains(name_re, case=False, regex=True)]
+                if excl_re:
+                    c = c[~c.name.str.contains(excl_re, case=False, regex=True)]
+                c = c.sort_values("3Y", ascending=False).head(candidates)
+                stats = []
+                for _, r in c.iterrows():
+                    try:
+                        _, nav = history(r["code"])
+                    except Exception as e:
+                        progress(f"[mf] {r['code']}: {e}")
+                        continue
+                    if len(nav) < 260 * 3:
+                        continue
+                    nav5 = nav[nav.index >= nav.index[-1] - pd.Timedelta(days=365 * 5)]
+                    rs = risk_stats(nav5)
+                    roll1 = rolling_series(nav5, 1)
+                    stats.append({"code": r["code"], "name": r["name"], "amc": r["amc"], "plan": plan, "type": label,
+                                  "group": group, "risk_note": note, "1Y": r["1Y"], "3Y": r["3Y"], "5Y": r["5Y"],
+                                  "years": round((nav.index[-1] - nav.index[0]).days / 365, 1),
+                                  "volatility": rs.get("volatility_3y"), "worst_fall": rs.get("max_drawdown"),
+                                  "worst_1y": roll1.min() if len(roll1) else np.nan,
+                                  "pct_1y_negative": (roll1 < 0).mean() if len(roll1) else np.nan})
+                if not stats:
+                    continue
+                t = pd.DataFrame(stats)
+                # higher is better for each of these; average of ranks = steadiness
+                t["steady_score"] = (t["3Y"].rank(pct=True) + t.worst_fall.rank(pct=True)
+                                     + (-t.volatility).rank(pct=True) + t.worst_1y.rank(pct=True)) / 4 * 100
+                rows.append(t.sort_values("steady_score", ascending=False).head(per_type))
+                progress(f"[mf] low-risk {label} ({plan}): {len(t)} checked")
+    out = pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
+    if not out.empty:
+        out["asof"] = df["asof"].iloc[0]
+    return out
+
+
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:
@@ -235,6 +314,12 @@ if __name__ == "__main__":
         print({k: round(v, 4) for k, v in risk_stats(nav).items() if pd.notna(v)})
     else:
         t = build()
+        try:
+            lr = low_risk(t)
+            lr.to_csv(LOWRISK_OUT, index=False)
+            print(f"saved {len(lr)} low-risk picks to {LOWRISK_OUT}")
+        except Exception as e:
+            print(f"[mf] low-risk list skipped: {e}")
         print(f"{len(t):,} growth schemes, as of {t['asof'].iloc[0]}")  # t.asof is a DataFrame method
         print(t.sort_values("consistency", ascending=False)
               .head(10)[["name", "category", "plan", "1Y", "3Y", "5Y", "consistency"]].to_string(index=False))
