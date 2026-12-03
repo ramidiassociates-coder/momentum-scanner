@@ -302,7 +302,7 @@ if _mob != PHONE:
     st.rerun()
 if PHONE:
     st.markdown("""<style>
-        .block-container {padding:3.4rem 0.6rem 3.2rem 0.6rem !important}
+        .block-container {padding:4rem 0.6rem 3.2rem 0.6rem !important}
         .aasha-title {font-size:1.9rem !important}
         .aasha-sub {font-size:0.9rem !important}
         .aasha-footer {font-size:0.72rem;padding:4px 0}
