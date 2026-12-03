@@ -235,3 +235,10 @@ curves and coins for Funds, heartbeat for Live, heat-map calendar for History, f
 About), behind a dark overlay so text stays readable. Vivid blue-purple-saffron hero with a glowing animated
 border and sparkles, a scrolling index ticker, colourful metric cards, gradient headings and tab icons
 (`theme.py`, pure SVG/CSS).
+
+## v14: tap a stock to drill down
+
+Tap any row in the sector lists (Market), Momentum picks, Swing trades (setups and watch list), Live tracker or
+Consistency history and the app jumps to Stock search with that stock loaded (price chart, rating, trend stage,
+fundamentals, red flags, results, news). A "← Back to …" button returns to where you were. On phones, tap a pick
+and press "Full analysis".

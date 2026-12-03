@@ -105,6 +105,32 @@ def email_signup(key: str):
                     st.error("Couldn't save right now, please try again later.")
 
 
+# ---------------------------------------------------------------- drill-down: tap a stock anywhere -> Stock search
+def go_stock(ticker: str) -> None:
+    """Jump to the Stock search tab with this stock loaded (used from callbacks)."""
+    cur = st.session_state.get("main_tab")
+    if cur and cur != st.session_state.get("_search_label"):
+        st.session_state["drill_back"] = cur
+    st.session_state["main_tab"] = st.session_state.get("_search_label")
+    st.session_state["goto_ticker"] = ticker
+
+
+def _drill_cb(key: str) -> None:
+    rows = st.session_state[key].selection.rows
+    tks = st.session_state.get(f"_drill_{key}", [])
+    if rows and rows[0] < len(tks):
+        go_stock(tks[rows[0]])
+
+
+def drill_df(data, tickers, key: str, **kw):
+    """st.dataframe where tapping a row opens that stock's full analysis."""
+    import functools
+    st.session_state[f"_drill_{key}"] = [str(t) for t in tickers]
+    st.caption("👆 Tap any row to open that stock's full analysis.")
+    return st.dataframe(data, key=key, on_select=functools.partial(_drill_cb, key),
+                        selection_mode="single-row", **kw)
+
+
 def load_watchlist() -> list[str]:
     if WATCHLIST.exists():
         return json.loads(WATCHLIST.read_text())
@@ -566,7 +592,8 @@ if "unsubscribe" in st.query_params:
     else:
         st.error("This unsubscribe link isn't valid.")
 
-_tabs = st.tabs(_labels + (["👤 About"] if SHOW_ABOUT else []))
+st.session_state["_search_label"] = _labels[3]
+_tabs = st.tabs(_labels + (["👤 About"] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
 (tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
  tab_how) = _tabs[:11]
 tab_about = _tabs[11] if SHOW_ABOUT else None
@@ -670,7 +697,7 @@ with tab_mkt:
                     if "ta_rating" in vs:
                         vs["ta_rating"] = vs.ta_rating.map(
                             lambda r_: f"{RATING_STYLE.get(r_, (None, ''))[1]} {r_}" if isinstance(r_, str) else "-")
-                    st.dataframe(vs, hide_index=True, width="stretch", column_config={
+                    drill_df(vs, sd.ticker, f"sec_{srow['name']}", hide_index=True, width="stretch", column_config={
                         "symbol": "Symbol", "name": "Company",
                         "price": st.column_config.NumberColumn("Price", format="₹%,.2f"),
                         "chg_1d": st.column_config.NumberColumn("Today", format="%+.1f%%"),
@@ -1563,7 +1590,7 @@ with tab_swing:
             cols_sw = [c_ for c_ in ["symbol", "entry", "stop", "target", "hold_days"] if c_ in v.columns]
             st.caption("Mobile view: entry, stop-loss, target and days to hold. Use the checker above for the setup "
                        "name and full details.")
-        st.dataframe(v[cols_sw], hide_index=True, width="stretch", height=(min(420, 38 + 35 * len(v)) if PHONE else 520), column_config={
+        drill_df(v[cols_sw], v.ticker, "swing_tbl", hide_index=True, width="stretch", height=(min(420, 38 + 35 * len(v)) if PHONE else 520), column_config={
             "symbol": "Symbol", "name": "Company", "setup": "Setup",
             "price": st.column_config.NumberColumn("Close ₹", format="%.2f"),
             "chg_1d": st.column_config.NumberColumn("Day", format="%+.1f%%"),
@@ -1596,7 +1623,7 @@ with tab_swing:
                 watch["chg_1d"] = watch.chg_1d * 100
             wcols = [c_ for c_ in ["symbol", "name", "setup", "price", "chg_1d", "rs", "turnover_cr", "filtered",
                                    "sector", "genuine"] if c_ in watch.columns]
-            st.dataframe(watch[wcols], hide_index=True, width="stretch", column_config={
+            drill_df(watch[wcols], watch.ticker, "swing_watch", hide_index=True, width="stretch", column_config={
                 "symbol": "Symbol", "name": "Company", "setup": "Pattern",
                 "price": st.column_config.NumberColumn("Close ₹", format="%.2f"),
                 "chg_1d": st.column_config.NumberColumn("Day", format="%+.1f%%"),
@@ -1736,9 +1763,10 @@ with tab_picks:
                         txt_ = str(v_)
                     lines.append(f"**{lab_}:** {txt_}")
                 st.markdown("  \n".join(lines))
-                st.caption("For charts, peers and results, open the Search tab.")
+                st.button(f"🔎 Full analysis of {rec['symbol']}", key="m_pick_full", type="primary",
+                          on_click=go_stock, args=(rec["ticker"],))
     else:
-        st.dataframe(show, hide_index=True, width="stretch", height=560, column_config=pick_cfg)
+        drill_df(show, view.ticker, "picks_tbl", hide_index=True, width="stretch", height=560, column_config=pick_cfg)
     st.download_button("Download CSV", view.to_csv(index=False), f"momentum_{res.scan_date.iloc[0]}.csv")
 
     with st.expander("How the score works"):
@@ -1791,12 +1819,26 @@ with tab_detail:
         return rep.results_reaction(tk, _df)
 
     def _search():
-        s1, s2 = st.columns([3, 2])
         opts = search_options()
         default = next((i for i, o in enumerate(opts) if picks.ticker.head(1).tolist()
                         and o.endswith(f"[{picks.ticker.iloc[0]}]")), 0)
-        chosen = s1.selectbox("Search a stock (type a name or symbol)", opts, index=default)
-        typed = s2.text_input("...or any ticker, e.g. SGMART or BSE code 512329.BO")
+        go_tk = st.session_state.pop("goto_ticker", None)
+        if go_tk:
+            match = next((o for o in opts if o.endswith(f"[{go_tk}]")), None)
+            if match:
+                st.session_state["search_pick"], st.session_state["search_typed"] = match, ""
+            else:
+                st.session_state["search_typed"] = go_tk
+        if "search_pick" not in st.session_state and opts:
+            st.session_state["search_pick"] = opts[default]
+        back = st.session_state.get("drill_back")
+        if back:
+            def _go_back():
+                st.session_state["main_tab"] = st.session_state.pop("drill_back", None)
+            st.button(f"← Back to {back}", on_click=_go_back, key="drill_back_btn")
+        s1, s2 = st.columns([3, 2])
+        chosen = s1.selectbox("Search a stock (type a name or symbol)", opts, key="search_pick")
+        typed = s2.text_input("...or any ticker, e.g. SGMART or BSE code 512329.BO", key="search_typed")
         tk = norm_ticker(typed) if typed else re.search(r"\[(.+)\]$", chosen).group(1)
         sym = tk.split(".")[0]
 
@@ -2059,8 +2101,8 @@ with tab_live:
             st.success(f"**{a.ticker}** ₹{a.price:,.2f}: {why}")
         q["change"] *= 100
         q["since_scan"] *= 100
-        st.dataframe(q[["ticker", "price", "change", "since_scan", "day_high", "day_low", "volume",
-                        "high_52w", "new_52w_high", "score", "updated"]],
+        drill_df(q[["ticker", "price", "change", "since_scan", "day_high", "day_low", "volume",
+                        "high_52w", "new_52w_high", "score", "updated"]], q.ticker, "live_tbl",
                      hide_index=True, width="stretch",
                      column_config={"price": st.column_config.NumberColumn("Price ₹", format="%.2f"),
                                     "change": st.column_config.NumberColumn("Today", format="%+.2f%%"),
@@ -2091,7 +2133,7 @@ with tab_hist:
                    .sort_values(["days_qualified", "avg_score"], ascending=False).reset_index())
         summary["streak_pct"] = summary.days_qualified / days * 100
         st.write(f"Across the last {days} scans:")
-        st.dataframe(summary, hide_index=True, width="stretch",
+        drill_df(summary, summary.ticker, "hist_tbl", hide_index=True, width="stretch",
                      column_config={"streak_pct": st.column_config.ProgressColumn(
                          "% of scans", min_value=0, max_value=100, format="%.0f%%"),
                          "avg_score": st.column_config.NumberColumn("Avg score", format="%.0f")})
