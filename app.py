@@ -323,7 +323,7 @@ if PHONE:
                     "**Add to Home Screen** → **Add**.  \nIt then opens like an app from its own icon. If the app was "
                     "asleep it takes about 30 seconds to wake up the first time.")
 
-SHOW_ABOUT = False  # profile tab: switched on once the author approves the text
+SHOW_ABOUT = True  # profile tab (text approved by the author)
 _labels = (["Market", "Picks", "Swing", "Search", "Technical", "Commodities", "Funds", "Live", "History", "Guide"]
            if PHONE else
            ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Commodities",
