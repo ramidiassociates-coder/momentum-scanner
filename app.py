@@ -510,7 +510,7 @@ def _flat(html: str) -> str:
 
 import theme as theme_mod
 
-_N_MAIN_TABS = 13  # 12 tabs + About; the backdrop follows the selected one
+_N_MAIN_TABS = 14  # 13 tabs + About; the backdrop follows the selected one
 st.markdown(
     THEME_CSS + "<style>" + theme_mod.backdrop_css(_N_MAIN_TABS) + theme_mod.cards_css() + theme_mod.EXTRA_CSS
     + "</style>" + _flat(f"""
@@ -617,11 +617,11 @@ if PHONE:
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
 _labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
-            "💰 Funds", "🔴 Live", "📅 History", "📘 Guide", "🎯 Paper"]
+            "💰 Funds", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools"]
            if PHONE else
            ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "🔍 Stock search", "📐 Technical analysis",
-            "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🔴 Live tracker", "📅 Consistency history",
-            "📘 How it works", "🎯 Paper trading"])
+            "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🔴 Live tracker", "🏆 Track record",
+            "📘 How it works", "🎯 Paper trading", "🧮 Tax & money tools"])
 if "unsubscribe" in st.query_params:
     import hmac as _hmac
     import notify
@@ -730,8 +730,8 @@ if GATE_ON and st.session_state.get("user_email"):
 st.session_state["_search_label"] = _labels[3]
 _tabs = st.tabs(_labels + (["👤 About"] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
 (tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
- tab_how, tab_paper) = _tabs[:12]
-tab_about = _tabs[12] if SHOW_ABOUT else None
+ tab_how, tab_paper, tab_tools) = _tabs[:13]
+tab_about = _tabs[13] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -2272,6 +2272,84 @@ with tab_live:
     live_table()
 
 with tab_hist:
+    import track as track_mod
+
+    @st.cache_data(ttl=3600, show_spinner="Checking every signal against prices since it appeared...")
+    def track_prices(tickers: tuple[str, ...], start: str) -> dict:
+        import yfinance as yf
+        s0 = (dt.date.fromisoformat(start) - dt.timedelta(days=7)).isoformat()
+        raw = yf.download(list(tickers) + ["^NSEI"], start=s0, interval="1d", group_by="ticker",
+                          auto_adjust=True, progress=False, threads=True)
+        out = {}
+        for t in list(tickers) + ["^NSEI"]:
+            try:
+                d = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
+                if not d.empty:
+                    out[t] = d
+            except Exception:
+                pass
+        return out
+
+    st.subheader("🏆 Live track record: how our signals did afterwards")
+    st.caption("Every swing setup and every new momentum pick is written down the day it appears and then "
+               "followed with real prices: did it hit the target, the stop-loss, or is it still open? Nothing is "
+               "edited later, so this is an honest forward test, not a back-test. Swing trades follow the "
+               "setup's own stop, target and maximum holding days; momentum picks are followed for about a month.")
+    tlog = pd.read_csv(track_mod.LOG) if track_mod.LOG.exists() else pd.DataFrame()
+    if tlog.empty:
+        st.info("The track record starts with the next daily scan.")
+    else:
+        try:
+            closes_ = track_prices(tuple(sorted(tlog.ticker.unique())), tlog.date.min())
+            ev = track_mod.evaluate(tlog, closes_)
+        except Exception as e:
+            ev = pd.DataFrame()
+            st.warning(f"Prices not available right now: {e}")
+        if not ev.empty:
+            nifty = closes_.get("^NSEI")
+            def _nifty_ret(r_):
+                if nifty is None or nifty.empty:
+                    return None
+                after = nifty[nifty.index.date > dt.date.fromisoformat(r_["date"])]
+                if after.empty:
+                    return None
+                n_ = int(r_["days"] or len(after)) or 1
+                base = nifty[nifty.index.date <= dt.date.fromisoformat(r_["date"])].Close
+                return after.Close.iloc[min(n_, len(after)) - 1] / base.iloc[-1] - 1 if len(base) else None
+            ev["nifty_ret"] = ev.apply(_nifty_ret, axis=1)
+            since = dt.date.fromisoformat(tlog.date.min()).strftime("%d %b %Y")
+            for title_, mask_ in (("Swing setups", ev.kind.str.startswith("Swing")),
+                                  ("Momentum picks", ev.kind == "Momentum pick")):
+                e_ = ev[mask_]
+                if e_.empty:
+                    continue
+                closed = e_[e_.status.isin(["Target hit", "Stop hit", "Time exit"])]
+                wins = closed[(closed.status == "Target hit") | ((closed.status == "Time exit") & (closed.ret > 0))]
+                st.markdown(f"#### {title_} (since {since})")
+                k_ = st.columns(5)
+                k_[0].metric("Signals", len(e_))
+                k_[1].metric("Finished", len(closed), f"{len(e_) - len(closed)} still open", delta_color="off")
+                k_[2].metric("Win rate", f"{len(wins) / len(closed):.0%}" if len(closed) else "-")
+                k_[3].metric("Average result", f"{e_.ret.mean():+.1%}" if e_.ret.notna().any() else "-")
+                k_[4].metric("Nifty, same days", f"{e_.nifty_ret.mean():+.1%}" if e_.nifty_ret.notna().any() else "-")
+            show_ev = ev.sort_values(["date", "kind"], ascending=[False, True]).copy()
+            show_ev["symbol"] = show_ev.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+            show_ev["ret"] = show_ev.ret * 100
+            show_ev["nifty_ret"] = show_ev.nifty_ret * 100
+            tcols = (["date", "symbol", "status", "ret"] if PHONE else
+                     ["date", "symbol", "kind", "entry", "stop", "target", "status", "days", "ret", "nifty_ret"])
+            drill_df(show_ev[tcols], show_ev.ticker, "track_tbl", hide_index=True, width="stretch", height=420,
+                     column_config={
+                         "date": "Signal date", "symbol": "Stock", "kind": "Signal", "status": "Result",
+                         "entry": st.column_config.NumberColumn("Entry ₹", format="%,.2f"),
+                         "stop": st.column_config.NumberColumn("Stop ₹", format="%,.2f"),
+                         "target": st.column_config.NumberColumn("Target ₹", format="%,.2f"),
+                         "days": st.column_config.NumberColumn("Days"),
+                         "ret": st.column_config.NumberColumn("Result %", format="%+.1f%%"),
+                         "nifty_ret": st.column_config.NumberColumn("Nifty %", format="%+.1f%%")})
+            st.caption("Results ignore brokerage and taxes. Past results don't guarantee future returns.")
+
+    st.markdown("#### 📅 Consistency: stocks that keep qualifying")
     files = sorted(scanner.RESULTS_DIR.glob("scan_*.csv"))
     if len(files) < 2:
         st.info("Run the scan daily; after a few days this shows which stocks keep qualifying "
@@ -2500,3 +2578,146 @@ with tab_paper:
                 st.session_state["pt_pf"] = pt.new_portfolio(pf["name"])
                 _pt_save()
                 st.rerun()
+
+
+# ============================================================================ tax & money tools
+with tab_tools:
+    st.subheader("🧮 Tax & money tools")
+    st.caption("Quick calculators from a Chartered Accountant's desk. Estimates only: confirm with your own CA "
+               "before filing or investing.")
+    tool = st.radio("Tool", ["Capital gains tax on shares / equity funds", "SIP & goal planner",
+                             "Position size (how many shares to buy)"], key="tool_pick",
+                    horizontal=not PHONE)
+
+    if tool.startswith("Capital"):
+        st.markdown("For **listed shares and equity mutual funds** (STT paid) sold on or after **23 July 2024**: "
+                    "held up to 12 months = short-term, taxed at **20%**; held over 12 months = long-term, "
+                    "**12.5%** on gains above **₹1.25 lakh** a year. Plus 4% cess.")
+        c1, c2, c3 = st.columns(3)
+        buy_d = c1.date_input("Bought on", dt.date.today() - dt.timedelta(days=400), key="cg_bd")
+        sell_d = c2.date_input("Sold on", dt.date.today(), key="cg_sd")
+        qty_cg = c3.number_input("Quantity", 1, 10**9, 100, key="cg_q")
+        c4, c5, c6 = st.columns(3)
+        buy_p = c4.number_input("Buy price ₹", 0.0, 1e7, 500.0, key="cg_bp")
+        sell_p = c5.number_input("Sell price ₹", 0.0, 1e7, 700.0, key="cg_sp")
+        exp = c6.number_input("Brokerage & charges ₹ (total)", 0.0, 1e8, 0.0, key="cg_ex")
+        fmv = None
+        if buy_d < dt.date(2018, 2, 1):
+            fmv = st.number_input("Price on 31 Jan 2018 (highest traded price that day) ₹ — grandfathering",
+                                  0.0, 1e7, 0.0, key="cg_fmv",
+                                  help="For shares bought before 1 Feb 2018, the cost is the higher of your actual "
+                                       "cost and the lower of this price and your sale price.")
+        used = st.number_input("Long-term gains already booked this financial year ₹", 0.0, 1e9, 0.0, key="cg_used",
+                               help="The ₹1.25 lakh exemption is per person per financial year, across all "
+                                    "listed shares and equity funds.")
+        cost_ps = buy_p
+        if fmv:
+            cost_ps = max(buy_p, min(fmv, sell_p))
+        gain = (sell_p - cost_ps) * qty_cg - exp
+        try:
+            lt_from = buy_d.replace(year=buy_d.year + 1)
+        except ValueError:  # bought on 29 Feb
+            lt_from = dt.date(buy_d.year + 1, 3, 1)
+        long_term = sell_d > lt_from  # held for more than 12 months
+        if sell_d < dt.date(2024, 7, 23):
+            st.warning("Sales before 23 July 2024 used the old rates (15% short-term, 10% long-term above ₹1 lakh). "
+                       "This tool uses the new rates.")
+        if gain <= 0:
+            tax = 0.0
+            st.info(f"Capital **loss** of ₹{-gain:,.0f} ({'long' if long_term else 'short'}-term). It can be set off "
+                    "against capital gains and carried forward for 8 years if you file your return on time.")
+        else:
+            if long_term:
+                taxable = max(0.0, gain - max(0.0, 125000 - used))
+                rate = 0.125
+            else:
+                taxable, rate = gain, 0.20
+            tax = taxable * rate * 1.04
+            r1, r2, r3, r4 = st.columns(4)
+            r1.metric("Type", "Long-term" if long_term else "Short-term")
+            r2.metric("Gain", f"₹{gain:,.0f}")
+            r3.metric("Taxable gain", f"₹{taxable:,.0f}")
+            r4.metric("Tax with cess", f"₹{tax:,.0f}")
+            st.caption(f"Rate {rate:.1%} + 4% cess. Surcharge (for incomes above ₹50 lakh) is not included. If your "
+                       "other income is below the basic exemption limit, residents can adjust these gains against "
+                       "the unused part.")
+            if not long_term:
+                wait = (lt_from + dt.timedelta(days=1) - sell_d).days
+                save_ = tax - max(0.0, gain - max(0.0, 125000 - used)) * 0.125 * 1.04
+                if 0 < wait <= 120 and save_ > 0:
+                    st.success(f"💡 Holding **{wait} more days** would make this long-term and could save about "
+                               f"₹{save_:,.0f} in tax (if the price holds).")
+        st.caption("Debt funds bought after 1 April 2023 are taxed at your slab rate whatever the holding period. "
+                   "Rates as per the Finance (No. 2) Act, 2024; check for later changes.")
+
+    elif tool.startswith("SIP"):
+        mode_sip = st.radio("I want to", ["See what my SIP grows to", "Find the SIP for a goal"], horizontal=True,
+                            key="sip_mode")
+        g1, g2, g3 = st.columns(3)
+        yrs = g1.number_input("Years", 1, 50, 15, key="sip_y")
+        rate_ = g2.number_input("Expected return % a year", 1.0, 30.0, 12.0, 0.5, key="sip_r",
+                                help="Equity funds have averaged 11-13% a year over long periods, with big swings "
+                                     "in between. Use a lower number to be safe.")
+        step = g3.number_input("Increase SIP every year by %", 0.0, 50.0, 10.0, 1.0, key="sip_step")
+        lump = st.number_input("One-time amount invested now ₹ (optional)", 0.0, 1e10, 0.0, key="sip_l")
+        i_ = rate_ / 100 / 12
+
+        def grow(sip0: float) -> tuple[pd.DataFrame, float, float]:
+            bal, inv, rows_g = lump, lump, []
+            sip_ = sip0
+            for m in range(1, int(yrs) * 12 + 1):
+                bal = bal * (1 + i_) + sip_
+                inv += sip_
+                if m % 12 == 0:
+                    rows_g.append({"year": m // 12, "invested": inv, "value": bal})
+                    sip_ *= 1 + step / 100
+            return pd.DataFrame(rows_g), bal, inv
+
+        if mode_sip.startswith("See"):
+            sip0 = st.number_input("Monthly SIP ₹", 100.0, 1e8, 10000.0, 500.0, key="sip_amt")
+        else:
+            goal = st.number_input("Goal amount ₹ (in today's money)", 10000.0, 1e11, 1e7, 100000.0, key="sip_goal")
+            infl = st.number_input("Inflation % a year", 0.0, 15.0, 6.0, 0.5, key="sip_inf")
+            goal_fut = goal * (1 + infl / 100) ** yrs
+            lo, hi = 0.0, goal_fut
+            for _ in range(60):
+                mid = (lo + hi) / 2
+                (lo, hi) = (mid, hi) if grow(mid)[1] < goal_fut else (lo, mid)
+            sip0 = hi
+            st.success(f"Start a SIP of **₹{sip0:,.0f} a month** (raised {step:.0f}% every year) to reach "
+                       f"₹{goal_fut:,.0f} in {yrs} years (₹{goal:,.0f} in today's money).")
+        tbl, fv, inv = grow(sip0)
+        k1, k2, k3 = st.columns(3)
+        k1.metric("You invest", f"₹{inv:,.0f}")
+        k2.metric("Value after " + f"{yrs} years", f"₹{fv:,.0f}")
+        k3.metric("Growth", f"₹{fv - inv:,.0f}", f"{fv / inv:.1f}× your money" if inv else None)
+        fig_s = go.Figure()
+        fig_s.add_bar(x=tbl.year, y=tbl.invested, name="Invested", marker_color="#38bdf8")
+        fig_s.add_bar(x=tbl.year, y=tbl.value - tbl.invested, name="Growth", marker_color="#facc15")
+        fig_s.update_layout(barmode="stack", height=340, margin=dict(l=10, r=10, t=30, b=10),
+                            xaxis_title="Year", yaxis_title="₹", legend=dict(orientation="h", y=1.1))
+        show_chart(fig_s)
+        st.caption("Returns are not guaranteed; real returns go up and down. Long-term equity gains are taxed at "
+                   "12.5% above ₹1.25 lakh a year.")
+
+    else:
+        p1, p2 = st.columns(2)
+        cap_ = p1.number_input("Trading capital ₹", 1000.0, 1e10, 500000.0, 10000.0, key="ps_cap")
+        risk_ = p2.number_input("Risk per trade % (most pros use 0.5-1%)", 0.1, 10.0, 1.0, 0.1, key="ps_risk")
+        p3, p4, p5 = st.columns(3)
+        ent = p3.number_input("Entry price ₹", 0.01, 1e7, 400.0, key="ps_ent")
+        stp = p4.number_input("Stop-loss ₹", 0.0, 1e7, 380.0, key="ps_stp")
+        tgt = p5.number_input("Target ₹ (optional)", 0.0, 1e7, 440.0, key="ps_tgt")
+        if stp >= ent:
+            st.error("The stop-loss must be below the entry price.")
+        else:
+            per = ent - stp
+            q_ = int(cap_ * risk_ / 100 / per)
+            q_ = min(q_, int(cap_ / ent))
+            k1, k2, k3, k4 = st.columns(4)
+            k1.metric("Buy", f"{q_:,} shares")
+            k2.metric("Money needed", f"₹{q_ * ent:,.0f}", f"{q_ * ent / cap_:.0%} of capital", delta_color="off")
+            k3.metric("Loss if stopped", f"₹{q_ * per:,.0f}")
+            k4.metric("Reward : risk", f"{(tgt - ent) / per:.1f} : 1" if tgt > ent else "-")
+            st.caption("Sizing by risk keeps every loss small and equal, so one bad trade never hurts much. "
+                       "A reward:risk of 2:1 or better lets you profit even if only 4 in 10 trades work.")

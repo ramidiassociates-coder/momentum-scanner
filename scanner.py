@@ -368,6 +368,11 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
         res["new_today"] = res.qualified & ~res.ticker.isin(prev_q) if prev_q else False
         res.to_csv(RESULTS_DIR / f"scan_{dt.date.today():%Y-%m-%d}.csv", index=False)
         res.to_csv(prev, index=False)
+        try:
+            import track
+            track.log_momentum(res)
+        except Exception as e:
+            print(f"[track] momentum log skipped: {e}")
         for old in sorted(RESULTS_DIR.glob("scan_*.csv"))[:-30]:  # keep the last 30 daily files
             old.unlink(missing_ok=True)
 
@@ -427,6 +432,11 @@ def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
         sw.insert(0, "scan_date", dt.date.today().isoformat())
         sw.to_csv(RESULTS_DIR / "swing_latest.csv", index=False)
         stats.to_csv(RESULTS_DIR / "swing_stats.csv", index=False)
+        try:
+            import track
+            track.log_swing(sw)
+        except Exception as e:
+            print(f"[track] swing log skipped: {e}")
     n_ok = int((~sw.watch_only).sum()) if "watch_only" in sw else len(sw)
     print(f"[swing] {n_ok} setups today, {len(sw) - n_ok} on the watchlist")
     return sw

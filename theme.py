@@ -220,6 +220,21 @@ def bd_paper():
     return _svg(body)
 
 
+def bd_tools():
+    body = _glow(350, 300, 520, "#8b5cf6", 0.28) + _glow(1300, 700, 480, "#facc15", 0.2) + _grid(op=0.08)
+    # calculator keys and a rupee sign
+    for r in range(4):
+        for c in range(3):
+            x, y = 1080 + c * 120, 300 + r * 120
+            body += (f"<rect x='{x}' y='{y}' width='96' height='96' rx='18' fill='#4c1d95' opacity='0.3' "
+                     f"stroke='#c4b5fd' stroke-width='3'/>")
+    body += ("<text x='260' y='620' font-family='Arial' font-weight='900' font-size='420' fill='#facc15' "
+             "opacity='0.16'>₹</text>")
+    xs = _xs(60)
+    body += _poly(xs, [900 - 260 * (1.6 ** (i / 15) - 1) for i in range(60)], "#a78bfa", 4, 0.5)
+    return _svg(body)
+
+
 def bd_about():
     body = _glow(800, 400, 650, "#facc15", 0.22) + _glow(200, 900, 400, "#3b82f6", 0.2)
     for k in range(7):
@@ -235,7 +250,7 @@ def bd_about():
 
 
 BACKDROPS = [bd_market, bd_picks, bd_swing, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_live,
-             bd_history, bd_guide, bd_paper, bd_about]
+             bd_history, bd_guide, bd_paper, bd_tools, bd_about]
 
 OVERLAY = "linear-gradient(180deg, rgba(6,10,24,0.50) 0%, rgba(8,12,28,0.62) 45%, rgba(6,10,24,0.74) 100%)"
 

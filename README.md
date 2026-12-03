@@ -262,3 +262,12 @@ always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub A
 - The Streamlit page itself now carries the Aasha Signals title, apple-touch-icon and manifest, so "Add to Home
   Screen" from the old link also shows our name and icon where the browser allows.
 - Needs the updated `docs/subscribers_apps_script.gs` deployed as a **new version** of the same deployment.
+
+## v17: live track record, tax & money tools
+
+- `track.py` logs every swing setup and every new momentum pick on the day it appears (results/signal_log.csv,
+  committed daily) and the **Track record** tab (was Consistency history) follows each one with real prices:
+  target hit / stop hit / time exit / open, win rate, average result vs the Nifty over the same days.
+- **Tax & money tools** tab: capital gains tax on listed shares and equity funds (post-23 July 2024 rates,
+  ₹1.25 lakh LTCG exemption, 2018 grandfathering, "hold N more days to save ₹X" hint), SIP & goal planner with
+  yearly step-up and inflation, and a position-size calculator.
