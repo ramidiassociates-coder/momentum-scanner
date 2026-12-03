@@ -217,6 +217,6 @@ if __name__ == "__main__":
                 print(f"[notify] festival greeting to {len(people)}:", send_all(*greeting_message(g), people))
             else:
                 print("[notify] no festival today")
-        elif dt.date.today().weekday() < 5:
+        elif dt.date.today().weekday() < 5 or "--force" in sys.argv:
             people = subscribers()
             print(f"[notify] daily update to {len(people)}:", send_all(*daily_message(), people))
