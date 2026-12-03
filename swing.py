@@ -40,11 +40,11 @@ DESCRIPTION = {
     "Base breakout": "Closed above a tight 20-day range (≤15% wide) on at least 1.5x average volume. "
                      "Target 3x risk, hold up to 25 days.",
     "Oversold in uptrend": "RSI(2) below 10 while above a rising 200 SMA. Short 2-5 day bounce, target 1.5x risk.",
-    "RSI bullish divergence": "Your checklist: two completed swing lows where price made a lower low but RSI(14) a "
-                              "higher low; confirmed by the first close above the swing high between them, on "
-                              "1.5x+ average volume, not a doji, not stretched more than 3% past the trigger, with "
-                              "a rising 50 EMA and the close above the 20 EMA. Stop below the second low; target 2R "
-                              "(entry must still offer at least 2R). Hold up to 20 days.",
+    "RSI bullish divergence": "(experimental, no proven edge) Your checklist: two completed swing lows where "
+                              "price made a lower low but RSI(14) a higher low; confirmed by the first close above "
+                              "the swing high between them, on 1.5x+ average volume, not a doji, not stretched "
+                              "more than 3% past the trigger, with a rising 50 EMA and the close above the 20 EMA. "
+                              "Stop below the second low; target 2R. Hold up to 20 days.",
 }
 FILTER_NOTE = (f"All setups require RS rating ≥ {MIN_RS}, Nifty 50 above its 50 EMA and ≥ ₹{MIN_TURNOVER_CR:.0f} Cr "
                f"daily traded value; setups with a stop more than {MAX_RISK_PCT:.0%} below entry are skipped. Pullback-to-20-EMA and tight-range setups were tested and dropped: no edge "

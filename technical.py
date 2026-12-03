@@ -25,8 +25,10 @@ from scanner import rsi
 BUY_AT, SELL_AT = 6, -4
 STRETCH_EMA50, STRETCH_RSI = 0.20, 80
 DISCLAIMER = ("**Not investment advice.** The rating is an automatic reading of the price chart using fixed rules. "
-              "It does not know about news, results or your situation, and past patterns do not guarantee future "
-              "prices. Always use a stop-loss and decide for yourself.")
+              "It describes the current trend; it is not a forecast. In a backtest on liquid NSE stocks (2024-26) "
+              "BUY-rated stocks did not do better than average over the next 20 or 60 days, and SELL-rated ones did "
+              "not do worse. It does not know about news, results or your situation, and past patterns do not "
+              "guarantee future prices. Always use a stop-loss and decide for yourself.")
 
 CHECKS = [  # key, max points, plain-language name
     ("trend200", 2, "Long-term trend (200-day average)"),
@@ -202,10 +204,11 @@ def chart_notes(df: pd.DataFrame) -> dict[str, str]:
     x, prev_hist = xi.iloc[-1], xi.macd_hist.iloc[-2]
     sup, res = support_resistance(df)
     above = [n for n, v in (("20", x.ema20), ("50", x.ema50), ("200", x.sma200)) if x.c > v]
+    where = ("none of the averages" if not above else f"the {above[0]}-day average" if len(above) == 1 else
+             f"the {', '.join(above[:-1])} and {above[-1]}-day averages")
     price = (f"**What it shows:** each candle is one day (green = closed higher, red = lower). The lines are "
              f"averages of past prices: 20-day (short term), 50-day (medium) and 200-day (long term).  \n"
-             f"**Now:** price ₹{x.c:,.2f} is above the {', '.join(above) + '-day' if above else 'none of the'} "
-             f"averages. " + ("All three are below the price, the healthiest picture." if len(above) == 3 else
+             f"**Now:** price ₹{x.c:,.2f} is above {where}. " + ("All three are below the price, the healthiest picture." if len(above) == 3 else
                               "Below all three is a downtrend; buying here is catching a falling knife."
                               if not above else "Some averages are above the price, so the trend is mixed."))
     sr = "**Support** is a price where buyers stepped in before; **resistance** is where sellers did.  \n"
@@ -279,6 +282,8 @@ if __name__ == "__main__":
             raise SystemExit("No cached prices in data/. Run python scanner.py first.")
         with open(files[-1], "rb") as f:
             prices = pickle.load(f)
+        __import__("scanner").fix_demergers(prices)  # same price adjustment as the scan
+        prices = {t: df for t, df in prices.items() if not t.startswith("^")}  # stocks only
         print(f"Backtesting on {len(prices)} stocks from {files[-1]}")
         summ, by_year = backtest(prices)
         pd.set_option("display.width", 200)

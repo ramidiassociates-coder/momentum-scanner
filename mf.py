@@ -229,6 +229,11 @@ def rolling_series(nav: pd.Series, years: int = 3) -> pd.Series:
 
 # ------------------------------------------------------------------ low-risk / steady funds
 LOWRISK_OUT = RESULTS / "mf_lowrisk.csv"
+# share classes closed to new money (they share the fund's NAV history, so they would otherwise be picked):
+# unclaimed-redemption/dividend pools, discontinued plans, investor-education pools, old retail and
+# institutional plans (Franklin's open "Super Institutional" plan is kept) and segregated side-pockets
+NOT_INVESTABLE = (r"unclaimed|discontinued|investor education|\bretail\b|(?<!super )\binstitutional\b|"
+                  r"segregated portfolio\s*\d|side pocket")
 # (group, plain-language risk note, [(label, category substring, optional name regex, exclude regex)])
 LOW_RISK_GROUPS = [
     ("1. Very safe: park money for days to months",
@@ -273,6 +278,7 @@ def low_risk(df: pd.DataFrame | None = None, per_type: int = 3, candidates: int 
                     c = c[c.name.str.contains(name_re, case=False, regex=True)]
                 if excl_re:
                     c = c[~c.name.str.contains(excl_re, case=False, regex=True)]
+                c = c[~c.name.str.contains(NOT_INVESTABLE, case=False, regex=True)]
                 c = c.sort_values("3Y", ascending=False).head(candidates)
                 stats = []
                 for _, r in c.iterrows():

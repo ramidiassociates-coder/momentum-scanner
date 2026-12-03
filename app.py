@@ -130,7 +130,8 @@ def rating_card(df: pd.DataFrame, sym: str, title: str = "Technical rating", sho
     r = ta_mod.rating(df)
     box, icon = RATING_STYLE.get(r["rating"], (st.info, "⚪"))
     score = f" (score {r['score']:+d} of ±{r['max']})" if r.get("score") is not None else ""
-    since = f" · {r['rating']} for {r['since_days']} trading days" if r.get("since_days") else ""
+    since = (f" · {r['rating']} for {r['since_days']} trading day{'s' if r['since_days'] != 1 else ''}"
+             if r.get("since_days") else "")
     box(f"## {icon} {sym}: {r['rating']}\n**{title}{score}{since}.** {r['summary']}")
     if show_reasons and r["reasons"]:
         with st.expander("Why this rating (every check, in plain words)", expanded=expanded):
