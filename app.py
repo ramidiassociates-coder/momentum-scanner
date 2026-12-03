@@ -661,12 +661,61 @@ def _user_from_token(tok: str) -> str | None:
 
 
 def _remember_device(tok: str) -> None:
-    """Keep the person signed in: a cookie on the app's own site, and a note to the launcher page."""
+    """Keep the person signed in on this device: browser storage + cookie on the app site, and a note to the
+    launcher page (which keeps its own copy, since browsers wall off storage inside another site's frame)."""
     import streamlit.components.v1 as components
     t_ = json.dumps(tok)
     components.html(f"""<script>
-      try {{ document.cookie = "aasha_u=" + {t_} + "; max-age=31536000; path=/; SameSite=None; Secure"; }} catch (e) {{}}
-      try {{ window.top.postMessage({{aasha_u: {t_}}}, "*"); }} catch (e) {{}}
+      var t = {t_};
+      try {{ window.parent.localStorage.setItem("aasha_u", t); }} catch (e) {{}}
+      try {{ localStorage.setItem("aasha_u", t); }} catch (e) {{}}
+      try {{ document.cookie = "aasha_u=" + encodeURIComponent(t) + "; max-age=31536000; path=/; SameSite=None; Secure"; }} catch (e) {{}}
+      try {{ window.top.postMessage({{aasha_u: t}}, "*"); }} catch (e) {{}}
+    </script>""", height=0)
+
+
+def _restore_device() -> None:
+    """On the sign-in screen: if this device signed in before, hand the saved sign-in back to the app
+    (through a hidden box, since the app can't read browser storage directly)."""
+    import streamlit.components.v1 as components
+    with st.container(key="restore_box"):
+        st.text_input("restore", key="restore_tok", label_visibility="collapsed")
+    components.html("""<script>
+    (function () {
+      var tok = null;
+      try { tok = window.parent.localStorage.getItem("aasha_u"); } catch (e) {}
+      if (!tok) { try { tok = localStorage.getItem("aasha_u"); } catch (e) {} }
+      if (!tok) { var m = (document.cookie || "").match(/(?:^|; )aasha_u=([^;]+)/); if (m) tok = decodeURIComponent(m[1]); }
+      if (!tok) return;
+      var tries = 0;
+      (function fill() {
+        var el = null;
+        try { el = window.parent.document.querySelector(".st-key-restore_box input"); } catch (e) { return; }
+        if (!el) { if (tries++ < 40) setTimeout(fill, 250); return; }
+        if (el.value === tok) return;
+        var set = Object.getOwnPropertyDescriptor(window.parent.HTMLInputElement.prototype, "value").set;
+        el.focus(); set.call(el, tok);
+        el.dispatchEvent(new window.parent.Event("input", {bubbles: true}));
+        el.dispatchEvent(new window.parent.KeyboardEvent("keydown", {key: "Enter", code: "Enter", keyCode: 13, bubbles: true}));
+        el.blur();
+      })();
+    })();
+    </script>""", height=0)
+    tok_ = st.session_state.get("restore_tok", "")
+    em_ = _user_from_token(tok_) if tok_ else None
+    if em_:
+        st.session_state["user_email"] = em_
+        st.rerun()
+
+
+def _forget_device() -> None:
+    import streamlit.components.v1 as components
+    components.html("""<script>
+      try { window.parent.localStorage.removeItem("aasha_u"); } catch (e) {}
+      try { localStorage.removeItem("aasha_u"); } catch (e) {}
+      document.cookie = "aasha_u=; max-age=0; path=/; SameSite=None; Secure";
+      try { window.top.postMessage({aasha_u: ""}, "*"); } catch (e) {}
+      try { var u = new URL(window.top.location.href); u.searchParams.delete("u"); window.top.history.replaceState(null, "", u.toString()); } catch (e) {}
     </script>""", height=0)
 
 
@@ -677,6 +726,10 @@ if GATE_ON and not st.session_state.get("user_email") and not st.session_state.g
     if _em:
         st.session_state["user_email"] = _em
 if GATE_ON and not st.session_state.get("user_email"):
+    if st.session_state.get("signed_out"):
+        _forget_device()
+    else:
+        _restore_device()
     st.markdown("### 👋 Welcome to Aasha Signals")
     st.caption("Free for everyone. Tell us who you are once and this device remembers you.")
     with st.form("gate"):
@@ -710,17 +763,12 @@ if GATE_ON and not st.session_state.get("user_email"):
             st.session_state.pop("signed_out", None)
             st.rerun()
     st.stop()
-if GATE_ON and st.session_state.pop("_just_signed_in", False):
-    _remember_device(_user_token(st.session_state["user_email"]))
+st.session_state.pop("_just_signed_in", None)
 if GATE_ON and st.session_state.get("user_email"):
-    with st.sidebar:
-        st.caption(f"Signed in as {st.session_state['user_email']}")
-        if st.button("Sign out", key="sign_out"):
-            import streamlit.components.v1 as components
-            components.html("""<script>
-              document.cookie = "aasha_u=; max-age=0; path=/; SameSite=None; Secure";
-              try { window.top.postMessage({aasha_u: ""}, "*"); } catch (e) {}
-            </script>""", height=0)
+    _remember_device(_user_token(st.session_state["user_email"]))  # every run: survives interrupted reruns
+    with (st.expander(f"👤 {st.session_state['user_email']}") if PHONE else st.sidebar):
+        st.caption(f"Signed in as {st.session_state['user_email']}. This device remembers you.")
+        if st.button("Switch account / sign out", key="sign_out"):
             for k_ in ("user_email", "user_name", "pt_pf", "pt_key"):
                 st.session_state.pop(k_, None)
             st.session_state["signed_out"] = True

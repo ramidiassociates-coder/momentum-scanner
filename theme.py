@@ -307,6 +307,8 @@ EXTRA_CSS = """
 /* invisible helper frames (home-screen branding, remember-me) take no space */
 [data-testid="stElementContainer"]:has(iframe[height="0"]) {position:absolute; width:0; height:0; overflow:hidden}
 
+.st-key-restore_box {position:absolute !important; left:-9999px; width:1px; height:1px; overflow:hidden; opacity:0}
+
 /* vivid hero */
 .aasha-hero {background:linear-gradient(120deg,#1e3a8a 0%,#4c1d95 45%,#7c2d12 85%,#a16207 110%) !important;
     border:1px solid rgba(253,224,71,0.6) !important;
