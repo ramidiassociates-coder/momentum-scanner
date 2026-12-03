@@ -266,9 +266,14 @@ def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | No
     last = x.iloc[-1]
     min_turn = MIN_TURNOVER_CR if is_stock else 0
     checks = []
-    up = bool(last.c > last.ema50 and last.sma200_up and last.c > last.sma200)
-    checks.append(("Uptrend (price above 50 EMA and a rising 200 SMA)", up,
-                   f"close ₹{last.c:,.2f}, 50 EMA ₹{last.ema50:,.2f}, 200 SMA ₹{last.sma200:,.2f}"))
+    # long-term trend is the rule all setups share (Oversold needs a rising 200 SMA; Momentum burst checks the
+    # 50 EMA inside its own pattern), so the 50 EMA is shown as information, not as a pass/fail rule
+    up = bool(last.sma200_up and last.c > last.sma200)
+    above50 = bool(last.c > last.ema50)
+    checks.append(("Long-term uptrend (price above a rising 200 SMA)", up,
+                   f"close ₹{last.c:,.2f}, 200 SMA ₹{last.sma200:,.2f}"
+                   f"{' (rising)' if last.sma200_up else ' (falling)'}; 50 EMA ₹{last.ema50:,.2f} "
+                   f"({'above' if above50 else 'below'}: {'short-term trend up' if above50 else 'short-term dip'})"))
     if rs_today is not None and not pd.isna(rs_today):
         checks.append((f"Among the strongest stocks (RS ≥ {MIN_RS})", rs_today >= MIN_RS, f"RS {rs_today:.0f}"))
     mkt = bool(regime.iloc[-1]) if regime is not None and len(regime) else None
@@ -282,8 +287,11 @@ def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | No
     today, _ = analyze(df, rs=rs_series, regime=regime, min_turnover=min_turn)
     setups = [z for z in today if not z.get("filtered")]
     watch = [z for z in today if z.get("filtered")]
-    checks.append(("A tested swing pattern formed today", bool(today),
-                   ", ".join(z["setup"] for z in today) or "none today"))
+    pat = ", ".join(z["setup"] for z in setups)
+    if watch:
+        pat += ("; " if pat else "") + "; ".join(f"{z['setup']} formed but filtered out ({z['filtered']})"
+                                                for z in watch)
+    checks.append(("A tested swing setup passed all filters today", bool(setups), pat or "none today"))
     # history on this stock (without the RS filter, which needs every day's ranking)
     _, trades = analyze(df, regime=regime, min_turnover=min_turn)
     hist = summarize_trades(pd.DataFrame(trades), min_turnover=0)
