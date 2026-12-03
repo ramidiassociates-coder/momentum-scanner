@@ -144,21 +144,21 @@ def _parse_screener(html: str) -> dict:
                     out["shareholders_chg_1y"] = (last / yr_ago - 1) if yr_ago else None
 
     # cash flow quality: operating cash flow vs net profit, last 3 years
-    def _row(section: str, label: str) -> list[float]:
+    def _row(section: str, label: str) -> dict[str, float]:
         tbl = soup.select_one(f"#{section} table")
         if not tbl:
-            return []
+            return {}
         heads = [th.get_text(strip=True) for th in tbl.select("thead th")][1:]
         for tr in tbl.select("tbody tr"):
             cells = tr.select("td")
             if cells and cells[0].get_text(" ", strip=True).lower().startswith(label):
                 vals = [_num(c.get_text()) for c in cells[1:]]
-                pairs = [(h, v) for h, v in zip(heads, vals) if v is not None and "TTM" not in h.upper()]
-                return [v for _, v in pairs]
-        return []
+                return {h: v for h, v in zip(heads, vals) if v is not None and "TTM" not in h.upper()}
+        return {}
     cfo, pat = _row("cash-flow", "cash from operating"), _row("profit-loss", "net profit")
-    if len(cfo) >= 3 and len(pat) >= 3 and sum(pat[-3:]) > 0:
-        out["cfo_pat_3y"] = round(sum(cfo[-3:]) / sum(pat[-3:]), 2)
+    years = [h for h in pat if h in cfo][-3:]  # same financial years in both tables
+    if len(years) == 3 and sum(pat[y] for y in years) > 0:
+        out["cfo_pat_3y"] = round(sum(cfo[y] for y in years) / sum(pat[y] for y in years), 2)
     pros_cons = " ".join(li.get_text(" ", strip=True) for li in soup.select(".cons li"))
     m = re.search(r"pledged\s+(\d+(?:\.\d+)?)\s*%", pros_cons, re.I)
     if m:

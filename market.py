@@ -4,12 +4,14 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-INDICES = {"Nifty 50": "^NSEI", "Bank Nifty": "^NSEBANK", "Nifty Midcap 100": "NIFTY_MIDCAP_100.NS",
-           "Nifty Smallcap 100": "^CNXSC", "India VIX": "^INDIAVIX"}
+# Yahoo has no daily history for the Nifty Midcap 100 / Smallcap 100 indices, so the midcap 50 index and
+# the HDFC Smallcap 250 ETF stand in (the ETF's level is its price; returns and trend track the index).
+INDICES = {"Nifty 50": "^NSEI", "Bank Nifty": "^NSEBANK", "Nifty Midcap 50": "^NSEMDCP50",
+           "Nifty Smallcap 250 (ETF)": "HDFCSML250.NS", "Nifty 100": "^CNX100", "India VIX": "^INDIAVIX"}
 SECTORS = {"IT": "^CNXIT", "Bank": "^NSEBANK", "PSU Bank": "^CNXPSUBANK", "Financial Services": "NIFTY_FIN_SERVICE.NS",
            "Auto": "^CNXAUTO", "Pharma": "^CNXPHARMA", "FMCG": "^CNXFMCG", "Metal": "^CNXMETAL",
-           "Realty": "^CNXREALTY", "Energy": "^CNXENERGY", "Media": "^CNXMEDIA", "Infra": "^CNXINFRA",
-           "PSE": "^CNXPSE", "Commodities": "^CNXCMDT", "Consumption": "^CNXCONSUM"}
+           "Realty": "^CNXREALTY", "Energy": "^CNXENERGY", "Infra": "^CNXINFRA", "PSE": "^CNXPSE",
+           "Consumption": "^CNXCONSUM", "MNC": "^CNXMNC"}
 
 # International futures converted to Indian units. MCX prices are a few % higher
 # because of import duty and GST, so treat these as the trend guide, not the MCX quote.
