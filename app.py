@@ -969,18 +969,18 @@ with tab_picks:
                    "mf_schemes", "top_mf", "public", "deals_90d", "deals_net_cr", "last_deal",
                    "actions", "signals"])
         cols = [c for c in cols if c in view.columns]
+    full_cols = [c for c in cols if c in view.columns]
     if PHONE:
-        cols = [c for c in ["symbol", "price", "rs_rating", "ret_3m", "verdict"]
-                if c in view.columns and (show_fund or c != "verdict")]
-        st.caption("Mobile view: key columns only. Search a stock for full details, or turn off Mobile view at the "
-                   "top.")
+        all_cols_m = st.toggle("Show all columns (swipe the table sideways)", key="picks_allcols")
+        if not all_cols_m:
+            cols = [c for c in ["symbol", "rs_rating", "ret_3m", "verdict"]
+                    if c in view.columns and (show_fund or c != "verdict")]
+        st.caption("👆 Tap a row (the box at its left edge) to see every detail of that stock below the table.")
     show = view[cols].copy()
     for p in [c for c in ["chg_1d", "ret_1m", "ret_3m", "ret_6m", "ret_12m", "ret_3y", "pct_from_high"] if c in show.columns]:
         show[p] = show[p] * 100
     pc = lambda label: st.column_config.NumberColumn(label, format="%.1f%%")
-    st.dataframe(
-        show, hide_index=True, width="stretch", height=420 if PHONE else 560,
-        column_config={
+    pick_cfg = {
             "symbol": "Symbol", "name": "Company",
             "price": st.column_config.NumberColumn("Price ₹", format="%.2f"),
             "chg_1d": pc("Day"), "ret_1m": pc("1M"), "ret_3m": pc("3M"), "ret_6m": pc("6M"),
@@ -1024,7 +1024,37 @@ with tab_picks:
             "deals_net_cr": st.column_config.NumberColumn("Deals net ₹Cr", format="%+.1f",
                                                           help="Buy value minus sell value in bulk/block deals"),
             "last_deal": st.column_config.TextColumn("Latest deal", width="medium"),
-        })
+        }
+    if PHONE:
+        sel_ = st.dataframe(show, hide_index=True, width="stretch", height=420, column_config=pick_cfg,
+                            on_select="rerun", selection_mode="single-row", key="picks_table_m")
+        rows_ = sel_.selection.rows if sel_ is not None else []
+        if rows_:
+            rec = view.iloc[rows_[0]]
+            with st.container(border=True):
+                st.markdown(f"### {rec['symbol']}  \n{rec.get('name', '')}")
+                lines = []
+                for c_ in full_cols:
+                    if c_ in ("symbol", "name"):
+                        continue
+                    v_ = rec[c_]
+                    if v_ is None or (isinstance(v_, float) and pd.isna(v_)) or v_ == "":
+                        continue
+                    cfg_ = pick_cfg.get(c_, c_)
+                    lab_ = cfg_ if isinstance(cfg_, str) else (cfg_.get("label") or c_)
+                    if c_ in ("chg_1d", "ret_1m", "ret_3m", "ret_6m", "ret_12m", "ret_3y", "pct_from_high"):
+                        txt_ = f"{v_ * 100:+.1f}%"
+                    elif isinstance(v_, (bool, np.bool_)):
+                        txt_ = "Yes" if v_ else "No"
+                    elif isinstance(v_, (int, float, np.integer, np.floating)):
+                        txt_ = f"{v_:,.2f}".rstrip("0").rstrip(".")
+                    else:
+                        txt_ = str(v_)
+                    lines.append(f"**{lab_}:** {txt_}")
+                st.markdown("  \n".join(lines))
+                st.caption("For charts, peers and results, open the Search tab.")
+    else:
+        st.dataframe(show, hide_index=True, width="stretch", height=560, column_config=pick_cfg)
     st.download_button("Download CSV", view.to_csv(index=False), f"momentum_{res.scan_date.iloc[0]}.csv")
 
     with st.expander("How the score works"):
