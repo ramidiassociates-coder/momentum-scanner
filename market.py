@@ -110,7 +110,7 @@ def commodities() -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
             inr[name] = data[t]
     for name, df in inr.items():
         ts = trend_stage(df) if len(df) >= 60 else {"stage": "-", "detail": ""}
-        setups, _ = analyze(df) if len(df) >= 220 else ([], [])
+        setups, _ = analyze(df, min_turnover=0) if len(df) >= 220 else ([], [])
         unit = COMMODITIES[name][1] if name in COMMODITIES else "₹ / unit"
         rows.append({"commodity": name, "price_inr": float(df.Close.iloc[-1]), "unit": unit, **_rets(df.Close),
                      "stage": ts["stage"], "detail": ts.get("detail", ""),

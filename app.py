@@ -282,13 +282,17 @@ with tab_swing:
         sw = pd.read_csv(SW)
         stats_f = scanner.RESULTS_DIR / "swing_stats.csv"
         stats = pd.read_csv(stats_f) if stats_f.exists() else pd.DataFrame()
-        st.caption(f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) else '-'}. "
+        st.caption(f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) and 'scan_date' in sw else '-'}. "
                    "Win rate = share of past signals (last 2 years) that hit the target before the stop.")
         if not stats.empty:
             sc = st.columns(len(stats))
             for i, r in enumerate(stats.itertuples()):
                 sc[i].metric(r.setup, f"{r.win_rate:.0%} win", f"avg {r.avg_r:+.2f}R over {r.trades:,} trades",
                              delta_color="normal" if r.avg_r >= 0 else "inverse")
+        if "ticker" not in sw.columns or sw.empty:
+            st.info("No swing setups today. Setups only fire when the Nifty is above its 50-day average and the "
+                    "stock is among the strongest 20% (RS ≥ 80) with good liquidity.")
+            sw = pd.DataFrame(columns=["ticker", "setup", "entry", "stop", "own_win_rate"])
         w1, w2, w3 = st.columns([3, 1, 1])
         setups = w1.multiselect("Setups", swing_mod.SETUPS, default=[])
         min_wr = w2.slider("Min win rate on this stock", 0, 100, 0, 5)
@@ -308,7 +312,7 @@ with tab_swing:
                 v[c_] = v[c_] * 100
         cols_sw = [c_ for c_ in ["symbol", "name", "setup", "price", "chg_1d", "entry", "stop", "target",
                                  "risk_pct", "qty", "capital_needed", "own_trades", "own_win_rate",
-                                 "setup_win_rate", "setup_avg_r", "vol_x", "rsi14", "sector", "genuine",
+                                 "setup_win_rate", "setup_avg_r", "rs", "vol_x", "rsi14", "sector", "genuine",
                                  "red_flags", "verdict"] if c_ in v.columns]
         st.dataframe(v[cols_sw], hide_index=True, width="stretch", height=520, column_config={
             "symbol": "Symbol", "name": "Company", "setup": "Setup",
@@ -326,14 +330,16 @@ with tab_swing:
             "setup_avg_r": st.column_config.NumberColumn("Avg R (all)", format="%+.2f"),
             "vol_x": st.column_config.NumberColumn("Vol x avg", format="%.1fx"),
             "rsi14": st.column_config.NumberColumn("RSI", format="%.0f"),
+            "rs": st.column_config.NumberColumn("RS", format="%.0f"),
             "genuine": "Company check", "red_flags": "Red flags", "verdict": "Fundamentals", "sector": "Sector"})
         st.download_button("Download swing list (CSV)", v[cols_sw].to_csv(index=False), "swing_setups.csv")
         with st.expander("How the setups work"):
+            st.markdown(swing_mod.FILTER_NOTE)
             for k_, d_ in swing_mod.DESCRIPTION.items():
                 st.markdown(f"- **{k_}** (hold up to {swing_mod.HOLD_DAYS[k_]} days): {d_}")
-            st.markdown("Target is 2x the risk (1.5x for oversold bounces). Entries marked 'above today's high' "
-                        "only trigger if the price trades above it tomorrow. Win rates are from the last 2 years "
-                        "of daily data; past results don't guarantee future ones.")
+            st.markdown("Entry is today's close. Win rates and average R are from the last 2 years of daily data on "
+                        "stocks trading at least ₹1 Cr a day, after 0.25% round-trip costs. Past results don't "
+                        "guarantee future ones; the edge is modest, so position sizing and stop-losses matter most.")
 
 with tab_picks:
     c1, c2, c3, c4, c5 = st.columns(5)
@@ -528,14 +534,17 @@ with tab_detail:
                 st.dataframe(sh.iloc[::-1], hide_index=True, width="stretch")
 
         import swing as swing_mod
-        today_sw, past_sw = swing_mod.analyze(full)
+        today_sw, past_sw = swing_mod.analyze(
+                full, regime=swing_mod.market_regime(history("^NSEI", "5y")),
+                min_turnover=0 if tk.endswith(".BO") else swing_mod.MIN_TURNOVER_CR)
         if today_sw:
             for z in today_sw:
                 q_ = swing_mod.position_size(capital, risk_pct, z["entry"], z["stop"])
                 st.info(f"**Swing setup today: {z['setup']}** — entry ₹{z['entry']:,.2f}, stop ₹{z['stop']:,.2f}, "
                         f"target ₹{z['target']:,.2f} (risk {z['risk_pct']:.1%}); {q_:,} shares for your capital/risk.")
         else:
-            st.caption("No swing setup on this stock today.")
+            st.caption("No swing setup on this stock today (market and liquidity filters applied; the RS ≥ 80 "
+                       "filter is applied in the Swing trades tab).")
         if past_sw:
             ps = swing_mod.summarize_trades(pd.DataFrame(past_sw))
             ps["win_rate"] *= 100
