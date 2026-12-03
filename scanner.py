@@ -346,6 +346,7 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
 
     res = score(pd.DataFrame(rows), bench_ret, cfg)
     res.insert(0, "scan_date", dt.date.today().isoformat())
+    res = add_ratings(res, prices)
 
     if fund_top:
         res = add_fundamentals(res, fund_top)
@@ -378,6 +379,27 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
                                                              "date": dt.date.today().isoformat()}))
     except Exception as e:
         print(f"[breadth] {e}")
+    try:
+        import json
+        from market import sector_members
+        (RESULTS_DIR / "sector_members.json").write_text(json.dumps(sector_members()))
+    except Exception as e:  # keep the previous file if NSE is not reachable
+        print(f"[sectors] {e}")
+    return res
+
+
+def add_ratings(res: pd.DataFrame, prices: dict) -> pd.DataFrame:
+    """Today's BUY/HOLD/SELL technical rating (see technical.py) for every scanned stock."""
+    from technical import rating_series
+    out = {}
+    for t in res.ticker:
+        try:
+            r = rating_series(prices[t]).iloc[-1]
+            out[t] = (r.rating, r.score)
+        except Exception:
+            pass
+    res["ta_rating"] = res.ticker.map(lambda t: out.get(t, (None, None))[0])
+    res["ta_score"] = res.ticker.map(lambda t: out.get(t, (None, None))[1])
     return res
 
 

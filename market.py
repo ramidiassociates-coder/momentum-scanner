@@ -118,3 +118,66 @@ def commodities() -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
                      "swing_setup": ", ".join(s["setup"] for s in setups),
                      "support": ts.get("support"), "resistance": ts.get("resistance")})
     return pd.DataFrame(rows), inr
+
+
+# ------------------------------------------------------------------ stocks in each sector
+NSE_IDX = "https://nsearchives.nseindia.com/content/indices/"
+SECTOR_LISTS = {"IT": "ind_niftyitlist.csv", "Bank": "ind_niftybanklist.csv", "PSU Bank": "ind_niftypsubanklist.csv",
+                "Financial Services": "ind_niftyfinancelist.csv", "Auto": "ind_niftyautolist.csv",
+                "Pharma": "ind_niftypharmalist.csv", "FMCG": "ind_niftyfmcglist.csv", "Metal": "ind_niftymetallist.csv",
+                "Realty": "ind_niftyrealtylist.csv", "Energy": "ind_niftyenergylist.csv",
+                "Infra": "ind_niftyinfralist.csv", "PSE": "ind_niftypselist.csv",
+                "Consumption": "ind_niftyconsumptionlist.csv", "MNC": "ind_niftymnclist.csv"}
+# broad lists with NSE's own industry for ~1,000 stocks (large, mid, small and micro caps)
+BROAD_LISTS = ["ind_niftytotalmarket_list.csv", "ind_niftymicrocap250_list.csv"]
+SECTOR_INDUSTRIES = {  # NSE industry names that belong to each sector index (index members are always included)
+    "IT": ["Information Technology"],
+    "Financial Services": ["Financial Services"],
+    "Auto": ["Automobile and Auto Components"],
+    "Pharma": ["Healthcare"],
+    "FMCG": ["Fast Moving Consumer Goods"],
+    "Metal": ["Metals & Mining"],
+    "Realty": ["Realty"],
+    "Energy": ["Oil Gas & Consumable Fuels", "Power"],
+    "Infra": ["Construction", "Construction Materials", "Telecommunication"],
+    "Consumption": ["Consumer Durables", "Consumer Services", "Fast Moving Consumer Goods"],
+}
+
+
+def sector_members() -> dict[str, list[str]]:
+    """{sector name: [NSE symbols]} from NSE index files. Raises if NSE can't be reached."""
+    import io
+    import requests
+    from universe import HEADERS
+    s = requests.Session()
+    s.headers.update(HEADERS)
+
+    def get(f: str) -> pd.DataFrame:
+        r = s.get(NSE_IDX + f, timeout=30)
+        r.raise_for_status()
+        d = pd.read_csv(io.StringIO(r.text))
+        d.columns = [c.strip() for c in d.columns]
+        return d
+
+    broad = []
+    for f in BROAD_LISTS:
+        try:
+            broad.append(get(f))
+        except Exception as e:
+            print(f"[sectors] {f}: {e}")
+    broad = pd.concat(broad).drop_duplicates("Symbol") if broad else pd.DataFrame(columns=["Symbol", "Industry"])
+    out = {}
+    for sec, f in SECTOR_LISTS.items():
+        try:
+            members = set(get(f).Symbol.str.strip())
+        except Exception as e:
+            print(f"[sectors] {f}: {e}")
+            members = set()
+        inds = SECTOR_INDUSTRIES.get(sec, [])
+        if inds and "Industry" in broad:
+            members |= set(broad[broad.Industry.str.strip().isin(inds)].Symbol.str.strip())
+        if members:
+            out[sec] = sorted(members)
+    if not out:
+        raise RuntimeError("NSE index lists not reachable")
+    return out

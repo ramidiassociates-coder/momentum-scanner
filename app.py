@@ -162,7 +162,7 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
 SHARED_FILES = ["latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
-                "rating_backtest.csv"]
+                "rating_backtest.csv", "sector_members.json"]
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -295,6 +295,64 @@ with tab_mkt:
                                     for c_ in ["1D", "1W", "1M", "3M", "6M", "1Y"]}
                      | {"level": st.column_config.NumberColumn("Index", format="%,.0f"),
                         "name": "Sector", "stage": "Trend", "detail": "Detail"})
+
+        # ---- stocks inside each sector
+        mem_f = scanner.RESULTS_DIR / "sector_members.json"
+
+        @st.cache_data(ttl=24 * 3600, show_spinner="Loading sector members from NSE...")
+        def sector_map(_mtime: float) -> dict:
+            if mem_f.exists():
+                return json.loads(mem_f.read_text())
+            try:
+                return market_mod.sector_members()
+            except Exception:
+                return {}
+
+        smap = sector_map(mem_f.stat().st_mtime if mem_f.exists() else 0)
+        if smap and LATEST.exists():
+            allr = pd.read_csv(LATEST)
+            allr["symbol"] = allr.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+            st.subheader("Stocks in each sector (click a sector)")
+            st.caption("Strongest first (RS rating = momentum rank vs all NSE stocks, 99 = best). Rating = "
+                       "BUY / HOLD / SELL from the 9 chart checks (see the Technical analysis tab). Company check "
+                       "is filled for the ~400 strongest stocks.")
+            for _, srow in sec_t.iterrows():
+                syms = set(smap.get(srow["name"], []))
+                if not syms:
+                    continue
+                sd = allr[allr.symbol.isin(syms)].sort_values("rs_rating", ascending=False)
+                if sd.empty:
+                    continue
+                nb = int((sd.get("ta_rating") == "BUY").sum()) if "ta_rating" in sd else 0
+                ns = int((sd.get("ta_rating") == "SELL").sum()) if "ta_rating" in sd else 0
+                lab = (f"{srow['name']} — {srow['3M']:+.1%} in 3 months · {len(sd)} stocks"
+                       + (f" · 🟢 {nb} BUY · 🔴 {ns} SELL" if "ta_rating" in sd else ""))
+                with st.expander(lab):
+                    cols_s = [c_ for c_ in ["symbol", "name", "price", "chg_1d", "ret_1m", "ret_3m", "rs_rating",
+                                            "ta_rating", "qualified", "genuine", "verdict", "turnover_cr"]
+                              if c_ in sd.columns]
+                    vs = sd[cols_s].copy()
+                    for c_ in ["chg_1d", "ret_1m", "ret_3m"]:
+                        if c_ in vs:
+                            vs[c_] = vs[c_] * 100
+                    if "ta_rating" in vs:
+                        vs["ta_rating"] = vs.ta_rating.map(
+                            lambda r_: f"{RATING_STYLE.get(r_, (None, ''))[1]} {r_}" if isinstance(r_, str) else "-")
+                    st.dataframe(vs, hide_index=True, width="stretch", column_config={
+                        "symbol": "Symbol", "name": "Company",
+                        "price": st.column_config.NumberColumn("Price", format="₹%,.2f"),
+                        "chg_1d": st.column_config.NumberColumn("Today", format="%+.1f%%"),
+                        "ret_1m": st.column_config.NumberColumn("1M", format="%+.1f%%"),
+                        "ret_3m": st.column_config.NumberColumn("3M", format="%+.1f%%"),
+                        "rs_rating": st.column_config.NumberColumn("RS rating", format="%.0f"),
+                        "ta_rating": "Rating",
+                        "qualified": st.column_config.CheckboxColumn("Momentum pick"),
+                        "genuine": "Company check", "verdict": "Fundamentals",
+                        "turnover_cr": st.column_config.NumberColumn("₹ Cr/day", format="%,.1f")})
+                    missing = len(syms) - len(sd)
+                    if missing > 0:
+                        st.caption(f"{missing} sector members were not in today's scan (too little price history "
+                                   "or not on NSE's equity list).")
 
 with tab_comm:
     import market as market_mod
