@@ -20,7 +20,7 @@ ROOT = Path(__file__).parent
 WATCHLIST = ROOT / "data" / "watchlist.json"
 LATEST = scanner.RESULTS_DIR / "latest.csv"
 
-st.set_page_config(page_title="Momentum Scanner", page_icon=str(ROOT / "assets" / "icon.png"), layout="wide")
+st.set_page_config(page_title="Aasha Signals", page_icon=str(ROOT / "assets" / "icon.png"), layout="wide")
 
 
 # --------------------------------------------------------------------------- helpers
@@ -153,7 +153,22 @@ st.sidebar.caption("Data: Yahoo Finance, screener.in, NSE (free; prices may lag 
                    "A screening tool, not investment advice.")
 
 # --------------------------------------------------------------------------- main
-st.title("India Market Scanner")
+st.markdown(
+    """
+    <div style="margin-bottom:0.4rem">
+      <div style="font-size:2.6rem;font-weight:800;line-height:1.1;color:#facc15">Aasha Signals</div>
+      <div style="font-size:1.05rem;color:#94a3b8;margin-top:0.15rem">by Ramidi</div>
+    </div>
+    <style>
+      .aasha-footer {position:fixed;left:0;right:0;bottom:0;padding:6px 0;text-align:center;
+                     font-size:0.85rem;color:#94a3b8;background:rgba(15,23,42,0.92);
+                     border-top:1px solid #1e293b;z-index:999}
+      .block-container {padding-bottom:3rem}
+    </style>
+    <div class="aasha-footer">Made for Ruhi &amp; Jai Veer &#10084;</div>
+    """,
+    unsafe_allow_html=True,
+)
 st.caption("Momentum, swing setups, fundamentals and commodities for NSE stocks")
 
 tab_mkt, tab_picks, tab_swing, tab_detail, tab_comm, tab_live, tab_hist = st.tabs(

@@ -1,8 +1,8 @@
 #!/bin/bash
-# Creates "Momentum Scanner.app" on your Mac desktop. Run: bash install_desktop_icon_mac.sh
+# Creates "Aasha Signals.app" on your Mac desktop. Run: bash install_desktop_icon_mac.sh
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
-APP="$HOME/Desktop/Momentum Scanner.app"
+APP="$HOME/Desktop/Aasha Signals.app"
 PY="$(command -v python3)"
 rm -rf "$APP"
 osacompile -o "$APP" -e "do shell script \"cd '$HERE' && nohup '$PY' -m streamlit run app.py > /tmp/momentum_scanner.log 2>&1 &\""
@@ -14,4 +14,4 @@ for s in 16 32 64 128 256 512; do
 done
 iconutil -c icns "$TMP" -o "$APP/Contents/Resources/applet.icns"
 touch "$APP"
-echo "Desktop icon created: Momentum Scanner"
+echo "Desktop icon created: Aasha Signals"

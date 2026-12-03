@@ -1,4 +1,7 @@
-# India Market Scanner
+# Aasha Signals
+
+*by Ramidi* · Made for Ruhi & Jai Veer
+
 
 Scans every NSE stock once a day and lists the ones in a strong, sustained uptrend, the kind of
 pattern SG Mart showed during its run. A dashboard shows the daily picks, charts, key company info
@@ -76,9 +79,9 @@ caps are not filtered out; the traded-value filter keeps out stocks too illiquid
 
 ## Desktop icon
 
-- **Windows**: right-click `install_desktop_icon.ps1` > *Run with PowerShell*. A **Momentum Scanner**
+- **Windows**: right-click `install_desktop_icon.ps1` > *Run with PowerShell*. A **Aasha Signals**
   icon appears on your desktop; double-click it to open the app.
-- **Mac**: in Terminal, `bash install_desktop_icon_mac.sh`. A **Momentum Scanner** app appears on your desktop.
+- **Mac**: in Terminal, `bash install_desktop_icon_mac.sh`. A **Aasha Signals** app appears on your desktop.
 
 ## Fundamentals, shareholding and verdict
 
