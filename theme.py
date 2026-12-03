@@ -311,7 +311,15 @@ EXTRA_CSS = """
     background:rgba(34,197,94,0.18) !important}
 [data-testid="stMetricDelta"]:has([data-testid="stMetricDeltaIcon-Down"]) {color:#fb7185 !important;
     background:rgba(244,63,94,0.18) !important}
-[data-testid="stMetric"] {backdrop-filter:blur(6px)}
+[data-testid="stMetric"] {backdrop-filter:blur(6px); container-type:inline-size; height:100%}
+/* never cut off amounts or labels: wrap and shrink to fit the card */
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] *, [data-testid="stMetricLabel"],
+[data-testid="stMetricLabel"] * {white-space:normal !important; overflow:visible !important;
+    text-overflow:clip !important; overflow-wrap:anywhere}
+[data-testid="stMetricValue"] {font-size:clamp(1rem, 13cqi, 1.85rem) !important; line-height:1.15 !important}
+[data-testid="stMetricLabel"] p {font-size:clamp(0.62rem, 6cqi, 0.76rem) !important; line-height:1.25}
+[data-testid="stColumn"]:has(> div > [data-testid="stMetric"]), [data-testid="stColumn"]:has([data-testid="stMetric"])
+    {min-width:0}
 [data-testid="stMetricValue"] {text-shadow:0 2px 14px rgba(0,0,0,0.4)}
 [data-testid="stMetricLabel"] p {color:#e0e7ff !important}
 

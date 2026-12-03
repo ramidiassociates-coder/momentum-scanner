@@ -552,7 +552,7 @@ if PHONE:
         .aasha-footer {font-size:0.72rem;padding:4px 0}
         h1 {font-size:1.45rem !important} h2 {font-size:1.2rem !important} h3 {font-size:1.05rem !important}
         h4 {font-size:0.98rem !important}
-        [data-testid="stMetricValue"] {font-size:1.15rem !important}
+        [data-testid="stMetricValue"] {font-size:clamp(0.95rem, 11cqi, 1.25rem) !important}
         [data-testid="stMetricLabel"] p {font-size:0.75rem !important}
         .stTabs [role="tab"] p {font-size:0.85rem}
         [data-testid="stAlert"] {padding:0.5rem 0.7rem}
@@ -1949,10 +1949,30 @@ with tab_detail:
                 st.markdown(f"**What it does:** {f['brief']}")
             if inf.get("longBusinessSummary"):
                 st.write(inf["longBusinessSummary"])
-            if inf.get("website"):
-                st.markdown(f"Website: {inf['website']}")
-            if ex.get("url"):
-                st.markdown(f"Full financials: {ex['url']}")
+            elif ex.get("about"):
+                st.write(ex["about"])
+            facts = {"Sector": inf.get("sector"), "Industry": inf.get("industry"),
+                     "Employees": f"{inf['fullTimeEmployees']:,}" if inf.get("fullTimeEmployees") else None,
+                     "Head office": ", ".join(x for x in [inf.get("city"), inf.get("state")] if x) or None}
+            facts = {k: v for k, v in facts.items() if v}
+            if facts:
+                st.markdown("  \n".join(f"**{k}:** {v}" for k, v in facts.items()))
+            if ex.get("ratios"):
+                st.markdown("#### Key numbers")
+                rk = list(ex["ratios"].items())
+                for i0 in range(0, len(rk), 3 if PHONE else 5):
+                    cc_ = st.columns(3 if PHONE else 5)
+                    for c_, (k, v) in zip(cc_, rk[i0:i0 + (3 if PHONE else 5)]):
+                        c_.metric(k, v)
+            if ex.get("pros") or ex.get("cons"):
+                pc1, pc2 = st.columns(2)
+                with pc1:
+                    st.markdown("#### 👍 Strengths")
+                    st.markdown("\n".join(f"- {x}" for x in ex.get("pros", [])) or "-")
+                with pc2:
+                    st.markdown("#### 👎 Weaknesses")
+                    st.markdown("\n".join(f"- {x}" for x in ex.get("cons", [])) or "-")
+            st.caption("Sources: company filings via NSE, Yahoo Finance and screener.in, compiled by Aasha Signals.")
 
         with sec_fund:
             if f.get("verdict"):

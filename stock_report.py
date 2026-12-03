@@ -203,7 +203,8 @@ def screener_extras(symbol: str) -> dict:
     from bs4 import BeautifulSoup
 
     s = requests.Session()
-    out: dict = {"peers": pd.DataFrame(), "quarters": pd.DataFrame(), "documents": [], "url": None}
+    out: dict = {"peers": pd.DataFrame(), "quarters": pd.DataFrame(), "documents": [], "url": None,
+                 "about": "", "pros": [], "cons": [], "ratios": {}}
     html = None
     for path in (f"{symbol}/consolidated/", f"{symbol}/"):
         try:
@@ -237,6 +238,21 @@ def screener_extras(symbol: str) -> dict:
             keep = [r for r in q.index if re.match(r"(Sales|Revenue|Operating Profit|OPM|Financing Profit|Financing Margin|Net Profit|EPS)", r)]
             out["quarters"] = q.loc[keep, q.columns[-8:]] if keep else q.iloc[:, -8:]
 
+    # company profile, key ratios, pros / cons (shown inside the app)
+    try:
+        ab = soup.select_one(".company-profile .about") or soup.select_one(".about")
+        if ab:
+            out["about"] = re.sub(r"\s+", " ", ab.get_text(" ", strip=True)).strip()
+        for li in soup.select("#top-ratios li"):
+            k = li.select_one(".name")
+            v = li.select_one(".value")
+            if k and v:
+                out["ratios"][k.get_text(" ", strip=True)] = re.sub(r"\s+", " ", v.get_text(" ", strip=True))
+        out["pros"] = [li.get_text(" ", strip=True) for li in soup.select(".pros li")][:6]
+        out["cons"] = [li.get_text(" ", strip=True) for li in soup.select(".cons li")][:6]
+    except Exception:
+        pass
+
     # documents: annual reports, concall transcripts / PPTs, announcements
     for sec_id, kind in (("annual-reports", "Annual report"), ("concalls", "Concall")):
         box = soup.select_one(f".documents.{sec_id}") or soup.select_one(f"#{sec_id}")
@@ -253,12 +269,14 @@ def screener_extras(symbol: str) -> dict:
                                   period.get_text("  ", strip=True))[0].strip()
                 for a in links:
                     label = a.get_text(" ", strip=True)
-                    if label.lower() == "ai summary":
+                    if label.lower() == "ai summary" or "screener.in" in a["href"] or a["href"].startswith("/"):
                         continue
                     out["documents"].append({"type": kind, "title": f"{period} {label}".strip(),
                                              "link": a["href"]})
             else:
                 a = links[0]
+                if "screener.in" in a["href"] or a["href"].startswith("/"):
+                    continue
                 title = re.sub(r"\s*AI Summary\s*$", "", a.get_text(" ", strip=True)).strip()
                 out["documents"].append({"type": kind, "title": title[:60], "link": a["href"]})
 
