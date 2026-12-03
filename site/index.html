@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aasha Signals</title>
+<meta name="description" content="NSE momentum, swing setups, mutual funds and derivatives by Ramidi">
+<meta name="apple-mobile-web-app-title" content="Aasha Signals">
+<meta name="application-name" content="Aasha Signals">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b1222">
+<meta property="og:title" content="Aasha Signals">
+<meta property="og:description" content="NSE momentum, swing setups, mutual funds and derivatives by Ramidi">
+<meta property="og:image" content="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  html, body {margin:0; height:100%; background:#0b1222; overflow:hidden}
+  iframe {position:fixed; inset:0; width:100%; height:100%; border:0;
+          padding-top:env(safe-area-inset-top); box-sizing:border-box; background:#0b1222}
+  #splash {position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;
+           gap:14px; background:radial-gradient(circle at 50% 35%, #312e81 0%, #0b1222 65%);
+           font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; transition:opacity .5s; z-index:2}
+  #splash img {width:96px; height:96px; border-radius:22px; box-shadow:0 0 40px rgba(250,204,21,.35)}
+  #splash h1 {margin:0; font-size:30px; font-weight:900;
+              background:linear-gradient(90deg,#fef08a,#facc15,#fb923c); -webkit-background-clip:text;
+              background-clip:text; color:transparent}
+  #splash p {margin:0; color:#94a3b8; font-size:14px}
+  #splash small {color:#64748b; font-size:12px; max-width:260px; text-align:center}
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icon-512.png" alt="">
+  <h1>Aasha Signals</h1>
+  <p>by Ramidi</p>
+  <small>Opening… if the app was asleep this takes about 30 seconds the first time.</small>
+</div>
+<script>
+  // Phones open the compact view; any ?mobile=... or other link parameters are passed through.
+  var q = new URLSearchParams(location.search);
+  if (!q.has("mobile") && window.matchMedia("(max-width: 820px)").matches) q.set("mobile", "1");
+  q.set("embed", "true");
+  q.append("embed_options", "dark_theme");
+  var f = document.createElement("iframe");
+  f.src = "https://momentum-scanner-tu2ekmv2kyk7hrtbzns6pm.streamlit.app/?" + q.toString();
+  f.allow = "clipboard-write; fullscreen";
+  f.title = "Aasha Signals";
+  var t0 = Date.now();
+  f.onload = function () {  // keep the splash at least 1.5 s so it doesn't flash
+    setTimeout(function () { var s = document.getElementById("splash"); s.style.opacity = 0;
+                             setTimeout(function () { s.remove(); }, 600); }, Math.max(0, 1500 - (Date.now() - t0)));
+  };
+  document.body.appendChild(f);
+</script>
+</body>
+</html>

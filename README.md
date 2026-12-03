@@ -242,3 +242,10 @@ Tap any row in the sector lists (Market), Momentum picks, Swing trades (setups a
 Consistency history and the app jumps to Stock search with that stock loaded (price chart, rating, trend stage,
 fundamentals, red flags, results, news). A "← Back to …" button returns to where you were. On phones, tap a pick
 and press "Full analysis".
+
+## v15: launcher page (home-screen name and icon)
+
+`site/` is a tiny page published by GitHub Pages (`.github/workflows/pages.yml`) at
+https://ramidiassociates-coder.github.io/momentum-scanner/. It opens the Streamlit app full-screen and carries the
+Aasha Signals name, gold icon and web-app manifest, so "Add to Home Screen" saves it properly (Streamlit's hosting
+always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub Actions**.

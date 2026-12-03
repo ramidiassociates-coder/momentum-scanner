@@ -562,7 +562,9 @@ if PHONE:
             {min-width:calc(50% - 0.4rem) !important; flex:1 1 calc(50% - 0.4rem) !important}
     </style>""", unsafe_allow_html=True)
     with st.expander("📲 Put the app on your phone's home screen"):
-        st.markdown("**Android (Chrome):** open the app link → tap **⋮** (top-right) → **Add to Home screen** → "
+        st.markdown("**Best:** open **ramidiassociates-coder.github.io/momentum-scanner** and add *that* page: it "
+                    "saves with the Aasha Signals name and gold icon.  \n"
+                    "**Android (Chrome):** open the app link → tap **⋮** (top-right) → **Add to Home screen** → "
                     "**Add**.  \n**iPhone (Safari):** open the app link → tap **Share** (square with an arrow) → "
                     "**Add to Home Screen** → **Add**.  \nIt then opens like an app from its own icon. If the app was "
                     "asleep it takes about 30 seconds to wake up the first time.")
