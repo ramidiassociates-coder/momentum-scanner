@@ -225,4 +225,7 @@ if __name__ == "__main__":
                 print("[notify] no festival today")
         elif dt.date.today().weekday() < 5 or "--force" in sys.argv:
             people = subscribers()
+            only = env("ONLY_PREFIX").lower()   # test runs: send only to addresses starting with this
+            if only:
+                people = [p for p in people if p["email"].lower().startswith(only)]
             print(f"[notify] daily update to {len(people)}:", send_all(*daily_message(), people))

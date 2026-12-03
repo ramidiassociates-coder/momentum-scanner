@@ -8,6 +8,9 @@ on:
         default: send
         type: choice
         options: [send, list]
+      only:
+        description: "optional: send only to e-mails starting with these letters (for a test)"
+        default: ""
 
 jobs:
   send:
@@ -28,6 +31,7 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           APP_URL: ${{ secrets.APP_URL }}
           UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+          ONLY_PREFIX: ${{ inputs.only }}
         run: |
           python - <<'PY'
           import os
