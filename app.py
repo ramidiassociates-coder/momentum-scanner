@@ -805,6 +805,17 @@ STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 with tab_mkt:
     import market as market_mod
 
+    with st.expander("🆕 What's new in Aasha Signals"):
+        st.markdown(
+            "- 🎓 **Learn corner**: 12 short lessons, each with a narrated video and a quick quiz\n"
+            "- ⚖️ **Compare 2-3 stocks** side by side (Stock search tab)\n"
+            "- 🔔 **Price alerts by e-mail**: on any stock in Stock search; see yours in the Live tab\n"
+            "- 📅 **Results & dividends coming up**: below on this tab, and on each stock\n"
+            "- 🏆 **Track record**: how every signal actually did afterwards\n"
+            "- 🎯 **Paper trading leaderboard** (opt-in, first name only)\n"
+            "- 🧮 **Tax & money tools**: capital gains tax, SIP planner, position size\n"
+            "- 🌐 **English / తెలుగు / हिंदी** switch at the top")
+
     @st.cache_data(ttl=240, show_spinner="Loading indices and sectors...")
     def market_data():
         return market_mod.overview()[:2]
@@ -1611,12 +1622,16 @@ with tab_learn:
     import learn as learn_mod
     st.subheader(T("🎓 Learn corner: 2-minute lessons"))
     st.caption(T("Short, plain-language lessons. Each ends with one quick question to check yourself."))
+    st.caption("▶️ Each lesson has a short narrated video (about a minute). Tap play, or read the text below it.")
     _done = st.session_state.setdefault("learn_done", set())
     st.progress(len(_done) / len(learn_mod.LESSONS),
                 text=f"{len(_done)} of {len(learn_mod.LESSONS)} lessons answered correctly")
     for _i, _ls in enumerate(learn_mod.LESSONS):
         _tick = " ✅" if _i in _done else ""
         with st.expander(f"{_ls['icon']} {_i + 1}. {_ls['title']}{_tick}"):
+            _vid = ROOT / "assets" / "learn" / f"lesson_{_i + 1:02d}.mp4"
+            if _vid.exists():
+                st.video(str(_vid))
             st.markdown(_ls["body"])
             if _ls.get("try"):
                 st.info("👉 Try it in the app: " + _ls["try"])

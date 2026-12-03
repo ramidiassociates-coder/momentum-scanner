@@ -285,3 +285,10 @@ always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub A
   Remembered per device (cookie) or set with `?lang=te` / `?lang=hi`.
 - Alerts and the leaderboard need the **v3 Apps Script** (docs/subscribers_apps_script.gs): paste it, keep KEY,
   Deploy → Manage deployments → edit → New version.
+
+## v19: Learn corner videos, What's new
+
+- Each Learn corner lesson has a short narrated slide video (assets/learn/lesson_NN.mp4, about 1 minute,
+  Aasha Signals branding, plays inside the app). Rebuild after editing learn.py with
+  `python tools/make_learn_videos.py <voice.onnx>` (offline Piper TTS, voice "en-us-kathleen-low", CC0).
+- "🆕 What's new" box at the top of the Market tab.
