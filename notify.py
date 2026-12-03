@@ -206,6 +206,15 @@ if __name__ == "__main__":
         g = festival_today()
         if g:
             print("\nFestival today:", g)
+    if "--check" in sys.argv:   # is the sheet script up to date? (no personal data printed)
+        import requests
+        url, key = env("SUBSCRIBERS_URL"), env("SUBSCRIBERS_KEY")
+        print("[check] version:", requests.get(url, params={"key": key, "action": "version"}, timeout=60).json())
+        print("[check] users:", requests.get(url, params={"key": key, "action": "users"}, timeout=60).json())
+        import paper
+        tk = "0" * 32
+        paper.save(tk, {"name": "check", "cash": 1, "positions": {}, "trades": []}, url, key)
+        print("[check] paper round-trip:", (paper.load(tk, url, key) or {}).get("name") == "check")
     if "--list" in sys.argv:   # check the sign-up list without sending (addresses masked in the log)
         people = subscribers()
         print(f"[notify] {len(people)} subscribers:")

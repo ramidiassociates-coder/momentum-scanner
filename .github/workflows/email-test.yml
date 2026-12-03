@@ -7,7 +7,7 @@ on:
         description: "list = only show who is signed up; send = send today's update to everyone"
         default: send
         type: choice
-        options: [send, list]
+        options: [send, list, check]
       only:
         description: "optional: send only to e-mails starting with these letters (for a test)"
         default: ""
@@ -38,4 +38,4 @@ jobs:
           for k in ["SUBSCRIBERS_URL","SUBSCRIBERS_KEY","SMTP_USER","SMTP_PASS","APP_URL","UNSUB_SECRET"]:
               print(f"{k}: {'set' if os.environ.get(k,'').strip() else 'MISSING'}")
           PY
-          if [ "${{ inputs.mode }}" = "list" ]; then python notify.py --list; else python notify.py --send; fi
+          if [ "${{ inputs.mode }}" = "list" ]; then python notify.py --list; elif [ "${{ inputs.mode }}" = "check" ]; then python notify.py --check; else python notify.py --send; fi
