@@ -20,10 +20,11 @@ import pandas as pd
 
 INDEXES = {
     # name: (NSE symbol, Yahoo ticker, strike step, lot size)
-    # Lot sizes change from time to time (NSE circular); check your broker. Verified values are overwritten
-    # from the NSE contract data when it can be fetched.
-    "Nifty 50": ("NIFTY", "^NSEI", 50, 75),
-    "Bank Nifty": ("BANKNIFTY", "^NSEBANK", 100, 35),
+    # Lot sizes per NSE circular NSE/FAOP/70616 (3 Oct 2025): Nifty 75 -> 65, Bank Nifty 35 -> 30, for contracts
+    # from the Jan 2026 series. NSE reviews lot sizes twice a year, so check the latest circular / your broker.
+    # (NSE's option-chain-contract-info API returns only expiryDates and strikePrice, no lot size.)
+    "Nifty 50": ("NIFTY", "^NSEI", 50, 65),
+    "Bank Nifty": ("BANKNIFTY", "^NSEBANK", 100, 30),
 }
 RISK_FREE = 0.065
 WARNING = ("**Options are high-risk.** SEBI's study (FY2022-24) found that about **9 in 10 individual F&O traders "
@@ -53,8 +54,11 @@ def fetch_chain(symbol: str) -> dict:
     except Exception:
         rows = []
     if not rows:  # older API
-        js = nse.s.get("https://www.nseindia.com/api/option-chain-indices", params={"symbol": symbol},
-                       timeout=20).json()
+        r = nse.s.get("https://www.nseindia.com/api/option-chain-indices", params={"symbol": symbol}, timeout=20)
+        if not r.ok or "json" not in r.headers.get("content-type", ""):
+            # NSE's bot protection answers scripted requests with an HTML "Access Denied" page (HTTP 403)
+            raise RuntimeError(f"NSE refused the option chain request (HTTP {r.status_code})")
+        js = r.json()
         rec = js.get("records", {})
         expiry = (rec.get("expiryDates") or [None])[0]
         spot = rec.get("underlyingValue")
@@ -199,7 +203,8 @@ def payoff(legs: list[dict], prices: np.ndarray) -> np.ndarray:
 
 def summary(legs: list[dict], spot: float, lot: int) -> dict:
     lo, hi = spot * 0.6, spot * 1.4
-    px = np.linspace(lo, hi, 4001)
+    # include the strikes themselves: max profit / loss sit exactly there
+    px = np.union1d(np.linspace(lo, hi, 4001), [l["strike"] for l in legs])
     pl = payoff(legs, px)
     net = -sum(l["side"] * l["premium"] for l in legs)  # + = credit received
     unlimited_up = sum(l["side"] for l in legs if l["kind"] == "CE") > 0

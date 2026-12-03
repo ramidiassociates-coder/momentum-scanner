@@ -35,3 +35,12 @@ jobs:
           git diff --cached --quiet || git commit -m "Daily scan $(date -u +%F)"
           git pull --rebase -X theirs origin main   # keep this scan's results if files changed meanwhile
           git push
+      - name: E-mail the daily update to subscribers (skipped until the e-mail secrets are added)
+        env:
+          SUBSCRIBERS_URL: ${{ secrets.SUBSCRIBERS_URL }}
+          SUBSCRIBERS_KEY: ${{ secrets.SUBSCRIBERS_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          APP_URL: ${{ secrets.APP_URL }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+        run: python notify.py --send || echo "E-mail step failed"

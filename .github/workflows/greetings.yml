@@ -1,0 +1,27 @@
+name: Festival greetings
+
+on:
+  schedule:
+    - cron: "30 2 * * *"   # 8:00 AM IST every day; sends only on dates listed in festivals.csv
+  workflow_dispatch: {}
+
+jobs:
+  greet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pandas requests
+      - name: Send today's festival greeting (skipped until the e-mail secrets are added)
+        env:
+          SUBSCRIBERS_URL: ${{ secrets.SUBSCRIBERS_URL }}
+          SUBSCRIBERS_KEY: ${{ secrets.SUBSCRIBERS_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          APP_URL: ${{ secrets.APP_URL }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+        run: python notify.py --greet

@@ -199,3 +199,23 @@ breakevens and lot size. If NSE blocks the request, premiums are estimated from 
 For tick-by-tick data, connect a broker API: keys go in `.streamlit/secrets.toml` (never commit it), see
 `derivatives.py`. Showing real-time exchange data publicly may need an NSE licence. Not advice: SEBI found about
 9 in 10 individual F&O traders lose money.
+
+## v11: daily e-mail update and festival greetings
+
+- Sign-up form (Market tab and How it works tab): name, e-mail, optional WhatsApp number, consent tick box.
+  Sign-ups go to **your own private Google Sheet** through a small Apps Script (`docs/subscribers_apps_script.gs`);
+  nothing about subscribers is stored in this repository.
+- `notify.py` sends a short note every weekday after the scan (market mood, breadth, number of swing setups and
+  momentum stocks, leading sectors, app link, disclaimer). **No stock names, prices or buy/sell calls.**
+  `festivals.csv` lists greeting dates (add festivals that follow the lunar calendar each year); the
+  "Festival greetings" workflow sends them at 8 AM IST, weekends included.
+- Every e-mail has a one-click unsubscribe link (signed, so nobody can unsubscribe someone else).
+- "Today's update (copy & forward)" box in How it works: the same note, ready to paste into WhatsApp.
+- Secrets (GitHub > Settings > Secrets > Actions, and the same names in Streamlit secrets):
+  `SUBSCRIBERS_URL`, `SUBSCRIBERS_KEY`, `SMTP_USER`, `SMTP_PASS` (Gmail app password), `APP_URL`, `UNSUB_SECRET`.
+  Until they are added, sending is skipped and the form says "sign-ups open soon".
+- Limits: Gmail sends to about 500 people a day, Brevo's free plan about 300. For 1,000+ people use a paid plan.
+
+F&O: lot sizes updated to Nifty 65 / Bank Nifty 30 (NSE circular, Jan 2026 series); clearer message when NSE
+blocks the option chain, and the refusal is remembered for 5 minutes; days to expiry defaults to the next real
+expiry (Nifty weekly Tuesday, Bank Nifty last Tuesday of the month).

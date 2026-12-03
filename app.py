@@ -7,6 +7,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import re
+import time
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +54,45 @@ def show_chart(fig, **kw):
 
 
 # --------------------------------------------------------------------------- helpers
+def _secret(name: str) -> str:
+    try:
+        return str(st.secrets.get(name, "")).strip() if _has_secrets() else ""
+    except Exception:
+        return ""
+
+
+def email_signup(key: str):
+    """Opt-in form for the daily e-mail update (stored in the author's private Google Sheet)."""
+    import notify
+    st.caption("A short market note on weekday evenings (market mood, number of setups, leading sectors and the "
+               "app link) plus festival greetings. No stock tips. Unsubscribe any time with one click.")
+    url, skey = _secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY")
+    if not url:
+        st.info("E-mail sign-ups open soon.")
+        return
+    with st.form(f"signup_{key}", clear_on_submit=True):
+        name = st.text_input("Your name")
+        email = st.text_input("E-mail")
+        phone = st.text_input("WhatsApp number (optional, for later)")
+        agree = st.checkbox("I agree to receive the Aasha Signals daily e-mail. I understand it is not investment "
+                            "advice.")
+        if st.form_submit_button("Sign me up", type="primary"):
+            import re
+            if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email.strip()):
+                st.error("Please enter a valid e-mail address.")
+            elif not agree:
+                st.error("Please tick the consent box.")
+            else:
+                try:
+                    ok = notify.save_signup(url, skey, name.strip(), email, phone.strip())
+                except Exception:
+                    ok = False
+                if ok:
+                    st.success("You're signed up. The first update arrives on the next weekday evening.")
+                else:
+                    st.error("Couldn't save right now, please try again later.")
+
+
 def load_watchlist() -> list[str]:
     if WATCHLIST.exists():
         return json.loads(WATCHLIST.read_text())
@@ -339,6 +379,24 @@ _labels = (["Market", "Picks", "Swing", "Search", "Technical", "F&O", "Commoditi
            if PHONE else
            ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Derivatives",
             "Commodities", "Mutual funds", "Live tracker", "Consistency history", "How it works"])
+if "unsubscribe" in st.query_params:
+    import hmac as _hmac
+    import notify
+    _em, _tk = st.query_params.get("unsubscribe", ""), st.query_params.get("t", "")
+    _sec = _secret("UNSUB_SECRET")
+    if _sec and _em and _hmac.compare_digest(_tk, notify.unsub_token(_em, _sec)):
+        try:
+            _ok = notify.save_signup(_secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY"), "", _em,
+                                     action="unsubscribe")
+        except Exception:
+            _ok = False
+        if _ok:
+            st.success(f"{_em} is unsubscribed. You won't get the daily e-mail any more.")
+        else:
+            st.error("Couldn't unsubscribe right now. Please try the link again later.")
+    else:
+        st.error("This unsubscribe link isn't valid.")
+
 _tabs = st.tabs(_labels + (["About"] if SHOW_ABOUT else []))
 (tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
  tab_how) = _tabs[:11]
@@ -451,6 +509,9 @@ with tab_mkt:
                     if missing > 0:
                         st.caption(f"{missing} sector members were not in today's scan (too little price history "
                                    "or not on NSE's equity list).")
+
+    with st.expander("📧 Get the daily market update by e-mail"):
+        email_signup("mkt")
 
 with tab_comm:
     import market as market_mod
@@ -862,10 +923,24 @@ with tab_fo:
                         help="Re-fetches the NSE option chain every 30 seconds while this tab is open. "
                              "For tick-by-tick prices a broker API can be connected (see README).")
 
-    @st.cache_data(ttl=25, show_spinner="Fetching the option chain...")
-    def fo_chain(sym: str):
+    @st.cache_data(ttl=25, show_spinner=False)
+    def _fo_chain_ok(sym: str):
+        return fo_mod.get_chain(sym, dict(st.secrets) if hasattr(st, "secrets") and _has_secrets() else {})
+
+    @st.cache_data(ttl=300, show_spinner=False)
+    def _fo_chain_down(sym: str, _slot: int):  # remembers an NSE refusal for 5 minutes
         try:
-            return fo_mod.get_chain(sym, dict(st.secrets) if hasattr(st, "secrets") and _has_secrets() else {}), None
+            return _fo_chain_ok(sym), None
+        except Exception as e:
+            return None, f"{type(e).__name__}"
+
+    def fo_chain(sym: str):
+        slot = int(time.time() // 300)
+        cached = _fo_chain_down(sym, slot)
+        if cached[1]:          # NSE refused within the last 5 minutes: don't hammer it every 30 s
+            return cached
+        try:
+            return _fo_chain_ok(sym), None
         except Exception as e:
             return None, f"{type(e).__name__}"
 
@@ -932,8 +1007,18 @@ with tab_fo:
                     days_left = max((dt.datetime.strptime(expiry, "%d-%b-%Y").date() - dt.date.today()).days, 1)
                 except Exception:
                     days_left = 7
-            else:
-                days_left = 7
+            else:   # next expiry: Nifty weekly (Tuesday), Bank Nifty monthly (last Tuesday)
+                today_ = dt.date.today()
+                if nse_sym == "NIFTY":
+                    days_left = (1 - today_.weekday()) % 7 or 7
+                else:
+                    def _last_tue(y, m):
+                        d_ = (dt.date(y + m // 12, m % 12 + 1, 1) - dt.timedelta(days=1))
+                        return d_ - dt.timedelta(days=(d_.weekday() - 1) % 7)
+                    e_ = _last_tue(today_.year, today_.month)
+                    if e_ <= today_:
+                        e_ = _last_tue(today_.year + today_.month // 12, today_.month % 12 + 1)
+                    days_left = (e_ - today_).days
             g1, g2, g3 = st.columns(3)
             days_left = g1.number_input("Days to expiry", 1, 90, int(days_left), key="fo_days")
             lot = g2.number_input("Lot size", 1, 500, lot_default, key=f"fo_lot_{nse_sym}",
@@ -975,7 +1060,7 @@ with tab_fo:
             if not idx_hist.empty and not vix_hist.empty and idx_name == "Nifty 50":
                 with st.expander("History check: how often did Nifty stay inside the range VIX expected?"):
                     hs_ = fo_mod.expected_move_stats(idx_hist, vix_hist, days=5)
-                    st.markdown(f"Since {hs_['from']}, over {hs_['n']:,} weekly windows: Nifty ended inside the "
+                    st.markdown(f"Since {hs_['from']}, over {hs_['n']:,} five-trading-day periods (one starting every day, so they overlap): Nifty ended inside the "
                                 f"±1 standard-deviation range implied by India VIX **{hs_['inside_1sd']:.0%}** of the "
                                 f"time, and inside half that range {hs_['inside_half_sd']:.0%} of the time. The average "
                                 f"expected move was {hs_['avg_implied']:.1%} and the average actual move "
@@ -1068,6 +1153,17 @@ rates shown are from a 2-year test on all liquid NSE stocks, after costs.
                    "has no delisted companies, which flatters stock portfolios a little. Past results don't "
                    "guarantee future returns.")
     st.caption("A screening tool, not investment advice.")
+
+    st.markdown("#### Today's update (copy & forward)")
+    st.caption("The same note the e-mail sends: market picture and counts only, no stock names. Tap the copy icon "
+               "and paste into WhatsApp.")
+    try:
+        import notify
+        st.code(notify.daily_message(_secret("APP_URL") or None)[1], language=None, wrap_lines=True)
+    except Exception as e:
+        st.info(f"Today's note isn't ready yet ({e}).")
+    with st.expander("📧 Get it by e-mail every weekday"):
+        email_signup("guide")
 
 ABOUT_TEXT = """
 <div style="padding:16px 18px;border-radius:14px;border:1px solid #475569;background:#0f172a;margin-bottom:12px">
