@@ -262,12 +262,24 @@ st.sidebar.caption("Data: Yahoo Finance, screener.in, NSE (free; prices may lag 
                    "A screening tool, not investment advice.")
 
 # --------------------------------------------------------------------------- main
+MOBILE_BANNER = """
+    <div style="margin:0.2rem 0 0.6rem 0;padding:14px 16px;border-radius:14px;
+                background:linear-gradient(135deg,#1e293b 0%,#0f172a 55%,#3b2f05 100%);
+                border:1px solid #facc15;box-shadow:0 0 18px rgba(250,204,21,0.25)">
+      <div style="font-size:1.9rem;font-weight:900;line-height:1.1;letter-spacing:0.5px;
+                  background:linear-gradient(90deg,#fde047,#f59e0b);-webkit-background-clip:text;
+                  background-clip:text;color:transparent">✨ Aasha Signals</div>
+      <div style="font-size:0.95rem;color:#e2e8f0;margin-top:4px;font-weight:600">by Ramidi</div>
+      <div style="font-size:0.78rem;color:#94a3b8;margin-top:6px">Momentum · Swing trades · Mutual funds ·
+        Market</div>
+    </div>
+"""
 st.markdown(
-    """
+    (MOBILE_BANNER if PHONE else """
     <div style="margin-bottom:0.4rem">
       <div class="aasha-title" style="font-size:2.6rem;font-weight:800;line-height:1.1;color:#facc15">Aasha Signals</div>
       <div class="aasha-sub" style="font-size:1.05rem;color:#94a3b8;margin-top:0.15rem">by Ramidi</div>
-    </div>
+    </div>""") + """
     <style>
       .aasha-footer {position:fixed;left:0;right:0;bottom:0;padding:6px 0;text-align:center;
                      font-size:0.85rem;color:#94a3b8;background:rgba(15,23,42,0.92);
@@ -278,7 +290,8 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
-st.caption("Momentum, swing setups, fundamentals and commodities for NSE stocks")
+if not PHONE:
+    st.caption("Momentum, swing setups, fundamentals and commodities for NSE stocks")
 _mob = st.toggle("📱 Mobile view", value=PHONE, help="Compact layout for phones: short tab names, key columns only, "
                  "smaller charts. Bookmark the page after turning it on to keep it.")
 if _mob != PHONE:
@@ -289,7 +302,7 @@ if _mob != PHONE:
     st.rerun()
 if PHONE:
     st.markdown("""<style>
-        .block-container {padding:0.8rem 0.6rem 3.2rem 0.6rem !important}
+        .block-container {padding:3.4rem 0.6rem 3.2rem 0.6rem !important}
         .aasha-title {font-size:1.9rem !important}
         .aasha-sub {font-size:0.9rem !important}
         .aasha-footer {font-size:0.72rem;padding:4px 0}
@@ -310,11 +323,14 @@ if PHONE:
                     "**Add to Home Screen** → **Add**.  \nIt then opens like an app from its own icon. If the app was "
                     "asleep it takes about 30 seconds to wake up the first time.")
 
-tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_comm, tab_mf, tab_live, tab_hist, tab_how = st.tabs(
-    ["Market", "Picks", "Swing", "Search", "Technical", "Commodities", "Funds", "Live", "History", "Guide"]
-    if PHONE else
-    ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Commodities",
-     "Mutual funds", "Live tracker", "Consistency history", "How it works"])
+SHOW_ABOUT = False  # profile tab: switched on once the author approves the text
+_labels = (["Market", "Picks", "Swing", "Search", "Technical", "Commodities", "Funds", "Live", "History", "Guide"]
+           if PHONE else
+           ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Commodities",
+            "Mutual funds", "Live tracker", "Consistency history", "How it works"])
+_tabs = st.tabs(_labels + (["About"] if SHOW_ABOUT else []))
+(tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_comm, tab_mf, tab_live, tab_hist, tab_how) = _tabs[:10]
+tab_about = _tabs[10] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -898,6 +914,34 @@ rates shown are from a 2-year test on all liquid NSE stocks, after costs.
                    "has no delisted companies, which flatters stock portfolios a little. Past results don't "
                    "guarantee future returns.")
     st.caption("A screening tool, not investment advice.")
+
+ABOUT_TEXT = """
+<div style="padding:16px 18px;border-radius:14px;border:1px solid #475569;background:#0f172a;margin-bottom:12px">
+  <div style="font-size:1.5rem;font-weight:800;color:#facc15">CA Santhosh Ramidi</div>
+  <div style="font-size:1rem;color:#e2e8f0;font-weight:600;margin-top:2px">B.Com, Chartered Accountant (ICAI)</div>
+  <div style="font-size:0.95rem;color:#cbd5e1;margin-top:2px">Partner, Ramidi &amp; Associates, Chartered Accountants
+    (since 2019)</div>
+</div>
+
+**Areas of practice**
+- Income tax: returns, tax audits and assessments
+- GST and TDS compliance
+- Company law and statutory audits under the Companies Act, 2013
+- Bank audits: concurrent and statutory audits of public sector and co-operative banks; stock and receivables audits
+- Internal and concurrent audits
+- Project reports for bank finance (CMA data, projections)
+
+**Earlier experience**
+- Audit Manager, Chartered Accountants firm (2017–2019)
+- Finance & Accounts, steel manufacturing company (2016–2017)
+- Internal audit, infrastructure company (2016)
+"""
+
+if tab_about is not None:
+    with tab_about:
+        st.markdown(ABOUT_TEXT, unsafe_allow_html=True)
+        st.caption("Aasha Signals is a personal project of the author. It is not a service of Ramidi & Associates, "
+                   "involves no fee, and nothing in it is investment advice or a recommendation.")
 
 if not LATEST.exists():
     for t_ in (tab_picks, tab_swing, tab_detail, tab_live, tab_hist):
