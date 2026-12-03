@@ -510,7 +510,7 @@ def _flat(html: str) -> str:
 
 import theme as theme_mod
 
-_N_MAIN_TABS = 12  # 11 tabs + About; the backdrop follows the selected one
+_N_MAIN_TABS = 13  # 12 tabs + About; the backdrop follows the selected one
 st.markdown(
     THEME_CSS + "<style>" + theme_mod.backdrop_css(_N_MAIN_TABS) + theme_mod.cards_css() + theme_mod.EXTRA_CSS
     + "</style>" + _flat(f"""
@@ -528,6 +528,52 @@ st.markdown(
     unsafe_allow_html=True,
 )
 _ticker_slot = st.empty()
+
+
+def _brand_host_page():
+    """Give the hosted page our name and icon for "Add to Home Screen" (Streamlit's host page shows its own).
+
+    Runs in a tiny same-site frame and edits the top page's <head>; harmless if the browser blocks it."""
+    import streamlit.components.v1 as components
+    base = "https://ramidiassociates-coder.github.io/momentum-scanner/"
+    components.html("""<script>
+    (function () {
+      var B = "%s";
+      function brand(w) {
+        try {
+          var d = w.document, h = d.head;
+          d.title = "Aasha Signals";
+          function link(rel, href, extra) {
+            var el = d.querySelector('link[rel="' + rel + '"]') || d.createElement("link");
+            el.rel = rel; el.href = href; if (extra) for (var k in extra) el.setAttribute(k, extra[k]);
+            h.appendChild(el);
+          }
+          function meta(name, content) {
+            var el = d.querySelector('meta[name="' + name + '"]') || d.createElement("meta");
+            el.name = name; el.content = content; h.appendChild(el);
+          }
+          link("apple-touch-icon", B + "apple-touch-icon.png", {sizes: "180x180"});
+          d.querySelectorAll('link[rel~="icon"]').forEach(function (e) { e.href = B + "favicon.png"; });
+          meta("apple-mobile-web-app-title", "Aasha Signals");
+          meta("application-name", "Aasha Signals");
+          meta("apple-mobile-web-app-capable", "yes");
+          meta("mobile-web-app-capable", "yes");
+          meta("theme-color", "#0b1222");
+          var man = {name: "Aasha Signals", short_name: "Aasha Signals", display: "standalone",
+                     start_url: w.location.origin + "/?mobile=1", scope: w.location.origin + "/",
+                     background_color: "#0b1222", theme_color: "#0b1222",
+                     icons: [{src: B + "icon-192.png", sizes: "192x192", type: "image/png"},
+                             {src: B + "icon-512.png", sizes: "512x512", type: "image/png"}]};
+          link("manifest", "data:application/manifest+json," + encodeURIComponent(JSON.stringify(man)));
+        } catch (e) {}
+      }
+      brand(window.parent);
+      try { if (window.top !== window.parent) brand(window.top); } catch (e) {}
+    })();
+    </script>""" % base, height=0)
+
+
+_brand_host_page()
 _mob = st.toggle("📱 Mobile view", value=PHONE, help="Compact layout for phones: short tab names, key columns only, "
                  "smaller charts. Bookmark the page after turning it on to keep it.")
 if _mob != PHONE:
@@ -571,11 +617,11 @@ if PHONE:
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
 _labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
-            "💰 Funds", "🔴 Live", "📅 History", "📘 Guide"]
+            "💰 Funds", "🔴 Live", "📅 History", "📘 Guide", "🎯 Paper"]
            if PHONE else
            ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "🔍 Stock search", "📐 Technical analysis",
             "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🔴 Live tracker", "📅 Consistency history",
-            "📘 How it works"])
+            "📘 How it works", "🎯 Paper trading"])
 if "unsubscribe" in st.query_params:
     import hmac as _hmac
     import notify
@@ -594,11 +640,98 @@ if "unsubscribe" in st.query_params:
     else:
         st.error("This unsubscribe link isn't valid.")
 
+# ---------------------------------------------------------------- sign-in on first open (remembered on the device)
+def _user_token(email: str) -> str:
+    import base64
+    import hmac as _h
+    import hashlib as _hl
+    e_ = email.strip().lower()
+    sig = _h.new(_secret("UNSUB_SECRET").encode(), ("user|" + e_).encode(), _hl.sha256).hexdigest()[:16]
+    return base64.urlsafe_b64encode(e_.encode()).decode().rstrip("=") + "." + sig
+
+
+def _user_from_token(tok: str) -> str | None:
+    import base64
+    try:
+        b64, sig = tok.split(".", 1)
+        e_ = base64.urlsafe_b64decode(b64 + "=" * (-len(b64) % 4)).decode()
+        return e_ if _user_token(e_) == tok else None
+    except Exception:
+        return None
+
+
+def _remember_device(tok: str) -> None:
+    """Keep the person signed in: a cookie on the app's own site, and a note to the launcher page."""
+    import streamlit.components.v1 as components
+    t_ = json.dumps(tok)
+    components.html(f"""<script>
+      try {{ document.cookie = "aasha_u=" + {t_} + "; max-age=31536000; path=/; SameSite=None; Secure"; }} catch (e) {{}}
+      try {{ window.top.postMessage({{aasha_u: {t_}}}, "*"); }} catch (e) {{}}
+    </script>""", height=0)
+
+
+GATE_ON = bool(_secret("SUBSCRIBERS_URL") and _secret("UNSUB_SECRET"))
+if GATE_ON and not st.session_state.get("user_email") and not st.session_state.get("signed_out"):
+    _tok = st.query_params.get("u") or st.context.cookies.get("aasha_u") or ""
+    _em = _user_from_token(_tok) if _tok else None
+    if _em:
+        st.session_state["user_email"] = _em
+if GATE_ON and not st.session_state.get("user_email"):
+    st.markdown("### 👋 Welcome to Aasha Signals")
+    st.caption("Free for everyone. Tell us who you are once and this device remembers you.")
+    with st.form("gate"):
+        g_name = st.text_input("Your name", max_chars=60)
+        g_email = st.text_input("E-mail (required)")
+        g_phone = st.text_input("Mobile / WhatsApp number (optional)", max_chars=15)
+        g_daily = st.checkbox("Also e-mail me the short daily market update (unsubscribe any time)")
+        st.caption("We use these only to count users and, if you tick the box, send the daily update. "
+                   "They are never shared or sold. Aasha Signals is a learning tool, not investment advice.")
+        g_go = st.form_submit_button("Start using Aasha Signals", type="primary")
+    if g_go:
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", g_email.strip()):
+            st.error("Please enter a valid e-mail address.")
+        elif g_phone.strip() and not re.fullmatch(r"[+\d][\d\s-]{6,14}", g_phone.strip()):
+            st.error("Please check the mobile number (digits only), or leave it empty.")
+        else:
+            import notify
+            _url, _key = _secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY")
+            try:  # the 'register' action needs the updated Apps Script (v2); older ones would subscribe everyone
+                import requests
+                _v = requests.get(_url, params={"key": _key, "action": "version"}, timeout=20).json().get("v", 1)
+                if _v >= 2:
+                    notify.save_signup(_url, _key, g_name.strip(), g_email, g_phone.strip(), action="register")
+                if g_daily:
+                    notify.save_signup(_url, _key, g_name.strip(), g_email, g_phone.strip())
+            except Exception:
+                pass  # never block the app because the sheet is slow
+            st.session_state["user_email"] = g_email.strip().lower()
+            st.session_state["user_name"] = g_name.strip()
+            st.session_state["_just_signed_in"] = True
+            st.session_state.pop("signed_out", None)
+            st.rerun()
+    st.stop()
+if GATE_ON and st.session_state.pop("_just_signed_in", False):
+    _remember_device(_user_token(st.session_state["user_email"]))
+if GATE_ON and st.session_state.get("user_email"):
+    with st.sidebar:
+        st.caption(f"Signed in as {st.session_state['user_email']}")
+        if st.button("Sign out", key="sign_out"):
+            import streamlit.components.v1 as components
+            components.html("""<script>
+              document.cookie = "aasha_u=; max-age=0; path=/; SameSite=None; Secure";
+              try { window.top.postMessage({aasha_u: ""}, "*"); } catch (e) {}
+            </script>""", height=0)
+            for k_ in ("user_email", "user_name", "pt_pf", "pt_key"):
+                st.session_state.pop(k_, None)
+            st.session_state["signed_out"] = True
+            st.query_params.pop("u", None)
+            st.rerun()
+
 st.session_state["_search_label"] = _labels[3]
 _tabs = st.tabs(_labels + (["👤 About"] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
 (tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
- tab_how) = _tabs[:11]
-tab_about = _tabs[11] if SHOW_ABOUT else None
+ tab_how, tab_paper) = _tabs[:12]
+tab_about = _tabs[12] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -2159,3 +2292,211 @@ with tab_hist:
                      column_config={"streak_pct": st.column_config.ProgressColumn(
                          "% of scans", min_value=0, max_value=100, format="%.0f%%"),
                          "avg_score": st.column_config.NumberColumn("Avg score", format="%.0f")})
+
+
+# ============================================================================ paper trading
+with tab_paper:
+    import paper as pt
+
+    st.subheader("Paper trading: practise with virtual ₹10 lakh")
+    st.caption("Buy and sell real NSE stocks with pretend money at live prices (Yahoo, can lag a few minutes). "
+               "0.1% charges per trade are deducted. Set a stop-loss and target and the app closes the trade "
+               "for you when either is reached. No real money, no broker, and not investment advice.")
+    pt_url, pt_skey, pt_salt = _secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY"), _secret("UNSUB_SECRET")
+
+    def _pt_save():
+        try:
+            pt.save(st.session_state["pt_key"], st.session_state["pt_pf"], pt_url, pt_skey)
+        except Exception as e:
+            st.error(f"Couldn't save your portfolio: {e}")
+
+    def _pt_price(tk: str) -> float | None:
+        try:
+            q_ = live_quotes((tk,))
+            if not q_.empty and pd.notna(q_.iloc[0].get("price")):
+                return float(q_.iloc[0]["price"])
+        except Exception:
+            pass
+        try:
+            h_ = history(tk, "5d")
+            return float(h_["Close"].iloc[-1]) if not h_.empty else None
+        except Exception:
+            return None
+
+    if "pt_pf" not in st.session_state and st.session_state.get("user_email"):
+        k_ = pt.user_key(st.session_state["user_email"], "", pt_salt)
+        try:
+            pf_ = pt.load(k_, pt_url, pt_skey)
+        except Exception as e:
+            pf_ = None
+            st.error(f"Couldn't open your saved portfolio right now ({e}); starting a fresh one for this visit.")
+        st.session_state["pt_key"] = k_
+        st.session_state["pt_pf"] = pf_ or pt.new_portfolio(st.session_state.get("user_name")
+                                                            or st.session_state["user_email"].split("@")[0])
+        if pf_ is None:
+            _pt_save()
+    if "pt_pf" not in st.session_state:
+        with st.form("pt_login"):
+            l1, l2 = st.columns(2)
+            pt_name = l1.text_input("Your name", max_chars=40)
+            pt_pin = l2.text_input("PIN (4 to 6 digits)", type="password", max_chars=6)
+            pt_go = st.form_submit_button("Open my portfolio", type="primary")
+        st.caption("First time? Pick a name and PIN and a fresh ₹10 lakh portfolio is created. Use the same name "
+                   "and PIN on any phone or PC to continue. Keep your PIN to yourself: anyone with both can see "
+                   "and trade your practice portfolio.")
+        if pt_go:
+            if len(pt_name.strip()) < 2 or not pt_pin.isdigit() or not 4 <= len(pt_pin) <= 6:
+                st.error("Enter your name and a PIN of 4 to 6 digits.")
+            else:
+                k_ = pt.user_key(pt_name, pt_pin, pt_salt)
+                try:
+                    pf_ = pt.load(k_, pt_url, pt_skey)
+                except Exception as e:
+                    pf_, err_ = None, e
+                    st.error(f"Couldn't open portfolios right now: {e}")
+                else:
+                    new_ = pf_ is None
+                    st.session_state["pt_key"] = k_
+                    st.session_state["pt_pf"] = pf_ or pt.new_portfolio(pt_name)
+                    if new_:
+                        _pt_save()
+                    st.rerun()
+    else:
+        pf = st.session_state["pt_pf"]
+        h1, h2 = st.columns([4, 1])
+        h1.markdown(f"#### 👋 {pf['name']}'s practice portfolio")
+        if not st.session_state.get("user_email") and h2.button("Log out", key="pt_logout"):
+            for k_ in ("pt_pf", "pt_key"):
+                st.session_state.pop(k_, None)
+            st.rerun()
+
+        held = tuple(sorted(pf["positions"]))
+        prices = {}
+        if held:
+            try:
+                q_ = live_quotes(held)
+                prices = {r_["ticker"]: float(r_["price"]) for _, r_ in q_.iterrows() if pd.notna(r_.get("price"))}
+            except Exception:
+                prices = {}
+        exits = pt.check_exits(pf, prices)
+        if exits:
+            _pt_save()
+            for m_ in exits:
+                st.info("🔔 " + m_)
+        sm = pt.summary(pf, prices)
+        m_ = st.columns(5)
+        m_[0].metric("Portfolio value", pt.inr(sm["equity"]), f"{sm['return_pct']:+.2%}")
+        m_[1].metric("Total profit / loss", pt.inr(sm["total_pnl"], True))
+        m_[2].metric("Open positions", pt.inr(sm["value"]), pt.inr(sm["unrealised"], True) if sm["value"] else None)
+        m_[3].metric("Cash left", pt.inr(sm["cash"]))
+        m_[4].metric("Win rate", f"{sm['win_rate']:.0%}" if sm["win_rate"] is not None else "-",
+                     f"{sm['closed']} closed trades" if sm["closed"] else None, delta_color="off")
+
+        st.markdown("#### 🛒 Buy")
+        mode = st.radio("Pick from", ["Today's swing setups", "Any stock"], horizontal=True, key="pt_mode")
+        stop_d = tgt_d = None
+        tk_buy = None
+        if mode == "Today's swing setups":
+            swf = scanner.RESULTS_DIR / "swing_latest.csv"
+            swd = pd.read_csv(swf) if swf.exists() else pd.DataFrame()
+            if not swd.empty and "watch_only" in swd:
+                swd = swd[~swd.watch_only.fillna(False).astype(bool)]
+            if swd.empty:
+                st.info("No swing setups today. Switch to 'Any stock'.")
+            else:
+                lab_ = [f"{r_.ticker.split('.')[0]} · {r_.setup} · entry ₹{r_.entry:,.2f} · stop ₹{r_.stop:,.2f} · "
+                        f"target ₹{r_.target:,.2f}" for r_ in swd.itertuples()]
+                i_ = st.selectbox("Setup", range(len(lab_)), format_func=lambda i: lab_[i], key="pt_setup")
+                r_ = swd.iloc[i_]
+                tk_buy, stop_d, tgt_d = r_.ticker, float(r_.stop), float(r_.target)
+        else:
+            opts_ = search_options()
+            ch_ = st.selectbox("Stock", opts_, key="pt_stock")
+            tk_buy = re.search(r"\[(.+)\]$", ch_).group(1) if ch_ else None
+        if tk_buy:
+            px_ = _pt_price(tk_buy)
+            if not px_:
+                st.warning("No live price for this stock right now.")
+            else:
+                risk_qty = (int(sm["equity"] * 0.01 / (px_ - stop_d)) if stop_d and px_ > stop_d else
+                            int(sm["equity"] * 0.10 / px_))
+                b1, b2, b3, b4 = st.columns(4)
+                b1.metric("Live price", f"₹{px_:,.2f}")
+                qty_ = b2.number_input("Quantity", 1, 10_00_000, max(1, min(risk_qty, int(sm["cash"] / px_) or 1)),
+                                       key=f"pt_qty_{tk_buy}",
+                                       help="Suggested: risk 1% of the portfolio between price and stop-loss "
+                                            "(or 10% of it without a stop).")
+                stop_ = b3.number_input("Stop-loss ₹ (optional)", 0.0, 1e7, float(stop_d or 0), key=f"pt_stop_{tk_buy}")
+                tgt_ = b4.number_input("Target ₹ (optional)", 0.0, 1e7, float(tgt_d or 0), key=f"pt_tgt_{tk_buy}")
+                st.caption(f"Costs about {pt.inr(qty_ * px_ * (1 + pt.COST_PCT))} of your {pt.inr(sm['cash'])} cash.")
+                if st.button(f"Buy {qty_:,} × {tk_buy.split('.')[0]}", type="primary", key="pt_buy"):
+                    if stop_ and stop_ >= px_:
+                        st.error("The price is already at or below the stop-loss, so this setup has failed "
+                                 "for now. Lower the stop-loss or pick another stock.")
+                    elif tgt_ and tgt_ <= px_:
+                        st.error("The target must be above the price.")
+                    else:
+                        err_ = pt.buy(pf, tk_buy, qty_, px_, stop_ or None, tgt_ or None,
+                                      "swing setup" if stop_d else "")
+                        if err_:
+                            st.error(err_)
+                        else:
+                            _pt_save()
+                            st.success(f"Bought {qty_:,} {tk_buy.split('.')[0]} at ₹{px_:,.2f} (virtual).")
+                            st.rerun()
+
+        st.markdown("#### 📂 Open positions")
+        if not pf["positions"]:
+            st.caption("No open positions yet.")
+        else:
+            rows_ = []
+            for tk, p_ in pf["positions"].items():
+                ltp = prices.get(tk, p_["avg"])
+                rows_.append({"ticker": tk, "symbol": tk.split(".")[0], "qty": p_["qty"], "avg": p_["avg"],
+                              "ltp": ltp, "value": ltp * p_["qty"], "pnl": (ltp - p_["avg"]) * p_["qty"],
+                              "pnl_pct": (ltp / p_["avg"] - 1) * 100, "stop": p_.get("stop"),
+                              "target": p_.get("target"), "since": p_.get("opened", "")})
+            pos_df = pd.DataFrame(rows_)
+            pcols = (["symbol", "qty", "ltp", "pnl", "pnl_pct"] if PHONE else
+                     ["symbol", "qty", "avg", "ltp", "value", "pnl", "pnl_pct", "stop", "target", "since"])
+            drill_df(pos_df[pcols], pos_df.ticker, "pt_pos", hide_index=True, width="stretch", column_config={
+                "symbol": "Stock", "qty": "Qty",
+                "avg": st.column_config.NumberColumn("Avg buy ₹", format="%,.2f"),
+                "ltp": st.column_config.NumberColumn("Now ₹", format="%,.2f"),
+                "value": st.column_config.NumberColumn("Value ₹", format="%,.0f"),
+                "pnl": st.column_config.NumberColumn("P&L ₹", format="%+,.0f"),
+                "pnl_pct": st.column_config.NumberColumn("P&L %", format="%+.1f%%"),
+                "stop": st.column_config.NumberColumn("Stop ₹", format="%,.2f"),
+                "target": st.column_config.NumberColumn("Target ₹", format="%,.2f"), "since": "Bought"})
+            s1_, s2_, s3_ = st.columns([2, 1, 1])
+            sel_tk = s1_.selectbox("Sell", list(pf["positions"]), format_func=lambda t: t.split(".")[0],
+                                   key="pt_sell_tk")
+            sell_q = s2_.number_input("Qty to sell", 1, int(pf["positions"][sel_tk]["qty"]),
+                                      int(pf["positions"][sel_tk]["qty"]), key=f"pt_sell_q_{sel_tk}")
+            s3_.write("")
+            if s3_.button("Sell", key="pt_sell"):
+                spx = prices.get(sel_tk) or _pt_price(sel_tk)
+                if not spx:
+                    st.error("No live price right now; try again in a minute.")
+                else:
+                    err_ = pt.sell(pf, sel_tk, sell_q, spx, "Sold by you")
+                    if err_:
+                        st.error(err_)
+                    else:
+                        _pt_save()
+                        st.rerun()
+
+        if pf["trades"]:
+            with st.expander(f"🧾 Trade history ({len(pf['trades'])})"):
+                th = pd.DataFrame(pf["trades"]).iloc[::-1]
+                th["ticker"] = th.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+                st.dataframe(th, hide_index=True, width="stretch", column_config={
+                    "time": "When", "ticker": "Stock", "side": "Buy/Sell", "qty": "Qty",
+                    "price": st.column_config.NumberColumn("Price ₹", format="%,.2f"),
+                    "pnl": st.column_config.NumberColumn("Profit ₹", format="%+,.0f"), "note": "Note"})
+        with st.expander("Start again"):
+            st.caption("Sell everything and reset to ₹10 lakh. Your trade history is cleared too.")
+            if st.checkbox("Yes, reset my practice portfolio", key="pt_reset_ok") and st.button("Reset", key="pt_reset"):
+                st.session_state["pt_pf"] = pt.new_portfolio(pf["name"])
+                _pt_save()
+                st.rerun()

@@ -249,3 +249,16 @@ and press "Full analysis".
 https://ramidiassociates-coder.github.io/momentum-scanner/. It opens the Streamlit app full-screen and carries the
 Aasha Signals name, gold icon and web-app manifest, so "Add to Home Screen" saves it properly (Streamlit's hosting
 always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub Actions**.
+
+## v16: sign-in, paper trading, home-screen branding on the Streamlit link
+
+- **Sign-in on first open** (only when the sheet secrets are set): name, e-mail (required), mobile (optional) and
+  an opt-in tick box for the daily e-mail. Saved to the "Users" tab of the private sheet (count with
+  `?action=users`). Remembered on the device (cookie on the app site; localStorage on the launcher page).
+  Sidebar shows "Signed in as …" with Sign out.
+- **Paper trading tab**: virtual ₹10 lakh per person (linked to their sign-in e-mail), buy any NSE stock or one of
+  today's swing setups (stop and target pre-filled, quantity sized to risk 1%), automatic exit at stop/target,
+  positions with P&L, trade history, win rate, reset. Saved in the "Paper" tab of the sheet (`paper.py`).
+- The Streamlit page itself now carries the Aasha Signals title, apple-touch-icon and manifest, so "Add to Home
+  Screen" from the old link also shows our name and icon where the browser allows.
+- Needs the updated `docs/subscribers_apps_script.gs` deployed as a **new version** of the same deployment.

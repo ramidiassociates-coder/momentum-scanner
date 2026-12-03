@@ -205,6 +205,21 @@ def bd_guide():
     return _svg(body)
 
 
+def bd_paper():
+    body = _glow(1250, 250, 560, "#f59e0b", 0.28) + _glow(250, 750, 480, "#22c55e", 0.22) + _grid(op=0.08)
+    ys = _walk(50, 760, -9, 18, 77)
+    body += _area(_xs(50), ys, "#22c55e", 0.08) + _poly(_xs(50), ys, "#4ade80", 4, 0.5)
+    # banknotes and a target
+    for i in range(5):
+        x, y = 1050 + i * 22, 620 - i * 26
+        body += (f"<rect x='{x}' y='{y}' width='300' height='140' rx='14' fill='#065f46' opacity='0.35' "
+                 f"stroke='#6ee7b7' stroke-width='3'/><circle cx='{x + 150}' cy='{y + 70}' r='34' fill='none' "
+                 f"stroke='#6ee7b7' stroke-width='3' opacity='0.6'/>")
+    for k, op in ((150, 0.3), (105, 0.35), (60, 0.4), (18, 0.6)):
+        body += f"<circle cx='300' cy='260' r='{k}' fill='none' stroke='#facc15' stroke-width='10' opacity='{op}'/>"
+    return _svg(body)
+
+
 def bd_about():
     body = _glow(800, 400, 650, "#facc15", 0.22) + _glow(200, 900, 400, "#3b82f6", 0.2)
     for k in range(7):
@@ -220,7 +235,7 @@ def bd_about():
 
 
 BACKDROPS = [bd_market, bd_picks, bd_swing, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_live,
-             bd_history, bd_guide, bd_about]
+             bd_history, bd_guide, bd_paper, bd_about]
 
 OVERLAY = "linear-gradient(180deg, rgba(6,10,24,0.50) 0%, rgba(8,12,28,0.62) 45%, rgba(6,10,24,0.74) 100%)"
 
@@ -274,6 +289,9 @@ def sparkles_html(n: int = 14) -> str:
 
 
 EXTRA_CSS = """
+/* invisible helper frames (home-screen branding, remember-me) take no space */
+[data-testid="stElementContainer"]:has(iframe[height="0"]) {position:absolute; width:0; height:0; overflow:hidden}
+
 /* vivid hero */
 .aasha-hero {background:linear-gradient(120deg,#1e3a8a 0%,#4c1d95 45%,#7c2d12 85%,#a16207 110%) !important;
     border:1px solid rgba(253,224,71,0.6) !important;
