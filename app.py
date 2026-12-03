@@ -920,8 +920,7 @@ ABOUT_TEXT = """
   <div style="font-size:1.5rem;font-weight:800;color:#facc15">CA Santhosh Ramidi</div>
   <div style="font-size:1rem;color:#e2e8f0;font-weight:600;margin-top:2px">B.Com, FCA, DISA (ICAI), LLB</div>
   <div style="font-size:0.95rem;color:#cbd5e1;margin-top:2px">Chartered Accountant since 2017</div>
-  <div style="font-size:0.95rem;color:#cbd5e1;margin-top:2px">Partner, Ramidi &amp; Associates, Chartered Accountants
-    (since 2019)</div>
+  <div style="font-size:0.95rem;color:#cbd5e1;margin-top:2px">Partner, Ramidi &amp; Associates, Chartered Accountants</div>
 </div>
 
 **Areas of practice**
