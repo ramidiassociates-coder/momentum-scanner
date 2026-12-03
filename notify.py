@@ -215,6 +215,17 @@ if __name__ == "__main__":
         tk = "c0ffee" + "a" * 26  # letters: Sheets would turn an all-digit key into a number
         paper.save(tk, {"name": "check", "cash": 1, "positions": {}, "trades": []}, url, key)
         print("[check] paper round-trip:", (paper.load(tk, url, key) or {}).get("name") == "check")
+        try:
+            print("[check] leaderboard portfolios:", len(paper.all_portfolios(url, key)))
+        except Exception as e:
+            print("[check] leaderboard: FAILED", e)
+        import alerts
+        em = "check@example.invalid"
+        print("[check] alert add:", alerts.add(url, key, em, "TCS.NS", "above", 999999))
+        got = [a for a in alerts.mine(url, key, em) if a.get("ticker") == "TCS.NS"]
+        print("[check] alert listed:", bool(got))
+        print("[check] alert delete:", all(alerts.set_status(url, key, a["id"], "deleted", em) for a in got))
+        print("[check] alerts left for test address:", len(alerts.mine(url, key, em)))
     if "--list" in sys.argv:   # check the sign-up list without sending (addresses masked in the log)
         people = subscribers()
         print(f"[notify] {len(people)} subscribers:")
