@@ -180,7 +180,8 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
 SHARED_FILES = ["latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
-                "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv"]
+                "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv",
+                "momentum_backtest.csv"]
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -309,10 +310,11 @@ if PHONE:
                     "**Add to Home Screen** → **Add**.  \nIt then opens like an app from its own icon. If the app was "
                     "asleep it takes about 30 seconds to wake up the first time.")
 
-tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_comm, tab_mf, tab_live, tab_hist = st.tabs(
-    ["Market", "Picks", "Swing", "Search", "Technical", "Commodities", "Funds", "Live", "History"] if PHONE else
+tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_comm, tab_mf, tab_live, tab_hist, tab_how = st.tabs(
+    ["Market", "Picks", "Swing", "Search", "Technical", "Commodities", "Funds", "Live", "History", "Guide"]
+    if PHONE else
     ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Commodities",
-     "Mutual funds", "Live tracker", "Consistency history"])
+     "Mutual funds", "Live tracker", "Consistency history", "How it works"])
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -813,6 +815,89 @@ with tab_ta:
                         "below the red line a SELL. Look at how the price behaved after past crossings to judge how "
                         "well the rating fits this particular stock.")
             st.caption(ta_mod.DISCLAIMER)
+
+with tab_how:
+    st.subheader("How Aasha Signals picks stocks")
+    st.markdown("""
+**The idea in one line:** buy strong stocks that are already going up, in a healthy trend, that big money is
+trading, and cut losers quickly. This is how many momentum investors work (William O'Neil, Mark Minervini).
+
+#### 1. Momentum picks (for weeks to months)
+Every weekday at 4:45 PM the app checks **every NSE stock** (about 2,200 with enough history).
+
+**Step 1: How strong is it? (RS rating, 1-99)**
+- Momentum = 40% × 3-month return + 20% × 6-month + 20% × 9-month + 20% × 12-month.
+  Recent months count double, so stocks that are speeding up rank higher.
+- Every stock is then ranked against all others: **RS 99 = stronger than 99% of NSE stocks.**
+- A pick needs **RS 70 or more** (top 30%).
+
+**Step 2: Is the trend healthy? (8 trend checks, need 6)**
+1. Price above its 150-day and 200-day averages
+2. 150-day average above the 200-day
+3. 200-day average rising for a month
+4. 50-day average above the 150-day
+5. Price above the 50-day average
+6. At least 30% above its 52-week low
+7. Within 25% of its 52-week high
+8. RS rating 70 or more
+
+**Step 3: Can you actually trade it?** Price ₹1 or more and **₹0.5 crore or more traded a day** (avoids traps
+you can't sell).
+
+**Step 4: Ranking (Score 0-100)** = 35% RS rating + 25% trend checks + 15% closeness to the 52-week high +
+10% volume pick-up (20-day vs 100-day) + 10% trend strength (ADX) + 5% share of up months.
+
+**Signals** add colour: 52-week breakout, volume surge (2× normal on an up day), all 8 trend checks
+("Stage-2 trend"), doubled in a year ("Multibagger pace"), up 5%+ this week ("Strong week").
+
+**Then the safety layer** (for the ~400 strongest): fundamentals (9 strict checks: ROE, ROCE, debt, growth,
+promoter holding...), company red flags (pledging, NSE surveillance lists, cash flow vs profit), mutual fund
+holding and bulk/block deals.
+
+#### 2. Swing trades (for days to a few weeks)
+A swing setup fires only on the day a tested pattern appears **and** all filters pass:
+- **Filters:** RS 80 or more, Nifty 50 above its 50-day average (market uptrend), ₹5 crore or more traded a day,
+  stop-loss no more than 10% away.
+- **Momentum burst:** up 4%+ on 2× normal volume, closing near the day's high, above the 50-day average.
+  Target 3× the risk, hold up to 15 days.
+- **Base breakout:** closes above a tight 20-day range (15% wide or less) on 1.5× volume. Target 3× risk,
+  hold up to 25 days.
+- **Oversold in uptrend:** RSI(2) below 10 while above a rising 200-day average. Quick 2-5 day bounce,
+  target 1.5× risk.
+- **RSI bullish divergence** (your checklist, experimental): price makes a lower low while RSI makes a higher
+  low, confirmed by a breakout on 1.5× volume.
+
+Each setup gives entry, stop-loss, target, quantity for your capital and risk, and an exit-by date. The win
+rates shown are from a 2-year test on all liquid NSE stocks, after costs.
+
+#### 3. What we look at first, as an investor
+1. **Market:** is the Nifty in an uptrend and are most stocks above their 200-day average? (Market tab)
+2. **Strength:** RS rating and trend checks (Momentum picks)
+3. **Quality:** fundamentals and red flags. Strong momentum + clean company is the sweet spot.
+4. **Entry:** wait for a swing setup or a breakout instead of buying a stretched stock.
+5. **Exit:** always a stop-loss; momentum stocks fall fast when the trend breaks.
+""")
+    mb = scanner.RESULTS_DIR / "momentum_backtest.csv"
+    if mb.exists():
+        st.markdown("#### Does it work? Back-test of the momentum picks")
+        mbt = pd.read_csv(mb)
+        for c_ in ["total_return", "cagr", "avg_month", "pct_months_up", "pct_months_beat_nifty", "worst_month",
+                   "max_drawdown"]:
+            mbt[c_] = mbt[c_] * 100
+        st.dataframe(mbt, hide_index=True, width="stretch", column_config={
+            "portfolio": "Portfolio", "months": "Months",
+            "total_return": st.column_config.NumberColumn("Total", format="%+.0f%%"),
+            "cagr": st.column_config.NumberColumn("Per year", format="%+.1f%%"),
+            "avg_month": st.column_config.NumberColumn("Avg month", format="%+.1f%%"),
+            "pct_months_up": st.column_config.NumberColumn("Months up", format="%.0f%%"),
+            "pct_months_beat_nifty": st.column_config.NumberColumn("Beat Nifty", format="%.0f%%"),
+            "worst_month": st.column_config.NumberColumn("Worst month", format="%+.1f%%"),
+            "max_drawdown": st.column_config.NumberColumn("Worst fall", format="%+.1f%%")})
+        st.caption("Each month-end the scanner's rules were applied using only data known on that day; the stocks "
+                   "were held one month, equal weight, after 0.5% costs on the part that changed. Today's stock list "
+                   "has no delisted companies, which flatters stock portfolios a little. Past results don't "
+                   "guarantee future returns.")
+    st.caption("A screening tool, not investment advice.")
 
 if not LATEST.exists():
     for t_ in (tab_picks, tab_swing, tab_detail, tab_live, tab_hist):
