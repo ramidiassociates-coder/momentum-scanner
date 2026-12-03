@@ -206,6 +206,12 @@ if __name__ == "__main__":
         g = festival_today()
         if g:
             print("\nFestival today:", g)
+    if "--list" in sys.argv:   # check the sign-up list without sending (addresses masked in the log)
+        people = subscribers()
+        print(f"[notify] {len(people)} subscribers:")
+        for p in people:
+            u, _, d = p["email"].partition("@")
+            print(f"  {u[:3]}***@{d}")
     if "--send" in sys.argv or "--greet" in sys.argv:
         if not (env("SUBSCRIBERS_URL") and env("SMTP_USER")):
             print("[notify] e-mail not set up yet (see notify.py): skipped")

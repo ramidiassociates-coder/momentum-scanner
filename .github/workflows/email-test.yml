@@ -1,7 +1,13 @@
 name: Send test e-mail now
 
 on:
-  workflow_dispatch: {}   # Actions tab > "Send test e-mail now" > Run workflow
+  workflow_dispatch:      # Actions tab > "Send test e-mail now" > Run workflow
+    inputs:
+      mode:
+        description: "list = only show who is signed up; send = send today's update to everyone"
+        default: send
+        type: choice
+        options: [send, list]
 
 jobs:
   send:
@@ -28,4 +34,4 @@ jobs:
           for k in ["SUBSCRIBERS_URL","SUBSCRIBERS_KEY","SMTP_USER","SMTP_PASS","APP_URL","UNSUB_SECRET"]:
               print(f"{k}: {'set' if os.environ.get(k,'').strip() else 'MISSING'}")
           PY
-          python notify.py --send
+          if [ "${{ inputs.mode }}" = "list" ]; then python notify.py --list; else python notify.py --send; fi
