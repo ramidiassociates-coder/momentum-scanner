@@ -219,3 +219,10 @@ For tick-by-tick data, connect a broker API: keys go in `.streamlit/secrets.toml
 F&O: lot sizes updated to Nifty 65 / Bank Nifty 30 (NSE circular, Jan 2026 series); clearer message when NSE
 blocks the option chain, and the refusal is remembered for 5 minutes; days to expiry defaults to the next real
 expiry (Nifty weekly Tuesday, Bank Nifty last Tuesday of the month).
+
+## v12: premium look
+
+Hero header with an animated rising-chart backdrop and today's market chips (mood, rose/fell, new highs),
+gold-on-navy theme, Inter font, pill-style tabs, card-style metrics, rounded tables/charts/expanders, and a
+matching chart theme. Same layout and features on PC and in Mobile view; animations switch off for people who
+turn on "reduce motion".

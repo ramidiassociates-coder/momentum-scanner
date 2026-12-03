@@ -13,6 +13,18 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
+import plotly.io as pio
+
+# charts match the app theme: transparent background, soft grid, Inter font
+pio.templates["aasha"] = go.layout.Template(layout=go.Layout(
+    paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+    font=dict(family="Inter, system-ui, sans-serif", color="#cbd5e1"),
+    xaxis=dict(gridcolor="rgba(51,65,85,0.45)", zerolinecolor="#334155"),
+    yaxis=dict(gridcolor="rgba(51,65,85,0.45)", zerolinecolor="#334155"),
+    colorway=["#facc15", "#38bdf8", "#22c55e", "#f472b6", "#a78bfa", "#fb923c", "#ef4444"],
+    hoverlabel=dict(bgcolor="#0f172a", bordercolor="#facc15", font=dict(family="Inter")),
+))
+pio.templates.default = "plotly_dark+aasha"
 import streamlit as st
 from plotly.subplots import make_subplots
 
@@ -312,36 +324,178 @@ st.sidebar.caption("Data: Yahoo Finance, screener.in, NSE (free; prices may lag 
                    "A screening tool, not investment advice.")
 
 # --------------------------------------------------------------------------- main
-MOBILE_BANNER = """
-    <div style="margin:0.2rem 0 0.6rem 0;padding:14px 16px;border-radius:14px;
-                background:linear-gradient(135deg,#1e293b 0%,#0f172a 55%,#3b2f05 100%);
-                border:1px solid #facc15;box-shadow:0 0 18px rgba(250,204,21,0.25)">
-      <div style="font-size:1.9rem;font-weight:900;line-height:1.1;letter-spacing:0.5px;
-                  background:linear-gradient(90deg,#fde047,#f59e0b);-webkit-background-clip:text;
-                  background-clip:text;color:transparent">✨ Aasha Signals</div>
-      <div style="font-size:0.95rem;color:#e2e8f0;margin-top:4px;font-weight:600">by Ramidi</div>
-      <div style="font-size:0.78rem;color:#94a3b8;margin-top:6px">Momentum · Swing trades · Mutual funds ·
-        Market</div>
-    </div>
+def _hero_chart_svg() -> str:
+    """Decorative rising market line for the header backdrop (fixed shape, no data)."""
+    import math
+    pts = []
+    for i in range(61):
+        x = i / 60 * 1000
+        y = 150 - i * 1.55 - 18 * math.sin(i / 4.2) - 9 * math.sin(i / 1.7) + 6 * math.cos(i / 9)
+        pts.append((x, y))
+    line = " ".join(f"{x:.0f},{y:.0f}" for x, y in pts)
+    area = f"0,200 {line} 1000,200"
+    bars = "".join(
+        f"<rect x='{i * 25 + 4:.0f}' y='{200 - h:.0f}' width='14' height='{h:.0f}' rx='2' "
+        f"fill='{'#22c55e' if (i * 7) % 5 > 1 else '#ef4444'}' opacity='0.16'/>"
+        for i, h in enumerate([12 + (i * 37 % 29) for i in range(40)]))
+    lx, ly = pts[-1]
+    return f"""
+    <svg class="aasha-svg" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="ag" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#facc15" stop-opacity="0.35"/>
+          <stop offset="1" stop-color="#facc15" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#f59e0b" stop-opacity="0.15"/>
+          <stop offset="1" stop-color="#fde047"/>
+        </linearGradient>
+      </defs>
+      <g stroke="#334155" stroke-width="1" opacity="0.45">
+        <line x1="0" y1="50" x2="1000" y2="50"/><line x1="0" y1="100" x2="1000" y2="100"/>
+        <line x1="0" y1="150" x2="1000" y2="150"/>
+      </g>
+      {bars}
+      <polygon points="{area}" fill="url(#ag)" class="aasha-area"/>
+      <polyline points="{line}" fill="none" stroke="url(#lg)" stroke-width="3" vector-effect="non-scaling-stroke"
+                stroke-linejoin="round" class="aasha-line" pathLength="1"/>
+      <circle cx="{lx:.0f}" cy="{ly:.0f}" r="5" fill="#fde047" class="aasha-dot"/>
+    </svg>"""
+
+
+def _hero_chips() -> str:
+    try:
+        b = json.loads((scanner.RESULTS_DIR / "breadth.json").read_text())
+        p200 = b["pct_above_200"]
+        mood, cls = (("Healthy", "up") if p200 >= 0.6 else ("Weak", "down") if p200 < 0.4 else ("Mixed", "flat"))
+        day = dt.date.fromisoformat(b["date"]).strftime("%d %b %Y")
+        return (f"<span class='chip {cls}'>Market mood · {mood}</span>"
+                f"<span class='chip up'>▲ {b['advancers']:,} rose</span>"
+                f"<span class='chip down'>▼ {b['decliners']:,} fell</span>"
+                f"<span class='chip'>★ {b['new_highs']} new 52-week highs</span>"
+                f"<span class='chip muted'>Scan of {b['stocks']:,} NSE stocks · {day}</span>")
+    except Exception:
+        return "<span class='chip muted'>Momentum · Swing trades · Mutual funds · Derivatives</span>"
+
+
+THEME_CSS = """
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+  html, body, .stApp, .stMarkdown, .stMarkdown p, button p, input, textarea, [role="tab"] p, label p,
+  [data-testid="stMetricValue"], [data-testid="stCaptionContainer"]
+      {font-family:'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif}
+  .stApp {background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(250,204,21,0.07), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(56,189,248,0.06), transparent 60%),
+      linear-gradient(180deg, #0b1222 0%, #0f172a 40%, #0b1222 100%) fixed}
+  [data-testid="stHeader"] {background:rgba(11,18,34,0.6); backdrop-filter:blur(8px)}
+  [data-testid="stSidebar"] {background:linear-gradient(180deg,#111a2e 0%,#0b1222 100%);
+      border-right:1px solid rgba(250,204,21,0.15)}
+
+  /* hero */
+  .aasha-hero {position:relative; overflow:hidden; border-radius:18px; margin:0.2rem 0 0.8rem 0;
+      padding:22px 26px 18px 26px; border:1px solid rgba(250,204,21,0.35);
+      background:linear-gradient(135deg,#131d33 0%,#0d1527 55%,#2a2108 120%);
+      box-shadow:0 10px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04)}
+  .aasha-hero::before {content:""; position:absolute; inset:0; pointer-events:none;
+      background:linear-gradient(110deg, transparent 30%, rgba(253,224,71,0.08) 45%, transparent 60%);
+      transform:translateX(-100%); animation:aasha-shine 7s ease-in-out 1.2s infinite}
+  .aasha-svg {position:absolute; left:0; right:0; bottom:0; width:100%; height:78%; opacity:0.9}
+  .aasha-line {stroke-dasharray:1; stroke-dashoffset:1; animation:aasha-draw 2.2s ease-out forwards}
+  .aasha-area {opacity:0; animation:aasha-fade 1.2s ease-out 1.4s forwards}
+  .aasha-dot {opacity:0; animation:aasha-fade .4s 2s forwards, aasha-pulse 2.4s ease-in-out 2.4s infinite;
+      filter:drop-shadow(0 0 6px #fde047); transform-box:fill-box; transform-origin:center}
+  .aasha-hero .inner {position:relative; z-index:1}
+  .aasha-title {font-size:2.7rem; font-weight:900; line-height:1.05; letter-spacing:-0.5px;
+      background:linear-gradient(90deg,#fef08a 0%,#facc15 40%,#f59e0b 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      text-shadow:0 0 30px rgba(250,204,21,0.15)}
+  .aasha-sub {font-size:1.02rem; color:#e2e8f0; margin-top:4px; font-weight:600; letter-spacing:0.3px}
+  .aasha-sub span {color:#94a3b8; font-weight:500} .aasha-sub i {font-style:normal}
+  .aasha-chips {display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .chip {font-size:0.8rem; font-weight:600; padding:5px 11px; border-radius:999px; color:#e2e8f0;
+      background:rgba(15,23,42,0.75); border:1px solid #334155; backdrop-filter:blur(4px)}
+  .chip.up {color:#4ade80; border-color:rgba(74,222,128,0.4)}
+  .chip.down {color:#f87171; border-color:rgba(248,113,113,0.4)}
+  .chip.flat {color:#fde047; border-color:rgba(253,224,71,0.45)}
+  .chip.muted {color:#94a3b8}
+  @keyframes aasha-draw {to {stroke-dashoffset:0}}
+  @keyframes aasha-fade {to {opacity:1}}
+  @keyframes aasha-pulse {0%,100% {transform:scale(1)} 50% {transform:scale(1.6)}}
+  @keyframes aasha-shine {0% {transform:translateX(-100%)} 40%,100% {transform:translateX(100%)}}
+  @media (prefers-reduced-motion: reduce) {
+      .aasha-line {animation:none; stroke-dashoffset:0} .aasha-area, .aasha-dot {animation:none; opacity:1}
+      .aasha-hero::before {animation:none}}
+
+  /* tabs */
+  .stTabs [role="tablist"] {gap:4px !important; background:rgba(15,23,42,0.7); padding:5px; border-radius:12px;
+      border:1px solid #1e293b; overflow-x:auto}
+  .stTabs [role="tab"] {border-radius:9px; padding:6px 14px !important; color:#94a3b8; font-weight:600;
+      transition:background .2s, color .2s}
+  .stTabs [role="tab"]:hover {color:#fde047; background:rgba(250,204,21,0.06)}
+  .stTabs [aria-selected="true"] {color:#0f172a !important;
+      background:linear-gradient(135deg,#fde047,#f59e0b) !important; box-shadow:0 4px 14px rgba(245,158,11,0.3)}
+  .stTabs [aria-selected="true"] p {color:#0f172a !important; font-weight:700}
+  .stTabs [data-baseweb="tab-highlight"], .stTabs [data-baseweb="tab-border"] {display:none}
+
+  /* metric cards */
+  [data-testid="stMetric"] {background:linear-gradient(160deg,#16213a 0%,#111a2e 100%);
+      border:1px solid #23314f; border-radius:14px; padding:12px 14px;
+      box-shadow:0 4px 18px rgba(0,0,0,0.25); transition:transform .15s, border-color .15s}
+  [data-testid="stMetric"]:hover {transform:translateY(-2px); border-color:rgba(250,204,21,0.45)}
+  [data-testid="stMetricLabel"] p {color:#94a3b8; font-weight:600; text-transform:uppercase;
+      letter-spacing:0.5px; font-size:0.74rem}
+  [data-testid="stMetricValue"] {font-weight:800; color:#f8fafc}
+  [data-testid="stMetricDelta"] svg {display:inline}
+
+  /* surfaces */
+  [data-testid="stExpander"] details {border-radius:12px; border:1px solid #23314f; background:rgba(17,26,46,0.6)}
+  [data-testid="stExpander"] summary:hover {color:#fde047}
+  [data-testid="stDataFrame"], [data-testid="stTable"] {border-radius:12px; overflow:hidden;
+      border:1px solid #1e293b}
+  [data-testid="stPlotlyChart"] {border-radius:14px; overflow:hidden; border:1px solid #1e293b;
+      background:rgba(17,26,46,0.5)}
+  [data-testid="stAlert"] {border-radius:12px}
+  [data-testid="stForm"] {border-radius:14px; border:1px solid #23314f; background:rgba(17,26,46,0.5)}
+  .stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button
+      {border-radius:10px; font-weight:600; transition:transform .1s, box-shadow .2s}
+  .stButton button:hover, [data-testid="stFormSubmitButton"] button:hover
+      {transform:translateY(-1px); box-shadow:0 4px 14px rgba(250,204,21,0.2)}
+  button[kind="primary"], button[data-testid="stBaseButton-primary"]
+      {background:linear-gradient(135deg,#fde047,#f59e0b) !important; color:#0f172a !important; border:0 !important}
+  h1, h2, h3 {letter-spacing:-0.3px; font-weight:800}
+  h3 {border-left:4px solid #facc15; padding-left:10px}
+  hr {border-color:#1e293b}
+  ::-webkit-scrollbar {height:8px; width:8px} ::-webkit-scrollbar-thumb {background:#334155; border-radius:8px}
+
+  /* footer */
+  .aasha-footer {position:fixed;left:0;right:0;bottom:0;padding:6px 0;text-align:center;
+                 font-size:0.85rem;color:#94a3b8;background:rgba(11,18,34,0.92);backdrop-filter:blur(6px);
+                 border-top:1px solid rgba(250,204,21,0.18);z-index:999}
+  .aasha-footer b {color:#f87171}
+  .block-container {padding-bottom:3rem}
+</style>
 """
+
+def _flat(html: str) -> str:
+    """No indentation or blank lines, so markdown doesn't treat the HTML as a code block."""
+    return "".join(l.strip() for l in html.splitlines() if l.strip())
+
+
 st.markdown(
-    (MOBILE_BANNER if PHONE else """
-    <div style="margin-bottom:0.4rem">
-      <div class="aasha-title" style="font-size:2.6rem;font-weight:800;line-height:1.1;color:#facc15">Aasha Signals</div>
-      <div class="aasha-sub" style="font-size:1.05rem;color:#94a3b8;margin-top:0.15rem">by Ramidi</div>
-    </div>""") + """
-    <style>
-      .aasha-footer {position:fixed;left:0;right:0;bottom:0;padding:6px 0;text-align:center;
-                     font-size:0.85rem;color:#94a3b8;background:rgba(15,23,42,0.92);
-                     border-top:1px solid #1e293b;z-index:999}
-      .block-container {padding-bottom:3rem}
-    </style>
-    <div class="aasha-footer">Made for Ruhi &amp; Jai Veer &#10084;</div>
-    """,
+    THEME_CSS + _flat(f"""
+    <div class="aasha-hero">
+      {_hero_chart_svg()}
+      <div class="inner">
+        <div class="aasha-title">Aasha Signals</div>
+        <div class="aasha-sub">by Ramidi <span><i>· </i>NSE momentum, swing setups, funds and derivatives</span></div>
+        <div class="aasha-chips">{_hero_chips()}</div>
+      </div>
+    </div>
+    <div class="aasha-footer">Made for Ruhi &amp; Jai Veer <b>&#10084;</b></div>
+    """),
     unsafe_allow_html=True,
 )
-if not PHONE:
-    st.caption("Momentum, swing setups, fundamentals and commodities for NSE stocks")
 _mob = st.toggle("📱 Mobile view", value=PHONE, help="Compact layout for phones: short tab names, key columns only, "
                  "smaller charts. Bookmark the page after turning it on to keep it.")
 if _mob != PHONE:
@@ -353,14 +507,20 @@ if _mob != PHONE:
 if PHONE:
     st.markdown("""<style>
         .block-container {padding:4rem 0.6rem 3.2rem 0.6rem !important}
-        .aasha-title {font-size:1.9rem !important}
-        .aasha-sub {font-size:0.9rem !important}
+        .aasha-hero {padding:16px 16px 14px 16px !important; border-radius:16px !important}
+        .aasha-title {font-size:2rem !important}
+        .aasha-sub {font-size:0.88rem !important}
+        .aasha-sub span {display:block; margin-top:2px; font-size:0.78rem} .aasha-sub i {display:none}
+        .chip {font-size:0.7rem !important; padding:3px 8px !important}
+        .aasha-chips {gap:5px !important; margin-top:10px !important}
+        .stTabs [role="tab"] {padding:5px 10px !important}
+        [data-testid="stMetric"] {padding:8px 10px !important}
         .aasha-footer {font-size:0.72rem;padding:4px 0}
         h1 {font-size:1.45rem !important} h2 {font-size:1.2rem !important} h3 {font-size:1.05rem !important}
         h4 {font-size:0.98rem !important}
         [data-testid="stMetricValue"] {font-size:1.15rem !important}
         [data-testid="stMetricLabel"] p {font-size:0.75rem !important}
-        [data-baseweb="tab"] {padding:0.3rem 0.55rem !important; font-size:0.85rem}
+        .stTabs [role="tab"] p {font-size:0.85rem}
         [data-testid="stAlert"] {padding:0.5rem 0.7rem}
         /* rows of metrics: two per line instead of one long column */
         [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {flex-wrap:wrap !important; gap:0.4rem !important}
