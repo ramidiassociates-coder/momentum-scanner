@@ -289,6 +289,10 @@ with tab_swing:
             for i, r in enumerate(stats.itertuples()):
                 sc[i].metric(r.setup, f"{r.win_rate:.0%} win", f"avg {r.avg_r:+.2f}R over {r.trades:,} trades",
                              delta_color="normal" if r.avg_r >= 0 else "inverse")
+        if "watch_only" not in sw.columns:
+            sw["watch_only"] = False
+        watch = sw[sw.watch_only.astype(bool)].copy()
+        sw = sw[~sw.watch_only.astype(bool)].copy()
         if "ticker" not in sw.columns or sw.empty:
             st.info("No swing setups today. Setups only fire when the Nifty is above its 50-day average and the "
                     "stock is among the strongest 20% (RS ≥ 80) with good liquidity.")
@@ -303,7 +307,11 @@ with tab_swing:
         if min_wr:
             v = v[(v.own_win_rate.fillna(0) * 100 >= min_wr)]
         if hide_risky and "genuine" in v.columns:
+            hidden = int((v.genuine.fillna("") == "High risk").sum())
             v = v[v.genuine.fillna("") != "High risk"]
+            if hidden:
+                st.caption(f"{hidden} setup(s) hidden because the company is flagged High risk. "
+                           "Untick 'Hide high-risk companies' to see them.")
         v["symbol"] = v.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
         v["qty"] = [swing_mod.position_size(capital, risk_pct, e, s_) for e, s_ in zip(v.entry, v.stop)]
         v["capital_needed"] = v.qty * v.entry
@@ -333,6 +341,22 @@ with tab_swing:
             "rs": st.column_config.NumberColumn("RS", format="%.0f"),
             "genuine": "Company check", "red_flags": "Red flags", "verdict": "Fundamentals", "sector": "Sector"})
         st.download_button("Download swing list (CSV)", v[cols_sw].to_csv(index=False), "swing_setups.csv")
+        if not watch.empty:
+            st.subheader(f"Watchlist ({len(watch)})")
+            st.caption("The chart pattern formed today, but at least one filter failed, so these are not trade "
+                       "setups. Keep an eye on them: they become setups if the filter clears.")
+            watch["symbol"] = watch.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+            if "chg_1d" in watch:
+                watch["chg_1d"] = watch.chg_1d * 100
+            wcols = [c_ for c_ in ["symbol", "name", "setup", "price", "chg_1d", "rs", "turnover_cr", "filtered",
+                                   "sector", "genuine"] if c_ in watch.columns]
+            st.dataframe(watch[wcols], hide_index=True, width="stretch", column_config={
+                "symbol": "Symbol", "name": "Company", "setup": "Pattern",
+                "price": st.column_config.NumberColumn("Close ₹", format="%.2f"),
+                "chg_1d": st.column_config.NumberColumn("Day", format="%+.1f%%"),
+                "rs": st.column_config.NumberColumn("RS", format="%.0f"),
+                "turnover_cr": st.column_config.NumberColumn("Traded ₹Cr/day", format="%.1f"),
+                "filtered": "Why not a setup", "sector": "Sector", "genuine": "Company check"})
         with st.expander("How the setups work"):
             st.markdown(swing_mod.FILTER_NOTE)
             for k_, d_ in swing_mod.DESCRIPTION.items():
@@ -539,6 +563,9 @@ with tab_detail:
                 min_turnover=0 if tk.endswith(".BO") else swing_mod.MIN_TURNOVER_CR)
         if today_sw:
             for z in today_sw:
+                if z.get("filtered"):
+                    st.caption(f"Watchlist: {z['setup']} pattern formed, but {z['filtered']}.")
+                    continue
                 q_ = swing_mod.position_size(capital, risk_pct, z["entry"], z["stop"])
                 st.info(f"**Swing setup today: {z['setup']}** — entry ₹{z['entry']:,.2f}, stop ₹{z['stop']:,.2f}, "
                         f"target ₹{z['target']:,.2f} (risk {z['risk_pct']:.1%}); {q_:,} shares for your capital/risk.")

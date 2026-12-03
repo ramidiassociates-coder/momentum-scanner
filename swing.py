@@ -139,16 +139,27 @@ def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = N
             # one trade per move: skip signals within 5 bars of an earlier raw signal
             fresh = i - last_raw >= 5
             last_raw = i
+            if i == n - 1:  # today: keep filtered-out patterns too, with the reason, for the watchlist
+                e, st, t = _levels(setup, x, i)
+                why = []
+                if rs is not None and rs.reindex(x.index).fillna(0).iloc[i] < MIN_RS:
+                    why.append(f"RS below {MIN_RS}")
+                if regime is not None and not bool(regime.reindex(x.index).ffill().fillna(False).iloc[i]):
+                    why.append("Nifty below 50 EMA")
+                if min_turnover and not x.turn.iloc[i] >= min_turnover:
+                    why.append(f"traded value below ₹{min_turnover:.0f} Cr")
+                if (e - st) / e > MAX_RISK_PCT:
+                    why.append(f"stop more than {MAX_RISK_PCT:.0%} away")
+                today.append(dict(setup=setup, entry=e, stop=st, target=t, risk_pct=(e - st) / e,
+                                  filtered="; ".join(why),
+                                  rsi14=float(x.rsi14.iloc[i]),
+                                  vol_x=float(x.v.iloc[i] / x.vol20.iloc[i]) if x.vol20.iloc[i] else np.nan,
+                                  rs=float(rs.reindex(x.index).iloc[-1]) if rs is not None else np.nan))
+                continue
             if not okv[i]:
                 continue
             e, st, t = _levels(setup, x, i)
             if (e - st) / e > MAX_RISK_PCT:
-                continue
-            if i == n - 1:
-                today.append(dict(setup=setup, entry=e, stop=st, target=t, risk_pct=(e - st) / e,
-                                  rsi14=float(x.rsi14.iloc[i]),
-                                  vol_x=float(x.v.iloc[i] / x.vol20.iloc[i]) if x.vol20.iloc[i] else np.nan,
-                                  rs=float(rs.reindex(x.index).iloc[-1]) if rs is not None else np.nan))
                 continue
             if not fresh:
                 continue
@@ -189,7 +200,10 @@ def market_regime(bench: pd.DataFrame | None) -> pd.Series | None:
 def scan_swing(prices: dict[str, pd.DataFrame], names: dict | None = None,
                min_turnover_cr: float = MIN_TURNOVER_CR, min_price: float = 10.0,
                bench_ticker: str = "^NSEI") -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Today's setups across all stocks + per-setup backtest stats (liquid stocks, after costs)."""
+    """Today's setups across all stocks + per-setup backtest stats (liquid stocks, after costs).
+
+    The setups table has a 'filtered' column: empty = passes every filter (a trade setup);
+    otherwise the pattern formed but a filter failed (watchlist only)."""
     names = names or {}
     rs_all = rs_ratings(prices)
     regime = market_regime(prices.get(bench_ticker))
@@ -220,7 +234,8 @@ def scan_swing(prices: dict[str, pd.DataFrame], names: dict | None = None,
         res = res.merge(stats.rename(columns={"trades": "setup_trades", "win_rate": "setup_win_rate",
                                               "avg_r": "setup_avg_r"}), on="setup", how="left")
         res["reward_risk"] = (res.target - res.entry) / (res.entry - res.stop)
-        res = res.sort_values(["setup_avg_r", "rs", "vol_x"], ascending=False)
+        res["watch_only"] = res.filtered.fillna("") != ""
+        res = res.sort_values(["watch_only", "setup_avg_r", "rs", "vol_x"], ascending=[True, False, False, False])
     return res, stats
 
 

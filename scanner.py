@@ -389,7 +389,8 @@ def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
     if not sw.empty and fund:
         try:
             from fundamentals import get_fundamentals
-            pick = list(dict.fromkeys(sw.ticker))[:top_fund]
+            order = sw.sort_values("watch_only") if "watch_only" in sw else sw
+            pick = list(dict.fromkeys(order.ticker))[:top_fund]
             fd = get_fundamentals(pick)
             keep = ["sector", "verdict", "genuine", "red_flags", "mcap_cr"]
             f = pd.DataFrame([{"ticker": t, **{k: v.get(k) for k in keep}} for t, v in fd.items()])
@@ -402,7 +403,8 @@ def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
         sw.insert(0, "scan_date", dt.date.today().isoformat())
         sw.to_csv(RESULTS_DIR / "swing_latest.csv", index=False)
         stats.to_csv(RESULTS_DIR / "swing_stats.csv", index=False)
-    print(f"[swing] {len(sw)} setups today")
+    n_ok = int((~sw.watch_only).sum()) if "watch_only" in sw else len(sw)
+    print(f"[swing] {n_ok} setups today, {len(sw) - n_ok} on the watchlist")
     return sw
 
 
