@@ -22,7 +22,24 @@ WATCHLIST = ROOT / "data" / "watchlist.json"
 LATEST = scanner.RESULTS_DIR / "latest.csv"
 RESULTS_BT = scanner.RESULTS_DIR / "rating_backtest.csv"
 
-st.set_page_config(page_title="Aasha Signals", page_icon=str(ROOT / "assets" / "icon.png"), layout="wide")
+st.set_page_config(page_title="Aasha Signals", page_icon=str(ROOT / "assets" / "icon.png"), layout="wide",
+                   initial_sidebar_state="auto")
+
+
+PHONE = st.query_params.get("mobile") == "1"  # set by the "📱 Mobile view" switch at the top of the page
+
+
+def show_chart(fig, **kw):
+    """st.plotly_chart with a compact layout on phones."""
+    if PHONE:
+        h = fig.layout.height or 450
+        fig.update_layout(height=int(min(h, 380)) if h > 300 else int(h * 0.85),
+                          margin=dict(l=4, r=4, t=36, b=4), font=dict(size=10),
+                          legend=dict(font=dict(size=9), orientation="h", y=1.12))
+        kw.setdefault("config", {"displayModeBar": False})
+    kw.setdefault("width", "stretch")
+    return st.plotly_chart(fig, **kw)
+
 
 
 # --------------------------------------------------------------------------- helpers
@@ -230,8 +247,8 @@ st.sidebar.caption("Data: Yahoo Finance, screener.in, NSE (free; prices may lag 
 st.markdown(
     """
     <div style="margin-bottom:0.4rem">
-      <div style="font-size:2.6rem;font-weight:800;line-height:1.1;color:#facc15">Aasha Signals</div>
-      <div style="font-size:1.05rem;color:#94a3b8;margin-top:0.15rem">by Ramidi</div>
+      <div class="aasha-title" style="font-size:2.6rem;font-weight:800;line-height:1.1;color:#facc15">Aasha Signals</div>
+      <div class="aasha-sub" style="font-size:1.05rem;color:#94a3b8;margin-top:0.15rem">by Ramidi</div>
     </div>
     <style>
       .aasha-footer {position:fixed;left:0;right:0;bottom:0;padding:6px 0;text-align:center;
@@ -244,8 +261,39 @@ st.markdown(
     unsafe_allow_html=True,
 )
 st.caption("Momentum, swing setups, fundamentals and commodities for NSE stocks")
+_mob = st.toggle("📱 Mobile view", value=PHONE, help="Compact layout for phones: short tab names, key columns only, "
+                 "smaller charts. Bookmark the page after turning it on to keep it.")
+if _mob != PHONE:
+    if _mob:
+        st.query_params["mobile"] = "1"
+    else:
+        st.query_params.pop("mobile", None)
+    st.rerun()
+if PHONE:
+    st.markdown("""<style>
+        .block-container {padding:0.8rem 0.6rem 3.2rem 0.6rem !important}
+        .aasha-title {font-size:1.9rem !important}
+        .aasha-sub {font-size:0.9rem !important}
+        .aasha-footer {font-size:0.72rem;padding:4px 0}
+        h1 {font-size:1.45rem !important} h2 {font-size:1.2rem !important} h3 {font-size:1.05rem !important}
+        h4 {font-size:0.98rem !important}
+        [data-testid="stMetricValue"] {font-size:1.15rem !important}
+        [data-testid="stMetricLabel"] p {font-size:0.75rem !important}
+        [data-baseweb="tab"] {padding:0.3rem 0.55rem !important; font-size:0.85rem}
+        [data-testid="stAlert"] {padding:0.5rem 0.7rem}
+        /* rows of metrics: two per line instead of one long column */
+        [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) {flex-wrap:wrap !important; gap:0.4rem !important}
+        [data-testid="stHorizontalBlock"]:has([data-testid="stMetric"]) > [data-testid="stColumn"]
+            {min-width:calc(50% - 0.4rem) !important; flex:1 1 calc(50% - 0.4rem) !important}
+    </style>""", unsafe_allow_html=True)
+    with st.expander("📲 Put the app on your phone's home screen"):
+        st.markdown("**Android (Chrome):** open the app link → tap **⋮** (top-right) → **Add to Home screen** → "
+                    "**Add**.  \n**iPhone (Safari):** open the app link → tap **Share** (square with an arrow) → "
+                    "**Add to Home Screen** → **Add**.  \nIt then opens like an app from its own icon. If the app was "
+                    "asleep it takes about 30 seconds to wake up the first time.")
 
 tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_comm, tab_mf, tab_live, tab_hist = st.tabs(
+    ["Market", "Picks", "Swing", "Search", "Charts", "Commodities", "Funds", "Live", "History"] if PHONE else
     ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Commodities",
      "Mutual funds", "Live tracker", "Consistency history"])
 
@@ -287,7 +335,7 @@ with tab_mkt:
         figs = go.Figure(go.Bar(x=sec_t["name"], y=sec_t["3M"] * 100,
                                 marker_color=["#22c55e" if v >= 0 else "#ef4444" for v in sec_t["3M"]]))
         figs.update_layout(height=320, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="3M return %")
-        st.plotly_chart(figs, width="stretch")
+        show_chart(figs)
         st_ = sec_t[["name", "level", "1D", "1W", "1M", "3M", "6M", "1Y", "stage", "detail"]].copy()
         for c_ in ["1D", "1W", "1M", "3M", "6M", "1Y"]:
             st_[c_] = st_[c_] * 100
@@ -332,6 +380,8 @@ with tab_mkt:
                     cols_s = [c_ for c_ in ["symbol", "name", "price", "chg_1d", "ret_1m", "ret_3m", "rs_rating",
                                             "ta_rating", "qualified", "genuine", "verdict", "turnover_cr"]
                               if c_ in sd.columns]
+                    if PHONE:
+                        cols_s = [c_ for c_ in ["symbol", "chg_1d", "ret_3m", "rs_rating", "ta_rating"] if c_ in sd.columns]
                     vs = sd[cols_s].copy()
                     for c_ in ["chg_1d", "ret_1m", "ret_3m"]:
                         if c_ in vs:
@@ -387,7 +437,7 @@ with tab_comm:
             cdf = com_d[pick_c]
             row_c = com_t[com_t.commodity == pick_c].iloc[0]
             STAGE_BOX.get(row_c.stage, st.warning)(f"**{pick_c}: {row_c.stage}** — {row_c.detail}")
-            st.plotly_chart(price_chart(cdf.iloc[-504:], f"{pick_c} ({row_c.unit})"), width="stretch")
+            show_chart(price_chart(cdf.iloc[-504:], f"{pick_c} ({row_c.unit})"))
 
 with tab_mf:
     import mf as mf_mod
@@ -448,6 +498,8 @@ with tab_mf:
                                 "years", "code"]].copy()
                     for c_ in ["1Y", "3Y", "5Y", "worst_fall", "worst_1y", "volatility"]:
                         gshow[c_] = gshow[c_] * 100
+                    if PHONE:
+                        gshow = gshow[["name", "3Y", "worst_fall", "worst_1y"]]
                     st.dataframe(gshow, hide_index=True, width="stretch", column_config={
                         "type": "Type", "name": st.column_config.TextColumn("Scheme", width="large"),
                         "amc": "Fund house",
@@ -488,7 +540,8 @@ with tab_mf:
                       "peers", "consistency", "code"]].copy()
         for c_ in ["1M", "3M", "6M", "1Y", "3Y", "5Y"]:
             show_mf[c_] = show_mf[c_] * 100
-        st.dataframe(show_mf, hide_index=True, width="stretch", height=430, column_config={
+        mf_view = show_mf[["name", "1Y", "3Y", "5Y", "consistency"]] if PHONE else show_mf
+        st.dataframe(mf_view, hide_index=True, width="stretch", height=430, column_config={
             "name": st.column_config.TextColumn("Scheme", width="large"), "amc": "Fund house",
             "nav": st.column_config.NumberColumn("NAV ₹", format="%.2f"),
             **{c_: st.column_config.NumberColumn(c_, format="%.1f%%") for c_ in ["1M", "3M", "6M", "1Y", "3Y", "5Y"]},
@@ -527,14 +580,14 @@ with tab_mf:
                     k2[3].metric("3Y periods above 10% a year", f"{rs_f['roll_3Y_pct_above_10']:.0%}")
                 fig_f = go.Figure(go.Scatter(x=nav_f.index, y=nav_f.values, line=dict(color="#facc15", width=1.5)))
                 fig_f.update_layout(title=f"NAV — {pick_f}", height=320, margin=dict(l=10, r=10, t=40, b=10))
-                st.plotly_chart(fig_f, width="stretch")
+                show_chart(fig_f)
                 rr_f = mf_mod.rolling_series(nav_f, 3)
                 if not rr_f.empty:
                     fig_r = go.Figure(go.Scatter(x=rr_f.index, y=rr_f.values * 100, fill="tozeroy",
                                                  line=dict(color="#22c55e", width=1)))
                     fig_r.update_layout(title="Rolling 3-year return (% a year), every start date", height=280,
                                         margin=dict(l=10, r=10, t=40, b=10))
-                    st.plotly_chart(fig_r, width="stretch")
+                    show_chart(fig_r)
                 st.caption(f"Category: {meta_f.get('scheme_category', cat)} · Fund house: "
                            f"{meta_f.get('fund_house', row_f.amc)}. Expense ratio isn't in the free AMFI NAV data; "
                            "check the scheme's factsheet.")
@@ -589,7 +642,7 @@ with tab_ta:
                 f1.add_hline(y=lv, line_dash="dot", line_color="#ef4444",
                              annotation_text=f"resistance ₹{lv:,.0f}", annotation_position="top right")
             f1.update_layout(height=480, xaxis_rangeslider_visible=False, title=f"{sym_ta} daily", **lay)
-            st.plotly_chart(f1, width="stretch")
+            show_chart(f1)
             st.info(notes["price"])
             st.info(notes["sr"])
 
@@ -598,7 +651,7 @@ with tab_ta:
             f2 = go.Figure(go.Bar(x=xi.index, y=xi.v, marker_color=vclr, name="Volume"))
             f2.add_trace(go.Scatter(x=xi.index, y=xi.vol20, name="20-day average", line=dict(color="#facc15")))
             f2.update_layout(height=250, **lay)
-            st.plotly_chart(f2, width="stretch")
+            show_chart(f2)
             st.info(notes["volume"])
 
             st.markdown("#### 3. RSI (14-day)")
@@ -606,7 +659,7 @@ with tab_ta:
             for lv, clr_ in ((70, "#ef4444"), (50, "#94a3b8"), (30, "#22c55e")):
                 f3.add_hline(y=lv, line_dash="dot", line_color=clr_)
             f3.update_layout(height=250, yaxis_range=[0, 100], **lay)
-            st.plotly_chart(f3, width="stretch")
+            show_chart(f3)
             st.info(notes["rsi"])
 
             st.markdown("#### 4. MACD")
@@ -615,7 +668,7 @@ with tab_ta:
             f4.add_trace(go.Scatter(x=xi.index, y=xi.macd, name="MACD", line=dict(color="#3b82f6")))
             f4.add_trace(go.Scatter(x=xi.index, y=xi.macd_sig, name="Signal", line=dict(color="#f59e0b")))
             f4.update_layout(height=250, **lay)
-            st.plotly_chart(f4, width="stretch")
+            show_chart(f4)
             st.info(notes["macd"])
 
             st.markdown("#### 5. Rating history")
@@ -626,7 +679,7 @@ with tab_ta:
                 f5.add_hline(y=ta_mod.BUY_AT, line_dash="dot", line_color="#22c55e", annotation_text="BUY line")
                 f5.add_hline(y=ta_mod.SELL_AT, line_dash="dot", line_color="#ef4444", annotation_text="SELL line")
                 f5.update_layout(height=250, yaxis_range=[-ta_mod.MAX_SCORE - 1, ta_mod.MAX_SCORE + 1], **lay)
-                st.plotly_chart(f5, width="stretch")
+                show_chart(f5)
                 st.info("**What it shows:** the rating score for every past day. Above the green line it was a BUY, "
                         "below the red line a SELL. Look at how the price behaved after past crossings to judge how "
                         "well the rating fits this particular stock.")
@@ -822,7 +875,11 @@ with tab_swing:
                                  "risk_pct", "qty", "capital_needed", "hold_days", "days_to_target", "exit_by", "own_trades", "own_win_rate",
                                  "setup_win_rate", "setup_avg_r", "rs", "vol_x", "rsi14", "sector", "genuine",
                                  "red_flags", "verdict"] if c_ in v.columns]
-        st.dataframe(v[cols_sw], hide_index=True, width="stretch", height=520, column_config={
+        if PHONE:
+            cols_sw = [c_ for c_ in ["symbol", "entry", "stop", "target", "hold_days"] if c_ in v.columns]
+            st.caption("Mobile view: entry, stop-loss, target and days to hold. Use the checker above for the setup "
+                       "name and full details.")
+        st.dataframe(v[cols_sw], hide_index=True, width="stretch", height=(min(420, 38 + 35 * len(v)) if PHONE else 520), column_config={
             "symbol": "Symbol", "name": "Company", "setup": "Setup",
             "price": st.column_config.NumberColumn("Close ₹", format="%.2f"),
             "chg_1d": st.column_config.NumberColumn("Day", format="%+.1f%%"),
@@ -912,12 +969,17 @@ with tab_picks:
                    "mf_schemes", "top_mf", "public", "deals_90d", "deals_net_cr", "last_deal",
                    "actions", "signals"])
         cols = [c for c in cols if c in view.columns]
+    if PHONE:
+        cols = [c for c in ["symbol", "price", "rs_rating", "ret_3m", "verdict"]
+                if c in view.columns and (show_fund or c != "verdict")]
+        st.caption("Mobile view: key columns only. Search a stock for full details, or turn off Mobile view at the "
+                   "top.")
     show = view[cols].copy()
-    for p in ["chg_1d", "ret_1m", "ret_3m", "ret_6m", "ret_12m", "ret_3y", "pct_from_high"]:
+    for p in [c for c in ["chg_1d", "ret_1m", "ret_3m", "ret_6m", "ret_12m", "ret_3y", "pct_from_high"] if c in show.columns]:
         show[p] = show[p] * 100
     pc = lambda label: st.column_config.NumberColumn(label, format="%.1f%%")
     st.dataframe(
-        show, hide_index=True, width="stretch", height=560,
+        show, hide_index=True, width="stretch", height=420 if PHONE else 560,
         column_config={
             "symbol": "Symbol", "name": "Company",
             "price": st.column_config.NumberColumn("Price ₹", format="%.2f"),
@@ -1092,7 +1154,7 @@ with tab_detail:
         if "support" in ts:
             fig.add_hline(y=ts["support"], line_dash="dot", line_color="#22c55e", row=1, col=1)
             fig.add_hline(y=ts["resistance"], line_dash="dot", line_color="#ef4444", row=1, col=1)
-        st.plotly_chart(fig, width="stretch")
+        show_chart(fig)
 
         sec_bus, sec_fund, sec_peer, sec_deal, sec_past, sec_future = st.tabs(
             ["Business", "Fundamentals", "Peers", "Bulk & block deals", "Past performance", "Future & plans"])
@@ -1201,7 +1263,7 @@ with tab_detail:
             figy = go.Figure(go.Bar(x=yr.Year.astype(str), y=yr.Return * 100,
                                     marker_color=["#22c55e" if v >= 0 else "#ef4444" for v in yr.Return]))
             figy.update_layout(title="Calendar-year returns (%)", height=320, xaxis_type="category", xaxis_categoryorder="category ascending", margin=dict(l=10, r=10, t=40, b=10))
-            st.plotly_chart(figy, width="stretch")
+            show_chart(figy)
             st.subheader("How the stock reacted to quarterly results")
             rr = reaction_for(tk, full)
             if rr.empty:

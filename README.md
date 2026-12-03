@@ -170,3 +170,10 @@ The **BUY / HOLD / SELL rating** (also shown in Stock search and the swing check
 Score ≥ +6 is BUY, ≤ −4 is SELL, otherwise HOLD. A BUY becomes HOLD when the price is more than 20% above
 its 50 EMA or RSI is above 80 (don't chase). `python technical.py --backtest` tests the rating on cached NSE
 prices and saves `results/rating_backtest.csv`, which the app shows under each rating. Not investment advice.
+
+## v8: mobile view
+
+A "📱 Mobile view" switch at the top of the page (off by default, so the PC layout is unchanged) gives a compact
+layout: short tab names, key table columns only, smaller charts, metrics two per row. Turning it on adds
+`?mobile=1` to the link, so friends can bookmark or add that link to their home screen
+(Android Chrome ⋮ → Add to Home screen; iPhone Safari Share → Add to Home Screen).
