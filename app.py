@@ -397,7 +397,7 @@ with tab_mf:
         f_ = scanner.RESULTS_DIR / "mf_latest.csv"
         if f_.exists():
             t_ = pd.read_csv(f_, dtype={"code": str})
-            if (dt.date.today() - dt.date.fromisoformat(str(t_.asof.iloc[0]))).days <= 4:
+            if (dt.date.today() - dt.date.fromisoformat(str(t_['asof'].iloc[0]))).days <= 4:
                 return t_
         return mf_mod.build(save=True)
 
@@ -411,7 +411,7 @@ with tab_mf:
         mft = pd.DataFrame()
         st.error(f"Mutual fund data not available right now: {e}")
     if not mft.empty:
-        st.caption(f"{len(mft):,} open-ended growth schemes, NAVs as of {mft.asof.iloc[0]} (source: AMFI). "
+        st.caption(f"{len(mft):,} open-ended growth schemes, NAVs as of {mft['asof'].iloc[0]} (source: AMFI). "
                    "Returns above 1 year are yearly (CAGR). Rank = position among funds in the same category and "
                    "plan. Consistency = average percentile rank over 1, 3 and 5 years (100 = best in category).")
         cats = sorted(mft.category.dropna().unique())

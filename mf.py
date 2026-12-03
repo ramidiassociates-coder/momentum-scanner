@@ -124,7 +124,7 @@ def build(save: bool = True) -> pd.DataFrame:
     df["consistency"] = (pct.mean(axis=1) * 100).round(0)
     df.loc[pct.notna().sum(axis=1) < 2, "consistency"] = np.nan  # needs at least 3Y of history
     df["top_quartile_all"] = (pct >= 0.75).all(axis=1)
-    df["asof"] = asof.isoformat()
+    df['asof'] = asof.isoformat()
     df = df.drop(columns=[c for c in df.columns if c.startswith("pct_")])
     if save:
         RESULTS.mkdir(exist_ok=True)
@@ -182,6 +182,6 @@ if __name__ == "__main__":
         print({k: round(v, 4) for k, v in risk_stats(nav).items() if pd.notna(v)})
     else:
         t = build()
-        print(f"{len(t):,} growth schemes, as of {t.asof.iloc[0]}")
+        print(f"{len(t):,} growth schemes, as of {t['asof'].iloc[0]}")
         print(t.sort_values("consistency", ascending=False)
               .head(10)[["name", "category", "plan", "1Y", "3Y", "5Y", "consistency"]].to_string(index=False))
