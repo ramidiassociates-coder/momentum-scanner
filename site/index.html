@@ -48,7 +48,9 @@
     if (u && !q.has("u")) q.set("u", u);
   } catch (e) {}
   window.addEventListener("message", function (ev) {
-    if (!/\.streamlit\.app$/.test(new URL(ev.origin).hostname) && ev.origin !== "null") return;
+    var host = "";
+    try { host = new URL(ev.origin).hostname; } catch (e) {}  // a "null" origin can't be parsed
+    if (!/\.streamlit\.app$/.test(host) && ev.origin !== "null") return;
     if (ev.data && typeof ev.data.aasha_u === "string") {
       try { if (ev.data.aasha_u) localStorage.setItem("aasha_u", ev.data.aasha_u);
             else localStorage.removeItem("aasha_u"); } catch (e) {}
