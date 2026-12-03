@@ -99,20 +99,21 @@ def _levels(setup: str, x: pd.DataFrame, i: int) -> tuple[float, float, float]:
     return float(entry), float(entry - risk), float(entry + TARGET_R[setup] * risk)
 
 
-def _outcome(x: pd.DataFrame, i: int, entry: float, stop: float, target: float, hold: int) -> float | None:
-    """R multiple after costs (None if the trade is still open)."""
+def _outcome(x: pd.DataFrame, i: int, entry: float, stop: float, target: float,
+             hold: int) -> tuple[float, int, str] | None:
+    """(R multiple after costs, trading days held, exit reason) or None if the trade is still open."""
     n = len(x)
     j = i + 1
     risk = entry - stop
     cost_r = entry * COST_PCT / risk
     for k in range(j, min(n, j + hold)):
         if x.l.iloc[k] <= stop:
-            return -1.0 - cost_r
+            return -1.0 - cost_r, k - i, "stop"
         if x.h.iloc[k] >= target:
-            return (target - entry) / risk - cost_r
+            return (target - entry) / risk - cost_r, k - i, "target"
     if j + hold > n:
         return None
-    return (x.c.iloc[min(n - 1, j + hold - 1)] - entry) / risk - cost_r
+    return (x.c.iloc[min(n - 1, j + hold - 1)] - entry) / risk - cost_r, hold, "time"
 
 
 def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = None,
@@ -163,23 +164,31 @@ def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = N
                 continue
             if not fresh:
                 continue
-            r = _outcome(x, i, e, st, t, HOLD_DAYS[setup])
-            if r is not None:
-                trades.append(dict(setup=setup, date=x.index[i].date(), r=r, turnover=float(x.turn.iloc[i])))
+            out = _outcome(x, i, e, st, t, HOLD_DAYS[setup])
+            if out is not None:
+                r, days, why = out
+                trades.append(dict(setup=setup, date=x.index[i].date(), r=r, days=days, exit=why,
+                                   turnover=float(x.turn.iloc[i])))
     return today, trades
 
 
 def summarize_trades(trades: pd.DataFrame, min_turnover: float = STATS_MIN_TURNOVER_CR) -> pd.DataFrame:
-    cols = ["setup", "trades", "win_rate", "avg_r"]
+    cols = ["setup", "trades", "win_rate", "avg_r", "days_to_target", "avg_days_held", "max_hold"]
     if trades.empty:
         return pd.DataFrame(columns=cols)
     if min_turnover and "turnover" in trades:
         trades = trades[trades.turnover >= min_turnover]
     if trades.empty:
         return pd.DataFrame(columns=cols)
-    g = trades.groupby("setup").r
-    return pd.DataFrame({"trades": g.size(), "win_rate": g.apply(lambda r: (r > 0).mean()),
-                         "avg_r": g.mean()}).reset_index()
+    g = trades.groupby("setup")
+    out = pd.DataFrame({"trades": g.r.size(), "win_rate": g.r.apply(lambda r: (r > 0).mean()),
+                        "avg_r": g.r.mean()})
+    if "days" in trades:
+        hit = trades[trades.exit == "target"].groupby("setup").days.median()
+        out["days_to_target"] = hit.reindex(out.index)
+        out["avg_days_held"] = g.days.mean()
+    out["max_hold"] = [HOLD_DAYS.get(s_, np.nan) for s_ in out.index]
+    return out.reset_index()
 
 
 def rs_ratings(prices: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -245,3 +254,53 @@ def position_size(capital: float, risk_pct: float, entry: float, stop: float) ->
         return 0
     qty = int(capital * risk_pct / per_share)
     return max(0, min(qty, int(capital / entry)))
+
+
+def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | None,
+                is_stock: bool = True) -> dict:
+    """Is this stock OK for a swing trade right now? Returns verdict, rule checks and levels."""
+    if len(df) < 220:
+        return {"verdict": "Not enough data", "checks": [], "setups": [], "watch": [], "history": pd.DataFrame(),
+                "note": "Needs about a year of daily prices."}
+    x = _indicators(df)
+    last = x.iloc[-1]
+    min_turn = MIN_TURNOVER_CR if is_stock else 0
+    checks = []
+    up = bool(last.c > last.ema50 and last.sma200_up and last.c > last.sma200)
+    checks.append(("Uptrend (price above 50 EMA and a rising 200 SMA)", up,
+                   f"close ₹{last.c:,.2f}, 50 EMA ₹{last.ema50:,.2f}, 200 SMA ₹{last.sma200:,.2f}"))
+    if rs_today is not None and not pd.isna(rs_today):
+        checks.append((f"Among the strongest stocks (RS ≥ {MIN_RS})", rs_today >= MIN_RS, f"RS {rs_today:.0f}"))
+    mkt = bool(regime.iloc[-1]) if regime is not None and len(regime) else None
+    if mkt is not None:
+        checks.append(("Market in an uptrend (Nifty above 50 EMA)", mkt, "yes" if mkt else "no"))
+    if min_turn:
+        checks.append((f"Liquid (≥ ₹{min_turn:.0f} Cr traded a day)", bool(last.turn >= min_turn),
+                       f"₹{last.turn:,.1f} Cr/day"))
+    rs_series = pd.Series(rs_today if rs_today is not None else np.nan, index=df.index[-1:]) \
+        if rs_today is not None else None
+    today, _ = analyze(df, rs=rs_series, regime=regime, min_turnover=min_turn)
+    setups = [z for z in today if not z.get("filtered")]
+    watch = [z for z in today if z.get("filtered")]
+    checks.append(("A tested swing pattern formed today", bool(today),
+                   ", ".join(z["setup"] for z in today) or "none today"))
+    # history on this stock (without the RS filter, which needs every day's ranking)
+    _, trades = analyze(df, regime=regime, min_turnover=min_turn)
+    hist = summarize_trades(pd.DataFrame(trades), min_turnover=0)
+    # what would trigger a setup next
+    nxt = []
+    if pd.notna(last.hi20_prev) and pd.notna(last.lo20_prev) and last.hi20_prev / last.lo20_prev - 1 <= 0.15:
+        nxt.append(f"Base breakout if it closes above ₹{max(last.hi20_prev, df.High.iloc[-1]):,.2f} "
+                   f"on 1.5x average volume")
+    if up:
+        nxt.append(f"Oversold bounce if RSI(2) drops below 10 (now {last.rsi2:.0f})")
+    nxt.append(f"Momentum burst if it rises 4%+ (above ₹{last.c * 1.04:,.2f}) on 2x volume, closing near the high")
+    hard_fail = not up and last.c < last.sma200
+    if setups:
+        verdict = "Yes: swing setup today"
+    elif hard_fail:
+        verdict = "Avoid for now: below its 200-day average (downtrend)"
+    else:
+        verdict = "Not yet: wait for a setup"
+    return {"verdict": verdict, "checks": checks, "setups": setups, "watch": watch, "history": hist,
+            "next": nxt}

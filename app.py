@@ -9,6 +9,7 @@ import json
 import re
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
@@ -284,11 +285,114 @@ with tab_swing:
         stats = pd.read_csv(stats_f) if stats_f.exists() else pd.DataFrame()
         st.caption(f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) and 'scan_date' in sw else '-'}. "
                    "Win rate = share of past signals (last 2 years) that hit the target before the stop.")
+        # ---------------- check any stock
+        with st.container(border=True):
+            st.subheader("Is this stock OK for a swing trade?")
+
+            @st.cache_data(ttl=3600, show_spinner=False)
+            def stock_options() -> list[str]:
+                opts = {}
+                lst = ROOT / "data" / "nse_equity_list.csv"
+                if not lst.exists():
+                    lst = ROOT / "nse_equity_list.csv"
+                if lst.exists():
+                    u = pd.read_csv(lst)
+                    opts.update({f"{a}.NS": f"{a} — {b}" for a, b in zip(u.symbol, u.name)})
+                for t_, n_ in zip(res.ticker, res.name):
+                    opts.setdefault(t_, f"{t_.split('.')[0]} — {n_}")
+                return [""] + [f"{v_}  [{k_}]" for k_, v_ in sorted(opts.items(), key=lambda kv: kv[1])]
+
+            @st.cache_data(ttl=6 * 3600, show_spinner=False)
+            def company_check(tk_: str) -> dict:
+                import fundamentals as fm
+                return fm.get_fundamentals([tk_], progress=lambda *_: None).get(tk_, {})
+
+            cc1, cc2 = st.columns([3, 2])
+            ch = cc1.selectbox("Type a company name or symbol", stock_options(), key="swing_check_pick")
+            typed_ = cc2.text_input("...or any ticker (e.g. TATASTEEL, 500325.BO)", key="swing_check_typed")
+            tk_c = norm_ticker(typed_) if typed_ else (re.search(r"\[(.+)\]$", ch).group(1) if ch else None)
+            if tk_c:
+                dfc = history(tk_c, "5y")
+                if dfc.empty:
+                    st.warning(f"No price data for {tk_c}.")
+                else:
+                    row_c = res[res.ticker == tk_c]
+                    rs_c = float(row_c.rs_rating.iloc[0]) if not row_c.empty else None
+                    regime_c = swing_mod.market_regime(history("^NSEI", "5y"))
+                    chk = swing_mod.check_stock(dfc, rs_c, regime_c, is_stock=not tk_c.endswith(".BO"))
+                    with st.spinner("Checking the company..."):
+                        fc = company_check(tk_c)
+                    # blunt verdict
+                    risky = []
+                    if fc.get("genuine") == "High risk":
+                        risky.append(f"Company red flags: {fc.get('red_flags', '')}")
+                    if "Avoid" in chk["verdict"]:
+                        risky.append("It is in a downtrend (below its 200-day average). Swing buys against the trend "
+                                     "usually fail.")
+                    last_turn = float((dfc.Close.iloc[-20:] * dfc.Volume.iloc[-20:]).mean() / 1e7)
+                    if not tk_c.endswith(".BO") and last_turn < 1:
+                        risky.append(f"Very thinly traded (₹{last_turn:,.2f} Cr a day): hard to buy and sell at a fair "
+                                     "price, and it can get stuck at circuit limits.")
+                    if fc.get("verdict") == "Weak":
+                        risky.append(f"Weak fundamentals: {fc.get('fund_notes', '')}")
+                    sym_c = tk_c.split(".")[0]
+                    if risky and (fc.get("genuine") == "High risk" or "Avoid" in chk["verdict"] or last_turn < 1):
+                        st.error(f"## ⚠️ {sym_c}: RISKY — avoid for swing trade\n" +
+                                 "\n".join(f"- {r_}" for r_ in risky))
+                    elif chk["setups"]:
+                        st.success(f"## ✅ {sym_c}: GOOD FOR A SWING TRADE TODAY\n"
+                                   + ("\n".join(f"- Note: {r_}" for r_ in risky) if risky else
+                                      "All rules pass and no company red flags."))
+                    else:
+                        st.warning(f"## ⏳ {sym_c}: NOT NOW — no swing setup today\n"
+                                   "The stock is not risky by our checks, but there is no tested entry signal yet. "
+                                   "Wait for one of the triggers below." +
+                                   ("\n" + "\n".join(f"- Note: {r_}" for r_ in risky) if risky else ""))
+                    for name_, ok_, val_ in chk["checks"]:
+                        st.markdown(f"{'✅' if ok_ else '❌'} **{name_}** — {val_}")
+                    if rs_c is None:
+                        st.caption("RS rating not available (stock not in today's scan), so that rule was skipped.")
+                    if fc.get("genuine"):
+                        st.markdown(f"{'✅' if fc['genuine'] == 'Clean' else '⚠️'} **Company check: "
+                                    f"{fc['genuine']}** — {fc.get('red_flags', '')}")
+                    statmap = {r_.setup: r_ for r_ in stats.itertuples()} if not stats.empty else {}
+                    for z in chk["setups"]:
+                        q_ = swing_mod.position_size(capital, risk_pct, z["entry"], z["stop"])
+                        hold_ = swing_mod.HOLD_DAYS[z["setup"]]
+                        exit_by = np.busday_offset(dt.date.today(), hold_, roll="forward")
+                        typ = statmap.get(z["setup"])
+                        typ_txt = (f" Winners usually reached the target in about {typ.days_to_target:.0f} trading days."
+                                   if typ is not None and pd.notna(getattr(typ, "days_to_target", np.nan)) else "")
+                        st.info(f"**{z['setup']}** — buy around ₹{z['entry']:,.2f}, stop-loss ₹{z['stop']:,.2f}, "
+                                f"target ₹{z['target']:,.2f} (risk {z['risk_pct']:.1%}, {q_:,} shares for your "
+                                f"capital/risk).  \n**Hold:** up to {hold_} trading days — exit by {exit_by} if "
+                                f"neither the target nor the stop is hit.{typ_txt}")
+                    for z in chk["watch"]:
+                        st.caption(f"Watchlist: {z['setup']} pattern formed, but {z['filtered']}.")
+                    if not chk["setups"] and chk.get("next"):
+                        st.markdown("**What would make it a setup:**  \n" + "  \n".join(f"- {n_}" for n_ in chk["next"]))
+                    h_ = chk.get("history")
+                    if isinstance(h_, pd.DataFrame) and not h_.empty:
+                        h2 = h_.copy()
+                        h2["win_rate"] *= 100
+                        st.caption("How these setups worked on this stock in the last 2 years (market and liquidity "
+                                   "filters applied, RS filter not applied):")
+                        st.dataframe(h2, hide_index=True, width="stretch", column_config={
+                            "win_rate": st.column_config.NumberColumn("Win rate", format="%.0f%%"),
+                            "avg_r": st.column_config.NumberColumn("Avg R", format="%+.2f"),
+                            "days_to_target": st.column_config.NumberColumn("Days to target", format="%.0f"),
+                            "avg_days_held": st.column_config.NumberColumn("Avg days held", format="%.1f"),
+                            "max_hold": st.column_config.NumberColumn("Max hold")})
+
+        st.subheader("Today's swing setups (all NSE stocks)")
         if not stats.empty:
             sc = st.columns(len(stats))
             for i, r in enumerate(stats.itertuples()):
+                dtt = getattr(r, "days_to_target", np.nan)
                 sc[i].metric(r.setup, f"{r.win_rate:.0%} win", f"avg {r.avg_r:+.2f}R over {r.trades:,} trades",
                              delta_color="normal" if r.avg_r >= 0 else "inverse")
+                sc[i].caption(f"Hold up to {swing_mod.HOLD_DAYS.get(r.setup, '-')} days"
+                              + (f"; winners hit target in ~{dtt:.0f} days" if pd.notna(dtt) else ""))
         if "watch_only" not in sw.columns:
             sw["watch_only"] = False
         watch = sw[sw.watch_only.astype(bool)].copy()
@@ -314,12 +418,17 @@ with tab_swing:
                            "Untick 'Hide high-risk companies' to see them.")
         v["symbol"] = v.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
         v["qty"] = [swing_mod.position_size(capital, risk_pct, e, s_) for e, s_ in zip(v.entry, v.stop)]
+        v["hold_days"] = v.setup.map(swing_mod.HOLD_DAYS)
+        v["exit_by"] = [str(np.busday_offset(dt.date.today(), int(h_), roll="forward")) if pd.notna(h_) else ""
+                        for h_ in v.hold_days]
+        if "days_to_target" not in v.columns and not stats.empty and "days_to_target" in stats:
+            v = v.merge(stats[["setup", "days_to_target"]], on="setup", how="left")
         v["capital_needed"] = v.qty * v.entry
         for c_ in ["risk_pct", "chg_1d", "own_win_rate", "setup_win_rate"]:
             if c_ in v.columns:
                 v[c_] = v[c_] * 100
         cols_sw = [c_ for c_ in ["symbol", "name", "setup", "price", "chg_1d", "entry", "stop", "target",
-                                 "risk_pct", "qty", "capital_needed", "own_trades", "own_win_rate",
+                                 "risk_pct", "qty", "capital_needed", "hold_days", "days_to_target", "exit_by", "own_trades", "own_win_rate",
                                  "setup_win_rate", "setup_avg_r", "rs", "vol_x", "rsi14", "sector", "genuine",
                                  "red_flags", "verdict"] if c_ in v.columns]
         st.dataframe(v[cols_sw], hide_index=True, width="stretch", height=520, column_config={
@@ -332,6 +441,11 @@ with tab_swing:
             "risk_pct": st.column_config.NumberColumn("Risk %", format="%.1f%%"),
             "qty": st.column_config.NumberColumn("Qty", help="Shares to buy so a stop-out loses your risk %"),
             "capital_needed": st.column_config.NumberColumn("Capital ₹", format="%,.0f"),
+            "hold_days": st.column_config.NumberColumn("Hold (max days)",
+                                                       help="Exit after this many trading days if neither target nor stop is hit"),
+            "days_to_target": st.column_config.NumberColumn("Days to target (typical)", format="%.0f",
+                                                            help="Median trading days winners took to reach the target"),
+            "exit_by": st.column_config.TextColumn("Exit by"),
             "own_trades": st.column_config.NumberColumn("Past signals"),
             "own_win_rate": st.column_config.NumberColumn("Win rate (this stock)", format="%.0f%%"),
             "setup_win_rate": st.column_config.NumberColumn("Win rate (all stocks)", format="%.0f%%"),
