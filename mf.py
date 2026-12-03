@@ -34,11 +34,51 @@ DISCLAIMER = ("Mutual fund investments are subject to market risks; read all sch
 def _get(url: str, **kw) -> str:
     r = requests.get(url, headers=UA, timeout=kw.pop("timeout", 60), **kw)
     r.raise_for_status()
+    r.encoding = "utf-8"  # AMFI files are UTF-8 (fund names contain ’ etc.)
     return r.text
+
+
+def _columns(text: str, legacy: dict) -> dict:
+    """Column positions from the file's header line ('Scheme Code;...'). AMFI has changed the
+    column order before, so positions are looked up by name; `legacy` is the fallback."""
+    for line in text.splitlines()[:5]:
+        if line.startswith("Scheme Code"):
+            h = [c.strip().lower() for c in line.split(";")]
+            find = lambda *keys: next((i for i, c in enumerate(h) if any(k == c for k in keys)), None)
+            cols = {"name": find("scheme name", "nav name"), "nav": find("net asset value"),
+                    "date": find("date"), "plan": find("plan"), "option": find("option")}
+            if cols["name"] is not None and cols["nav"] is not None:
+                return cols
+    return legacy
+
+
+def _norm_category(cat: str) -> str:
+    """AMFI writes the same category several ways ('Equity Scheme - Flexi Cap Fund' and
+    'Equity Schemes - Flexi Cap Fund', curly vs straight apostrophes, extra spaces); without this
+    one category is split in two and the ranks are wrong."""
+    c = re.sub(r"\s+", " ", cat.replace("’", "'")).strip()
+    c = re.sub(r"\s*-\s*", " - ", c)
+    c = re.sub(r"^(Equity|Debt|Hybrid|Other|Solution Oriented) Schemes\b", r"\1 Scheme", c, flags=re.I)
+    c = c.replace(" ** ", " ").replace("**", "")
+    return CATEGORY_ALIASES.get(c, c)
+
+
+# same SEBI category under two AMFI labels
+CATEGORY_ALIASES = {
+    "Equity Scheme - ELSS - Tax Saver Fund": "Equity Scheme - ELSS",
+    "Equity Scheme - Sectoral Fund": "Equity Scheme - Sectoral/ Thematic",
+    "Equity Scheme - Thematic Fund": "Equity Scheme - Sectoral/ Thematic",
+    "Hybrid Scheme - Equity Savings Fund": "Hybrid Scheme - Equity Savings",
+    "Hybrid Scheme - Multi Asset Allocation Fund": "Hybrid Scheme - Multi Asset Allocation",
+    "Hybrid Scheme - Dynamic Asset Allocation or Balanced Advantage":
+        "Hybrid Scheme - Balanced Advantage Fund/ Dynamic Asset Allocation",
+}
 
 
 def parse_nav_all(text: str) -> pd.DataFrame:
     """AMFI NAVAll.txt -> one row per scheme with its category and fund house."""
+    col = _columns(text, {"name": 3, "nav": 4, "date": 5, "plan": None, "option": None})
+    need = max(v for v in col.values() if v is not None) + 1
     rows, category, amc = [], "", ""
     for line in text.splitlines():
         line = line.strip()
@@ -47,32 +87,42 @@ def parse_nav_all(text: str) -> pd.DataFrame:
         if ";" not in line:
             m = re.match(r"(Open Ended|Close Ended|Interval Fund)[^(]*\((.+)\)", line)
             if m:
-                category = f"{m.group(1)}|{m.group(2).strip()}"
+                category = f"{m.group(1)}|{_norm_category(m.group(2))}"
             else:
                 amc = line
             continue
-        p = line.split(";")
-        if len(p) < 6:
+        p = [c.strip() for c in line.split(";")]
+        if len(p) < need:
             continue
         try:
-            nav = float(p[4])
+            nav = float(p[col["nav"]])
         except ValueError:
             continue
-        rows.append({"code": p[0].strip(), "name": p[3].strip(), "nav": nav, "nav_date": p[5].strip(),
+        # newer files keep plan / option in their own columns: add them to the name so each
+        # row is self-describing ("X Fund - Direct Plan - Growth Option")
+        name = p[col["name"]]
+        extra = [p[col[k]] for k in ("plan", "option") if col.get(k) is not None and p[col[k]] not in ("", "-")]
+        extra = [e for e in extra if e.lower() not in name.lower()]
+        if extra:
+            name = " - ".join([name] + extra)
+        rows.append({"code": p[0], "name": name, "nav": nav, "nav_date": p[col["date"]],
                      "category": category, "amc": amc})
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(rows, columns=["code", "name", "nav", "nav_date", "category", "amc"])
+    if df.empty:
+        raise ValueError("AMFI NAVAll.txt: no scheme rows parsed (format changed?)")
     df[["structure", "category"]] = df.category.str.split("|", n=1, expand=True)
     return df
 
 
 def parse_nav_hist(text: str) -> pd.Series:
     """AMFI historical NAV report -> Series code -> NAV."""
+    col = _columns(text, {"nav": 4})
     out = {}
     for line in text.splitlines():
         p = line.split(";")
-        if len(p) >= 8 and p[0].strip().isdigit():
+        if len(p) > col["nav"] and p[0].strip().isdigit():
             try:
-                out[p[0].strip()] = float(p[4])
+                out[p[0].strip()] = float(p[col["nav"]])
             except ValueError:
                 pass
     return pd.Series(out, dtype=float)
@@ -82,13 +132,15 @@ def nav_on(date: dt.date, tries: int = 6) -> tuple[dt.date | None, pd.Series]:
     """All schemes' NAV on the last business day on or before `date`."""
     for k in range(tries):
         d = date - dt.timedelta(days=k)
+        if d.weekday() >= 5:  # weekends: only liquid/overnight funds publish, so the file looks valid but isn't
+            continue
         try:
             s = parse_nav_hist(_get(NAV_HIST, params={"frmdt": f"{d:%d-%b-%Y}", "todt": f"{d:%d-%b-%Y}"},
                                     timeout=90))
         except Exception as e:
             print(f"[mf] NAV history {d}: {e}")
             continue
-        if len(s) > 500:
+        if len(s) > 2000:  # a full business day has ~8,000+ rows; holidays have only daily-NAV funds
             return d, s
     return None, pd.Series(dtype=float)
 
@@ -123,8 +175,9 @@ def build(save: bool = True) -> pd.DataFrame:
     pct = df[["pct_1Y", "pct_3Y", "pct_5Y"]]
     df["consistency"] = (pct.mean(axis=1) * 100).round(0)
     df.loc[pct.notna().sum(axis=1) < 2, "consistency"] = np.nan  # needs at least 3Y of history
+    df.loc[df.peers < 5, "consistency"] = np.nan  # a rank among 1-4 funds says nothing (a lone fund scored 100)
     df["top_quartile_all"] = (pct >= 0.75).all(axis=1)
-    df['asof'] = asof.isoformat()
+    df["asof"] = asof.isoformat()
     df = df.drop(columns=[c for c in df.columns if c.startswith("pct_")])
     if save:
         RESULTS.mkdir(exist_ok=True)
@@ -182,6 +235,6 @@ if __name__ == "__main__":
         print({k: round(v, 4) for k, v in risk_stats(nav).items() if pd.notna(v)})
     else:
         t = build()
-        print(f"{len(t):,} growth schemes, as of {t['asof'].iloc[0]}")
+        print(f"{len(t):,} growth schemes, as of {t['asof'].iloc[0]}")  # t.asof is a DataFrame method
         print(t.sort_values("consistency", ascending=False)
               .head(10)[["name", "category", "plan", "1Y", "3Y", "5Y", "consistency"]].to_string(index=False))
