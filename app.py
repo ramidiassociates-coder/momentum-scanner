@@ -506,7 +506,9 @@ with tab_mf:
                              f"{v_ - cat_avg[lab]:+.1%} vs category avg" if pd.notna(v_) and pd.notna(cat_avg[lab])
                              else None)
             k_[3].metric("Volatility (3Y)", f"{rs_f.get('volatility_3y', np.nan):.1%}" if rs_f else "-")
-            k_[4].metric("Worst fall", f"{rs_f.get('max_drawdown', np.nan):.1%}" if rs_f else "-")
+            k_[4].metric("Worst fall", f"{rs_f.get('max_drawdown', np.nan):.1%}" if rs_f else "-",
+                         help="Biggest fall from a peak over the fund's whole history (e.g. 2008 for older "
+                              "funds); the best-funds table shows the worst fall of the last 5 years only")
             k2 = st.columns(4)
             k2[0].metric("Sharpe ratio (3Y)", f"{rs_f.get('sharpe_3y', np.nan):.2f}" if rs_f else "-",
                          help="Return above 6.5% per unit of risk; above 1 is good")
@@ -539,8 +541,13 @@ with tab_mf:
                    "Returns above 1 year are yearly (CAGR). Rank = position among funds in the same category and "
                    "plan. Consistency = average percentile rank over 1, 3 and 5 years (100 = best in category).")
         # ---------------- find any fund
-        OLD_NAMES = {"bluechip": "large cap", "emerging equity": "mid cap", "top 100": "large cap",
-                     "tax saver": "elss", "long term equity": "elss", "equity hybrid": "aggressive hybrid"}
+        # old scheme names -> today's (SEBI renames); specific ones first. The search tries the typed words
+        # and the renamed version, so 'kotak emerging' finds Kotak Midcap (was Emerging Equity)
+        OLD_NAMES = {"emerging bluechip": "large mid", "kotak emerging": "kotak mid cap",
+                     "standard multicap": "flexi", "equity & debt": "aggressive hybrid",
+                     "equity and debt": "aggressive hybrid", "bluechip": "large cap", "emerging equity": "mid cap",
+                     "top 100": "large cap", "tax saver": "elss", "long term equity": "elss",
+                     "equity hybrid": "aggressive hybrid"}
         with st.container(border=True):
             st.subheader("🔎 Find any fund")
             q_ = st.text_input("Type part of the fund name, e.g. parag flexi, sbi small, hdfc balanced",
@@ -549,9 +556,12 @@ with tab_mf:
                 qq = q_.lower()
                 for o_, n_ in OLD_NAMES.items():
                     qq = qq.replace(o_, n_)
-                words = [w for w in re.split(r"\s+", qq) if w]
                 nm = mft.name.str.lower().str.replace("-", " ")
-                hit = mft[np.logical_and.reduce([nm.str.contains(re.escape(w)) for w in words])]
+                found_ = pd.Series(False, index=mft.index)
+                for variant_ in dict.fromkeys([q_.lower(), qq]):  # as typed, and with old names renamed
+                    words = [w for w in re.split(r"\s+", variant_) if w]
+                    found_ |= np.logical_and.reduce([nm.str.contains(re.escape(w)) for w in words])
+                hit = mft[found_]
                 if hit.empty:
                     st.warning("No open-ended growth fund matches. Try fewer words (e.g. just 'parag'). Funds "
                                "renamed recently are listed under their new names (Axis Bluechip is now Axis "
@@ -864,7 +874,8 @@ you can't sell).
 10% volume pick-up (20-day vs 100-day) + 10% trend strength (ADX) + 5% share of up months.
 
 **Signals** add colour: 52-week breakout, volume surge (2× normal on an up day), all 8 trend checks
-("Stage-2 trend"), doubled in a year ("Multibagger pace"), up 5%+ this week ("Strong week").
+("Stage-2 trend"), doubled in a year ("Multibagger pace"), up 5%+ this week ("Strong week"), and a warning
+when a stock is more than 25% above its 50-day average ("Extended": better to wait for a pullback).
 
 **Then the safety layer** (for the ~400 strongest): fundamentals (9 strict checks: ROE, ROCE, debt, growth,
 promoter holding...), company red flags (pledging, NSE surveillance lists, cash flow vs profit), mutual fund

@@ -193,6 +193,8 @@ def score(table: pd.DataFrame, bench_ret: dict[str, float], cfg: dict) -> pd.Dat
             s.append("Multibagger pace")
         if r.price > r.ema20 and r.ret_1w > 0.05:
             s.append("Strong week")
+        if r.ema50 and r.price / r.ema50 - 1 > 0.25:  # back-test: skipping these cut drawdowns; shown as a warning
+            s.append("Extended: >25% above 50-day avg, wait for a pullback")
         return ", ".join(s)
 
     t["signals"] = t.apply(signals, axis=1)

@@ -26,6 +26,7 @@ MFAPI = "https://api.mfapi.in/mf/"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124.0 Safari/537.36"}
 PERIODS = {"1M": 30, "3M": 91, "6M": 182, "1Y": 365, "3Y": 365 * 3, "5Y": 365 * 5}
 RISK_FREE = 0.065
+STALE_DAYS = 30  # a share class with no NAV for a month is merged / wound up
 DISCLAIMER = ("Mutual fund investments are subject to market risks; read all scheme-related documents carefully. "
               "Past performance does not guarantee future returns. This screener ranks funds on historical data "
               "only and is not investment advice or a recommendation to buy or sell any scheme.")
@@ -137,12 +138,15 @@ def parse_nav_all(text: str) -> pd.DataFrame:
         # row is self-describing ("X Fund - Direct Plan - Growth Option")
         name = p[col["name"]]
         extra = [p[col[k]] for k in ("plan", "option") if col.get(k) is not None and p[col[k]] not in ("", "-")]
+        # ~1,100 open-ended rows (Motilal Oswal Midcap, ICICI Pru Corporate Bond, ...) have blank plan AND
+        # option and a bare scheme name, so plan / growth can't be told apart: flag them for _fill_bare_names
+        bare = not extra and not re.search(r"growth|idcw|dividend|bonus|direct|regular", name, re.I)
         extra = [e for e in extra if e.lower() not in name.lower()]
         if extra:
             name = " - ".join([name] + extra)
         rows.append({"code": p[0], "name": name, "nav": nav, "nav_date": p[col["date"]],
-                     "category": category, "amc": amc})
-    df = pd.DataFrame(rows, columns=["code", "name", "nav", "nav_date", "category", "amc"])
+                     "category": category, "amc": amc, "bare": bare})
+    df = pd.DataFrame(rows, columns=["code", "name", "nav", "nav_date", "category", "amc", "bare"])
     if df.empty:
         raise ValueError("AMFI NAVAll.txt: no scheme rows parsed (format changed?)")
     df[["structure", "category"]] = df.category.str.split("|", n=1, expand=True)
@@ -189,11 +193,64 @@ def is_growth(name: str) -> bool:
     return "growth" in n and not re.search(r"idcw|dividend|bonus|payout|reinvest", n)
 
 
+def _hist_names(date: dt.date, tries: int = 6) -> dict:
+    """code -> full scheme name from AMFI's NAV history report (it still spells out plan and option,
+    e.g. 'Motilal Oswal Midcap Fund-Direct Plan-Growth Option', where NAVAll.txt now has a bare name)."""
+    for k in range(tries):
+        d = date - dt.timedelta(days=k)
+        if d.weekday() >= 5:
+            continue
+        try:
+            text = _get(NAV_HIST, params={"frmdt": f"{d:%d-%b-%Y}", "todt": f"{d:%d-%b-%Y}"}, timeout=90)
+        except Exception as e:
+            print(f"[mf] NAV history names {d}: {e}")
+            continue
+        col = _columns(text, {"name": 1, "plan": None, "option": None})
+        out = {}
+        for line in text.splitlines():
+            p = [c.strip() for c in line.split(";")]
+            if len(p) > col["name"] and p[0].isdigit():
+                parts = [p[col["name"]]] + [p[col[k]] for k in ("plan", "option")
+                                             if col.get(k) is not None and len(p) > col[k] and p[col[k]] not in ("", "-")]
+                out[p[0]] = " - ".join(parts)
+        if len(out) > 2000:
+            return out
+    return {}
+
+
+def _fill_bare_names(df: pd.DataFrame) -> pd.DataFrame:
+    """Give live rows with a bare scheme name (no plan / option) a usable name, so growth plans aren't dropped:
+    1. take the full name from AMFI's NAV history report when it says growth / IDCW;
+    2. otherwise, if it is the only share class of that scheme (mostly ETFs), treat it as growth;
+    3. otherwise leave it out (can't tell plan or option apart)."""
+    if "bare" not in df or not df.bare.any():
+        return df.drop(columns=["bare"], errors="ignore")
+    df = df.copy()
+    navd = pd.to_datetime(df.nav_date, format="%d-%b-%Y", errors="coerce")
+    asof = navd.max()
+    live = df.bare & (df.structure == "Open Ended") & (navd >= asof - pd.Timedelta(days=STALE_DAYS))
+    informative = lambda n: bool(re.search(r"growth|idcw|dividend|bonus|payout|reinvest", n or "", re.I))
+    full = _hist_names(asof.date())
+    hist = live & df.code.map(lambda c: informative(full.get(c)))
+    df.loc[hist, "name"] = df.loc[hist, "code"].map(full)
+    left = live & ~hist
+    size = df.groupby(["amc", "category", "name"]).code.transform("size")
+    single = left & (size == 1)
+    df.loc[single, "name"] = df.loc[single, "name"] + " - Growth"
+    print(f"[mf] live open-ended rows without plan/option: {int(live.sum())}; named from AMFI NAV history "
+          f"{int(hist.sum())}, single share class {int(single.sum())}, "
+          f"still unknown (skipped) {int((left & ~single).sum())}")
+    return df.drop(columns=["bare"])
+
+
 def build(save: bool = True) -> pd.DataFrame:
-    df = parse_nav_all(_get(NAV_ALL))
+    df = _fill_bare_names(parse_nav_all(_get(NAV_ALL)))
     df = df[(df.structure == "Open Ended") & df.name.map(is_growth)].copy()
+    navd = pd.to_datetime(df.nav_date, format="%d-%b-%Y", errors="coerce")
+    # AMFI keeps merged / wound-up share classes with their last NAV (some from 2018-2019): not investable
+    df = df[navd >= navd.max() - pd.Timedelta(days=STALE_DAYS)].copy()
     df["plan"] = df.name.map(plan_of)
-    asof = pd.to_datetime(df.nav_date, format="%d-%b-%Y", errors="coerce").max().date()
+    asof = navd.max().date()
     for label, days in PERIODS.items():
         d, s = nav_on(asof - dt.timedelta(days=days))
         past = df.code.map(s)
@@ -383,21 +440,51 @@ BEST_WEIGHTS = {"ret_5y": 0.20, "ret_3y": 0.10, "roll3_median": 0.20, "roll3_wor
 _HIST: dict[str, pd.Series] = {}
 
 
-def _nav(code: str) -> pd.Series:
+_HIST_ERR: dict[str, str] = {}
+
+
+def _nav(code: str, tries: int = 4) -> pd.Series:
+    """Cached NAV history. mfapi.in drops / refuses requests in bursts (8 threads lost 706 of 1,260 histories,
+    incl. every Direct mid cap fund), so retry with a growing pause before giving up."""
+    import time
     code = str(code)
     if code not in _HIST:
-        try:
-            _HIST[code] = history(code)[1]
-        except Exception:
-            _HIST[code] = pd.Series(dtype=float)
+        s, err = pd.Series(dtype=float), ""
+        for k in range(tries):
+            try:
+                s = history(code)[1]
+                if not s.empty or (err == "empty" and k >= 1):  # empty twice: the scheme has no history
+                    break
+                err = "empty"
+            except Exception as e:
+                err = type(e).__name__
+            if k < tries - 1:
+                time.sleep(2 * (k + 1))
+        _HIST[code] = s
+        if s.empty:
+            _HIST_ERR[code] = err
     return _HIST[code]
 
 
-def _prefetch(codes: list[str], workers: int = 8) -> None:
+def _prefetch(codes: list[str], workers: int = 4) -> None:
     from concurrent.futures import ThreadPoolExecutor
     todo = [str(c) for c in codes if str(c) not in _HIST]
     with ThreadPoolExecutor(workers) as ex:
         list(ex.map(_nav, todo))
+
+
+def _drop_twins(t: pd.DataFrame, tol: float = 0.002) -> pd.DataFrame:
+    """Old share classes of one portfolio (Edelweiss Large Cap 'Plan B' and 'Plan C', ...) are the same fund
+    listed twice: keep one per fund house when 5Y, 3Y and typical rolling 3Y returns all agree within 0.2% a
+    year, preferring the standard 'Regular Plan' / 'Direct Plan' row."""
+    t = t.assign(_std=~t.name.str.contains(r"\b(?:regular|direct) plan\b", case=False)).sort_values("_std")
+    keep = []
+    for _, r in t.iterrows():
+        twin = any(k["amc"] == r["amc"] and all(abs(k[c] - r[c]) < tol for c in ("ret_5y", "ret_3y", "roll3_median"))
+                   for k in keep)
+        if not twin:
+            keep.append(r)
+    return pd.DataFrame(keep).drop(columns="_std").reset_index(drop=True)
 
 
 def best_funds(df: pd.DataFrame | None = None, min_years: float = 5.0, progress=print) -> pd.DataFrame:
@@ -439,7 +526,7 @@ def best_funds(df: pd.DataFrame | None = None, min_years: float = 5.0, progress=
                              "worst_fall": rs.get("max_drawdown"), "volatility": rs.get("volatility_3y")})
             if len(rows) < 3:
                 continue
-            t = pd.DataFrame(rows)
+            t = _drop_twins(pd.DataFrame(rows))
             # how often each fund's rolling 1-year return beat the median fund of the category (last 5 years)
             grid = pd.DataFrame(navs)
             grid = grid[grid.index >= grid.index[-1] - pd.Timedelta(days=365 * 5)]
@@ -473,6 +560,9 @@ if __name__ == "__main__":
             bf = best_funds(t)
             bf.to_csv(BEST_OUT, index=False)
             print(f"saved {len(bf)} scored funds to {BEST_OUT}")
+            from collections import Counter  # _nav swallows errors: say how many failed and why
+            print(f"[mf] fund histories from mfapi.in: {len(_HIST)} requested, {len(_HIST_ERR)} failed "
+                  f"after retries {dict(Counter(_HIST_ERR.values()))}")
         except Exception as e:
             print(f"[mf] best funds skipped: {e}")
         try:
