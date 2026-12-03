@@ -212,7 +212,7 @@ if __name__ == "__main__":
         print("[check] version:", requests.get(url, params={"key": key, "action": "version"}, timeout=60).json())
         print("[check] users:", requests.get(url, params={"key": key, "action": "users"}, timeout=60).json())
         import paper
-        tk = "0" * 32
+        tk = "c0ffee" + "a" * 26  # letters: Sheets would turn an all-digit key into a number
         paper.save(tk, {"name": "check", "cash": 1, "positions": {}, "trades": []}, url, key)
         print("[check] paper round-trip:", (paper.load(tk, url, key) or {}).get("name") == "check")
     if "--list" in sys.argv:   # check the sign-up list without sending (addresses masked in the log)
