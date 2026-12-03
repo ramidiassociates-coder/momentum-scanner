@@ -46,7 +46,14 @@ def history(ticker: str, period: str) -> pd.DataFrame:
     df = yf.download(ticker, period=period, interval="1d", auto_adjust=True, progress=False)
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
-    return df.dropna(subset=["Close"])
+    df = df.dropna(subset=["Close"])
+    try:  # Yahoo does not adjust for demergers; confirm big gaps against NSE and back-adjust
+        cache = scanner._load_demerger_cache()
+        df = scanner.adjust_demergers(df, ticker, cache)
+        scanner._save_demerger_cache(cache)
+    except Exception:
+        pass
+    return df
 
 
 @st.cache_data(ttl=3600, show_spinner=False)

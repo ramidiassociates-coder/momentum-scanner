@@ -243,36 +243,72 @@ def screener_extras(symbol: str) -> dict:
         if not box:
             continue
         for li in box.select("li")[:4]:
-            for a in li.select("a[href]"):
-                label = a.get_text(" ", strip=True)
-                if label:
-                    out["documents"].append({"type": kind, "title": f"{li.get_text(' ', strip=True)[:60]}",
+            links = [a for a in li.select("a[href]") if a.get_text(" ", strip=True)]
+            if not links:
+                continue
+            if kind == "Concall":
+                # "Oct 2026 | Transcript | AI Summary | PPT | REC": one entry per real link
+                period = li.select_one("div") or li
+                period = re.split(r"\s{2,}|Transcript|PPT|REC|Notes|AI Summary",
+                                  period.get_text("  ", strip=True))[0].strip()
+                for a in links:
+                    label = a.get_text(" ", strip=True)
+                    if label.lower() == "ai summary":
+                        continue
+                    out["documents"].append({"type": kind, "title": f"{period} {label}".strip(),
                                              "link": a["href"]})
-                    break
+            else:
+                a = links[0]
+                title = re.sub(r"\s*AI Summary\s*$", "", a.get_text(" ", strip=True)).strip()
+                out["documents"].append({"type": kind, "title": title[:60], "link": a["href"]})
 
-    # peers (loaded on the site by a separate request)
+    # peers: screener's /api/company/<id>/peers/ endpoint now answers GET with 405, so try it
+    # and fall back to the public industry page linked in the Peers section (same columns)
+    peers = pd.DataFrame()
     info = soup.select_one("#company-info") or soup.select_one("[data-warehouse-id]")
     wid = info.get("data-warehouse-id") if info else None
     if wid:
         try:
             r = s.get(f"https://www.screener.in/api/company/{wid}/peers/", headers=UA, timeout=20)
             if r.ok:
-                p = BeautifulSoup(r.text, "html.parser").select_one("table")
-                if p:
-                    heads = [th.get_text(" ", strip=True) for th in p.select("tr th")]
-                    data = []
-                    for tr in p.select("tr"):
-                        tds = [td.get_text(" ", strip=True) for td in tr.select("td")]
-                        if len(tds) == len(heads) and tds[0].rstrip(".").isdigit():
-                            data.append(tds)
-                    if data:
-                        peers = pd.DataFrame(data, columns=heads).drop(columns=heads[0])
-                        for col in peers.columns[1:]:
-                            peers[col] = peers[col].map(_num)
-                        out["peers"] = peers
+                peers = _peer_table(r.text)
         except Exception:
             pass
+    if peers.empty:
+        ind = soup.select("#peers p.sub a[href^='/market/']")
+        if ind:
+            try:
+                r = s.get("https://www.screener.in" + ind[-1]["href"], headers=UA, timeout=20)
+                if r.ok:
+                    peers = _peer_table(r.text, limit=15)
+            except Exception:
+                pass
+    out["peers"] = peers
     return out
+
+
+def _peer_table(html: str, limit: int | None = None) -> pd.DataFrame:
+    """Parse a screener peers / industry table (S.No., Company, CMP, P/E, Mar Cap, ...)."""
+    from bs4 import BeautifulSoup
+
+    p = BeautifulSoup(html, "html.parser").select_one("table")
+    if not p:
+        return pd.DataFrame()
+    head_tr = next((tr for tr in p.select("tr") if tr.select("th")), None)
+    if not head_tr:
+        return pd.DataFrame()
+    heads = [th.get_text(" ", strip=True) for th in head_tr.select("th")]  # first header row only
+    data = []
+    for tr in p.select("tr"):
+        tds = [td.get_text(" ", strip=True) for td in tr.select("td")]
+        if len(tds) == len(heads) and tds[0].rstrip(".").isdigit():
+            data.append(tds)
+    if not data:
+        return pd.DataFrame()
+    peers = pd.DataFrame(data[:limit] if limit else data, columns=heads).drop(columns=heads[0])
+    for col in peers.columns[1:]:
+        peers[col] = peers[col].map(_num)
+    return peers
 
 
 # --------------------------------------------------------------------------- announcements / plans

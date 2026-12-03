@@ -206,6 +206,105 @@ def score(table: pd.DataFrame, bench_ret: dict[str, float], cfg: dict) -> pd.Dat
         "score", ascending=False)
 
 
+# --------------------------------------------------------------------------- demergers
+# Yahoo adjusts prices for splits and bonuses but not for demergers: on the ex-date the parent's
+# price simply drops (HEG Ltd -> HEGAM fell 63% on 7 Sep 2026 when the graphite business was
+# split off). Without an adjustment the parent looks like it crashed. We confirm each big gap
+# against NSE's corporate actions and scale pre-demerger prices by (ex-day open / previous close).
+DEMERGER_CACHE = DATA_DIR / "demergers.json"
+_PRICE_COLS = ["Open", "High", "Low", "Close"]
+
+
+def _gap_dates(df: pd.DataFrame, min_drop: float = 0.25, lookback: int = 800) -> list[dt.date]:
+    c = df["Close"]
+    prev = c.shift()
+    o = df["Open"].where(df["Open"] > 0) if "Open" in df else c
+    drop = (o / prev - 1).fillna(c / prev - 1).iloc[-lookback:]
+    return [ix.date() for ix in drop[drop <= -min_drop].index]
+
+
+def _load_demerger_cache() -> dict:
+    import json
+    try:
+        return json.loads(DEMERGER_CACHE.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def _save_demerger_cache(cache: dict) -> None:
+    import json
+    DATA_DIR.mkdir(exist_ok=True)
+    DEMERGER_CACHE.write_text(json.dumps(cache), encoding="utf-8")
+
+
+def demerger_dates(symbol: str, cache: dict | None = None, nse=None) -> list[dt.date]:
+    """Ex-dates of demergers for an NSE symbol (from NSE corporate actions, cached 7 days)."""
+    cache = _load_demerger_cache() if cache is None else cache
+    c = cache.get(symbol)
+    if c and (dt.date.today() - dt.date.fromisoformat(c["fetched"])).days < 7:
+        return [dt.date.fromisoformat(d) for d in c["dates"]]
+    from fundamentals import NSE, _parse_date
+    nse = nse or NSE()
+    nse._warm()
+    dates = []
+    try:
+        r = nse.s.get("https://www.nseindia.com/api/corporates-corporateActions",
+                      params={"index": "equities", "symbol": symbol}, timeout=15)
+        for a in (r.json() if r.ok else []):
+            if "demerger" in str(a.get("subject", "")).lower():
+                d = _parse_date(a.get("exDate"))
+                if d:
+                    dates.append(d)
+    except Exception:
+        return []  # don't cache failures
+    cache[symbol] = {"fetched": dt.date.today().isoformat(), "dates": [d.isoformat() for d in dates]}
+    return dates
+
+
+def adjust_demergers(df: pd.DataFrame, ticker: str, cache: dict | None = None, nse=None) -> pd.DataFrame:
+    """Back-adjust prices before NSE-confirmed demerger ex-dates. Returns df unchanged otherwise."""
+    if not ticker.endswith(".NS") or df is None or len(df) < 2:
+        return df
+    gaps = _gap_dates(df)
+    if not gaps:
+        return df
+    exd = demerger_dates(ticker[:-3], cache, nse)
+    if not exd:
+        return df
+    df = df.copy()
+    for g in gaps:
+        if not any(abs((g - e).days) <= 3 for e in exd):
+            continue
+        ts = pd.Timestamp(g)
+        pos = df.index.get_indexer([ts])[0] if ts in df.index else df.index.searchsorted(ts)
+        prev_close = df["Close"].iloc[pos - 1]
+        ex_open = df["Open"].iloc[pos] if "Open" in df and df["Open"].iloc[pos] > 0 else df["Close"].iloc[pos]
+        ratio = float(ex_open / prev_close)
+        if 0 < ratio < 0.9:
+            cols = [c for c in _PRICE_COLS if c in df]
+            df.iloc[:pos, [df.columns.get_loc(c) for c in cols]] *= ratio
+            print(f"[demerger] {ticker}: prices before {g} scaled by {ratio:.3f}")
+    return df
+
+
+def fix_demergers(prices: dict) -> int:
+    """Apply adjust_demergers to every NSE ticker with a big one-day gap. Returns how many changed."""
+    cache = _load_demerger_cache()
+    nse = None
+    fixed = 0
+    for t, df in list(prices.items()):
+        if t.endswith(".NS") and _gap_dates(df):
+            if nse is None:
+                from fundamentals import NSE
+                nse = NSE()
+            new = adjust_demergers(df, t, cache, nse)
+            if new is not df:
+                prices[t] = new
+                fixed += 1
+    _save_demerger_cache(cache)
+    return fixed
+
+
 # --------------------------------------------------------------------------- main
 def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None = None,
              names: dict | None = None, save: bool = True, fund_top: int = 400,
@@ -219,6 +318,12 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
         names = dict(zip(uni.ticker, uni.name))
         prices = download_prices(uni.ticker.tolist() + [BENCHMARK])
     names = names or {}
+    try:
+        n = fix_demergers(prices)
+        if n:
+            print(f"[demerger] adjusted {n} stock(s) for demergers")
+    except Exception as e:
+        print(f"[demerger] skipped: {e}")
 
     bench_ret = {}
     if BENCHMARK in prices:
