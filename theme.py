@@ -235,6 +235,21 @@ def bd_tools():
     return _svg(body)
 
 
+def bd_learn():
+    body = _glow(1200, 300, 600, "#22d3ee", 0.2) + _glow(300, 800, 450, "#a855f7", 0.2)
+    # an open book and a mortar board
+    body += ("<g fill='none' stroke='#67e8f9' stroke-width='6' opacity='0.33' stroke-linejoin='round'>"
+             "<path d='M1000 420 Q1130 360 1250 420 L1250 720 Q1130 660 1000 720 Z'/>"
+             "<path d='M1500 420 Q1370 360 1250 420 L1250 720 Q1370 660 1500 720 Z'/></g>")
+    body += ("<g fill='#a855f7' opacity='0.3'><path d='M1250 160 L1420 230 L1250 300 L1080 230 Z'/>"
+             "<rect x='1180' y='255' width='140' height='70' rx='10'/></g>")
+    for k in range(5):
+        body += (f"<line x1='1040' y1='{470 + k * 45}' x2='1210' y2='{470 + k * 45}' stroke='#cffafe' "
+                 f"stroke-width='3' opacity='0.2'/>")
+    body += _poly(_xs(50), [880 - 8 * i - 30 * ((i % 7) > 3) for i in range(50)], "#22d3ee", 3, 0.45)
+    return _svg(body)
+
+
 def bd_about():
     body = _glow(800, 400, 650, "#facc15", 0.22) + _glow(200, 900, 400, "#3b82f6", 0.2)
     for k in range(7):
@@ -250,7 +265,7 @@ def bd_about():
 
 
 BACKDROPS = [bd_market, bd_picks, bd_swing, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_live,
-             bd_history, bd_guide, bd_paper, bd_tools, bd_about]
+             bd_history, bd_guide, bd_paper, bd_tools, bd_learn, bd_about]
 
 OVERLAY = "linear-gradient(180deg, rgba(6,10,24,0.50) 0%, rgba(8,12,28,0.62) 45%, rgba(6,10,24,0.74) 100%)"
 

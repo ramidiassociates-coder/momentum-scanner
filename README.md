@@ -271,3 +271,17 @@ always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub A
 - **Tax & money tools** tab: capital gains tax on listed shares and equity funds (post-23 July 2024 rates,
   ₹1.25 lakh LTCG exemption, 2018 grandfathering, "hold N more days to save ₹X" hint), SIP & goal planner with
   yearly step-up and inflation, and a position-size calculator.
+
+## v18: compare, price alerts, results calendar, leaderboard, Learn corner, Telugu / Hindi
+
+- **Stock search → Compare 2-3 stocks**: rebased price chart and a side-by-side table of ratings and returns.
+- **Price alerts by e-mail**: on any stock, "e-mail me when it reaches ₹N"; listed under Live → My price alerts.
+  `alerts.py --check` runs every 30 minutes in market hours (`.github/workflows/alerts.yml`).
+- **Results & dividends calendar**: `events.py` (in the daily scan) writes results/events.csv for large
+  companies and today's picks; shown on the Market tab and on each stock.
+- **Paper trading leaderboard**: opt-in, first name + initial only.
+- **🎓 Learn corner** tab: 12 two-minute lessons (`learn.py`), each with a one-question quiz.
+- **Language switch** (English / తెలుగు / हिंदी, `i18n.py`): tab names, hero, sign-in and key headings.
+  Remembered per device (cookie) or set with `?lang=te` / `?lang=hi`.
+- Alerts and the leaderboard need the **v3 Apps Script** (docs/subscribers_apps_script.gs): paste it, keep KEY,
+  Deploy → Manage deployments → edit → New version.

@@ -152,3 +152,29 @@ def save(key: str, pf: dict, url: str = "", skey: str = "") -> None:
         return
     LOCAL_DIR.mkdir(parents=True, exist_ok=True)
     (LOCAL_DIR / f"{key}.json").write_text(data)
+
+
+def all_portfolios(url: str, skey: str) -> list[dict]:
+    """Every saved portfolio (for the leaderboard). Needs Apps Script v3."""
+    import requests
+    r = requests.get(url, params={"key": skey, "action": "pt_all"}, timeout=60)
+    r.raise_for_status()
+    js = r.json()
+    if "portfolios" not in js:
+        raise RuntimeError("the sheet script needs the v3 update")
+    out = []
+    for d in js["portfolios"]:
+        try:
+            out.append(json.loads(d))
+        except Exception:
+            pass
+    return out
+
+
+def display_name(name: str) -> str:
+    """First name + initial only, e.g. 'Santhosh R.'"""
+    parts = [p for p in str(name).replace("@", " ").split() if p]
+    if not parts:
+        return "Trader"
+    first = parts[0].capitalize()[:14]
+    return f"{first} {parts[1][0].upper()}." if len(parts) > 1 else first

@@ -41,6 +41,12 @@ st.set_page_config(page_title="Aasha Signals", page_icon=str(ROOT / "assets" / "
 
 PHONE = st.query_params.get("mobile") == "1"  # set by the "📱 Mobile view" switch at the top of the page
 
+import i18n
+from i18n import t as T
+
+# language: link (?lang=te) first, then what this device chose last time (cookie), else English
+i18n.set_lang(st.query_params.get("lang") or st.context.cookies.get("aasha_lang") or "en")
+
 
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 
@@ -267,7 +273,7 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- sidebar
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
-SHARED_FILES = ["latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
+SHARED_FILES = ["events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
                 "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv",
                 "momentum_backtest.csv"]
 
@@ -510,7 +516,7 @@ def _flat(html: str) -> str:
 
 import theme as theme_mod
 
-_N_MAIN_TABS = 14  # 13 tabs + About; the backdrop follows the selected one
+_N_MAIN_TABS = 15  # 14 tabs + About; the backdrop follows the selected one
 st.markdown(
     THEME_CSS + "<style>" + theme_mod.backdrop_css(_N_MAIN_TABS) + theme_mod.cards_css() + theme_mod.EXTRA_CSS
     + "</style>" + _flat(f"""
@@ -519,11 +525,11 @@ st.markdown(
       {theme_mod.sparkles_html()}
       <div class="inner">
         <div class="aasha-title">Aasha Signals</div>
-        <div class="aasha-sub">by Ramidi <span><i>· </i>NSE momentum, swing setups, funds and derivatives</span></div>
+        <div class="aasha-sub">by Ramidi <span><i>· </i>{T("NSE momentum, swing setups, funds and derivatives")}</span></div>
         <div class="aasha-chips">{_hero_chips()}</div>
       </div>
     </div>
-    <div class="aasha-footer">Made for Ruhi &amp; Jai Veer <b>&#10084;</b></div>
+    <div class="aasha-footer">{T("Made for Ruhi & Jai Veer").replace("&", "&amp;")} <b>&#10084;</b></div>
     """),
     unsafe_allow_html=True,
 )
@@ -576,6 +582,18 @@ def _brand_host_page():
 _brand_host_page()
 _mob = st.toggle("📱 Mobile view", value=PHONE, help="Compact layout for phones: short tab names, key columns only, "
                  "smaller charts. Bookmark the page after turning it on to keep it.")
+_lang_names = list(i18n.LANGS.values())
+_lang_pick = st.segmented_control("Language", _lang_names, default=i18n.LANGS[i18n.LANG], key="lang_pick",
+                                  label_visibility="collapsed")
+if _lang_pick and _lang_pick != i18n.LANGS[i18n.LANG]:
+    import streamlit.components.v1 as _components
+    _code = [k for k, v in i18n.LANGS.items() if v == _lang_pick][0]
+    st.query_params["lang"] = _code
+    _components.html("<script>try{document.cookie='aasha_lang=%s; max-age=31536000; path=/; SameSite=None; Secure'}"
+                     "catch(e){}</script>" % _code, height=0)
+    i18n.set_lang(_code)
+    time.sleep(0.3)  # let the browser keep the choice before the page redraws
+    st.rerun()
 if _mob != PHONE:
     if _mob:
         st.query_params["mobile"] = "1"
@@ -617,11 +635,11 @@ if PHONE:
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
 _labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
-            "💰 Funds", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools"]
+            "💰 Funds", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools", "🎓 Learn"]
            if PHONE else
            ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "🔍 Stock search", "📐 Technical analysis",
             "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🔴 Live tracker", "🏆 Track record",
-            "📘 How it works", "🎯 Paper trading", "🧮 Tax & money tools"])
+            "📘 How it works", "🎯 Paper trading", "🧮 Tax & money tools", "🎓 Learn corner"])
 if "unsubscribe" in st.query_params:
     import hmac as _hmac
     import notify
@@ -730,16 +748,16 @@ if GATE_ON and not st.session_state.get("user_email"):
         _forget_device()
     else:
         _restore_device()
-    st.markdown("### 👋 Welcome to Aasha Signals")
-    st.caption("Free for everyone. Tell us who you are once and this device remembers you.")
+    st.markdown("### " + T("👋 Welcome to Aasha Signals"))
+    st.caption(T("Free for everyone. Tell us who you are once and this device remembers you."))
     with st.form("gate"):
-        g_name = st.text_input("Your name", max_chars=60)
-        g_email = st.text_input("E-mail (required)")
-        g_phone = st.text_input("Mobile / WhatsApp number (optional)", max_chars=15)
-        g_daily = st.checkbox("Also e-mail me the short daily market update (unsubscribe any time)")
+        g_name = st.text_input(T("Your name"), max_chars=60)
+        g_email = st.text_input(T("E-mail (required)"))
+        g_phone = st.text_input(T("Mobile / WhatsApp number (optional)"), max_chars=15)
+        g_daily = st.checkbox(T("Also e-mail me the short daily market update (unsubscribe any time)"))
         st.caption("We use these only to count users and, if you tick the box, send the daily update. "
                    "They are never shared or sold. Aasha Signals is a learning tool, not investment advice.")
-        g_go = st.form_submit_button("Start using Aasha Signals", type="primary")
+        g_go = st.form_submit_button(T("Start using Aasha Signals"), type="primary")
     if g_go:
         if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", g_email.strip()):
             st.error("Please enter a valid e-mail address.")
@@ -775,11 +793,12 @@ if GATE_ON and st.session_state.get("user_email"):
             st.query_params.pop("u", None)
             st.rerun()
 
+_labels = [T(l) for l in _labels]
 st.session_state["_search_label"] = _labels[3]
-_tabs = st.tabs(_labels + (["👤 About"] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
+_tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
 (tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
- tab_how, tab_paper, tab_tools) = _tabs[:13]
-tab_about = _tabs[13] if SHOW_ABOUT else None
+ tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:14]
+tab_about = _tabs[14] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -822,7 +841,7 @@ with tab_mkt:
                 if b["pct_above_200"] < 0.4 else "Mixed: stick to the strongest sectors and stocks")
         st.info(f"**Market mood:** {mood}")
     if not sec_t.empty:
-        st.subheader("Sector strength (sorted by 3-month return)")
+        st.subheader(T("Sector strength (sorted by 3-month return)"))
         figs = go.Figure(go.Bar(x=sec_t["name"], y=sec_t["3M"] * 100,
                                 marker_color=["#22c55e" if v >= 0 else "#ef4444" for v in sec_t["3M"]]))
         figs.update_layout(height=320, margin=dict(l=10, r=10, t=10, b=10), yaxis_title="3M return %")
@@ -895,6 +914,21 @@ with tab_mkt:
                     if missing > 0:
                         st.caption(f"{missing} sector members were not in today's scan (too little price history "
                                    "or not on NSE's equity list).")
+
+    ev_file = scanner.RESULTS_DIR / "events.csv"
+    with st.expander("📅 Results & dividends coming up (large companies and today's picks)"):
+        evd = pd.read_csv(ev_file) if ev_file.exists() else pd.DataFrame()
+        if evd.empty:
+            st.caption("The calendar fills in after the next daily scan.")
+        else:
+            evd["date"] = pd.to_datetime(evd.date)
+            evd = evd[evd.date >= pd.Timestamp(dt.date.today())].head(80)
+            evd["symbol"] = evd.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+            evd["when"] = evd.date.dt.strftime("%a %d %b")
+            drill_df(evd[["when", "symbol", "event"] if PHONE else ["when", "symbol", "name", "event"]], evd.ticker,
+                     "events_tbl", hide_index=True, width="stretch",
+                     column_config={"when": "Date", "symbol": "Stock", "name": "Company", "event": "Event"})
+            st.caption("Dates from company announcements via Yahoo Finance; companies sometimes change them.")
 
     with st.expander("📧 Get the daily market update by e-mail"):
         email_signup("mkt")
@@ -1221,7 +1255,7 @@ with tab_ta:
         u = pd.read_csv(lst)
         return [""] + sorted(f"{a} — {b}  [{a}.NS]" for a, b in zip(u.symbol, u.name))
 
-    st.subheader("Technical analysis, explained simply")
+    st.subheader(T("Technical analysis, explained simply"))
     st.caption("Pick any stock: you get a BUY / HOLD / SELL rating from 9 transparent chart checks, and each chart "
                "below comes with a plain-language note on what it shows and what it says today.")
     a1, a2 = st.columns([3, 2])
@@ -1457,7 +1491,7 @@ with tab_fo:
     fo_panel()
 
 with tab_how:
-    st.subheader("How Aasha Signals picks stocks")
+    st.subheader(T("How Aasha Signals picks stocks"))
     st.markdown("""
 **The idea in one line:** buy strong stocks that are already going up, in a healthy trend, that big money is
 trading, and cut losers quickly. This is how many momentum investors work (William O'Neil, Mark Minervini).
@@ -1572,6 +1606,29 @@ ABOUT_TEXT = """
 - Finance & Accounts, steel manufacturing company (2016–2017)
 - Internal audit, infrastructure company (2016)
 """
+
+with tab_learn:
+    import learn as learn_mod
+    st.subheader(T("🎓 Learn corner: 2-minute lessons"))
+    st.caption(T("Short, plain-language lessons. Each ends with one quick question to check yourself."))
+    _done = st.session_state.setdefault("learn_done", set())
+    st.progress(len(_done) / len(learn_mod.LESSONS),
+                text=f"{len(_done)} of {len(learn_mod.LESSONS)} lessons answered correctly")
+    for _i, _ls in enumerate(learn_mod.LESSONS):
+        _tick = " ✅" if _i in _done else ""
+        with st.expander(f"{_ls['icon']} {_i + 1}. {_ls['title']}{_tick}"):
+            st.markdown(_ls["body"])
+            if _ls.get("try"):
+                st.info("👉 Try it in the app: " + _ls["try"])
+            _qq, _qopts, _qans, _qwhy = _ls["quiz"]
+            _ans = st.radio(_qq, _qopts, index=None, key=f"learn_q{_i}")
+            if _ans is not None:
+                if _qopts.index(_ans) == _qans:
+                    _done.add(_i)
+                    st.success("Correct! " + _qwhy)
+                else:
+                    st.warning("Not quite. " + _qwhy)
+    st.caption("For learning only. Not investment advice.")
 
 if tab_about is not None:
     with tab_about:
@@ -1722,7 +1779,7 @@ with tab_swing:
                             "avg_days_held": st.column_config.NumberColumn("Avg days held", format="%.1f"),
                             "max_hold": st.column_config.NumberColumn("Max hold")})
 
-        st.subheader("Today's swing setups (all NSE stocks)")
+        st.subheader(T("Today's swing setups (all NSE stocks)"))
         if not stats.empty:
             sc = st.columns(len(stats))
             for i, r in enumerate(stats.itertuples()):
@@ -2001,7 +2058,60 @@ with tab_detail:
     def reaction_for(tk: str, _df: pd.DataFrame) -> pd.DataFrame:
         return rep.results_reaction(tk, _df)
 
+    def _compare():
+        opts = search_options()
+        idx = {o.split("[")[-1].rstrip("]"): o for o in opts}
+        dflt = [idx[t] for t in picks.ticker.head(2) if t in idx]
+        chosen_c = st.multiselect("Pick 2 or 3 stocks to compare", opts, default=dflt, max_selections=3,
+                                  key="cmp_pick")
+        tks = [re.search(r"\[(.+)\]$", c).group(1) for c in chosen_c]
+        if len(tks) < 2:
+            st.info("Choose at least two stocks.")
+            return
+        per = st.radio("Chart period", ["3mo", "6mo", "1y", "3y"], index=2, horizontal=True, key="cmp_per")
+        fig_c = go.Figure()
+        rows_c = []
+        for t in tks:
+            h_ = history(t, per)
+            if h_.empty:
+                continue
+            fig_c.add_scatter(x=h_.index, y=h_.Close / h_.Close.iloc[0] * 100, name=t.split(".")[0], mode="lines")
+            r_ = res[res.ticker == t]
+            r_ = r_.iloc[0].to_dict() if not r_.empty else {}
+            f_ = r_ if r_.get("pe") is not None and pd.notna(r_.get("pe")) else fund_for(t)
+            inf_ = info(t)
+            ts_ = rep.trend_stage(history(t, "2y"))
+            pct = lambda v: f"{v:+.1%}" if v is not None and pd.notna(v) else "-"
+            num = lambda v, fmt="{:,.1f}": fmt.format(v) if v is not None and pd.notna(v) else "-"
+            rows_c.append({
+                "Stock": t.split(".")[0], "Company": (r_.get("name") or inf_.get("shortName") or "")[:30],
+                "Price ₹": num(h_.Close.iloc[-1], "{:,.2f}"),
+                "1 month": pct(h_.Close.iloc[-1] / h_.Close.iloc[max(0, len(h_) - 22)] - 1),
+                "3 months": pct(h_.Close.iloc[-1] / h_.Close.iloc[max(0, len(h_) - 64)] - 1),
+                f"{per} return": pct(h_.Close.iloc[-1] / h_.Close.iloc[0] - 1),
+                "Trend": ts_.get("stage", "-"), "Rating": r_.get("ta_rating") or "-",
+                "RS rating (99 best)": num(r_.get("rs_rating"), "{:.0f}"),
+                "Sector": f_.get("sector") or inf_.get("sector") or "-",
+                "Market cap ₹ Cr": num(f_.get("mcap_cr"), "{:,.0f}"),
+                "P/E": num(f_.get("pe")), "ROE %": num(f_.get("roe")), "ROCE %": num(f_.get("roce")),
+                "Debt / equity": num(f_.get("de"), "{:.2f}"), "Sales growth 3Y %": num(f_.get("sales_g3y")),
+                "Profit growth 3Y %": num(f_.get("profit_g3y")), "Promoter %": num(f_.get("promoter")),
+                "Fundamentals": f_.get("verdict") or "-", "Company check": f_.get("genuine") or "-",
+            })
+        fig_c.update_layout(height=380, margin=dict(l=10, r=10, t=30, b=10), yaxis_title="Growth of ₹100",
+                            legend=dict(orientation="h", y=1.08), hovermode="x unified")
+        show_chart(fig_c)
+        if rows_c:
+            cmp_df = pd.DataFrame(rows_c).set_index("Stock").T
+            st.dataframe(cmp_df, width="stretch", height=min(760, 38 + 35 * len(cmp_df)))
+            st.caption("P/E: lower is cheaper. ROE / ROCE: higher means the business earns more on its money. "
+                       "Debt / equity under 1 is comfortable. Tap a stock name in any table to open its full page.")
+
     def _search():
+        if st.radio("Mode", [T("🔍 One stock"), T("⚖️ Compare 2-3 stocks")], horizontal=True, key="search_mode",
+                    label_visibility="collapsed").startswith("⚖️"):
+            _compare()
+            return
         opts = search_options()
         default = next((i for i, o in enumerate(opts) if picks.ticker.head(1).tolist()
                         and o.endswith(f"[{picks.ticker.iloc[0]}]")), 0)
@@ -2044,6 +2154,34 @@ with tab_detail:
         if hdr[4].button("Add to live watchlist", width="stretch"):
             save_watchlist(load_watchlist() + [tk])
             st.toast(f"Added {tk}")
+        ev_f = scanner.RESULTS_DIR / "events.csv"
+        if ev_f.exists():
+            try:
+                evs = pd.read_csv(ev_f)
+                evs = evs[evs.ticker == tk]
+                for e_ in evs.itertuples():
+                    st.info(f"📅 **{e_.event}:** {pd.Timestamp(e_.date):%d %b %Y}")
+            except Exception:
+                pass
+        if st.session_state.get("user_email") and _secret("SUBSCRIBERS_URL"):
+            with st.expander(f"🔔 E-mail me when {sym} reaches a price"):
+                a1, a2, a3 = st.columns([1, 1, 1])
+                cond_ = a1.radio("When the price goes", ["above", "below"], horizontal=True, key=f"al_c_{tk}")
+                lp_ = float(full["Close"].iloc[-1])
+                apx = a2.number_input("Price ₹", 0.01, 1e7, round(lp_ * (1.05 if cond_ == "above" else 0.95), 2),
+                                      key=f"al_p_{tk}")
+                a3.write("")
+                if a3.button("Set alert", key=f"al_b_{tk}", type="primary"):
+                    import alerts as alerts_mod
+                    try:
+                        ok_ = alerts_mod.add(_secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY"),
+                                             st.session_state["user_email"], tk, cond_, apx)
+                    except Exception:
+                        ok_ = False
+                    (st.success if ok_ else st.error)(
+                        f"Done. We'll e-mail {st.session_state['user_email']} once when {sym} goes {cond_} "
+                        f"₹{apx:,.2f} (checked every 30 minutes in market hours)." if ok_ else
+                        "Couldn't save the alert right now. Please try again later.")
 
         # ---- trend stage
         ts = rep.trend_stage(full)
@@ -2270,6 +2408,25 @@ with tab_detail:
     _search()
 
 with tab_live:
+    if st.session_state.get("user_email") and _secret("SUBSCRIBERS_URL"):
+        with st.expander("🔔 My price alerts"):
+            import alerts as alerts_mod
+            try:
+                my_al = alerts_mod.mine(_secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY"),
+                                        st.session_state["user_email"])
+            except Exception:
+                my_al = None
+            if my_al is None:
+                st.caption("Alerts aren't available right now.")
+            elif not my_al:
+                st.caption("No alerts yet. Open a stock in Stock search and use '🔔 E-mail me when...'.")
+            for a_ in my_al or []:
+                c_a, c_b = st.columns([4, 1])
+                c_a.write(f"**{a_['ticker'].split('.')[0]}** {a_['cond']} ₹{float(a_['price']):,.2f}")
+                if c_b.button("Delete", key=f"al_del_{a_['id']}"):
+                    alerts_mod.set_status(_secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY"), a_["id"],
+                                          "deleted", st.session_state["user_email"])
+                    st.rerun()
     wl = load_watchlist()
     l1, l2 = st.columns([3, 1])
     add = l1.text_input("Add tickers to watchlist (comma separated)", placeholder="SGMART, RVNL, 512329.BO")
@@ -2338,7 +2495,7 @@ with tab_hist:
                 pass
         return out
 
-    st.subheader("🏆 Live track record: how our signals did afterwards")
+    st.subheader(T("🏆 Live track record: how our signals did afterwards"))
     st.caption("Every swing setup and every new momentum pick is written down the day it appears and then "
                "followed with real prices: did it hit the target, the stop-loss, or is it still open? Nothing is "
                "edited later, so this is an honest forward test, not a back-test. Swing trades follow the "
@@ -2424,7 +2581,7 @@ with tab_hist:
 with tab_paper:
     import paper as pt
 
-    st.subheader("Paper trading: practise with virtual ₹10 lakh")
+    st.subheader(T("Paper trading: practise with virtual ₹10 lakh"))
     st.caption("Buy and sell real NSE stocks with pretend money at live prices (Yahoo, can lag a few minutes). "
                "0.1% charges per trade are deducted. Set a stop-loss and target and the app closes the trade "
                "for you when either is reached. No real money, no broker, and not investment advice.")
@@ -2612,6 +2769,57 @@ with tab_paper:
                         _pt_save()
                         st.rerun()
 
+        st.markdown("#### 🏅 Leaderboard")
+        pub = st.toggle("Show me on the leaderboard (first name and initial only)", value=pf.get("public", True),
+                        key="pt_public")
+        if pub != pf.get("public", True):
+            pf["public"] = pub
+            _pt_save()
+
+        @st.cache_data(ttl=1800, show_spinner="Ranking everyone's practice portfolios...")
+        def _leaderboard(_url: str, _key: str) -> pd.DataFrame:
+            import yfinance as yf
+            pfs = [p_ for p_ in pt.all_portfolios(_url, _key) if p_.get("public", True) and p_.get("trades")]
+            held_all = sorted({t for p_ in pfs for t in p_.get("positions", {})})
+            last = {}
+            if held_all:
+                raw = yf.download(held_all, period="5d", interval="1d", group_by="ticker", auto_adjust=True,
+                                  progress=False, threads=True)
+                for t in held_all:
+                    try:
+                        d_ = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
+                        last[t] = float(d_.Close.iloc[-1])
+                    except Exception:
+                        pass
+            rows_l = []
+            for p_ in pfs:
+                sm_ = pt.summary(p_, last)
+                rows_l.append({"Trader": pt.display_name(p_.get("name", "")), "Return": sm_["return_pct"] * 100,
+                               "Value ₹": sm_["equity"], "Closed trades": sm_["closed"],
+                               "Win rate": (sm_["win_rate"] * 100) if sm_["win_rate"] is not None else None,
+                               "Since": p_.get("created", "")})
+            lb = pd.DataFrame(rows_l)
+            if not lb.empty:
+                lb = lb.sort_values("Return", ascending=False).head(20).reset_index(drop=True)
+                lb.insert(0, "Rank", ["🥇", "🥈", "🥉"][:min(3, len(lb))] + [str(i) for i in range(4, len(lb) + 1)])
+            return lb
+
+        if pt_url:
+            try:
+                lb_ = _leaderboard(pt_url, pt_skey)
+            except Exception as e:
+                lb_ = None
+                st.caption(f"Leaderboard not available yet ({e}).")
+            if lb_ is not None and lb_.empty:
+                st.caption("No one has traded yet. Make the first trade and top the board!")
+            elif lb_ is not None:
+                st.dataframe(lb_, hide_index=True, width="stretch", column_config={
+                    "Return": st.column_config.NumberColumn("Return", format="%+.2f%%"),
+                    "Value ₹": st.column_config.NumberColumn("Value ₹", format="%,.0f"),
+                    "Win rate": st.column_config.NumberColumn("Win rate", format="%.0f%%")})
+                st.caption("Top 20 by return since each person started, updated every 30 minutes. Practice money "
+                           "only.")
+
         if pf["trades"]:
             with st.expander(f"🧾 Trade history ({len(pf['trades'])})"):
                 th = pd.DataFrame(pf["trades"]).iloc[::-1]
@@ -2630,7 +2838,7 @@ with tab_paper:
 
 # ============================================================================ tax & money tools
 with tab_tools:
-    st.subheader("🧮 Tax & money tools")
+    st.subheader(T("🧮 Tax & money tools"))
     st.caption("Quick calculators from a Chartered Accountant's desk. Estimates only: confirm with your own CA "
                "before filing or investing.")
     tool = st.radio("Tool", ["Capital gains tax on shares / equity funds", "SIP & goal planner",

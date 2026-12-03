@@ -1,0 +1,27 @@
+name: Price alerts
+
+on:
+  schedule:
+    - cron: "*/30 4-10 * * 1-5"   # every 30 minutes, about 9:30 AM to 4 PM IST, Monday to Friday
+  workflow_dispatch: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install pandas requests yfinance
+      - name: E-mail anyone whose alert price was reached
+        env:
+          SUBSCRIBERS_URL: ${{ secrets.SUBSCRIBERS_URL }}
+          SUBSCRIBERS_KEY: ${{ secrets.SUBSCRIBERS_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          APP_URL: ${{ secrets.APP_URL }}
+          UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
+        run: python alerts.py --check
