@@ -177,3 +177,15 @@ A "📱 Mobile view" switch at the top of the page (off by default, so the PC la
 layout: short tab names, key table columns only, smaller charts, metrics two per row. Turning it on adds
 `?mobile=1` to the link, so friends can bookmark or add that link to their home screen
 (Android Chrome ⋮ → Add to Home screen; iPhone Safari Share → Add to Home Screen).
+
+## v9: find any fund, best funds by category, auto-refresh
+
+- **Find any fund**: search all ~3,600 open-ended growth schemes by name (old names like "Bluechip" map to the
+  new "Large Cap" names), with 3Y rank inside the category and full risk details.
+- **Best funds by category**: only funds with 5+ years of history, scored inside their category on 5Y and 3Y
+  returns, typical and worst rolling 3-year returns over up to 10 years, worst fall, volatility and how often
+  they beat the category's middle fund. Direct and Regular plans are ranked separately (`results/mf_best.csv`).
+- AMFI's newer category headings ("Income/Debt Oriented Schemes - ...", "Index Funds - ...") are mapped onto
+  the SEBI categories so every fund is ranked against all its real peers.
+- The app refreshes itself every 5 minutes (sidebar switch). Prices and indices refresh; the scan lists
+  change once a day after the 4:45 PM scan.

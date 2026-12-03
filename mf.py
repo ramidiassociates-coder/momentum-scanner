@@ -60,7 +60,14 @@ def _norm_category(cat: str) -> str:
     c = re.sub(r"\s*-\s*", " - ", c)
     c = re.sub(r"^(Equity|Debt|Hybrid|Other|Solution Oriented) Schemes\b", r"\1 Scheme", c, flags=re.I)
     c = c.replace(" ** ", " ").replace("**", "")
-    return CATEGORY_ALIASES.get(c, c)
+    c = CATEGORY_ALIASES.get(c, c)
+    # AMFI now files some schemes under a second set of headings ("Income/Debt Oriented Schemes - Short Term
+    # Fund", "Index Funds - Equity Funds"); map them onto the SEBI categories so each fund is ranked against
+    # all of its real peers
+    for pat, new in NEW_HEADINGS:
+        if re.fullmatch(pat, c, flags=re.I):
+            return new
+    return c
 
 
 # same SEBI category under two AMFI labels
@@ -73,6 +80,34 @@ CATEGORY_ALIASES = {
     "Hybrid Scheme - Dynamic Asset Allocation or Balanced Advantage":
         "Hybrid Scheme - Balanced Advantage Fund/ Dynamic Asset Allocation",
 }
+
+
+_DEBT = "Debt Scheme - "
+NEW_HEADINGS = [
+    (r"Income/Debt Oriented Schemes - Overnight Fund", _DEBT + "Overnight Fund"),
+    (r"Income/Debt Oriented Schemes - Liquid Fund", _DEBT + "Liquid Fund"),
+    (r"Income/Debt Oriented Schemes - Money Market Fund", _DEBT + "Money Market Fund"),
+    (r"Income/Debt Oriented Schemes - Ultra Short Term Fund", _DEBT + "Ultra Short Duration Fund"),
+    (r"Income/Debt Oriented Schemes - Ultra Short to Short Term Fund", _DEBT + "Low Duration Fund"),
+    (r"Income/Debt Oriented Schemes - Short Term Fund", _DEBT + "Short Duration Fund"),
+    (r"Income/Debt Oriented Schemes - Medium Term Fund", _DEBT + "Medium Duration Fund"),
+    (r"Income/Debt Oriented Schemes - Medium to Long Term Fund", _DEBT + "Medium to Long Duration Fund"),
+    (r"Income/Debt Oriented Schemes - Long Term Fund", _DEBT + "Long Duration Fund"),
+    (r"Income/Debt Oriented Schemes - Dynamic Term Fund", _DEBT + "Dynamic Bond"),
+    (r"Income/Debt Oriented Schemes - Corporate Bond Fund", _DEBT + "Corporate Bond Fund"),
+    (r"Income/Debt Oriented Schemes - Credit Risk Fund", _DEBT + "Credit Risk Fund"),
+    (r"Income/Debt Oriented Schemes - Banking and PSU( Debt)? Fund", _DEBT + "Banking and PSU Fund"),
+    (r"Income/Debt Oriented Schemes - Gilt Fund", _DEBT + "Gilt Fund"),
+    (r"Income/Debt Oriented Schemes - 10 - year Constant Maturity Gilt Fund",
+     _DEBT + "Gilt Fund with 10 year constant duration"),
+    (r"Income/Debt Oriented Schemes - Floating Interest Rates? Fund", _DEBT + "Floater Fund"),
+    (r"Index Funds - .*", "Other Scheme - Index Funds"),
+    (r"Fund of Funds Scheme \(Domestic\).*", "Other Scheme - FoF Domestic"),
+    (r"Overseas Fund of Funds.*", "Other Scheme - FoF Overseas"),
+    (r"Exchange Traded Funds \(ETFs\) - Gold ETF", "Other Scheme - Gold ETF"),
+    (r"Exchange Traded Funds \(ETFs\) - .*", "Other Scheme - Other ETFs"),
+    (r"Children's Fund.*", "Solution Oriented Scheme - Children's Fund"),
+]
 
 
 def parse_nav_all(text: str) -> pd.DataFrame:
@@ -166,7 +201,18 @@ def build(save: bool = True) -> pd.DataFrame:
         r = df.nav / past - 1
         df[label] = np.where(yrs > 1, (1 + r) ** (1 / yrs) - 1, r)
         print(f"[mf] {label}: NAVs for {past.notna().sum():,} schemes on {d}")
-    # rank inside category and plan (1 = best), quartiles, and a consistency score
+    df["asof"] = asof.isoformat()
+    df = rank(df)
+    if save:
+        RESULTS.mkdir(exist_ok=True)
+        df.to_csv(OUT, index=False)
+    return df
+
+
+def rank(df: pd.DataFrame) -> pd.DataFrame:
+    """Rank inside category and plan (1 = best), peers, consistency and top-quartile flag."""
+    df = df.copy()
+    df["category"] = df.category.fillna("").map(_norm_category)
     grp = df.groupby(["category", "plan"])
     for label in ["1Y", "3Y", "5Y"]:
         df[f"rank_{label}"] = grp[label].rank(ascending=False, method="min")
@@ -177,12 +223,7 @@ def build(save: bool = True) -> pd.DataFrame:
     df.loc[pct.notna().sum(axis=1) < 2, "consistency"] = np.nan  # needs at least 3Y of history
     df.loc[df.peers < 5, "consistency"] = np.nan  # a rank among 1-4 funds says nothing (a lone fund scored 100)
     df["top_quartile_all"] = (pct >= 0.75).all(axis=1)
-    df["asof"] = asof.isoformat()
-    df = df.drop(columns=[c for c in df.columns if c.startswith("pct_")])
-    if save:
-        RESULTS.mkdir(exist_ok=True)
-        df.to_csv(OUT, index=False)
-    return df
+    return df.drop(columns=[c for c in df.columns if c.startswith("pct_")])
 
 
 def history(code: str) -> tuple[dict, pd.Series]:
@@ -281,12 +322,9 @@ def low_risk(df: pd.DataFrame | None = None, per_type: int = 3, candidates: int 
                 c = c[~c.name.str.contains(NOT_INVESTABLE, case=False, regex=True)]
                 c = c.sort_values("3Y", ascending=False).head(candidates)
                 stats = []
+                _prefetch(c.code.tolist())
                 for _, r in c.iterrows():
-                    try:
-                        _, nav = history(r["code"])
-                    except Exception as e:
-                        progress(f"[mf] {r['code']}: {e}")
-                        continue
+                    nav = _nav(r["code"])
                     if len(nav) < 260 * 3:
                         continue
                     nav5 = nav[nav.index >= nav.index[-1] - pd.Timedelta(days=365 * 5)]
@@ -312,6 +350,117 @@ def low_risk(df: pd.DataFrame | None = None, per_type: int = 3, candidates: int 
     return out
 
 
+# ------------------------------------------------------------------ best funds by category
+BEST_OUT = RESULTS / "mf_best.csv"
+NIFTY50_RE = r"nifty\s*50\b"
+NIFTY50_EXCL = (r"next|equal|value|quality|momentum|alpha|low vol|dividend|shariah|enhanced|arbitrage|"
+                r"\d+\s*:\s*\d+|g-sec|sdl|bond")
+# label, category regex (full match on our normalised category), optional name regex, optional exclude regex
+BEST_CATEGORIES = [
+    ("Large cap", r"Equity Scheme - Large Cap Fund", None, None),
+    ("Flexi cap", r"Equity Scheme - Flexi Cap Fund", None, None),
+    ("Large & mid cap", r"Equity Scheme - Large & Mid Cap Fund", None, None),
+    ("Multi cap", r"Equity Scheme - Multi Cap Fund", None, None),
+    ("Mid cap", r"Equity Scheme - Mid Cap Fund", None, None),
+    ("Small cap", r"Equity Scheme - Small Cap Fund", None, None),
+    ("ELSS (tax saving)", r"Equity Scheme - ELSS", None, None),
+    ("Focused", r"Equity Scheme - Focused Fund", None, None),
+    ("Value / contra", r"Equity Scheme - (Value|Contra) Fund", None, None),
+    ("Nifty 50 index", r"Other Scheme - Index Funds", NIFTY50_RE, NIFTY50_EXCL),
+    ("Aggressive hybrid", r"Hybrid Scheme - Aggressive Hybrid Fund", None, None),
+    ("Balanced advantage", r"Hybrid Scheme - Balanced Advantage.*", None, None),
+    ("Multi asset", r"Hybrid Scheme - Multi Asset Allocation", None, None),
+    ("Conservative hybrid", r"Hybrid Scheme - Conservative Hybrid Fund", None, None),
+    ("Arbitrage", r"Hybrid Scheme - Arbitrage Fund", None, None),
+    ("Short duration debt", r"Debt Scheme - Short Duration Fund", None, None),
+    ("Corporate bond", r"Debt Scheme - Corporate Bond Fund", None, None),
+    ("Banking & PSU debt", r"Debt Scheme - Banking and PSU Fund", None, None),
+    ("Liquid", r"Debt Scheme - Liquid Fund", None, None),
+]
+# weights of the score (each part is a percentile rank inside the category, 100 = best)
+BEST_WEIGHTS = {"ret_5y": 0.20, "ret_3y": 0.10, "roll3_median": 0.20, "roll3_worst": 0.15,
+                "worst_fall": 0.15, "volatility": 0.10, "beat_median": 0.10}
+_HIST: dict[str, pd.Series] = {}
+
+
+def _nav(code: str) -> pd.Series:
+    code = str(code)
+    if code not in _HIST:
+        try:
+            _HIST[code] = history(code)[1]
+        except Exception:
+            _HIST[code] = pd.Series(dtype=float)
+    return _HIST[code]
+
+
+def _prefetch(codes: list[str], workers: int = 8) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+    todo = [str(c) for c in codes if str(c) not in _HIST]
+    with ThreadPoolExecutor(workers) as ex:
+        list(ex.map(_nav, todo))
+
+
+def best_funds(df: pd.DataFrame | None = None, min_years: float = 5.0, progress=print) -> pd.DataFrame:
+    """Score every fund with 5+ years of history in the main categories on long-run, risk-aware measures.
+
+    Parts (percentile ranks inside category and plan): 5Y CAGR, 3Y CAGR, median and worst rolling 3-year
+    return over the fund's whole history (up to 10 years), worst fall in the last 5 years, 3-year volatility
+    and how often its rolling 1-year return beat the category's median fund. Returns all scored funds;
+    rank 1 = best."""
+    df = df if df is not None else build(save=False)
+    out = []
+    for label, cat_re, name_re, excl_re in BEST_CATEGORIES:
+        for plan in ("Direct", "Regular"):
+            c = df[df.category.fillna("").str.fullmatch(cat_re, case=False) & (df.plan == plan)]
+            c = c[~c.name.str.contains(NOT_INVESTABLE, case=False, regex=True)]
+            if name_re:
+                c = c[c.name.str.contains(name_re, case=False, regex=True)]
+            if excl_re:
+                c = c[~c.name.str.contains(excl_re, case=False, regex=True)]
+            if c.empty:
+                continue
+            _prefetch(c.code.tolist())
+            navs, rows = {}, []
+            for _, r in c.iterrows():
+                nav = _nav(r["code"])
+                yrs = (nav.index[-1] - nav.index[0]).days / 365 if len(nav) > 1 else 0
+                if yrs < min_years:
+                    continue
+                nav10 = nav[nav.index >= nav.index[-1] - pd.Timedelta(days=365 * 10)]
+                b = nav10.resample("B").last().ffill()
+                navs[r["code"]] = b
+                roll3 = ((b / b.shift(756)) ** (1 / 3) - 1).dropna()
+                rs = risk_stats(nav[nav.index >= nav.index[-1] - pd.Timedelta(days=365 * 5)])
+                rows.append({"best_category": label, "plan": plan, "code": r["code"], "name": r["name"],
+                             "amc": r["amc"], "1Y": r["1Y"], "ret_3y": r["3Y"], "ret_5y": r["5Y"],
+                             "years": round(yrs, 1),
+                             "roll3_median": roll3.median() if len(roll3) else np.nan,
+                             "roll3_worst": roll3.min() if len(roll3) else np.nan,
+                             "worst_fall": rs.get("max_drawdown"), "volatility": rs.get("volatility_3y")})
+            if len(rows) < 3:
+                continue
+            t = pd.DataFrame(rows)
+            # how often each fund's rolling 1-year return beat the median fund of the category (last 5 years)
+            grid = pd.DataFrame(navs)
+            grid = grid[grid.index >= grid.index[-1] - pd.Timedelta(days=365 * 5)]
+            r1 = (grid / grid.shift(252) - 1).dropna(how="all")
+            med = r1.median(axis=1)
+            t["beat_median"] = t.code.map(lambda k: (r1[k] > med)[r1[k].notna()].mean() if k in r1 else np.nan)
+            score = 0
+            for col, w in BEST_WEIGHTS.items():
+                asc = col != "volatility"  # lower volatility is better; for the rest higher is better
+                score = score + w * t[col].rank(pct=True, ascending=asc).fillna(0.5)
+            t["score"] = (score * 100).round(0)
+            t["rank"] = t.score.rank(ascending=False, method="min").astype(int)
+            t["peers_5y"] = len(t)
+            out.append(t.sort_values("rank"))
+            progress(f"[mf] best {label} ({plan}): {len(t)} funds with {min_years:.0f}+ years")
+    res = pd.concat(out, ignore_index=True) if out else pd.DataFrame()
+    if not res.empty:
+        res["asof"] = df["asof"].iloc[0]
+    return res
+
+
 if __name__ == "__main__":
     import sys
     if len(sys.argv) > 1:
@@ -320,6 +469,12 @@ if __name__ == "__main__":
         print({k: round(v, 4) for k, v in risk_stats(nav).items() if pd.notna(v)})
     else:
         t = build()
+        try:
+            bf = best_funds(t)
+            bf.to_csv(BEST_OUT, index=False)
+            print(f"saved {len(bf)} scored funds to {BEST_OUT}")
+        except Exception as e:
+            print(f"[mf] best funds skipped: {e}")
         try:
             lr = low_risk(t)
             lr.to_csv(LOWRISK_OUT, index=False)

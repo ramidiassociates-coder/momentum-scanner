@@ -59,7 +59,7 @@ def norm_ticker(t: str) -> str:
     return t if "." in t or t.startswith("^") else t + ".NS"
 
 
-@st.cache_data(ttl=600, show_spinner=False)
+@st.cache_data(ttl=240, show_spinner=False)  # short, so the 5-minute auto-refresh shows fresh prices
 def history(ticker: str, period: str) -> pd.DataFrame:
     import yfinance as yf
     df = yf.download(ticker, period=period, interval="1d", auto_adjust=True, progress=False)
@@ -180,7 +180,7 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
 SHARED_FILES = ["latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
-                "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv"]
+                "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv"]
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -236,6 +236,23 @@ if st.sidebar.button("Run scan now", type="primary", width="stretch"):
             st.sidebar.success("Scan complete. Turn off 'Use the shared daily scan' to keep showing it.")
         except Exception as e:
             st.sidebar.error(f"Scan failed: {e}")
+
+# --------------------------------------------------------------------------- auto-refresh every 5 minutes
+import time as _time
+st.session_state["_last_full_run"] = _time.time()
+auto_refresh = st.sidebar.toggle("Auto-refresh every 5 minutes", value=True,
+                                 help="Reloads prices, indices and charts every 5 minutes (Yahoo prices are about "
+                                      "1-15 minutes delayed). The scan lists themselves change once a day, after "
+                                      "the 4:45 PM scan.")
+
+
+@st.fragment(run_every=300 if auto_refresh else None)
+def _auto_refresh():
+    if auto_refresh and _time.time() - st.session_state.get("_last_full_run", 0) >= 290:
+        st.rerun(scope="app")
+
+
+_auto_refresh()
 
 st.sidebar.subheader("Trade sizing")
 capital = st.sidebar.number_input("Trading capital (₹)", 10000, 100_000_000, 500_000, 50_000)
@@ -293,7 +310,7 @@ if PHONE:
                     "asleep it takes about 30 seconds to wake up the first time.")
 
 tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_comm, tab_mf, tab_live, tab_hist = st.tabs(
-    ["Market", "Picks", "Swing", "Search", "Charts", "Commodities", "Funds", "Live", "History"] if PHONE else
+    ["Market", "Picks", "Swing", "Search", "Technical", "Commodities", "Funds", "Live", "History"] if PHONE else
     ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Commodities",
      "Mutual funds", "Live tracker", "Consistency history"])
 
@@ -302,7 +319,7 @@ STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 with tab_mkt:
     import market as market_mod
 
-    @st.cache_data(ttl=1800, show_spinner="Loading indices and sectors...")
+    @st.cache_data(ttl=240, show_spinner="Loading indices and sectors...")
     def market_data():
         return market_mod.overview()[:2]
 
@@ -449,12 +466,50 @@ with tab_mf:
         if f_.exists():
             t_ = pd.read_csv(f_, dtype={"code": str})
             if (dt.date.today() - dt.date.fromisoformat(str(t_['asof'].iloc[0]))).days <= 4:
-                return t_
+                return mf_mod.rank(t_)  # re-applies the latest category clean-up
         return mf_mod.build(save=True)
 
     @st.cache_data(ttl=6 * 3600, show_spinner=False)
     def mf_history(code: str):
         return mf_mod.history(code)
+
+    def fund_details(row_f, peers_df):
+        """Risk, rolling returns and NAV chart for one fund."""
+        meta_f, nav_f = mf_history(str(row_f.code))
+        if nav_f.empty:
+            st.info("NAV history not available for this scheme.")
+        else:
+            rs_f = mf_mod.risk_stats(nav_f)
+            cat_avg = peers_df[["1Y", "3Y", "5Y"]].mean()
+            k_ = st.columns(5)
+            for i, lab in enumerate(["1Y", "3Y", "5Y"]):
+                v_ = row_f[lab]
+                k_[i].metric(f"{lab} return", f"{v_:.1%}" if pd.notna(v_) else "-",
+                             f"{v_ - cat_avg[lab]:+.1%} vs category avg" if pd.notna(v_) and pd.notna(cat_avg[lab])
+                             else None)
+            k_[3].metric("Volatility (3Y)", f"{rs_f.get('volatility_3y', np.nan):.1%}" if rs_f else "-")
+            k_[4].metric("Worst fall", f"{rs_f.get('max_drawdown', np.nan):.1%}" if rs_f else "-")
+            k2 = st.columns(4)
+            k2[0].metric("Sharpe ratio (3Y)", f"{rs_f.get('sharpe_3y', np.nan):.2f}" if rs_f else "-",
+                         help="Return above 6.5% per unit of risk; above 1 is good")
+            if "roll_3Y_median" in rs_f:
+                k2[1].metric("Rolling 3Y return (median)", f"{rs_f['roll_3Y_median']:.1%}")
+                k2[2].metric("Rolling 3Y worst / best", f"{rs_f['roll_3Y_min']:.1%} / {rs_f['roll_3Y_max']:.1%}")
+                k2[3].metric("3Y periods above 10% a year", f"{rs_f['roll_3Y_pct_above_10']:.0%}")
+            fig_f = go.Figure(go.Scatter(x=nav_f.index, y=nav_f.values, line=dict(color="#facc15", width=1.5)))
+            fig_f.update_layout(title=f"NAV — {row_f['name']}", height=320, margin=dict(l=10, r=10, t=40, b=10))
+            show_chart(fig_f)
+            rr_f = mf_mod.rolling_series(nav_f, 3)
+            if not rr_f.empty:
+                fig_r = go.Figure(go.Scatter(x=rr_f.index, y=rr_f.values * 100, fill="tozeroy",
+                                             line=dict(color="#22c55e", width=1)))
+                fig_r.update_layout(title="Rolling 3-year return (% a year), every start date", height=280,
+                                    margin=dict(l=10, r=10, t=40, b=10))
+                show_chart(fig_r)
+            st.caption(f"Category: {meta_f.get('scheme_category', row_f.category)} · Fund house: "
+                       f"{meta_f.get('fund_house', row_f.amc)}. Expense ratio isn't in the free AMFI NAV data; "
+                       "check the scheme's factsheet.")
+
 
     try:
         mft = mf_table()
@@ -465,6 +520,114 @@ with tab_mf:
         st.caption(f"{len(mft):,} open-ended growth schemes, NAVs as of {mft['asof'].iloc[0]} (source: AMFI). "
                    "Returns above 1 year are yearly (CAGR). Rank = position among funds in the same category and "
                    "plan. Consistency = average percentile rank over 1, 3 and 5 years (100 = best in category).")
+        # ---------------- find any fund
+        OLD_NAMES = {"bluechip": "large cap", "emerging equity": "mid cap", "top 100": "large cap",
+                     "tax saver": "elss", "long term equity": "elss", "equity hybrid": "aggressive hybrid"}
+        with st.container(border=True):
+            st.subheader("🔎 Find any fund")
+            q_ = st.text_input("Type part of the fund name, e.g. parag flexi, sbi small, hdfc balanced",
+                               key="mf_search")
+            if q_.strip():
+                qq = q_.lower()
+                for o_, n_ in OLD_NAMES.items():
+                    qq = qq.replace(o_, n_)
+                words = [w for w in re.split(r"\s+", qq) if w]
+                nm = mft.name.str.lower().str.replace("-", " ")
+                hit = mft[np.logical_and.reduce([nm.str.contains(re.escape(w)) for w in words])]
+                if hit.empty:
+                    st.warning("No open-ended growth fund matches. Try fewer words (e.g. just 'parag'). Funds "
+                               "renamed recently are listed under their new names (Axis Bluechip is now Axis "
+                               "Large Cap).")
+                else:
+                    hs = hit.sort_values(["plan", "5Y"], ascending=[True, False]).copy()
+                    hs["rank_txt"] = [f"{int(r_)} of {int(p_)}" if pd.notna(r_) else "-"
+                                      for r_, p_ in zip(hs.rank_3Y, hs.peers)]
+                    hshow = hs[["name", "category", "plan", "1Y", "3Y", "5Y", "rank_txt", "consistency"]].copy()
+                    hshow["category"] = hshow.category.str.replace(r"^.*? - ", "", regex=True)
+                    for c_ in ["1Y", "3Y", "5Y"]:
+                        hshow[c_] = hshow[c_] * 100
+                    if PHONE:
+                        hshow = hshow[["name", "3Y", "5Y", "rank_txt"]]
+                    st.dataframe(hshow.head(60), hide_index=True, width="stretch", column_config={
+                        "name": st.column_config.TextColumn("Scheme", width="large"), "category": "Category",
+                        "plan": "Plan", **{c_: st.column_config.NumberColumn(c_, format="%.1f%%")
+                                           for c_ in ["1Y", "3Y", "5Y"]},
+                        "rank_txt": st.column_config.TextColumn("3Y rank in category"),
+                        "consistency": st.column_config.ProgressColumn("Consistency", min_value=0, max_value=100,
+                                                                       format="%.0f")})
+                    one_ = st.selectbox("Open full details", [""] + hs.name.head(60).tolist(), key="mf_search_pick")
+                    if one_:
+                        r_one = hs[hs.name == one_].iloc[0]
+                        fund_details(r_one, mft[(mft.category == r_one.category) & (mft.plan == r_one.plan)])
+
+        # ---------------- best funds by category
+        with st.container(border=True):
+            st.subheader("🏆 Best funds by category (long-term, risk-aware)")
+            st.markdown("Only funds with **at least 5 years** of history. Each fund is scored against its own "
+                        "category on: 5-year return (20%), 3-year return (10%), typical and worst 3-year return "
+                        "for anyone who invested on any day in the last 10 years (20% + 15%), worst fall in 5 "
+                        "years (15%), volatility (10%) and how often it beat the middle fund of its category "
+                        "(10%). This rewards funds that are good *and* steady, not just last year's winners.")
+            bf_f = scanner.RESULTS_DIR / "mf_best.csv"
+            bf = pd.DataFrame()
+            if bf_f.exists():
+                bf = pd.read_csv(bf_f, dtype={"code": str})
+                if bf.empty or (dt.date.today() - dt.date.fromisoformat(str(bf["asof"].iloc[0]))).days > 7:
+                    bf = pd.DataFrame()
+            if bf.empty and "bf_built" in st.session_state:
+                bf = st.session_state["bf_built"]
+            if bf.empty:
+                st.info("This list is built every evening with the daily scan. You can also build it now "
+                        "(checks the full history of about 900 funds, takes 3-6 minutes).")
+                if st.button("Build the best-funds list now"):
+                    with st.spinner("Checking fund histories..."):
+                        bf = mf_mod.best_funds(mft, progress=lambda *_: None)
+                    st.session_state["bf_built"] = bf
+            if not bf.empty:
+                b1, b2, b3 = st.columns([3, 1, 1])
+                cats_b = [c_[0] for c_ in mf_mod.BEST_CATEGORIES if c_[0] in set(bf.best_category)]
+                cat_b = b1.selectbox("Category", cats_b, index=cats_b.index("Flexi cap") if "Flexi cap" in cats_b else 0,
+                                     key="bf_cat")
+                plan_b = b2.radio("Plan", ["Direct", "Regular"], horizontal=True, key="bf_plan",
+                                  help="Direct: you invest yourself, lower cost. Regular: through a distributor.")
+                top_n = b3.selectbox("Show", [5, 10, "All"], key="bf_n")
+                bv = bf[(bf.best_category == cat_b) & (bf.plan == plan_b)].sort_values("rank")
+                if top_n != "All":
+                    bv = bv.head(int(top_n))
+                bshow = bv[["rank", "name", "score", "ret_5y", "ret_3y", "roll3_median", "roll3_worst",
+                            "worst_fall", "volatility", "beat_median", "years"]].copy()
+                for c_ in ["ret_5y", "ret_3y", "roll3_median", "roll3_worst", "worst_fall", "volatility",
+                           "beat_median"]:
+                    bshow[c_] = bshow[c_] * 100
+                if PHONE:
+                    bshow = bshow[["rank", "name", "score", "ret_5y", "worst_fall"]]
+                st.dataframe(bshow, hide_index=True, width="stretch", column_config={
+                    "rank": st.column_config.NumberColumn("#", format="%d"),
+                    "name": st.column_config.TextColumn("Scheme", width="large"),
+                    "score": st.column_config.ProgressColumn("Score", min_value=0, max_value=100, format="%.0f"),
+                    "ret_5y": st.column_config.NumberColumn("5Y", format="%.1f%%"),
+                    "ret_3y": st.column_config.NumberColumn("3Y", format="%.1f%%"),
+                    "roll3_median": st.column_config.NumberColumn("Typical 3Y", format="%.1f%%",
+                                                                  help="Median rolling 3-year return a year"),
+                    "roll3_worst": st.column_config.NumberColumn("Worst 3Y", format="%.1f%%",
+                                                                 help="Worst rolling 3-year return a year"),
+                    "worst_fall": st.column_config.NumberColumn("Worst fall", format="%.1f%%"),
+                    "volatility": st.column_config.NumberColumn("Volatility", format="%.1f%%"),
+                    "beat_median": st.column_config.NumberColumn("Beat category", format="%.0f%%",
+                                                                 help="Share of 1-year periods it beat the middle fund"),
+                    "years": st.column_config.NumberColumn("Years", format="%.0f")})
+                n_peers = int(bf[(bf.best_category == cat_b) & (bf.plan == plan_b)].shape[0])
+                st.caption(f"Ranked among {n_peers} {cat_b.lower()} funds ({plan_b}) with 5+ years of history. "
+                           "Newer funds are left out on purpose: too little history to judge. Fund size (AUM) and "
+                           "expense ratio aren't in the free data; check the factsheet. Past performance does not "
+                           "guarantee future returns.")
+                pick_b = st.selectbox("Open full details", [""] + bv.name.tolist(), key="bf_pick")
+                if pick_b:
+                    rb_ = mft[mft.name == pick_b]
+                    if not rb_.empty:
+                        fund_details(rb_.iloc[0], mft[(mft.category == rb_.iloc[0].category)
+                                                      & (mft.plan == plan_b)])
+
         # ---------------- low-risk / steady funds
         with st.container(border=True):
             st.subheader("Low-risk and steady funds (for clients who want less risk)")
@@ -556,41 +719,7 @@ with tab_mf:
         st.subheader("Fund details: risk and rolling returns")
         pick_f = st.selectbox("Choose a fund", [""] + mv.name.tolist())
         if pick_f:
-            row_f = mv[mv.name == pick_f].iloc[0]
-            meta_f, nav_f = mf_history(str(row_f.code))
-            if nav_f.empty:
-                st.info("NAV history not available for this scheme.")
-            else:
-                rs_f = mf_mod.risk_stats(nav_f)
-                cat_avg = mv[["1Y", "3Y", "5Y"]].mean()
-                k_ = st.columns(5)
-                for i, lab in enumerate(["1Y", "3Y", "5Y"]):
-                    v_ = row_f[lab]
-                    k_[i].metric(f"{lab} return", f"{v_:.1%}" if pd.notna(v_) else "-",
-                                 f"{v_ - cat_avg[lab]:+.1%} vs category avg" if pd.notna(v_) and pd.notna(cat_avg[lab])
-                                 else None)
-                k_[3].metric("Volatility (3Y)", f"{rs_f.get('volatility_3y', np.nan):.1%}" if rs_f else "-")
-                k_[4].metric("Worst fall", f"{rs_f.get('max_drawdown', np.nan):.1%}" if rs_f else "-")
-                k2 = st.columns(4)
-                k2[0].metric("Sharpe ratio (3Y)", f"{rs_f.get('sharpe_3y', np.nan):.2f}" if rs_f else "-",
-                             help="Return above 6.5% per unit of risk; above 1 is good")
-                if "roll_3Y_median" in rs_f:
-                    k2[1].metric("Rolling 3Y return (median)", f"{rs_f['roll_3Y_median']:.1%}")
-                    k2[2].metric("Rolling 3Y worst / best", f"{rs_f['roll_3Y_min']:.1%} / {rs_f['roll_3Y_max']:.1%}")
-                    k2[3].metric("3Y periods above 10% a year", f"{rs_f['roll_3Y_pct_above_10']:.0%}")
-                fig_f = go.Figure(go.Scatter(x=nav_f.index, y=nav_f.values, line=dict(color="#facc15", width=1.5)))
-                fig_f.update_layout(title=f"NAV — {pick_f}", height=320, margin=dict(l=10, r=10, t=40, b=10))
-                show_chart(fig_f)
-                rr_f = mf_mod.rolling_series(nav_f, 3)
-                if not rr_f.empty:
-                    fig_r = go.Figure(go.Scatter(x=rr_f.index, y=rr_f.values * 100, fill="tozeroy",
-                                                 line=dict(color="#22c55e", width=1)))
-                    fig_r.update_layout(title="Rolling 3-year return (% a year), every start date", height=280,
-                                        margin=dict(l=10, r=10, t=40, b=10))
-                    show_chart(fig_r)
-                st.caption(f"Category: {meta_f.get('scheme_category', cat)} · Fund house: "
-                           f"{meta_f.get('fund_house', row_f.amc)}. Expense ratio isn't in the free AMFI NAV data; "
-                           "check the scheme's factsheet.")
+            fund_details(mv[mv.name == pick_f].iloc[0], mv)
 
 with tab_ta:
     import technical as ta_mod
