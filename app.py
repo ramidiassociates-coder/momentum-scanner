@@ -29,6 +29,16 @@ st.set_page_config(page_title="Aasha Signals", page_icon=str(ROOT / "assets" / "
 PHONE = st.query_params.get("mobile") == "1"  # set by the "📱 Mobile view" switch at the top of the page
 
 
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+
+
+def _has_secrets() -> bool:
+    try:
+        return len(st.secrets) > 0
+    except Exception:
+        return False
+
+
 def show_chart(fig, **kw):
     """st.plotly_chart with a compact layout on phones."""
     if PHONE:
@@ -324,13 +334,15 @@ if PHONE:
                     "asleep it takes about 30 seconds to wake up the first time.")
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
-_labels = (["Market", "Picks", "Swing", "Search", "Technical", "Commodities", "Funds", "Live", "History", "Guide"]
+_labels = (["Market", "Picks", "Swing", "Search", "Technical", "F&O", "Commodities", "Funds", "Live", "History",
+            "Guide"]
            if PHONE else
-           ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Commodities",
-            "Mutual funds", "Live tracker", "Consistency history", "How it works"])
+           ["Market", "Momentum picks", "Swing trades", "Stock search", "Technical analysis", "Derivatives",
+            "Commodities", "Mutual funds", "Live tracker", "Consistency history", "How it works"])
 _tabs = st.tabs(_labels + (["About"] if SHOW_ABOUT else []))
-(tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_comm, tab_mf, tab_live, tab_hist, tab_how) = _tabs[:10]
-tab_about = _tabs[10] if SHOW_ABOUT else None
+(tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
+ tab_how) = _tabs[:11]
+tab_about = _tabs[11] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -841,6 +853,137 @@ with tab_ta:
                         "below the red line a SELL. Look at how the price behaved after past crossings to judge how "
                         "well the rating fits this particular stock.")
             st.caption(ta_mod.DISCLAIMER)
+
+with tab_fo:
+    import derivatives as fo_mod
+    st.subheader("Options strategy helper: Nifty 50 and Bank Nifty")
+    st.error(fo_mod.WARNING)
+    fo_live = st.toggle("Live refresh every 30 seconds", value=True, key="fo_live",
+                        help="Re-fetches the NSE option chain every 30 seconds while this tab is open. "
+                             "For tick-by-tick prices a broker API can be connected (see README).")
+
+    @st.cache_data(ttl=25, show_spinner="Fetching the option chain...")
+    def fo_chain(sym: str):
+        try:
+            return fo_mod.get_chain(sym, dict(st.secrets) if hasattr(st, "secrets") and _has_secrets() else {}), None
+        except Exception as e:
+            return None, f"{type(e).__name__}"
+
+    @st.fragment(run_every=30 if fo_live else None)
+    def fo_panel():
+        f1, f2 = st.columns([2, 3])
+        idx_name = f1.radio("Index", list(fo_mod.INDEXES), horizontal=True, key="fo_idx")
+        nse_sym, yf_sym, step, lot_default = fo_mod.INDEXES[idx_name]
+
+        data_, err_ = fo_chain(nse_sym)
+        st.caption(f"Last updated {dt.datetime.now(IST):%d %b %Y, %I:%M:%S %p} IST"
+                   + (" · refreshes every 30 seconds" if fo_live else ""))
+        idx_hist = history(yf_sym, "10y")
+        vix_hist = history("^INDIAVIX", "10y")
+        vix_now = float(vix_hist.Close.iloc[-1]) if not vix_hist.empty else np.nan
+        if data_:
+            chain, spot, expiry, stats_ = data_["chain"], data_["spot"], data_["expiry"], None
+            stats_ = fo_mod.chain_stats(chain, spot)
+            src = f"Live option chain from NSE, expiry {expiry}"
+        else:
+            chain, stats_ = None, None
+            spot = float(idx_hist.Close.iloc[-1]) if not idx_hist.empty else np.nan
+            expiry = None
+            src = ("NSE's option chain couldn't be reached from here (NSE often blocks cloud servers). Showing the "
+                   "index level from Yahoo and *estimated* premiums from India VIX. Check real prices with your broker.")
+        st.caption(src)
+        if pd.isna(spot):
+            st.warning("Index price not available right now.")
+        else:
+            iv_use = (stats_["atm_iv"] / 100 if stats_ and pd.notna(stats_["atm_iv"]) else
+                      (vix_now / 100 if pd.notna(vix_now) else 0.14))
+            if idx_name == "Bank Nifty" and not (stats_ and pd.notna(stats_["atm_iv"])):
+                iv_use *= 1.2  # Bank Nifty usually trades at a higher implied volatility than VIX (Nifty-based)
+            m = st.columns(5)
+            m[0].metric(idx_name, f"{spot:,.0f}")
+            m[1].metric("India VIX", f"{vix_now:.1f}" if pd.notna(vix_now) else "-")
+            m[2].metric("Put-call ratio (OI)", f"{stats_['pcr']:.2f}" if stats_ else "-",
+                        help="Put open interest ÷ call open interest. Above 1: more puts written (traders see support).")
+            m[3].metric("Max pain", f"{stats_['max_pain']:,.0f}" if stats_ else "-",
+                        help="Expiry level at which option buyers as a group lose the most. Not a forecast.")
+            m[4].metric("ATM implied volatility", f"{iv_use:.1%}")
+            if stats_:
+                st.markdown(f"**Biggest call OI (resistance):** {', '.join(f'{k:,.0f}' for k in stats_['resistance'])}  \n"
+                            f"**Biggest put OI (support):** {', '.join(f'{k:,.0f}' for k in stats_['support'])}")
+                near = chain[(chain.strike >= spot * 0.95) & (chain.strike <= spot * 1.05)]
+                fig_oi = go.Figure()
+                fig_oi.add_trace(go.Bar(x=near.strike, y=near.ce_oi, name="Call OI", marker_color="#ef4444"))
+                fig_oi.add_trace(go.Bar(x=near.strike, y=near.pe_oi, name="Put OI", marker_color="#22c55e"))
+                fig_oi.add_vline(x=spot, line_dash="dot", line_color="#facc15")
+                fig_oi.update_layout(barmode="group", height=300, title="Open interest by strike (±5%)",
+                                     margin=dict(l=10, r=10, t=40, b=10))
+                show_chart(fig_oi)
+
+            # ---- view and strategy
+            sug, why = fo_mod.suggest_view(idx_hist, vix_now, stats_["pcr"] if stats_ else None)
+            st.markdown("#### 1. Your view")
+            st.caption("Suggested from today's chart, VIX and PCR: " + "; ".join(why) + ". This describes the market "
+                       "now; it is not a forecast. Change it to your own view.")
+            views = list(fo_mod.VIEWS)
+            view = st.radio("View", views, index=views.index(sug), key="fo_view")
+            strat = fo_mod.VIEWS[view]
+            if expiry:
+                try:
+                    days_left = max((dt.datetime.strptime(expiry, "%d-%b-%Y").date() - dt.date.today()).days, 1)
+                except Exception:
+                    days_left = 7
+            else:
+                days_left = 7
+            g1, g2, g3 = st.columns(3)
+            days_left = g1.number_input("Days to expiry", 1, 90, int(days_left), key="fo_days")
+            lot = g2.number_input("Lot size", 1, 500, lot_default, key=f"fo_lot_{nse_sym}",
+                                  help="Units per lot. NSE revises lot sizes from time to time; confirm with your broker.")
+            lots = g3.number_input("Lots", 1, 50, 1, key="fo_lots")
+            width = st.slider("Spread width (strikes)", 1, 10, 4, key="fo_width",
+                              help=f"Distance between bought and sold strikes, in steps of {step} points")
+            legs = fo_mod.build_strategy(strat, spot, step, days_left, iv_use, chain, width)
+            sm = fo_mod.summary(legs, spot, lot * lots)
+            st.markdown(f"#### 2. Strategy: {strat}")
+            st.info(fo_mod.STRATEGY_TEXT[strat])
+            lt = pd.DataFrame([{"Action": "BUY" if l_["side"] > 0 else "SELL", "Option": f"{l_['strike']:,.0f} {l_['kind']}",
+                                "Premium ₹": l_["premium"]} for l_ in legs])
+            st.dataframe(lt, hide_index=True, width="stretch")
+            k = st.columns(4)
+            net_ = sm["net_premium"] * lot * lots
+            k[0].metric("You pay" if net_ < 0 else "You receive", f"₹{abs(net_):,.0f}")
+            k[1].metric("Max profit", "Unlimited" if sm["max_profit"] is None else f"₹{sm['max_profit']:,.0f}")
+            k[2].metric("Max loss", f"₹{abs(sm['max_loss']):,.0f}")
+            k[3].metric("Breakeven", " / ".join(f"{b:,.0f}" for b in sm["breakevens"]) or "-")
+            lo_, hi_ = spot * 0.9, spot * 1.1
+            msk = (sm["prices"] >= lo_) & (sm["prices"] <= hi_)
+            pxs, pls = sm["prices"][msk], sm["pl"][msk] * lot * lots
+            fig_p = go.Figure()
+            fig_p.add_trace(go.Scatter(x=pxs, y=np.where(pls >= 0, pls, np.nan), fill="tozeroy", name="Profit",
+                                       line=dict(color="#22c55e")))
+            fig_p.add_trace(go.Scatter(x=pxs, y=np.where(pls < 0, pls, np.nan), fill="tozeroy", name="Loss",
+                                       line=dict(color="#ef4444")))
+            fig_p.add_vline(x=spot, line_dash="dot", line_color="#facc15", annotation_text="today")
+            fig_p.update_layout(height=320, title=f"Profit / loss at expiry ({lots} lot{'s' if lots > 1 else ''})",
+                                xaxis_title=f"{idx_name} at expiry", yaxis_title="₹",
+                                margin=dict(l=10, r=10, t=40, b=10))
+            show_chart(fig_p)
+            st.caption("Payoff at expiry, before brokerage, STT and taxes. Premiums are "
+                       + ("live last-traded prices from NSE." if chain is not None else "estimates, not live prices.")
+                       + " Selling options needs margin (ask your broker); you can exit before expiry at market prices.")
+
+            # ---- history check
+            if not idx_hist.empty and not vix_hist.empty and idx_name == "Nifty 50":
+                with st.expander("History check: how often did Nifty stay inside the range VIX expected?"):
+                    hs_ = fo_mod.expected_move_stats(idx_hist, vix_hist, days=5)
+                    st.markdown(f"Since {hs_['from']}, over {hs_['n']:,} weekly windows: Nifty ended inside the "
+                                f"±1 standard-deviation range implied by India VIX **{hs_['inside_1sd']:.0%}** of the "
+                                f"time, and inside half that range {hs_['inside_half_sd']:.0%} of the time. The average "
+                                f"expected move was {hs_['avg_implied']:.1%} and the average actual move "
+                                f"{hs_['avg_actual']:.1%}.")
+                    st.caption("Range strategies win often but lose big when the index breaks out, so a high win rate "
+                               "alone doesn't mean profit. This is a fact about the past, not an edge or a forecast.")
+
+    fo_panel()
 
 with tab_how:
     st.subheader("How Aasha Signals picks stocks")

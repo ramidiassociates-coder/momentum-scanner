@@ -189,3 +189,13 @@ layout: short tab names, key table columns only, smaller charts, metrics two per
   the SEBI categories so every fund is ranked against all its real peers.
 - The app refreshes itself every 5 minutes (sidebar switch). Prices and indices refresh; the scan lists
   change once a day after the 4:45 PM scan.
+
+## v10: Derivatives (options strategy helper)
+
+The **Derivatives** tab (F&O on mobile) shows the Nifty 50 / Bank Nifty option chain from NSE (refreshed every
+30 seconds while open; PCR, max pain, biggest call/put OI, ATM IV) and builds defined-risk strategies for a chosen
+view (bull call spread, bear put spread, iron condor, long straddle) with payoff chart, max profit/loss,
+breakevens and lot size. If NSE blocks the request, premiums are estimated from India VIX (clearly labelled).
+For tick-by-tick data, connect a broker API: keys go in `.streamlit/secrets.toml` (never commit it), see
+`derivatives.py`. Showing real-time exchange data publicly may need an NSE licence. Not advice: SEBI found about
+9 in 10 individual F&O traders lose money.
