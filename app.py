@@ -309,7 +309,7 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- sidebar
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
-SHARED_FILES = ["ipo.csv", "longterm.csv", "events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
+SHARED_FILES = ["ipo_nse.csv", "ipo.csv", "longterm.csv", "events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
                 "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv",
                 "momentum_backtest.csv"]
 
@@ -1883,7 +1883,26 @@ with tab_ipo:
                "SEBI has cautioned investors against relying on it. Read the company's RHP, check its business and "
                "finances, and apply only with money you can keep invested.")
     _ipf = scanner.RESULTS_DIR / "ipo.csv"
-    if not _ipf.exists():
+    _nsef = scanner.RESULTS_DIR / "ipo_nse.csv"
+    if not _ipf.exists() and _nsef.exists():
+        st.markdown("#### 📄 Upcoming and recent IPOs (from NSE's official offer documents)")
+        st.caption("A company files its Red Herring Prospectus (RHP) a few days before the issue opens; the price "
+                   "band and dates follow. Read the document before applying.")
+        nd_ = pd.read_csv(_nsef)
+        _kind2 = st.segmented_control("Type", ["All", "Mainboard", "SME"], default="All", key="ipo_kind_nse")
+        if _kind2 == "Mainboard":
+            nd_ = nd_[~nd_.sme]
+        elif _kind2 == "SME":
+            nd_ = nd_[nd_.sme]
+        nd_["published"] = pd.to_datetime(nd_.published, errors="coerce")
+        nd_ = nd_.sort_values("published", ascending=False).drop_duplicates(["company", "document"]).head(40)
+        cols_n = ["company", "document", "published"] + ([] if PHONE else ["link"])
+        st.dataframe(nd_[cols_n], hide_index=True, width="stretch", height=min(560, 38 + 35 * len(nd_)),
+                     column_config={"company": "Company", "document": "Document",
+                                    "published": st.column_config.DatetimeColumn("Filed on", format="DD MMM YYYY"),
+                                    "link": st.column_config.LinkColumn("Offer document", display_text="Open (NSE)")})
+        st.caption("GMP is not shown: there is no official or permitted source for it.")
+    elif not _ipf.exists():
         st.info("IPO data is being set up and will appear here soon.")
     else:
         ip_ = pd.read_csv(_ipf)

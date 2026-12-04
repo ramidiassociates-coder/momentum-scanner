@@ -2,6 +2,7 @@
 
 At most 3 notices a day, and only when there is something worth saying:
   --morning  results due today and ex-dividend dates today, for the largest listed companies (results/events.csv)
+  --actions  bonus, split, buyback and special-dividend announcements (NSE's official corporate actions RSS feed)
   --rbi      RBI monetary policy decision, read from RBI's official press-release RSS feed on the day it is published
   --evening  a short market wrap, only on unusual days (Nifty 50 moved 1.5% or more, or very lopsided breadth)
 Each item is checked against the previous ones so nobody sees the same news twice. Nothing is guessed: if a source
@@ -82,6 +83,29 @@ def morning() -> None:
                  "past results reactions.")
     add({"id": f"morning-{today()}", "title": "📅 Today in the market: results and dividends",
          "body": "\n\n".join(lines)})
+
+
+# ------------------------------------------------------------------ bonus / split / buyback (NSE's official RSS feed)
+def actions() -> None:
+    try:
+        import nse_rss
+        df = nse_rss.corp_actions()
+    except Exception as e:
+        print(f"[notices] NSE corporate actions feed not readable: {e}")
+        return
+    if df.empty:
+        print("[notices] no bonus / split / buyback news")
+        return
+    since = (dt.datetime.now(IST) - dt.timedelta(hours=24)).strftime("%Y-%m-%d %H:%M")
+    df = df[df.published.astype(str) >= since]
+    if df.empty:
+        print("[notices] no new bonus / split / buyback news in the last day")
+        return
+    lines = [f"- {t}" for t in df.title.drop_duplicates().head(8)]
+    add({"id": f"actions-{today()}", "title": "🎁 Bonus, split and buyback news",
+         "body": "Announced on NSE in the last day:\n\n" + "\n".join(lines) +
+                 "\n\nA bonus or split doesn't change what your holding is worth; it changes the number of shares "
+                 "and the price per share. Check the record date if you want to be eligible."})
 
 
 # ------------------------------------------------------------------ RBI policy (official RSS feed)
@@ -177,7 +201,7 @@ def evening() -> None:
 
 
 if __name__ == "__main__":
-    for flag, fn in (("--morning", morning), ("--rbi", rbi), ("--evening", evening)):
+    for flag, fn in (("--morning", morning), ("--actions", actions), ("--rbi", rbi), ("--evening", evening)):
         if flag in sys.argv:
             try:
                 fn()
