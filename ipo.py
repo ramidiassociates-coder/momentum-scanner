@@ -55,6 +55,10 @@ def parse(items: list[dict]) -> pd.DataFrame:
 def build() -> pd.DataFrame | None:
     import requests
     key = os.environ.get("IPOGURU_KEY", "").strip()
+    if os.environ.get("IPO_SOURCE_ENABLED") != "1":
+        # IPO Guru's terms require a visible credit in the app; the owner chose not to show one, so it stays off.
+        print("[ipo] source switched off")
+        return None
     if not key:
         print("[ipo] IPOGURU_KEY not set: skipped")
         return None

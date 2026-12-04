@@ -363,7 +363,7 @@ if st.sidebar.button("Run scan now", type="primary", width="stretch"):
                              fund_top=int(fund_top))
             st.sidebar.success("Scan complete. Turn off 'Use the shared daily scan' to keep showing it.")
         except Exception as e:
-            st.sidebar.error(f"Scan failed: {e}")
+            st.sidebar.error("The scan could not finish right now. Please try again in a few minutes."); print("[scan]", e)
 
 # --------------------------------------------------------------------------- auto-refresh every 5 minutes
 import time as _time
@@ -960,7 +960,7 @@ with tab_mkt:
         idx_t, sec_t = market_data()
     except Exception as e:
         idx_t, sec_t = pd.DataFrame(), pd.DataFrame()
-        st.warning(f"Market data not available: {e}")
+        st.warning("Market data is not available right now. Please check again in a few minutes."); print("[market]", e)
     try:
         _tk_rows = [(r["name"], r["level"], r["1D"]) for _, r in pd.concat([idx_t, sec_t]).iterrows()
                     if pd.notna(r.get("level"))]
@@ -1091,7 +1091,7 @@ with tab_comm:
         com_t, com_d = commodity_data()
     except Exception as e:
         com_t, com_d = pd.DataFrame(), {}
-        st.warning(f"Commodity data not available: {e}")
+        st.warning("Commodity prices are not available right now. Please check again in a few minutes."); print("[commodities]", e)
     if not com_t.empty:
         st.caption("International futures prices converted to Indian units at today's USD/INR. MCX prices are a "
                    "few % higher because of import duty and GST; use these for direction and trend.")
@@ -1175,7 +1175,7 @@ with tab_mf:
         mft = mf_table()
     except Exception as e:
         mft = pd.DataFrame()
-        st.error(f"Mutual fund data not available right now: {e}")
+        st.error("Mutual fund data is not available right now. Please check again in a few minutes."); print("[mf]", e)
     if not mft.empty:
         st.caption(f"{len(mft):,} open-ended growth schemes, NAVs as of {mft['asof'].iloc[0]} (source: AMFI). "
                    "Returns above 1 year are yearly (CAGR). Rank = position among funds in the same category and "
@@ -1722,13 +1722,14 @@ rates shown are from a 2-year test on all liquid NSE stocks, after costs.
     st.caption("A screening tool, not investment advice.")
 
     st.markdown("#### Today's update (copy & forward)")
-    st.caption("The same note the e-mail sends: market picture and counts only, no stock names. Tap the copy icon "
-               "and paste into WhatsApp.")
+    st.caption("The same note the e-mail sends: market picture and counts only, no stock names. Press and hold "
+               "(or select all) to copy, then paste into WhatsApp.")
     try:
         import notify
-        st.code(notify.daily_message(_secret("APP_URL") or None)[1], language=None, wrap_lines=True)
+        _note = notify.daily_message(_secret("APP_URL") or None)[1]
+        st.text_area("Today's update", _note, height=260, key="daily_note", label_visibility="collapsed")
     except Exception as e:
-        st.info(f"Today's note isn't ready yet ({e}).")
+        st.info("Today's note isn't ready yet. It appears after the evening scan."); print("[note]", e)
     with st.expander("📧 Get it by e-mail every weekday"):
         email_signup("guide")
 
@@ -1816,7 +1817,7 @@ with tab_ipo:
                     "listing_price", "listing_gain", "cmp"], "Nothing here right now.")
         st.caption(f"Updated {ip_.fetched.iloc[0] if len(ip_) else ''} IST, twice a day. Estimated listing = upper "
                    "price band + GMP; it is a grey-market guess, not a forecast.")
-    st.caption("IPO data by [IPO Guru](https://www.ipoguru.in/). For information only. Not investment advice.")
+    st.caption("For information only. Not investment advice.")
 
 with tab_learn:
     import learn as learn_mod
@@ -2551,7 +2552,7 @@ with tab_detail:
                 dd = deals_mod.for_symbol(sym, 365)
             except Exception as e:
                 dd = pd.DataFrame()
-                st.caption(f"Deals not available: {e}")
+                st.caption("Bulk and block deals are not available right now."); print("[deals]", e)
             if dd.empty:
                 st.info("No bulk or block deals on NSE in the last 12 months.")
             else:
@@ -2818,7 +2819,7 @@ with tab_hist:
             ev = track_mod.evaluate(tlog, closes_)
         except Exception as e:
             ev = pd.DataFrame()
-            st.warning(f"Prices not available right now: {e}")
+            st.warning("Prices are not available right now. Please check again in a few minutes."); print("[prices]", e)
         if not ev.empty:
             nifty = closes_.get("^NSEI")
             def _nifty_ret(r_):
@@ -2900,7 +2901,7 @@ with tab_paper:
         try:
             pt.save(st.session_state["pt_key"], st.session_state["pt_pf"], pt_url, pt_skey)
         except Exception as e:
-            st.error(f"Couldn't save your portfolio: {e}")
+            st.error("Couldn't save your portfolio just now. Please try again in a minute."); print("[paper save]", e)
 
     def _pt_price(tk: str) -> float | None:
         try:
@@ -2921,7 +2922,7 @@ with tab_paper:
             pf_ = pt.load(k_, pt_url, pt_skey)
         except Exception as e:
             pf_ = None
-            st.error(f"Couldn't open your saved portfolio right now ({e}); starting a fresh one for this visit.")
+            st.error("Couldn't open your saved portfolio right now; starting a fresh one for this visit."); print("[paper load]", e)
         st.session_state["pt_key"] = k_
         st.session_state["pt_pf"] = pf_ or pt.new_portfolio(st.session_state.get("user_name")
                                                             or st.session_state["user_email"].split("@")[0])
@@ -2945,7 +2946,7 @@ with tab_paper:
                     pf_ = pt.load(k_, pt_url, pt_skey)
                 except Exception as e:
                     pf_, err_ = None, e
-                    st.error(f"Couldn't open portfolios right now: {e}")
+                    st.error("Couldn't open portfolios right now. Please try again in a minute."); print("[paper]", e)
                 else:
                     new_ = pf_ is None
                     st.session_state["pt_key"] = k_
@@ -3118,7 +3119,7 @@ with tab_paper:
                 lb_ = _leaderboard(pt_url, pt_skey)
             except Exception as e:
                 lb_ = None
-                st.caption(f"Leaderboard not available yet ({e}).")
+                st.caption("The leaderboard is not available right now."); print("[leaderboard]", e)
             if lb_ is not None and lb_.empty:
                 st.caption("No one has traded yet. Make the first trade and top the board!")
             elif lb_ is not None:
