@@ -137,6 +137,39 @@ def drill_df(data, tickers, key: str, **kw):
                         selection_mode="single-row", **kw)
 
 
+def _size_bucket(m) -> str:
+    """SEBI-style size: roughly top 100 = large, next 150 = mid (cut-offs approximate)."""
+    try:
+        m = float(m)
+    except (TypeError, ValueError):
+        return ""
+    if pd.isna(m):
+        return ""
+    return "Large cap" if m >= 1_00_000 else "Mid cap" if m >= 33_000 else "Small cap" if m >= 1_000 else "Micro cap"
+
+
+@st.cache_data(ttl=600)
+def company_info(_v: float = 0) -> pd.DataFrame:
+    """What each company does, its kind of business and size, from the daily scan and the long-term screen."""
+    import longterm as lt_mod
+    frames = []
+    for f_, cols_ in [(scanner.RESULTS_DIR / "longterm.csv", ["ticker", "industry", "sector", "what_they_do", "mcap_cr"]),
+                      (LATEST, ["ticker", "industry", "sector", "brief", "mcap_cr"])]:
+        try:
+            d_ = pd.read_csv(f_, usecols=lambda c: c in cols_)
+            if "brief" in d_:
+                d_["what_they_do"] = d_.pop("brief").map(lt_mod.short_brief)
+            frames.append(d_.dropna(subset=["what_they_do"]))
+        except Exception:
+            pass
+    if not frames:
+        return pd.DataFrame(columns=["ticker", "business", "what_they_do", "mcap_cr"])
+    d_ = pd.concat(frames, ignore_index=True)
+    d_ = d_[d_.what_they_do.astype(str).str.len() > 0].drop_duplicates("ticker")
+    d_["business"] = d_.get("industry").fillna(d_.get("sector")) if "industry" in d_ else d_.get("sector")
+    return d_[["ticker", "business", "what_they_do", "mcap_cr"]]
+
+
 def load_watchlist() -> list[str]:
     if WATCHLIST.exists():
         return json.loads(WATCHLIST.read_text())
@@ -273,7 +306,7 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- sidebar
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
-SHARED_FILES = ["events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
+SHARED_FILES = ["longterm.csv", "events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
                 "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv",
                 "momentum_backtest.csv"]
 
@@ -516,7 +549,7 @@ def _flat(html: str) -> str:
 
 import theme as theme_mod
 
-_N_MAIN_TABS = 15  # 14 tabs + About; the backdrop follows the selected one
+_N_MAIN_TABS = 16  # 15 tabs + About; the backdrop follows the selected one
 st.markdown(
     THEME_CSS + "<style>" + theme_mod.backdrop_css(_N_MAIN_TABS) + theme_mod.cards_css() + theme_mod.EXTRA_CSS
     + "</style>" + _flat(f"""
@@ -634,10 +667,10 @@ if PHONE:
                     "asleep it takes about 30 seconds to wake up the first time.")
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
-_labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
+_labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "🌳 Long-term", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
             "💰 Funds", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools", "🎓 Learn"]
            if PHONE else
-           ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "🔍 Stock search", "📐 Technical analysis",
+           ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "🌳 Long-term ideas", "🔍 Stock search", "📐 Technical analysis",
             "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🔴 Live tracker", "🏆 Track record",
             "📘 How it works", "🎯 Paper trading", "🧮 Tax & money tools", "🎓 Learn corner"])
 if "unsubscribe" in st.query_params:
@@ -794,11 +827,11 @@ if GATE_ON and st.session_state.get("user_email"):
             st.rerun()
 
 _labels = [T(l) for l in _labels]
-st.session_state["_search_label"] = _labels[3]
+st.session_state["_search_label"] = _labels[4]
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
-(tab_mkt, tab_picks, tab_swing, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
- tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:14]
-tab_about = _tabs[14] if SHOW_ABOUT else None
+(tab_mkt, tab_picks, tab_swing, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
+ tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:15]
+tab_about = _tabs[15] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -1645,6 +1678,80 @@ with tab_learn:
                     st.warning("Not quite. " + _qwhy)
     st.caption("For learning only. Not investment advice.")
 
+with tab_lt:
+    st.subheader(T("🌳 Long-term ideas: quality companies at a fair price"))
+    st.caption("A transparent screen for patient investors (3-5 years), refreshed every evening. Each company "
+               "listed passes all nine checks below. It is a starting point for your own research, not a "
+               "recommendation: read the business, the annual report and the risks before investing.")
+    with st.expander("The nine checks, in plain words"):
+        st.markdown(
+            "1. **Size ₹5,000 Cr+**: an established business, not a tiny company\n"
+            "2. **ROCE 15%+**: earns at least ₹15 a year on every ₹100 used in the business\n"
+            "3. **ROE 12%+**: good returns for shareholders\n"
+            "4. **Low debt**: debt no more than half of equity (not applied to banks and finance companies)\n"
+            "5. **Sales growth 8%+** a year over 3 years\n"
+            "6. **Profit growth 10%+** a year over 3 years\n"
+            "7. **Cash backs profit**: operating cash flow is at least 70% of reported profit (3 years)\n"
+            "8. **P/E below 60**: not priced for perfection\n"
+            "9. **No red flags**: not rated high-risk by the company check (pledging, surveillance, cash quality)\n\n"
+            "**Quality score** (0-100) ranks the list: 35% returns on capital, 25% growth, 15% price (lower P/E "
+            "scores higher), 15% cash conversion and 10% for being above its 200-day average.")
+    _ltf = scanner.RESULTS_DIR / "longterm.csv"
+    if not _ltf.exists():
+        st.info("The long-term list is built with the evening scan (after 4:45 PM on weekdays). "
+                "Please check back after today's scan.")
+    else:
+        lt_ = pd.read_csv(_ltf)
+        lt_["symbol"] = lt_.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+        lt_["size"] = lt_.mcap_cr.map(_size_bucket)
+        lt_["business"] = lt_.industry.fillna(lt_.sector) if "industry" in lt_ else lt_.get("sector")
+        lt_["ret_12m"] = lt_.ret_12m * 100 if lt_.ret_12m.abs().max() < 20 else lt_.ret_12m
+        lt_["trend"] = np.where(lt_.above_200dma, "Above 200-day avg", "Below 200-day avg")
+        listed_ = lt_[lt_.listed].copy()
+        m1, m2, m3 = st.columns(3)
+        m1.metric("Companies checked", f"{len(lt_):,}")
+        m2.metric("Pass all 9 checks", f"{len(listed_):,}")
+        m3.metric("List date", str(lt_.scan_date.iloc[0]))
+        _sz = st.segmented_control("Size", ["All", "Large cap", "Mid cap", "Small cap"], default="All",
+                                   key="lt_size")
+        if _sz and _sz != "All":
+            listed_ = listed_[listed_["size"] == _sz]
+        if listed_.empty:
+            st.info("No company in this size group passes all checks today.")
+        else:
+            cols_lt = (["symbol", "size", "what_they_do", "lt_score", "roce", "pe"] if PHONE else
+                       ["symbol", "name", "business", "what_they_do", "size", "mcap_cr", "lt_score", "roce", "roe",
+                        "sales_g3y", "profit_g3y", "de", "pe", "ret_12m", "trend"])
+            cols_lt = [c_ for c_ in cols_lt if c_ in listed_.columns]
+            drill_df(listed_[cols_lt], listed_.ticker, "lt_tbl", hide_index=True, width="stretch",
+                     height=min(640, 38 + 35 * len(listed_)), column_config={
+                         "symbol": "Symbol", "name": "Company", "business": "Business",
+                         "what_they_do": st.column_config.TextColumn("What they do", width="large"),
+                         "size": "Size", "mcap_cr": st.column_config.NumberColumn("Mkt cap ₹ Cr", format="%,.0f"),
+                         "lt_score": st.column_config.ProgressColumn("Quality score", min_value=0, max_value=100,
+                                                                     format="%.0f"),
+                         "roce": st.column_config.NumberColumn("ROCE %", format="%.0f"),
+                         "roe": st.column_config.NumberColumn("ROE %", format="%.0f"),
+                         "sales_g3y": st.column_config.NumberColumn("Sales growth 3y %", format="%.0f"),
+                         "profit_g3y": st.column_config.NumberColumn("Profit growth 3y %", format="%.0f"),
+                         "de": st.column_config.NumberColumn("Debt/Equity", format="%.2f"),
+                         "pe": st.column_config.NumberColumn("P/E", format="%.0f"),
+                         "ret_12m": st.column_config.NumberColumn("1-year return", format="%+.0f%%"),
+                         "trend": "Trend"})
+            st.caption("Tap a row to open the company in Stock search (business, results, shareholding, chart).")
+        with st.expander("Near misses: companies that fail just one check"):
+            nm_ = lt_[(~lt_.listed) & (lt_.checks_passed == lt_.checks_total - 1)].head(30)
+            if nm_.empty:
+                st.caption("None today.")
+            else:
+                drill_df(nm_[["symbol", "name", "what_they_do", "fails", "lt_score"]], nm_.ticker, "lt_nm",
+                         hide_index=True, width="stretch", column_config={
+                             "symbol": "Symbol", "name": "Company", "what_they_do": "What they do",
+                             "fails": "Fails", "lt_score": st.column_config.NumberColumn("Quality score",
+                                                                                         format="%.0f")})
+        st.caption("Data: company filings via Screener and Yahoo, refreshed daily; numbers can lag the latest "
+                   "quarter. For learning only. Not investment advice.")
+
 if tab_about is not None:
     with tab_about:
         st.markdown(ABOUT_TEXT, unsafe_allow_html=True)
@@ -1834,19 +1941,39 @@ with tab_swing:
         if "days_to_target" not in v.columns and not stats.empty and "days_to_target" in stats:
             v = v.merge(stats[["setup", "days_to_target"]], on="setup", how="left")
         v["capital_needed"] = v.qty * v.entry
+        try:  # what the company does, kind of business and size
+            import longterm as lt_mod
+            _ci = company_info(LATEST.stat().st_mtime if LATEST.exists() else 0)
+            if "brief" in v:
+                v["what_they_do"] = v.brief.map(lt_mod.short_brief).replace("", np.nan)
+            v = v.merge(_ci.rename(columns={"what_they_do": "_w", "mcap_cr": "_m"}), on="ticker", how="left")
+            v["what_they_do"] = (v["what_they_do"] if "what_they_do" in v else pd.Series(np.nan, index=v.index)).fillna(v._w)
+            v["business"] = (v["industry"] if "industry" in v else pd.Series(np.nan, index=v.index)).fillna(v.business)
+            v["business"] = v.business.fillna(v.get("sector"))
+            v["mcap_cr"] = (v["mcap_cr"] if "mcap_cr" in v else pd.Series(np.nan, index=v.index)).fillna(v._m)
+            v["size"] = v.mcap_cr.map(_size_bucket)
+        except Exception:
+            pass
         for c_ in ["risk_pct", "chg_1d", "own_win_rate", "setup_win_rate"]:
             if c_ in v.columns:
                 v[c_] = v[c_] * 100
-        cols_sw = [c_ for c_ in ["symbol", "name", "setup", "price", "chg_1d", "entry", "stop", "target",
+        cols_sw = [c_ for c_ in ["symbol", "name", "business", "what_they_do", "size", "mcap_cr", "setup", "price",
+                                 "chg_1d", "entry", "stop", "target",
                                  "risk_pct", "qty", "capital_needed", "hold_days", "days_to_target", "exit_by", "own_trades", "own_win_rate",
                                  "setup_win_rate", "setup_avg_r", "rs", "vol_x", "rsi14", "sector", "genuine",
                                  "red_flags", "verdict"] if c_ in v.columns]
         if PHONE:
-            cols_sw = [c_ for c_ in ["symbol", "entry", "stop", "target", "hold_days"] if c_ in v.columns]
-            st.caption("Mobile view: entry, stop-loss, target and days to hold. Use the checker above for the setup "
-                       "name and full details.")
+            cols_sw = [c_ for c_ in ["symbol", "size", "entry", "stop", "target", "hold_days", "business",
+                                     "what_they_do"] if c_ in v.columns]
+            st.caption("Mobile view: entry, stop-loss, target and days to hold, then the company's size and what it "
+                       "does (swipe left). Tap a row for full details.")
         drill_df(v[cols_sw], v.ticker, "swing_tbl", hide_index=True, width="stretch", height=(min(420, 38 + 35 * len(v)) if PHONE else 520), column_config={
             "symbol": "Symbol", "name": "Company", "setup": "Setup",
+            "business": st.column_config.TextColumn("Business"),
+            "what_they_do": st.column_config.TextColumn("What they do", width="large"),
+            "size": st.column_config.TextColumn("Size", help="By market value: Large ₹1 lakh Cr+, Mid ₹33,000 Cr+, "
+                                                          "Small ₹1,000 Cr+ (approximate)"),
+            "mcap_cr": st.column_config.NumberColumn("Mkt cap ₹ Cr", format="%,.0f"),
             "price": st.column_config.NumberColumn("Close ₹", format="%.2f"),
             "chg_1d": st.column_config.NumberColumn("Day", format="%+.1f%%"),
             "entry": st.column_config.NumberColumn("Entry ₹", format="%.2f"),

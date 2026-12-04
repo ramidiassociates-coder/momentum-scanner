@@ -235,6 +235,17 @@ def bd_tools():
     return _svg(body)
 
 
+def bd_longterm():
+    body = _glow(1150, 320, 620, "#34d399", 0.22) + _glow(250, 850, 420, "#facc15", 0.16)
+    # a slow, steady compounding curve and a tree
+    xs = _xs(80)
+    body += _poly(xs, [900 - 520 * (1.035 ** i - 1) / (1.035 ** 79 - 1) for i in range(80)], "#34d399", 5, 0.5)
+    body += ("<g opacity='0.3'><rect x='1235' y='470' width='30' height='230' rx='8' fill='#a16207'/>"
+             "<circle cx='1250' cy='400' r='120' fill='#059669'/><circle cx='1160' cy='450' r='80' fill='#10b981'/>"
+             "<circle cx='1340' cy='450' r='80' fill='#10b981'/></g>")
+    return _svg(body)
+
+
 def bd_learn():
     body = _glow(1200, 300, 600, "#22d3ee", 0.2) + _glow(300, 800, 450, "#a855f7", 0.2)
     # an open book and a mortar board
@@ -264,7 +275,7 @@ def bd_about():
     return _svg(body)
 
 
-BACKDROPS = [bd_market, bd_picks, bd_swing, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_live,
+BACKDROPS = [bd_market, bd_picks, bd_swing, bd_longterm, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_live,
              bd_history, bd_guide, bd_paper, bd_tools, bd_learn, bd_about]
 
 OVERLAY = "linear-gradient(180deg, rgba(6,10,24,0.50) 0%, rgba(8,12,28,0.62) 45%, rgba(6,10,24,0.74) 100%)"

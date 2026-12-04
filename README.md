@@ -292,3 +292,12 @@ always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub A
   Aasha Signals branding, plays inside the app). Rebuild after editing learn.py with
   `python tools/make_learn_videos.py <voice.onnx>` (offline Piper TTS, voice "en-us-kathleen-low", CC0).
 - "🆕 What's new" box at the top of the Market tab.
+
+## v20: Long-term ideas tab, company info in Swing trades
+
+- **🌳 Long-term ideas** tab: `longterm.py` (run in the daily scan) checks the ~350 most traded companies on
+  nine plain rules (size, ROCE, ROE, debt, sales and profit growth, cash conversion, P/E, red flags) and ranks
+  those that pass by a 0-100 quality score; size filter, near misses, tap a row for the full stock page.
+- **Swing trades** table (PC and mobile) now shows Business, What they do, Size (large / mid / small cap) and
+  market cap.
+- Fixed: daily scan, price alert and greeting schedules re-saved under the owner's account so GitHub runs them.

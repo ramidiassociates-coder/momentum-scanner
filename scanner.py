@@ -411,7 +411,7 @@ def add_ratings(res: pd.DataFrame, prices: dict) -> pd.DataFrame:
 
 
 def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
-              top_fund: int = 80) -> pd.DataFrame:
+              top_fund: int = 150) -> pd.DataFrame:
     from swing import scan_swing
     print("[swing] finding setups and backtesting...")
     sw, stats = scan_swing(prices, names)
@@ -421,7 +421,7 @@ def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
             order = sw.sort_values("watch_only") if "watch_only" in sw else sw
             pick = list(dict.fromkeys(order.ticker))[:top_fund]
             fd = get_fundamentals(pick)
-            keep = ["sector", "verdict", "genuine", "red_flags", "mcap_cr"]
+            keep = ["sector", "industry", "brief", "verdict", "genuine", "red_flags", "mcap_cr"]
             f = pd.DataFrame([{"ticker": t, **{k: v.get(k) for k in keep}} for t, v in fd.items()])
             if not f.empty:
                 sw = sw.merge(f, on="ticker", how="left")
