@@ -307,3 +307,11 @@ always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub A
   8:45 AM results and ex-dividend dates today for the largest companies; 12:30 PM RBI policy decision from RBI's
   official press-release RSS feed (only on policy days); evening market wrap only on unusual days (Nifty ±1.5%+
   or very lopsided breadth). Nothing is guessed: if a source can't be read, no pop-up is made.
+
+## v21: IPOs & GMP, IPO lesson
+
+- **🆕 IPOs & GMP** tab: open, upcoming and recently listed IPOs (Mainboard / SME), price band, lot, minimum
+  investment, GMP and GMP-based estimated listing price, listing gains. Data from the IPO Guru developer API
+  (`ipo.py`, run with the pop-up workflow at 8:45 AM and 12:30 PM; needs the `IPOGURU_KEY` GitHub secret).
+  Clear caution that GMP is unofficial and unregulated; attribution to IPO Guru as their terms require.
+- Learn corner lesson 13: IPOs, how to apply and what GMP really means (with video).

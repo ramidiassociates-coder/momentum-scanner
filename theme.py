@@ -246,6 +246,15 @@ def bd_longterm():
     return _svg(body)
 
 
+def bd_ipo():
+    body = _glow(1100, 300, 600, "#f472b6", 0.2) + _glow(250, 800, 420, "#22d3ee", 0.18)
+    # a bell and a rising launch line
+    body += ("<g opacity='0.3'><path d='M1250 230 Q1170 230 1160 340 L1150 470 L1110 520 L1390 520 L1350 470 "
+             "L1340 340 Q1330 230 1250 230 Z' fill='#f472b6'/><circle cx='1250' cy='560' r='34' fill='#f9a8d4'/></g>")
+    body += _poly(_xs(50), [880 if i < 30 else 880 - (i - 30) ** 1.7 * 6 for i in range(50)], "#22d3ee", 4, 0.5)
+    return _svg(body)
+
+
 def bd_learn():
     body = _glow(1200, 300, 600, "#22d3ee", 0.2) + _glow(300, 800, 450, "#a855f7", 0.2)
     # an open book and a mortar board
@@ -275,7 +284,7 @@ def bd_about():
     return _svg(body)
 
 
-BACKDROPS = [bd_market, bd_picks, bd_swing, bd_longterm, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_live,
+BACKDROPS = [bd_market, bd_picks, bd_swing, bd_longterm, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_ipo, bd_live,
              bd_history, bd_guide, bd_paper, bd_tools, bd_learn, bd_about]
 
 OVERLAY = "linear-gradient(180deg, rgba(6,10,24,0.50) 0%, rgba(8,12,28,0.62) 45%, rgba(6,10,24,0.74) 100%)"

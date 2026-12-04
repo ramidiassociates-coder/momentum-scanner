@@ -306,7 +306,7 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- sidebar
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
-SHARED_FILES = ["longterm.csv", "events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
+SHARED_FILES = ["ipo.csv", "longterm.csv", "events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
                 "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv",
                 "momentum_backtest.csv"]
 
@@ -552,7 +552,7 @@ def _flat(html: str) -> str:
 
 import theme as theme_mod
 
-_N_MAIN_TABS = 16  # 15 tabs + About; the backdrop follows the selected one
+_N_MAIN_TABS = 17  # 16 tabs + About; the backdrop follows the selected one
 st.markdown(
     THEME_CSS + "<style>" + theme_mod.backdrop_css(_N_MAIN_TABS) + theme_mod.cards_css() + theme_mod.EXTRA_CSS
     + "</style>" + _flat(f"""
@@ -671,10 +671,10 @@ if PHONE:
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
 _labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "🌳 Long-term", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
-            "💰 Funds", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools", "🎓 Learn"]
+            "💰 Funds", "🆕 IPOs", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools", "🎓 Learn"]
            if PHONE else
            ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "🌳 Long-term ideas", "🔍 Stock search", "📐 Technical analysis",
-            "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🔴 Live tracker", "🏆 Track record",
+            "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🆕 IPOs & GMP", "🔴 Live tracker", "🏆 Track record",
             "📘 How it works", "🎯 Paper trading", "🧮 Tax & money tools", "🎓 Learn corner"])
 if "unsubscribe" in st.query_params:
     import hmac as _hmac
@@ -930,9 +930,9 @@ if _notice:
 
 st.session_state["_search_label"] = _labels[4]
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
-(tab_mkt, tab_picks, tab_swing, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,
- tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:15]
-tab_about = _tabs[15] if SHOW_ABOUT else None
+(tab_mkt, tab_picks, tab_swing, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_ipo, tab_live, tab_hist,
+ tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:16]
+tab_about = _tabs[16] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -941,14 +941,16 @@ with tab_mkt:
 
     with st.expander("🆕 What's new in Aasha Signals"):
         st.markdown(
-            "- 🎓 **Learn corner**: 12 short lessons, each with a narrated video and a quick quiz\n"
+            "- 🎓 **Learn corner**: 13 short lessons, each with a narrated video and a quick quiz\n"
             "- ⚖️ **Compare 2-3 stocks** side by side (Stock search tab)\n"
             "- 🔔 **Price alerts by e-mail**: on any stock in Stock search; see yours in the Live tab\n"
             "- 📅 **Results & dividends coming up**: below on this tab, and on each stock\n"
             "- 🏆 **Track record**: how every signal actually did afterwards\n"
             "- 🎯 **Paper trading leaderboard** (opt-in, first name only)\n"
             "- 🧮 **Tax & money tools**: capital gains tax, SIP planner, position size\n"
-            "- 🌐 **English / తెలుగు / हिंदी** switch at the top")
+            "- 🌐 **English / తెలుగు / हिंदी** switch at the top\n"
+            "- 🆕 **IPOs & GMP**: open, upcoming and just-listed IPOs\n"
+            "- 🌳 **Long-term ideas**: quality companies at a fair price")
 
     @st.cache_data(ttl=240, show_spinner="Loading indices and sectors...")
     def market_data():
@@ -1751,6 +1753,70 @@ ABOUT_TEXT = """
 - Finance & Accounts, steel manufacturing company (2016–2017)
 - Internal audit, infrastructure company (2016)
 """
+
+with tab_ipo:
+    st.subheader(T("🆕 IPOs: open now, coming up and just listed"))
+    st.warning("**About GMP (grey market premium):** it is an unofficial price from informal dealers, not from NSE "
+               "or BSE. It is unregulated, changes quickly, can be manipulated, and is often wrong on listing day. "
+               "SEBI has cautioned investors against relying on it. Read the company's RHP, check its business and "
+               "finances, and apply only with money you can keep invested.")
+    _ipf = scanner.RESULTS_DIR / "ipo.csv"
+    if not _ipf.exists():
+        st.info("IPO data is being set up and will appear here soon.")
+    else:
+        ip_ = pd.read_csv(_ipf)
+        for c_ in ("open_date", "close_date", "allotment_date", "listing_date"):
+            ip_[c_] = pd.to_datetime(ip_[c_], errors="coerce").dt.date
+        ip_["min_invest"] = ip_.lot_size * ip_.price_max
+        ip_["listing_gain"] = np.where(ip_.price_max > 0, 100 * (ip_.listing_price / ip_.price_max - 1), np.nan)
+        _kind = st.segmented_control("Type", ["All", "Mainboard", "SME"], default="Mainboard", key="ipo_kind")
+        if _kind and _kind != "All":
+            ip_ = ip_[ip_["type"].astype(str).str.lower() == _kind.lower()]
+        if _kind == "SME":
+            st.caption("SME IPOs are small companies with thin trading after listing; prices can swing sharply "
+                       "and selling can be hard. Minimum investment is usually higher.")
+        _cfg = {"name": "Company", "type": "Type",
+                "open_date": st.column_config.DateColumn("Opens", format="DD MMM"),
+                "close_date": st.column_config.DateColumn("Closes", format="DD MMM"),
+                "allotment_date": st.column_config.DateColumn("Allotment", format="DD MMM"),
+                "listing_date": st.column_config.DateColumn("Listing", format="DD MMM"),
+                "price_band": "Price band ₹",
+                "lot_size": st.column_config.NumberColumn("Lot (shares)", format="%.0f"),
+                "min_invest": st.column_config.NumberColumn("Min. investment ₹", format="%,.0f"),
+                "issue_size": "Issue size (₹ Cr)",
+                "gmp": st.column_config.NumberColumn("GMP ₹", format="%+.0f"),
+                "gmp_pct": st.column_config.NumberColumn("GMP %", format="%+.1f%%"),
+                "est_listing": st.column_config.NumberColumn("Est. listing ₹ (GMP based)", format="%.0f"),
+                "gmp_updated": "GMP updated",
+                "listing_price": st.column_config.NumberColumn("Listed at ₹", format="%.2f"),
+                "listing_gain": st.column_config.NumberColumn("Listing gain", format="%+.1f%%"),
+                "cmp": st.column_config.NumberColumn("Price now ₹", format="%.2f")}
+
+        def _ipo_table(d_, cols_, empty_):
+            cols_ = [c_ for c_ in cols_ if c_ in d_.columns]
+            if d_.empty:
+                st.caption(empty_)
+            else:
+                st.dataframe(d_[cols_], hide_index=True, width="stretch", column_config=_cfg,
+                             height=min(460, 38 + 35 * len(d_)))
+        st.markdown("#### 🟢 Open now")
+        _ipo_table(ip_[ip_.status == "Open"].sort_values("close_date"),
+                   ["name", "close_date", "price_band", "gmp", "gmp_pct", "est_listing", "min_invest"] if PHONE else
+                   ["name", "type", "open_date", "close_date", "price_band", "lot_size", "min_invest", "issue_size",
+                    "gmp", "gmp_pct", "est_listing", "gmp_updated", "listing_date"], "No IPO is open today.")
+        st.markdown("#### 📅 Coming up")
+        _ipo_table(ip_[ip_.status == "Upcoming"].sort_values("open_date"),
+                   ["name", "open_date", "price_band", "gmp"] if PHONE else
+                   ["name", "type", "open_date", "close_date", "price_band", "lot_size", "min_invest", "issue_size",
+                    "gmp", "gmp_pct", "est_listing", "listing_date"], "No upcoming IPO announced yet.")
+        st.markdown("#### 🔔 Closed: waiting for allotment or listing, and recently listed")
+        _cl = ip_[ip_.status.isin(["Closed", "Listed"])].sort_values("listing_date", ascending=False).head(25)
+        _ipo_table(_cl, ["name", "listing_date", "gmp", "listing_gain"] if PHONE else
+                   ["name", "type", "allotment_date", "listing_date", "price_band", "gmp", "est_listing",
+                    "listing_price", "listing_gain", "cmp"], "Nothing here right now.")
+        st.caption(f"Updated {ip_.fetched.iloc[0] if len(ip_) else ''} IST, twice a day. Estimated listing = upper "
+                   "price band + GMP; it is a grey-market guess, not a forecast.")
+    st.caption("IPO data by [IPO Guru](https://www.ipoguru.in/). For information only. Not investment advice.")
 
 with tab_learn:
     import learn as learn_mod

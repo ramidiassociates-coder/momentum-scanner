@@ -212,4 +212,25 @@ Practise without risk first: the **Paper trading** tab gives you ₹10 lakh of p
                  ["Buy more to lower the average", "Sell as planned", "Wait for it to come back"], 1,
                  "Sell as planned. Small losses keep you in the game."),
     },
+    {
+        "title": "IPOs: how to apply, and what GMP really means",
+        "icon": "🆕",
+        "body": """
+An **IPO** is when a company sells its shares to the public for the first time.
+
+**How to apply:** use UPI through your broker app or ASBA through your bank, during the 3 days the issue is
+open. You bid in **lots** at the price band. If it is oversubscribed, shares are given by **lottery**.
+
+**Before applying, read the RHP** (offer document): what the business does, its profit history, how much
+debt it has, and whether the money goes to the company or to existing owners selling out (OFS).
+
+**GMP** (grey market premium) is an **unofficial** price from informal dealers. It is unregulated, it can be
+manipulated, and it is often wrong on listing day. Treat it as gossip, not data.
+
+**SME IPOs** are much smaller companies: prices can swing sharply and selling later can be hard.""",
+        "try": "IPOs tab: see what is open now, coming up and just listed.",
+        "quiz": ("An IPO shows a high GMP. What should you rely on most before applying?",
+                 ["The GMP", "The company's RHP and finances", "A friend's tip"], 1,
+                 "The RHP and the business. GMP is unofficial and often wrong."),
+    },
 ]
