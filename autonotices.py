@@ -101,7 +101,12 @@ def actions() -> None:
     if df.empty:
         print("[notices] no new bonus / split / buyback news in the last day")
         return
-    lines = [f"- {t}" for t in df.title.drop_duplicates().head(8)]
+    def _line(t, d):
+        name = t.split(" - Ex-Date")[0].strip()
+        ex = (re.search(r"Ex-Date:\s*([^|]+)", t) or [None, ""])[1].strip()
+        what = (re.search(r"PURPOSE:\s*([^|]+)", d or "") or [None, ""])[1].strip().capitalize()
+        return f"- **{name}**: {what or 'corporate action'}" + (f" (ex-date {ex})" if ex else "")
+    lines = [_line(t, d) for t, d in zip(df.title, df.description)][:8]
     add({"id": f"actions-{today()}", "title": "🎁 Bonus, split and buyback news",
          "body": "Announced on NSE in the last day:\n\n" + "\n".join(lines) +
                  "\n\nA bonus or split doesn't change what your holding is worth; it changes the number of shares "
@@ -162,7 +167,9 @@ def rbi() -> None:
         add({"id": f"rbi-{today()}", "title": f"🏦 RBI policy today: repo rate {repo}%", "body": body,
              "until": (today() + dt.timedelta(days=3)).isoformat()})
         return
-    print("[notices] no RBI policy statement today")
+    print("[notices] no RBI policy statement today; latest titles:",
+          [html.unescape(re.sub(r"<.*?>", "", (re.search(r"<title>(.*?)</title>", it, re.S) or [None, ""])[1]))[:90]
+           + " | " + (re.search(r"<pubDate>(.*?)</pubDate>", it, re.S) or [None, ""])[1] for it in items[:6]])
 
 
 # ------------------------------------------------------------------ evening: unusual-day market wrap

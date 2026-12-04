@@ -1889,16 +1889,12 @@ with tab_ipo:
         st.caption("A company files its Red Herring Prospectus (RHP) a few days before the issue opens; the price "
                    "band and dates follow. Read the document before applying.")
         nd_ = pd.read_csv(_nsef)
-        _kind2 = st.segmented_control("Type", ["All", "Mainboard", "SME"], default="All", key="ipo_kind_nse")
-        if _kind2 == "Mainboard":
-            nd_ = nd_[~nd_.sme]
-        elif _kind2 == "SME":
-            nd_ = nd_[nd_.sme]
         nd_["published"] = pd.to_datetime(nd_.published, errors="coerce")
-        nd_ = nd_.sort_values("published", ascending=False).drop_duplicates(["company", "document"]).head(40)
+        nd_ = nd_.head(40)
         cols_n = ["company", "document", "published"] + ([] if PHONE else ["link"])
-        st.dataframe(nd_[cols_n], hide_index=True, width="stretch", height=min(560, 38 + 35 * len(nd_)),
-                     column_config={"company": "Company", "document": "Document",
+        st.dataframe(nd_[[c_ for c_ in cols_n if c_ in nd_.columns]], hide_index=True, width="stretch",
+                     height=min(560, 38 + 35 * len(nd_)),
+                     column_config={"company": "Company", "document": "Stage",
                                     "published": st.column_config.DatetimeColumn("Filed on", format="DD MMM YYYY"),
                                     "link": st.column_config.LinkColumn("Offer document", display_text="Open (NSE)")})
         st.caption("GMP is not shown: there is no official or permitted source for it.")

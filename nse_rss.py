@@ -48,24 +48,29 @@ def fetch(feed: str) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["title", "description", "link", "published"])
 
 
-DOC_KIND = [(r"red\s*herring|\bRHP\b", "Red Herring Prospectus (price band and dates coming)"),
-            (r"prospectus", "Prospectus (issue opening or open)"),
-            (r"abridged", "Abridged prospectus"),
-            (r"addendum|corrigendum", "Update to the offer document"),
-            (r"summary", "Issue summary"),
-            (r"draft", "Draft offer document")]
+DOC_KIND = {  # codes NSE uses in "<Company> has filled <CODE> for its IPO"
+    "DP_DRHP": (1, "Draft filed: IPO planned (dates not fixed yet)"),
+    "DRHP": (1, "Draft filed: IPO planned (dates not fixed yet)"),
+    "RHP": (2, "Red Herring Prospectus: opening soon, price band coming"),
+    "ADV": (3, "Issue advertisement: opening soon or open now"),
+    "PROSP": (4, "Final prospectus: issue open or just closed"),
+}
 
 
 def offer_docs() -> pd.DataFrame:
+    """One row per company that has filed for an IPO, with its latest stage."""
     df = fetch("offer_docs")
     if df.empty:
         return df
-    text = (df.title + " " + df.description)
-    df["document"] = [next((lab for pat, lab in DOC_KIND if re.search(pat, t, re.I)), "Offer document") for t in text]
-    # company name: the title up to the first separator, without the document words
-    df["company"] = [re.split(r"\s[-–|:]\s", t)[0].strip() for t in df.title]
-    df["sme"] = text.str.contains(r"\bSME\b|emerge", case=False, regex=True)
-    return df[["published", "company", "document", "sme", "link", "title", "description"]]
+    m = df.description.str.extract(r"^(?P<company>.+?)\s+has\s+fil+ed\s+(?P<code>[A-Z_]+)\s+for\s+its\s+IPO", flags=re.I)
+    df = df.join(m).dropna(subset=["company"])
+    df["company"] = df.company.str.strip()
+    df["code"] = df.code.str.upper()
+    df["stage_no"] = df.code.map(lambda c: DOC_KIND.get(c, (0, ""))[0])
+    df["document"] = df.code.map(lambda c: DOC_KIND.get(c, (0, f"Offer document ({c})"))[1])
+    df = df.sort_values(["company", "stage_no", "published"]).groupby("company", as_index=False).last()
+    return df.sort_values(["stage_no", "published"], ascending=[False, False])[
+        ["published", "company", "document", "stage_no", "link"]]
 
 
 ACTION = re.compile(r"bonus|split|sub[\s-]*division|buy\s*-?back|special dividend|rights issue", re.I)
