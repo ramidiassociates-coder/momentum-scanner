@@ -127,21 +127,25 @@ def rbi() -> None:
     except Exception as e:
         print(f"[notices] RBI feed not reachable: {e}")
         return
-    items = re.findall(r"<item>(.*?)</item>", r.text, re.S)
+    from nse_rss import _tag  # handles CDATA and HTML inside RSS fields
+    items = re.findall(r"<item>(.*?)</item>", r.text, re.S | re.I)
     for it in items[:40]:
-        title = html.unescape(re.sub(r"<.*?>", "", (re.search(r"<title>(.*?)</title>", it, re.S) or [None, ""])[1]))
+        title = _tag(it, "title")
         if not re.search(r"monetary policy statement|resolution of the monetary policy committee", title, re.I):
             continue
-        pub = (re.search(r"<pubDate>(.*?)</pubDate>", it, re.S) or [None, ""])[1]
+        pub = _tag(it, "pubDate")
         try:
-            pd_ = pd.Timestamp(pub).tz_convert(IST).date() if pub else None
+            if pub:
+                t_ = pd.Timestamp(pub)
+                t_ = t_.tz_localize(IST) if t_.tzinfo is None else t_.tz_convert(IST)
+                pd_ = t_.date()
+            else:
+                pd_ = None
         except Exception:
             pd_ = None
         if pd_ != today():
             continue
-        desc = html.unescape(re.sub(r"<.*?>", " ", (re.search(r"<description>(.*?)</description>", it, re.S)
-                                                      or [None, ""])[1]))
-        desc = re.sub(r"\s+", " ", desc)
+        desc = _tag(it, "description")
         repo = _rate(desc, r"policy repo rate")
         if not repo:
             print("[notices] RBI policy found but the repo rate could not be read; no notice made")
@@ -168,8 +172,7 @@ def rbi() -> None:
              "until": (today() + dt.timedelta(days=3)).isoformat()})
         return
     print("[notices] no RBI policy statement today; latest titles:",
-          [html.unescape(re.sub(r"<.*?>", "", (re.search(r"<title>(.*?)</title>", it, re.S) or [None, ""])[1]))[:90]
-           + " | " + (re.search(r"<pubDate>(.*?)</pubDate>", it, re.S) or [None, ""])[1] for it in items[:6]])
+          [_tag(it, "title")[:90] + " | " + _tag(it, "pubDate") for it in items[:6]])
 
 
 # ------------------------------------------------------------------ evening: unusual-day market wrap
