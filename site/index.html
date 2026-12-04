@@ -46,11 +46,16 @@
   try {  // remembered sign-in (stored by this page when the app signs someone in)
     var u = localStorage.getItem("aasha_u");
     if (u && !q.has("u")) q.set("u", u);
+    var seen = localStorage.getItem("aasha_seen");  // pop-ups already shown on this device
+    if (seen && !q.has("seen")) q.set("seen", seen);
   } catch (e) {}
   window.addEventListener("message", function (ev) {
     var host = "";
     try { host = new URL(ev.origin).hostname; } catch (e) {}  // a "null" origin can't be parsed
     if (!/\.streamlit\.app$/.test(host) && ev.origin !== "null") return;
+    if (ev.data && typeof ev.data.aasha_seen === "string") {
+      try { localStorage.setItem("aasha_seen", ev.data.aasha_seen.slice(0, 600)); } catch (e) {}
+    }
     if (ev.data && typeof ev.data.aasha_u === "string") {
       try { if (ev.data.aasha_u) localStorage.setItem("aasha_u", ev.data.aasha_u);
             else localStorage.removeItem("aasha_u"); } catch (e) {}

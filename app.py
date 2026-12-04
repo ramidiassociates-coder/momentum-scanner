@@ -538,6 +538,9 @@ THEME_CSS = """
                  font-size:0.85rem;color:#94a3b8;background:rgba(11,18,34,0.92);backdrop-filter:blur(6px);
                  border-top:1px solid rgba(250,204,21,0.18);z-index:999}
   .aasha-footer b {color:#f87171}
+  /* pop-ups: the footer must never cover the OK button */
+  body:has([role="dialog"]) .aasha-footer {display:none}
+  [role="dialog"] {padding-bottom:calc(16px + env(safe-area-inset-bottom))}
   .block-container {padding-bottom:3rem}
 </style>
 """
@@ -844,7 +847,56 @@ def _auto_notices() -> list[dict]:
         return []
 
 
+def _seen_store_key() -> str | None:
+    """Per-person record of pop-ups already shown (kept in the private sheet, so it follows them across devices)."""
+    em_, salt_ = st.session_state.get("user_email"), _secret("UNSUB_SECRET")
+    if not (em_ and salt_ and _secret("SUBSCRIBERS_URL")):
+        return None
+    import paper as pt_
+    return pt_.user_key(em_, "notices-seen", salt_)
+
+
+def _seen_remote() -> set:
+    k_ = _seen_store_key()
+    if not k_:
+        return set()
+    if "_seen_remote" not in st.session_state:
+        try:
+            import paper as pt_
+            d_ = pt_.load(k_, _secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY")) or {}
+            st.session_state["_seen_remote"] = set(d_.get("seen", []))
+        except Exception:
+            st.session_state["_seen_remote"] = set()
+    return st.session_state["_seen_remote"]
+
+
+def _mark_seen(nid: str) -> None:
+    """Remember a shown pop-up everywhere we can: this visit, this browser, the launcher page and the person."""
+    import streamlit.components.v1 as _components
+    st.session_state.setdefault("_seen_notices", set()).add(nid)
+    local_ = set(filter(None, (st.context.cookies.get("aasha_seen") or "").split(",")))
+    local_ |= set(filter(None, st.query_params.get("seen", "").split(",")))
+    ids_ = ",".join(sorted(local_ | st.session_state["_seen_notices"])[-20:])
+    _components.html("""<script>
+      var s = %s;
+      try { document.cookie = "aasha_seen=" + s + "; max-age=2592000; path=/; SameSite=None; Secure"; } catch (e) {}
+      try { window.parent.localStorage.setItem("aasha_seen", s); } catch (e) {}
+      try { window.top.postMessage({aasha_seen: s}, "*"); } catch (e) {}
+    </script>""" % json.dumps(ids_), height=0)
+    k_ = _seen_store_key()
+    if k_:
+        try:
+            import paper as pt_
+            rem_ = _seen_remote() | {nid}
+            pt_.save(k_, {"seen": sorted(rem_)[-40:]}, _secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY"))
+            st.session_state["_seen_remote"] = rem_
+        except Exception:
+            pass
+
+
 def _active_notice() -> dict | None:
+    if st.session_state.get("_seen_notices"):
+        return None  # one pop-up per visit at most; the next one waits for the next visit
     items = []
     try:
         items += json.loads((ROOT / "notices.json").read_text(encoding="utf-8"))
@@ -852,14 +904,17 @@ def _active_notice() -> dict | None:
         pass
     items += _auto_notices()
     today = dt.datetime.now(IST).date().isoformat()
+    live = [n_ for n_ in sorted(items, key=lambda x: x.get("date", ""), reverse=True)
+            if n_.get("id") and n_.get("date", "") <= today <= n_.get("until", n_.get("date", ""))]
+    if not live:
+        return None
     seen = set(filter(None, (st.context.cookies.get("aasha_seen") or "").split(",")))
-    if st.session_state.get("_seen_notices"):
-        return None  # one pop-up per visit at most; the next one waits for the next visit
-    seen |= st.session_state.get("_seen_notices", set())
-    for n_ in sorted(items, key=lambda x: x.get("date", ""), reverse=True):
-        if n_.get("date", "") <= today <= n_.get("until", n_.get("date", "")) and n_.get("id") not in seen:
-            return n_
-    return None
+    seen |= set(filter(None, st.query_params.get("seen", "").split(",")))  # from the launcher page
+    live = [n_ for n_ in live if n_["id"] not in seen]
+    if live:
+        seen |= _seen_remote()  # only asked when there is something new for this browser
+        live = [n_ for n_ in live if n_["id"] not in seen]
+    return live[0] if live else None
 
 
 _notice = _active_notice()
@@ -869,15 +924,9 @@ if _notice:
         st.caption(f"Aasha Signals update · {n_['date']}")
         st.markdown(n_["body"])
         if st.button("OK, got it", type="primary", key="notice_ok", width="stretch"):
-            st.session_state.setdefault("_seen_notices", set()).add(n_["id"])
-            st.session_state["_notice_cookie"] = n_["id"]
             st.rerun()
+    _mark_seen(_notice["id"])  # counted as seen once shown, even if closed with ✕
     _show_notice(_notice)
-if st.session_state.get("_notice_cookie"):
-    import streamlit.components.v1 as _components
-    _ids = ",".join(sorted(st.session_state.get("_seen_notices", set())))
-    _components.html("<script>try{document.cookie='aasha_seen=%s; max-age=2592000; path=/; SameSite=None; Secure'}"
-                     "catch(e){}</script>" % _ids, height=0)
 
 st.session_state["_search_label"] = _labels[4]
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
