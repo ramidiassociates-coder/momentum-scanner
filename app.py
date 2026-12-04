@@ -827,6 +827,38 @@ if GATE_ON and st.session_state.get("user_email"):
             st.rerun()
 
 _labels = [T(l) for l in _labels]
+# ---------------------------------------------------------------- pop-up notice for important news (notices.json)
+def _active_notice() -> dict | None:
+    try:
+        items = json.loads((ROOT / "notices.json").read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    today = dt.datetime.now(IST).date().isoformat()
+    seen = set(filter(None, (st.context.cookies.get("aasha_seen") or "").split(",")))
+    seen |= st.session_state.get("_seen_notices", set())
+    for n_ in sorted(items, key=lambda x: x.get("date", ""), reverse=True):
+        if n_.get("date", "") <= today <= n_.get("until", n_.get("date", "")) and n_.get("id") not in seen:
+            return n_
+    return None
+
+
+_notice = _active_notice()
+if _notice:
+    @st.dialog(_notice["title"], width="large")
+    def _show_notice(n_: dict) -> None:
+        st.caption(f"Aasha Signals update · {n_['date']}")
+        st.markdown(n_["body"])
+        if st.button("OK, got it", type="primary", key="notice_ok", width="stretch"):
+            st.session_state.setdefault("_seen_notices", set()).add(n_["id"])
+            st.session_state["_notice_cookie"] = n_["id"]
+            st.rerun()
+    _show_notice(_notice)
+if st.session_state.get("_notice_cookie"):
+    import streamlit.components.v1 as _components
+    _ids = ",".join(sorted(st.session_state.get("_seen_notices", set())))
+    _components.html("<script>try{document.cookie='aasha_seen=%s; max-age=2592000; path=/; SameSite=None; Secure'}"
+                     "catch(e){}</script>" % _ids, height=0)
+
 st.session_state["_search_label"] = _labels[4]
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
 (tab_mkt, tab_picks, tab_swing, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_live, tab_hist,

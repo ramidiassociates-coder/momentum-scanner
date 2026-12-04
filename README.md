@@ -301,3 +301,5 @@ always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub A
 - **Swing trades** table (PC and mobile) now shows Business, What they do, Size (large / mid / small cap) and
   market cap.
 - Fixed: daily scan, price alert and greeting schedules re-saved under the owner's account so GitHub runs them.
+- **Pop-up notices**: add an entry to `notices.json` (id, date, until, title, body in markdown) and every user sees
+  it once, as a pop-up with an "OK, got it" button, between `date` and `until` (IST).
