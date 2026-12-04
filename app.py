@@ -970,6 +970,85 @@ if _notice:
       </div>
     </div>""")
 
+def _active_swings(today_sw: pd.DataFrame) -> None:
+    """Swing setups from earlier days, kept on screen until they reach their target or stop-loss."""
+    import track as track_mod
+    if not track_mod.LOG.exists():
+        return
+    log_ = pd.read_csv(track_mod.LOG)
+    log_ = log_[log_.kind.astype(str).str.startswith("Swing")]
+    today_d = str(today_sw.scan_date.iloc[0]) if "scan_date" in today_sw and len(today_sw) else \
+        dt.datetime.now(IST).date().isoformat()
+    log_ = log_[log_.date < today_d]
+    st.markdown("#### 📌 Still running from earlier days")
+    st.caption("Swing setups from earlier scans stay here until they reach their target or stop-loss, so you can "
+               "keep track of trades you took. Each one keeps its original entry, stop-loss and target.")
+    if log_.empty:
+        st.caption("None yet: setups from today's scan will appear here from tomorrow until they finish.")
+        return
+    try:
+        px_ = signal_prices(tuple(sorted(log_.ticker.unique())), log_.date.min())
+        long_ = log_.assign(planned=log_.max_hold, max_hold=250)  # follow until target or stop
+        ev_ = track_mod.evaluate(long_, px_)
+    except Exception as e:
+        print("[active swings]", e)
+        st.caption("Prices for earlier setups are not available right now.")
+        return
+    ev_["symbol"] = ev_.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
+    ev_["setup"] = ev_.kind.str.replace("Swing: ", "", regex=False)
+    ev_["now"] = [float(px_[t].Close.iloc[-1]) if t in px_ else np.nan for t in ev_.ticker]
+    ev_["pl"] = 100 * (ev_.now / ev_.entry - 1)
+    ev_["to_target"] = 100 * (ev_.target / ev_.now - 1)
+    over_ = ev_.days > ev_.planned
+    ev_["note"] = np.where(ev_.status == "Open",
+                           np.where(over_, "Running · past planned " + ev_.planned.astype("Int64").astype(str) + " days",
+                                    "Running"),
+                           np.where(ev_.status == "Target hit", "✅ Target reached", "🛑 Stop-loss hit"))
+    open_ = ev_[ev_.status == "Open"].sort_values("date")
+    done_ = ev_[ev_.status.isin(["Target hit", "Stop hit"])].copy()
+    if not done_.empty:  # finished in the last few trading days: show once so people can act
+        last_day = {t: px_[t].index[-1] for t in done_.ticker if t in px_}
+        done_ = done_[[(last_day.get(t) is not None and d_ >= len(px_[t][px_[t].index.date > dt.date.fromisoformat(dd)]) - 3)
+                       for t, d_, dd in zip(done_.ticker, done_.days, done_.date)]]
+    show_ = pd.concat([open_, done_])
+    if show_.empty:
+        st.caption("Nothing running from earlier days.")
+        return
+    cols_ = (["symbol", "entry", "stop", "target", "now", "note"] if PHONE else
+             ["symbol", "name", "date", "setup", "entry", "stop", "target", "now", "pl", "to_target", "days", "note"])
+    drill_df(show_[[c_ for c_ in cols_ if c_ in show_.columns]], show_.ticker, "swing_active", hide_index=True,
+             width="stretch", height=min(460, 38 + 35 * len(show_)), column_config={
+                 "symbol": "Symbol", "name": "Company", "date": "Picked on", "setup": "Setup",
+                 "entry": st.column_config.NumberColumn("Entry ₹", format="%.2f"),
+                 "stop": st.column_config.NumberColumn("Stop-loss ₹", format="%.2f"),
+                 "target": st.column_config.NumberColumn("Target ₹", format="%.2f"),
+                 "now": st.column_config.NumberColumn("Price now ₹", format="%.2f"),
+                 "pl": st.column_config.NumberColumn("Gain / loss", format="%+.1f%%"),
+                 "to_target": st.column_config.NumberColumn("To target", format="%+.1f%%"),
+                 "days": st.column_config.NumberColumn("Days", format="%.0f"),
+                 "note": "Status"})
+    st.caption("Running = neither target nor stop-loss touched yet. Finished trades show here for a few days, "
+               "then move to the Track record tab.")
+
+
+@st.cache_data(ttl=1800, show_spinner="Checking earlier signals against prices...")
+def signal_prices(tickers: tuple[str, ...], start: str) -> dict:
+    """Daily prices since the first signal date, for following earlier signals until they finish."""
+    import yfinance as yf
+    s0 = (dt.date.fromisoformat(start) - dt.timedelta(days=7)).isoformat()
+    raw = yf.download(list(tickers) + ["^NSEI"], start=s0, interval="1d", group_by="ticker",
+                      auto_adjust=True, progress=False, threads=True)
+    out = {}
+    for t in list(tickers) + ["^NSEI"]:
+        try:
+            d = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
+            if not d.empty:
+                out[t] = d
+        except Exception:
+            pass
+    return out
+
+
 st.session_state["_search_label"] = _labels[4]
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
 (tab_mkt, tab_picks, tab_swing, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_ipo, tab_live, tab_hist,
@@ -2206,6 +2285,7 @@ with tab_swing:
             "rs": st.column_config.NumberColumn("RS", format="%.0f"),
             "genuine": "Company check", "red_flags": "Red flags", "verdict": "Fundamentals", "sector": "Sector"})
         st.download_button("Download swing list (CSV)", v[cols_sw].to_csv(index=False), "swing_setups.csv")
+        _active_swings(sw)
         if not watch.empty:
             st.subheader(f"Watchlist ({len(watch)})")
             st.caption("The chart pattern formed today, but at least one filter failed, so these are not trade "
