@@ -828,13 +828,33 @@ if GATE_ON and st.session_state.get("user_email"):
 
 _labels = [T(l) for l in _labels]
 # ---------------------------------------------------------------- pop-up notice for important news (notices.json)
-def _active_notice() -> dict | None:
+@st.cache_data(ttl=600, show_spinner=False)
+def _auto_notices() -> list[dict]:
+    """Automatic notices made by GitHub Actions (results/auto_notices.json): read fresh from GitHub, else local."""
+    import requests
     try:
-        items = json.loads((ROOT / "notices.json").read_text(encoding="utf-8"))
+        r = requests.get(SHARED_URL + "auto_notices.json", timeout=10)
+        if r.ok:
+            return r.json()
     except Exception:
-        return None
+        pass
+    try:
+        return json.loads((scanner.RESULTS_DIR / "auto_notices.json").read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+
+def _active_notice() -> dict | None:
+    items = []
+    try:
+        items += json.loads((ROOT / "notices.json").read_text(encoding="utf-8"))
+    except Exception:
+        pass
+    items += _auto_notices()
     today = dt.datetime.now(IST).date().isoformat()
     seen = set(filter(None, (st.context.cookies.get("aasha_seen") or "").split(",")))
+    if st.session_state.get("_seen_notices"):
+        return None  # one pop-up per visit at most; the next one waits for the next visit
     seen |= st.session_state.get("_seen_notices", set())
     for n_ in sorted(items, key=lambda x: x.get("date", ""), reverse=True):
         if n_.get("date", "") <= today <= n_.get("until", n_.get("date", "")) and n_.get("id") not in seen:

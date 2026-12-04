@@ -303,3 +303,7 @@ always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub A
 - Fixed: daily scan, price alert and greeting schedules re-saved under the owner's account so GitHub runs them.
 - **Pop-up notices**: add an entry to `notices.json` (id, date, until, title, body in markdown) and every user sees
   it once, as a pop-up with an "OK, got it" button, between `date` and `until` (IST).
+- **Automatic pop-ups** (`autonotices.py`, results/auto_notices.json; at most 3 a day, one per visit):
+  8:45 AM results and ex-dividend dates today for the largest companies; 12:30 PM RBI policy decision from RBI's
+  official press-release RSS feed (only on policy days); evening market wrap only on unusual days (Nifty ±1.5%+
+  or very lopsided breadth). Nothing is guessed: if a source can't be read, no pop-up is made.
