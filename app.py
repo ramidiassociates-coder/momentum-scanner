@@ -65,7 +65,10 @@ def show_chart(fig, **kw):
         fig.update_layout(height=int(min(h, 380)) if h > 300 else int(h * 0.85),
                           margin=dict(l=4, r=4, t=36, b=4), font=dict(size=10),
                           legend=dict(font=dict(size=9), orientation="h", y=1.12))
-        kw.setdefault("config", {"displayModeBar": False})
+        fig.update_layout(dragmode=False)  # a finger on the chart scrolls the page instead of moving the chart
+        fig.update_xaxes(fixedrange=True)
+        fig.update_yaxes(fixedrange=True)
+        kw.setdefault("config", {"displayModeBar": False, "scrollZoom": False})
     kw.setdefault("width", "stretch")
     return st.plotly_chart(fig, **kw)
 
@@ -917,16 +920,55 @@ def _active_notice() -> dict | None:
     return live[0] if live else None
 
 
+def _md_html(md: str) -> str:
+    """The few markdown bits notices use (bold, italic, bullets, paragraphs) as safe HTML."""
+    import html as _h
+    out = []
+    for block in md.strip().split("\n\n"):
+        lines = [l for l in block.splitlines() if l.strip()]
+        fmt = lambda s: re.sub(r"\*(.+?)\*", r"<i>\1</i>", re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", _h.escape(s)))
+        if lines and all(l.lstrip().startswith(("- ", "* ")) for l in lines):
+            out.append("<ul>" + "".join(f"<li>{fmt(l.lstrip()[2:])}</li>" for l in lines) + "</ul>")
+        else:
+            out.append("<p>" + "<br>".join(fmt(l) for l in lines) + "</p>")
+    return "".join(out)
+
+
 _notice = _active_notice()
 if _notice:
-    @st.dialog(_notice["title"], width="large")
-    def _show_notice(n_: dict) -> None:
-        st.caption(f"Aasha Signals update · {n_['date']}")
-        st.markdown(n_["body"])
-        if st.button("OK, got it", type="primary", key="notice_ok", width="stretch"):
-            st.rerun()
-    _mark_seen(_notice["id"])  # counted as seen once shown, even if closed with ✕
-    _show_notice(_notice)
+    _mark_seen(_notice["id"])  # counted as seen once shown, even if closed without OK
+    import html as _h
+    # a pure-HTML pop-up: "OK, got it" closes it instantly on the phone, without reloading the app
+    st.html(f"""
+    <style>
+      .nt-x {{display:none}}
+      .nt-ov {{position:fixed; inset:0; z-index:1000100; background:rgba(2,6,23,0.72); display:flex;
+               align-items:center; justify-content:center; padding:14px; backdrop-filter:blur(3px)}}
+      .nt-x:checked + .nt-ov {{display:none}}
+      .nt-box {{background:#0f172a; border:1px solid rgba(250,204,21,0.45); border-radius:18px; max-width:640px;
+                width:100%; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 20px 60px #000;
+                font-family:'Source Sans Pro',system-ui,sans-serif; color:#e2e8f0}}
+      .nt-body {{overflow-y:auto; padding:20px 22px 6px 22px; -webkit-overflow-scrolling:touch}}
+      .nt-body h3 {{margin:0 0 4px 0; font-size:1.25rem; color:#facc15; line-height:1.3}}
+      .nt-body small {{color:#94a3b8}}
+      .nt-body p, .nt-body li {{font-size:0.98rem; line-height:1.55}}
+      .nt-ok {{display:block; margin:10px 22px calc(18px + env(safe-area-inset-bottom)) 22px; padding:12px;
+               text-align:center; border-radius:12px; cursor:pointer; font-weight:700; font-size:1.02rem;
+               color:#0b1222; background:linear-gradient(90deg,#fde047,#facc15,#fb923c); user-select:none;
+               -webkit-tap-highlight-color:transparent}}
+      body:has(.nt-x:not(:checked)) .aasha-footer {{display:none}}
+    </style>
+    <input type="checkbox" id="nt-x" class="nt-x">
+    <div class="nt-ov">
+      <div class="nt-box" role="dialog" aria-label="{_h.escape(_notice['title'])}">
+        <div class="nt-body">
+          <h3>{_h.escape(_notice['title'])}</h3>
+          <small>Aasha Signals update · {_h.escape(str(_notice['date']))}</small>
+          {_md_html(_notice['body'])}
+        </div>
+        <label for="nt-x" class="nt-ok">OK, got it</label>
+      </div>
+    </div>""")
 
 st.session_state["_search_label"] = _labels[4]
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
@@ -2413,7 +2455,7 @@ with tab_detail:
         show_chart(fig_c)
         if rows_c:
             cmp_df = pd.DataFrame(rows_c).set_index("Stock").T
-            st.dataframe(cmp_df, width="stretch", height=min(760, 38 + 35 * len(cmp_df)))
+            st.table(cmp_df)  # a fixed table: nothing moves when touched
             st.caption("P/E: lower is cheaper. ROE / ROCE: higher means the business earns more on its money. "
                        "Debt / equity under 1 is comfortable. Tap a stock name in any table to open its full page.")
 
