@@ -2,7 +2,7 @@ name: Price alerts
 
 on:
   schedule:
-    - cron: "*/30 4-10 * * 1-5"   # every 30 minutes, about 9:30 AM to 4 PM IST, Monday to Friday
+    - cron: "0,30 4-10 * * 1-5"   # every 30 minutes, about 9:30 AM to 4 PM IST, Monday to Friday
   workflow_dispatch: {}
 
 jobs:

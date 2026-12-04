@@ -2,7 +2,7 @@ name: Festival greetings
 
 on:
   schedule:
-    - cron: "30 2 * * *"   # 8:00 AM IST every day; sends only on dates listed in festivals.csv
+    - cron: "31 2 * * *"   # 8:00 AM IST every day; sends only on dates listed in festivals.csv
   workflow_dispatch: {}
 
 jobs:

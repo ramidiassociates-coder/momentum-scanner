@@ -2,7 +2,7 @@ name: Daily scan
 
 on:
   schedule:
-    - cron: "15 11 * * 1-5"   # 4:45 PM IST, Monday to Friday (after NSE close)
+    - cron: "16 11 * * 1-5"   # 4:45 PM IST, Monday to Friday (after NSE close)
   workflow_dispatch: {}        # lets you run it by hand from the Actions tab
 
 permissions:
