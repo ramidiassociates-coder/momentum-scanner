@@ -233,4 +233,29 @@ manipulated, and it is often wrong on listing day. Treat it as gossip, not data.
                  ["The GMP", "The company's RHP and finances", "A friend's tip"], 1,
                  "The RHP and the business. GMP is unofficial and often wrong."),
     },
+    {
+        "title": "What is an SWP? Monthly income from your savings",
+        "icon": "💧",
+        "body": """
+An **SWP** (Systematic Withdrawal Plan) is the **reverse of a SIP**. You put a lump sum in a mutual fund
+and take out a **fixed amount every month**, like a salary or pension.
+
+**How it works:** each month the fund sells a few units to pay you. The money still invested keeps earning,
+so your savings can last much longer than in a savings account.
+
+**The golden rule:** if you withdraw **less than the fund earns**, your money can last for life. If you
+withdraw more, it slowly runs down. Rising prices matter too, so many people raise the withdrawal a little
+each year.
+
+**Tax is lower than you think:** only the **growth part** of each withdrawal is taxed, not the whole amount.
+In equity funds held over a year, the first ₹1.25 lakh of gains a year is tax-free.
+
+**Watch out:** in a bad market year, withdrawing from a falling fund hurts more. That is why many retirees
+use balanced or debt funds for SWP.""",
+        "try": "Tax & money tools tab: open the SWP calculator and see how long your money lasts.",
+        "quiz": ("You invest ₹50 lakh in an SWP. Which withdrawal is most likely to last for life?",
+                 ["Less than what the fund earns each year", "Whatever you need, every month",
+                  "Half the amount in the first year"], 0,
+                 "Withdraw less than the fund earns, and the amount invested stays intact."),
+    },
 ]

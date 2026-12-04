@@ -1062,16 +1062,17 @@ with tab_mkt:
 
     with st.expander("🆕 What's new in Aasha Signals"):
         st.markdown(
-            "- 🎓 **Learn corner**: 13 short lessons, each with a narrated video and a quick quiz\n"
+            "- 🎓 **Learn corner**: 14 short lessons, each with a narrated video and a quick quiz\n"
             "- ⚖️ **Compare 2-3 stocks** side by side (Stock search tab)\n"
             "- 🔔 **Price alerts by e-mail**: on any stock in Stock search; see yours in the Live tab\n"
             "- 📅 **Results & dividends coming up**: below on this tab, and on each stock\n"
             "- 🏆 **Track record**: how every signal actually did afterwards\n"
             "- 🎯 **Paper trading leaderboard** (opt-in, first name only)\n"
-            "- 🧮 **Tax & money tools**: capital gains tax, SIP planner, position size\n"
+            "- 🧮 **Tax & money tools**: capital gains tax, SIP planner, SWP calculator, position size\n"
             "- 🌐 **English / తెలుగు / हिंदी** switch at the top\n"
-            "- 🆕 **IPOs & GMP**: open, upcoming and just-listed IPOs\n"
-            "- 🌳 **Long-term ideas**: quality companies at a fair price")
+            "- 🆕 **IPOs**: upcoming IPOs from NSE's official offer documents\n"
+            "- 🌳 **Long-term ideas**: quality companies at a fair price\n"
+            "- 💧 **SWP calculator** (Tax & money tools) and a new lesson: monthly income from your savings")
 
     @st.cache_data(ttl=240, show_spinner="Loading indices and sectors...")
     def market_data():
@@ -3289,7 +3290,7 @@ with tab_tools:
     st.caption("Quick calculators from a Chartered Accountant's desk. Estimates only: confirm with your own CA "
                "before filing or investing.")
     tool = st.radio("Tool", ["Capital gains tax on shares / equity funds", "SIP & goal planner",
-                             "Position size (how many shares to buy)"], key="tool_pick",
+                             "SWP (monthly income from savings)", "Position size (how many shares to buy)"], key="tool_pick",
                     horizontal=not PHONE)
 
     if tool.startswith("Capital"):
@@ -3402,6 +3403,77 @@ with tab_tools:
         show_chart(fig_s)
         st.caption("Returns are not guaranteed; real returns go up and down. Long-term equity gains are taxed at "
                    "12.5% above ₹1.25 lakh a year.")
+
+    elif tool.startswith("SWP"):
+        st.markdown("A **Systematic Withdrawal Plan (SWP)** is the reverse of a SIP: you put a lump sum in a mutual "
+                    "fund and take out a fixed amount every month. The money still invested keeps earning. "
+                    "See how long your savings last.")
+        w1, w2 = st.columns(2)
+        corpus = w1.number_input("Amount invested ₹", 10000.0, 1e11, 5000000.0, 100000.0, key="swp_c")
+        wd0 = w2.number_input("Monthly withdrawal ₹", 100.0, 1e9, 30000.0, 1000.0, key="swp_w")
+        w3, w4, w5 = st.columns(3)
+        r_swp = w3.number_input("Expected return % a year", 0.0, 20.0, 9.0, 0.5, key="swp_r",
+                                help="Balanced or hybrid funds often assume 8-10%, debt funds 6-7%. "
+                                     "Use a lower number to be safe.")
+        yrs_swp = w4.number_input("Years to check", 1, 50, 25, key="swp_y")
+        stepw = w5.number_input("Raise withdrawal every year by %", 0.0, 20.0, 0.0, 1.0, key="swp_step",
+                                help="Set to 5-6% to keep up with rising prices.")
+        kind_swp = st.radio("Fund type", ["Equity / equity-oriented", "Debt"], horizontal=True, key="swp_kind")
+        i_w = r_swp / 100 / 12
+        bal, cost, wd_, out, rows_w, ran_out = corpus, corpus, wd0, 0.0, [], None
+        gains_y = {}
+        for m in range(1, int(yrs_swp) * 12 + 1):
+            bal *= 1 + i_w
+            take = min(wd_, bal)
+            if bal > 0:
+                part_cost = cost * take / bal          # each withdrawal is part your money, part growth
+                cost -= part_cost
+                gains_y[(m - 1) // 12 + 1] = gains_y.get((m - 1) // 12 + 1, 0.0) + take - part_cost
+            bal -= take
+            out += take
+            if bal <= 1 and ran_out is None:
+                ran_out = m
+            if m % 12 == 0:
+                rows_w.append({"year": m // 12, "balance": max(bal, 0.0), "withdrawn": out})
+                wd_ *= 1 + stepw / 100
+            if bal <= 1:
+                break
+        tbl_w = pd.DataFrame(rows_w)
+        k1, k2, k3 = st.columns(3)
+        k1.metric("Total you receive", f"₹{out:,.0f}")
+        k2.metric("Left at the end",
+                  f"₹{max(bal, 0):,.0f}")
+        if ran_out is None:
+            k3.metric("Money lasts", f"{int(yrs_swp)}+ years")
+            st.success(f"Your money lasts the full **{int(yrs_swp)} years**, with ₹{bal:,.0f} still invested.")
+        else:
+            k3.metric("Money lasts", f"{ran_out // 12} yrs {ran_out % 12} mo")
+            st.warning(f"At this withdrawal, the money runs out in about **{ran_out // 12} years "
+                       f"{ran_out % 12} months**. A smaller withdrawal or a longer horizon helps.")
+        safe = corpus * i_w
+        st.caption(f"To leave the amount invested untouched (at {r_swp:.1f}% a year), you could take about "
+                   f"₹{safe:,.0f} a month.")
+        if not tbl_w.empty:
+            fig_w = go.Figure()
+            fig_w.add_scatter(x=tbl_w.year, y=tbl_w.balance, name="Money still invested", mode="lines+markers",
+                              line=dict(color="#38bdf8"))
+            fig_w.add_scatter(x=tbl_w.year, y=tbl_w.withdrawn, name="Total withdrawn", mode="lines",
+                              line=dict(color="#facc15", dash="dot"))
+            fig_w.update_layout(height=340, margin=dict(l=10, r=10, t=30, b=10), xaxis_title="Year",
+                                yaxis_title="₹", legend=dict(orientation="h", y=1.1))
+            show_chart(fig_w)
+        g1y = gains_y.get(2, gains_y.get(1, 0.0))
+        if kind_swp.startswith("Equity"):
+            st.markdown(f"**Tax, roughly:** only the *growth part* of each withdrawal is taxed, not the whole amount. "
+                        f"In a typical year here that growth part is about **₹{g1y:,.0f}**. Units held over 12 "
+                        f"months: 12.5% on gains above ₹1.25 lakh a year (so often little or no tax). Units sold "
+                        f"within 12 months: 20%. Plus 4% cess.")
+        else:
+            st.markdown(f"**Tax, roughly:** only the *growth part* of each withdrawal is taxed, about "
+                        f"**₹{g1y:,.0f}** in a typical year here. For debt funds bought after 1 April 2023 this is "
+                        f"added to your income and taxed at your slab rate.")
+        st.caption("Returns are not guaranteed and markets go up and down, so a fund can fall while you are "
+                   "withdrawing. For learning only; plan your actual SWP with your CA or adviser.")
 
     else:
         p1, p2 = st.columns(2)
