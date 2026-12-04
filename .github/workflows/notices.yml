@@ -30,12 +30,16 @@ jobs:
       - name: RBI policy notice
         if: github.event.schedule == '0 7 * * 1-5' || github.event_name == 'workflow_dispatch'
         run: python autonotices.py --rbi
+      - name: IPO calendar and GMP (IPO Guru API; skipped until the IPOGURU_KEY secret is added)
+        env:
+          IPOGURU_KEY: ${{ secrets.IPOGURU_KEY }}
+        run: python ipo.py || echo "IPO update failed, keeping the old file"
       - name: Save
         run: |
           git config user.name "daily-scan-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add results/auto_notices.json 2>/dev/null || true
+          git add results/auto_notices.json results/ipo.csv 2>/dev/null || true
           git diff --cached --quiet && exit 0
-          git commit -m "Pop-up notice $(date -u +%F)"
+          git commit -m "Notices and IPO update $(date -u +%F)"
           git pull --rebase -X theirs origin main
           git push
