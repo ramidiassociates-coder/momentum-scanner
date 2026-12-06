@@ -315,3 +315,10 @@ always shows its own icon). One-time: repo Settings > Pages > Source: **GitHub A
   (`ipo.py`, run with the pop-up workflow at 8:45 AM and 12:30 PM; needs the `IPOGURU_KEY` GitHub secret).
   Clear caution that GMP is unofficial and unregulated; attribution to IPO Guru as their terms require.
 - Learn corner lesson 13: IPOs, how to apply and what GMP really means (with video).
+
+## Keeping the app awake
+
+Streamlit Community Cloud puts the app to sleep when nobody visits it for a while.
+`.github/workflows/keep-awake.yml` runs every 6 hours, opens the app in a headless browser
+(`tools/keep_awake.py`) and presses the "Yes, get this app back up!" button if the app is asleep.
+To run it by hand: on GitHub open **Actions** > **Keep app awake** > **Run workflow**.
