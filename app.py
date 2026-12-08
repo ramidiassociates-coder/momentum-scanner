@@ -184,6 +184,20 @@ def save_watchlist(items: list[str]) -> None:
     WATCHLIST.write_text(json.dumps(sorted(set(items))))
 
 
+def swing_std_targets(df: pd.DataFrame) -> pd.DataFrame:
+    """Apply the standard swing plan (Target 1 = 2R, Target 2 = 3R) to a saved setups table, so files written
+    before the plan existed show the same targets as new ones."""
+    if df.empty or not {"entry", "stop"} <= set(df.columns):
+        return df
+    import swing as swing_mod
+    df = df.copy()
+    risk = df.entry - df.stop
+    df["target1"] = df.entry + swing_mod.T1_R * risk
+    df["target"] = df.entry + swing_mod.T2_R * risk
+    df["reward_risk"] = swing_mod.T2_R
+    return df
+
+
 def norm_ticker(t: str) -> str:
     t = t.strip().upper()
     return t if "." in t or t.startswith("^") else t + ".NS"
@@ -1229,6 +1243,23 @@ with tab_comm:
                         "swing_setup": "Swing setup today",
                         "support": st.column_config.NumberColumn("Support", format="%,.2f"),
                         "resistance": st.column_config.NumberColumn("Resistance", format="%,.2f")})
+        if "plan_t1" in com_t:
+            import swing as swing_mod
+            st.markdown("#### Swing plan: stop-loss and targets")
+            st.info(swing_mod.PLAN_TEXT)
+            cp = com_t.copy()
+            cp["plan_risk_pct"] = cp.plan_risk_pct * 100
+            st.dataframe(cp[["commodity", "unit", "plan_basis", "plan_entry", "plan_stop", "plan_t1", "plan_t2",
+                             "plan_risk_pct"]], hide_index=True, width="stretch", column_config={
+                "commodity": "Commodity", "unit": "Unit", "plan_basis": "Based on",
+                "plan_entry": st.column_config.NumberColumn("Entry ₹", format="%,.2f"),
+                "plan_stop": st.column_config.NumberColumn("Stop-loss ₹", format="%,.2f"),
+                "plan_t1": st.column_config.NumberColumn("Target 1 ₹ (sell half)", format="%,.2f"),
+                "plan_t2": st.column_config.NumberColumn("Target 2 ₹ (sell rest)", format="%,.2f"),
+                "plan_risk_pct": st.column_config.NumberColumn("Risk %", format="%.1f%%")})
+            st.caption("Where a tested swing setup fired today its own stop is used. Otherwise the stop is 2× the "
+                       "average daily range (ATR) below today's close: these are the levels to use if you buy now, "
+                       "not a buy signal. Check the trend column first: buying against a downtrend usually fails.")
         pick_c = st.selectbox("Chart", list(com_d.keys()))
         if pick_c:
             cdf = com_d[pick_c]
@@ -1606,15 +1637,15 @@ with tab_ta:
 
 with tab_fo:
     import derivatives as fo_mod
-    st.subheader("Options strategy helper: Nifty 50 and Bank Nifty")
+    st.subheader("Options: chain picker and strategy helper")
     st.error(fo_mod.WARNING)
     fo_live = st.toggle("Live refresh every 30 seconds", value=True, key="fo_live",
                         help="Re-fetches the NSE option chain every 30 seconds while this tab is open. "
                              "For tick-by-tick prices a broker API can be connected (see README).")
 
     @st.cache_data(ttl=25, show_spinner=False)
-    def _fo_chain_ok(sym: str):
-        return fo_mod.get_chain(sym, dict(st.secrets) if hasattr(st, "secrets") and _has_secrets() else {})
+    def _fo_chain_ok(sym: str, expiry: str | None = None):
+        return fo_mod.get_chain(sym, dict(st.secrets) if hasattr(st, "secrets") and _has_secrets() else {}, expiry)
 
     @st.cache_data(ttl=300, show_spinner=False)
     def _fo_chain_down(sym: str, _slot: int):  # remembers an NSE refusal for 5 minutes
@@ -1623,20 +1654,120 @@ with tab_fo:
         except Exception as e:
             return None, f"{type(e).__name__}"
 
-    def fo_chain(sym: str):
+    def fo_chain(sym: str, expiry: str | None = None):
         slot = int(time.time() // 300)
         cached = _fo_chain_down(sym, slot)
         if cached[1]:          # NSE refused within the last 5 minutes: don't hammer it every 30 s
             return cached
         try:
-            return _fo_chain_ok(sym), None
+            return _fo_chain_ok(sym, expiry), None
         except Exception as e:
             return None, f"{type(e).__name__}"
+
+    def fo_picker(idx_name: str, nse_sym: str, step: int, lot: int, spot: float, iv_base: float,
+                  data_: dict | None):
+        """List every call and put in a strike range, with expiry and premium, to pick from."""
+        st.markdown("#### Option chain picker: pick a call or put")
+        st.caption("Choose an expiry and the strike range you think the index will be in. Every call and put in "
+                   "that range is listed with its premium; tap a row to see what buying it costs and where it "
+                   "starts to make money.")
+        p1, p2 = st.columns([2, 3])
+        if data_ and data_.get("expiries"):
+            exp_opts = list(data_["expiries"])[:8]
+            live_exp = True
+        else:
+            exp_opts = [d_.strftime("%d-%b-%Y") for d_ in fo_mod.estimated_expiries(nse_sym)]
+            live_exp = False
+        exp_pick = p1.selectbox("Expiry", exp_opts, key=f"fo_pick_exp_{nse_sym}",
+                                help=None if live_exp else "Estimated from NSE's usual rule (Nifty weekly on Tuesday, "
+                                     "others the last Tuesday of the month). Holidays can move it a day earlier.")
+        rng = p2.radio("Strike range", list(fo_mod.RANGES), horizontal=True, key="fo_pick_rng")
+        lo_in = hi_in = None
+        if fo_mod.RANGES[rng] is None:
+            atm_ = round(spot / step) * step
+            r1, r2 = st.columns(2)
+            lo_in = r1.number_input("From strike", 0, None, int(atm_ - 5 * step), step, key=f"fo_pick_lo_{nse_sym}")
+            hi_in = r2.number_input("To strike", 0, None, int(atm_ + 5 * step), step, key=f"fo_pick_hi_{nse_sym}")
+        lo_k, hi_k = fo_mod.strike_range(spot, step, rng, lo_in, hi_in)
+        if (hi_k - lo_k) / step > 80:
+            hi_k = lo_k + 80 * step
+            st.caption("Range trimmed to 80 strikes.")
+        chain_p = None
+        if live_exp:
+            if exp_pick == data_.get("expiry"):
+                chain_p = data_["chain"]
+            else:
+                d2_, _ = fo_chain(nse_sym, exp_pick)
+                chain_p = d2_["chain"] if d2_ else None
+        exp_d = fo_mod.parse_expiry(exp_pick)
+        days_p = max((exp_d - dt.date.today()).days, 0.5) if exp_d else 7
+        tabs_p = st.tabs(["📈 Calls (CE): profit if the index rises", "📉 Puts (PE): profit if the index falls"])
+        for tab_, kind_ in zip(tabs_p, ["CE", "PE"]):
+            with tab_:
+                ol = fo_mod.option_list(kind_, spot, lo_k, hi_k, step, days_p, iv_base, lot, chain_p)
+                if ol.empty:
+                    st.info("No strikes in that range.")
+                    continue
+                ol["expiry"] = exp_pick
+                ol["move_needed"] *= 100
+                cols_p = ["option", "expiry", "moneyness", "premium", "lot_cost", "breakeven", "move_needed",
+                          "oi", "chg_oi", "iv"]
+                if PHONE:
+                    cols_p = ["option", "premium", "lot_cost", "breakeven", "moneyness"]
+                ev = st.dataframe(ol[cols_p], hide_index=True, width="stretch", on_select="rerun",
+                                  selection_mode="single-row", key=f"fo_pick_tbl_{nse_sym}_{kind_}",
+                                  height=min(560, 38 + 35 * len(ol)), column_config={
+                    "option": "Option", "expiry": "Expiry",
+                    "moneyness": st.column_config.TextColumn("Type", help="ITM = in the money, ATM = nearest the "
+                                                             "index, OTM = out of the money (cheaper, needs a bigger move)"),
+                    "premium": st.column_config.NumberColumn("Premium ₹", format="%,.2f"),
+                    "lot_cost": st.column_config.NumberColumn(f"Cost of 1 lot ₹ ({lot})", format="%,.0f"),
+                    "breakeven": st.column_config.NumberColumn("Breakeven at expiry", format="%,.0f"),
+                    "move_needed": st.column_config.NumberColumn("Move to breakeven", format="%.1f%%"),
+                    "oi": st.column_config.NumberColumn("Open interest", format="%,.0f"),
+                    "chg_oi": st.column_config.NumberColumn("OI change", format="%+,.0f"),
+                    "iv": st.column_config.NumberColumn("IV %", format="%.1f")})
+                st.caption(("Live last-traded premiums from NSE." if ol.live.any() else
+                            "Premiums are *estimates* from India VIX (NSE's live chain isn't reachable): check real "
+                            "prices with your broker.") + " OI = open interest (contracts still open).")
+                sel = ev.selection.rows if ev and hasattr(ev, "selection") else []
+                if sel:
+                    r_ = ol.iloc[sel[0]]
+                    leg_ = [{"side": 1, "kind": kind_, "strike": float(r_.strike), "premium": float(r_.premium)}]
+                    lots_p = st.number_input("Lots", 1, 50, 1, key=f"fo_pick_lots_{nse_sym}_{kind_}")
+                    q_ = lot * lots_p
+                    sm_ = fo_mod.summary(leg_, spot, q_)
+                    k_ = st.columns(4)
+                    k_[0].metric("You pay", f"₹{r_.premium * q_:,.0f}")
+                    k_[1].metric("Max loss", f"₹{r_.premium * q_:,.0f}", help="All of the premium, if it expires worthless")
+                    k_[2].metric("Max profit", "Unlimited" if kind_ == "CE" else f"₹{(r_.strike - r_.premium) * q_:,.0f}")
+                    k_[3].metric("Breakeven", f"{r_.breakeven:,.0f}")
+                    side_ = "above" if kind_ == "CE" else "below"
+                    st.info(f"**BUY {r_.option} ({exp_pick})** at ₹{r_.premium:,.2f} × {q_} units = "
+                            f"₹{r_.premium * q_:,.0f}. At expiry it makes money only if {idx_name} is {side_} "
+                            f"**{r_.breakeven:,.0f}** ({r_.move_needed:.1f}% from {spot:,.0f}). Each 100 points "
+                            f"{side_} the breakeven is about ₹{100 * q_:,.0f}. Before expiry the premium also falls "
+                            f"with time (time decay), so many traders exit early: e.g. at +50% on the premium, or "
+                            f"cut at −30%.")
+                    msk_ = (sm_["prices"] >= spot * 0.94) & (sm_["prices"] <= spot * 1.06)
+                    px_, pl_ = sm_["prices"][msk_], sm_["pl"][msk_] * q_
+                    fig_ = go.Figure()
+                    fig_.add_trace(go.Scatter(x=px_, y=np.where(pl_ >= 0, pl_, np.nan), fill="tozeroy",
+                                              name="Profit", line=dict(color="#22c55e")))
+                    fig_.add_trace(go.Scatter(x=px_, y=np.where(pl_ < 0, pl_, np.nan), fill="tozeroy",
+                                              name="Loss", line=dict(color="#ef4444")))
+                    fig_.add_vline(x=spot, line_dash="dot", line_color="#facc15", annotation_text="today")
+                    fig_.update_layout(height=280, title=f"{r_.option}: profit / loss at expiry",
+                                       xaxis_title=f"{idx_name} at expiry", yaxis_title="₹",
+                                       margin=dict(l=10, r=10, t=40, b=10))
+                    show_chart(fig_)
+                else:
+                    st.caption("Tap a row to see the cost, breakeven and payoff.")
 
     @st.fragment(run_every=30 if fo_live else None)
     def fo_panel():
         f1, f2 = st.columns([2, 3])
-        idx_name = f1.radio("Index", list(fo_mod.INDEXES), horizontal=True, key="fo_idx")
+        idx_name = f1.selectbox("Index", list(fo_mod.INDEXES), key="fo_idx")
         nse_sym, yf_sym, step, lot_default = fo_mod.INDEXES[idx_name]
 
         data_, err_ = fo_chain(nse_sym)
@@ -1661,8 +1792,8 @@ with tab_fo:
         else:
             iv_use = (stats_["atm_iv"] / 100 if stats_ and pd.notna(stats_["atm_iv"]) else
                       (vix_now / 100 if pd.notna(vix_now) else 0.14))
-            if idx_name == "Bank Nifty" and not (stats_ and pd.notna(stats_["atm_iv"])):
-                iv_use *= 1.2  # Bank Nifty usually trades at a higher implied volatility than VIX (Nifty-based)
+            if not (stats_ and pd.notna(stats_["atm_iv"])):
+                iv_use *= fo_mod.IV_FACTOR.get(nse_sym, 1.0)  # VIX is Nifty-based; other indexes run hotter
             m = st.columns(5)
             m[0].metric(idx_name, f"{spot:,.0f}")
             m[1].metric("India VIX", f"{vix_now:.1f}" if pd.notna(vix_now) else "-")
@@ -1683,8 +1814,15 @@ with tab_fo:
                                      margin=dict(l=10, r=10, t=40, b=10))
                 show_chart(fig_oi)
 
+            fo_picker(idx_name, nse_sym, step, int(st.session_state.get(f"fo_lot_{nse_sym}", lot_default)),
+                      spot, iv_use, data_)
+            st.divider()
+
             # ---- view and strategy
-            sug, why = fo_mod.suggest_view(idx_hist, vix_now, stats_["pcr"] if stats_ else None)
+            if len(idx_hist) >= 50:
+                sug, why = fo_mod.suggest_view(idx_hist, vix_now, stats_["pcr"] if stats_ else None)
+            else:
+                sug, why = "Range-bound (expect little movement)", ["index history not available"]
             st.markdown("#### 1. Your view")
             st.caption("Suggested from today's chart, VIX and PCR: " + "; ".join(why) + ". This describes the market "
                        "now; it is not a forecast. Change it to your own view.")
@@ -2085,11 +2223,12 @@ with tab_swing:
         st.info("No swing scan yet. Click **Run scan now** in the sidebar.")
     else:
         import swing as swing_mod
-        sw = pd.read_csv(SW)
+        sw = swing_std_targets(pd.read_csv(SW))
         stats_f = scanner.RESULTS_DIR / "swing_stats.csv"
         stats = pd.read_csv(stats_f) if stats_f.exists() else pd.DataFrame()
         st.caption(f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) and 'scan_date' in sw else '-'}. "
-                   "Win rate = share of past signals (last 2 years) that hit the target before the stop.")
+                   "Win rate = share of past signals (last 2 years) that ended in profit under the plan below.")
+        st.info(swing_mod.PLAN_TEXT)
         # ---------------- check any stock
         with st.container(border=True):
             st.subheader("Is this stock OK for a swing trade?")
@@ -2186,9 +2325,10 @@ with tab_swing:
                         typ_txt = (f" Winners usually reached the target in about {typ.days_to_target:.0f} trading days."
                                    if typ is not None and pd.notna(getattr(typ, "days_to_target", np.nan)) else "")
                         st.info(f"**{z['setup']}** — buy around ₹{z['entry']:,.2f}, stop-loss ₹{z['stop']:,.2f}, "
-                                f"target ₹{z['target']:,.2f} (risk {z['risk_pct']:.1%}, {q_:,} shares for your "
-                                f"capital/risk).  \n**Hold:** up to {hold_} trading days — exit by {exit_by} if "
-                                f"neither the target nor the stop is hit.{typ_txt}")
+                                f"**Target 1 ₹{z['target1']:,.2f}** (sell half, move stop to ₹{z['entry']:,.2f}), "
+                                f"**Target 2 ₹{z['target']:,.2f}** (sell the rest). Risk {z['risk_pct']:.1%}, "
+                                f"{q_:,} shares for your capital/risk.  \n**Hold:** up to {hold_} trading days — "
+                                f"exit by {exit_by} if neither target nor the stop is hit.{typ_txt}")
                     for z in chk["watch"]:
                         st.caption(f"Watchlist: {z['setup']} pattern formed, but {z['filtered']}.")
                     if not chk["setups"] and chk.get("next"):
@@ -2211,7 +2351,9 @@ with tab_swing:
             sc = st.columns(len(stats))
             for i, r in enumerate(stats.itertuples()):
                 dtt = getattr(r, "days_to_target", np.nan)
-                sc[i].metric(r.setup, f"{r.win_rate:.0%} win", f"avg {r.avg_r:+.2f}R over {r.trades:,} trades",
+                t1_ = getattr(r, "hit_t1", np.nan)
+                sc[i].metric(r.setup, f"{r.win_rate:.0%} win" + (f" · {t1_:.0%} hit T1" if pd.notna(t1_) else ""),
+                             f"avg {r.avg_r:+.2f}R over {r.trades:,} trades",
                              delta_color="normal" if r.avg_r >= 0 else "inverse")
                 sc[i].caption(f"Hold up to {swing_mod.HOLD_DAYS.get(r.setup, '-')} days"
                               + (f"; winners hit target in ~{dtt:.0f} days" if pd.notna(dtt) else ""))
@@ -2263,12 +2405,12 @@ with tab_swing:
             if c_ in v.columns:
                 v[c_] = v[c_] * 100
         cols_sw = [c_ for c_ in ["symbol", "name", "business", "what_they_do", "size", "mcap_cr", "setup", "price",
-                                 "chg_1d", "entry", "stop", "target",
+                                 "chg_1d", "entry", "stop", "target1", "target",
                                  "risk_pct", "qty", "capital_needed", "hold_days", "days_to_target", "exit_by", "own_trades", "own_win_rate",
                                  "setup_win_rate", "setup_avg_r", "rs", "vol_x", "rsi14", "sector", "genuine",
                                  "red_flags", "verdict"] if c_ in v.columns]
         if PHONE:
-            cols_sw = [c_ for c_ in ["symbol", "size", "entry", "stop", "target", "hold_days", "business",
+            cols_sw = [c_ for c_ in ["symbol", "size", "entry", "stop", "target1", "target", "hold_days", "business",
                                      "what_they_do"] if c_ in v.columns]
             st.caption("Mobile view: entry, stop-loss, target and days to hold, then the company's size and what it "
                        "does (swipe left). Tap a row for full details.")
@@ -2283,7 +2425,10 @@ with tab_swing:
             "chg_1d": st.column_config.NumberColumn("Day", format="%+.1f%%"),
             "entry": st.column_config.NumberColumn("Entry ₹", format="%.2f"),
             "stop": st.column_config.NumberColumn("Stop-loss ₹", format="%.2f"),
-            "target": st.column_config.NumberColumn("Target ₹", format="%.2f"),
+            "target1": st.column_config.NumberColumn("Target 1 ₹", format="%.2f",
+                                                     help="2× the risk (1:2): sell half here, then move the stop to entry"),
+            "target": st.column_config.NumberColumn("Target 2 ₹", format="%.2f",
+                                                    help="3× the risk (1:3): sell the rest here"),
             "risk_pct": st.column_config.NumberColumn("Risk %", format="%.1f%%"),
             "qty": st.column_config.NumberColumn("Qty", help="Shares to buy so a stop-out loses your risk %"),
             "capital_needed": st.column_config.NumberColumn("Capital ₹", format="%,.0f"),
@@ -2662,7 +2807,8 @@ with tab_detail:
                     continue
                 q_ = swing_mod.position_size(capital, risk_pct, z["entry"], z["stop"])
                 st.info(f"**Swing setup today: {z['setup']}** — entry ₹{z['entry']:,.2f}, stop ₹{z['stop']:,.2f}, "
-                        f"target ₹{z['target']:,.2f} (risk {z['risk_pct']:.1%}); {q_:,} shares for your capital/risk.")
+                        f"Target 1 ₹{z['target1']:,.2f} (sell half), Target 2 ₹{z['target']:,.2f} "
+                        f"(risk {z['risk_pct']:.1%}); {q_:,} shares for your capital/risk.")
         else:
             st.caption("No swing setup on this stock today (market and liquidity filters applied; the RS ≥ 80 "
                        "filter is applied in the Swing trades tab).")
@@ -3129,14 +3275,14 @@ with tab_paper:
         tk_buy = None
         if mode == "Today's swing setups":
             swf = scanner.RESULTS_DIR / "swing_latest.csv"
-            swd = pd.read_csv(swf) if swf.exists() else pd.DataFrame()
+            swd = swing_std_targets(pd.read_csv(swf)) if swf.exists() else pd.DataFrame()
             if not swd.empty and "watch_only" in swd:
                 swd = swd[~swd.watch_only.fillna(False).astype(bool)]
             if swd.empty:
                 st.info("No swing setups today. Switch to 'Any stock'.")
             else:
                 lab_ = [f"{r_.ticker.split('.')[0]} · {r_.setup} · entry ₹{r_.entry:,.2f} · stop ₹{r_.stop:,.2f} · "
-                        f"target ₹{r_.target:,.2f}" for r_ in swd.itertuples()]
+                        f"T1 ₹{r_.target1:,.2f} · T2 ₹{r_.target:,.2f}" for r_ in swd.itertuples()]
                 i_ = st.selectbox("Setup", range(len(lab_)), format_func=lambda i: lab_[i], key="pt_setup")
                 r_ = swd.iloc[i_]
                 tk_buy, stop_d, tgt_d = r_.ticker, float(r_.stop), float(r_.target)

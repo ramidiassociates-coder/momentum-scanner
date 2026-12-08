@@ -26,7 +26,20 @@ from scanner import rsi
 
 SETUPS = ["Momentum burst", "Base breakout", "Oversold in uptrend", "RSI bullish divergence"]
 HOLD_DAYS = {"Momentum burst": 15, "Base breakout": 25, "Oversold in uptrend": 5, "RSI bullish divergence": 20}
-TARGET_R = {"Momentum burst": 3.0, "Base breakout": 3.0, "Oversold in uptrend": 1.5, "RSI bullish divergence": 2.0}
+# One trade plan for every setup (stocks and commodities alike), in multiples of the risk R = entry - stop:
+#   * stop-loss at the setup's chart level, never more than MAX_RISK_PCT below entry
+#   * Target 1 at 2R (1:2): book half the position and move the stop on the rest to the entry price (no-loss trade)
+#   * Target 2 at 3R (1:3): exit the rest. E.g. risk ₹30 a share -> Target 1 +₹60, Target 2 +₹90.
+# 1:2 is the usual minimum reward-to-risk traders accept; 1:3 is the common "good trade" benchmark.
+T1_R = 2.0
+T2_R = 3.0
+BOOK_AT_T1 = 0.5             # share of the position sold at Target 1
+TARGET_R = {k: T2_R for k in SETUPS}  # final target, same for all setups (kept for older callers)
+PLAN_TEXT = (f"**Same plan for every swing trade (stocks and commodities):** stop-loss at the chart level, never more "
+             f"than 10% below entry. **Target 1 = {T1_R:.0f}× the risk (1:{T1_R:.0f})**: sell half and move the stop "
+             f"on the rest up to your buy price, so the trade can no longer lose. **Target 2 = {T2_R:.0f}× the risk "
+             f"(1:{T2_R:.0f})**: sell the rest. Example: buy at ₹1,000 with a stop at ₹970 (risk ₹30): Target 1 "
+             f"₹1,060, Target 2 ₹1,090. If neither is hit within the holding period, exit at the close.")
 MIN_RS = 80
 # RS filter per setup (the divergence setup is a turn after a pullback, so it uses a softer RS floor)
 SETUP_MIN_RS = {"RSI bullish divergence": 50}
@@ -36,15 +49,15 @@ COST_PCT = 0.0025            # round trip
 MAX_RISK_PCT = 0.10          # skip setups whose stop is more than 10% below entry
 DESCRIPTION = {
     "Momentum burst": "Up 4% or more on 2x average volume, closing in the top quarter of the day's range, above "
-                      "the 50 EMA. Target 3x risk, hold up to 15 days.",
+                      "the 50 EMA. Hold up to 15 days.",
     "Base breakout": "Closed above a tight 20-day range (≤15% wide) on at least 1.5x average volume. "
-                     "Target 3x risk, hold up to 25 days.",
-    "Oversold in uptrend": "RSI(2) below 10 while above a rising 200 SMA. Short 2-5 day bounce, target 1.5x risk.",
+                     "Hold up to 25 days.",
+    "Oversold in uptrend": "RSI(2) below 10 while above a rising 200 SMA. Short 2-5 day bounce, hold up to 5 days.",
     "RSI bullish divergence": "(experimental, no proven edge) Your checklist: two completed swing lows where "
                               "price made a lower low but RSI(14) a higher low; confirmed by the first close above "
                               "the swing high between them, on 1.5x+ average volume, not a doji, not stretched "
                               "more than 3% past the trigger, with a rising 50 EMA and the close above the 20 EMA. "
-                              "Stop below the second low; target 2R. Hold up to 20 days.",
+                              "Stop below the second low. Hold up to 20 days.",
 }
 FILTER_NOTE = (f"All setups require RS rating ≥ {MIN_RS}, Nifty 50 above its 50 EMA and ≥ ₹{MIN_TURNOVER_CR:.0f} Cr "
                f"daily traded value; setups with a stop more than {MAX_RISK_PCT:.0%} below entry are skipped. Pullback-to-20-EMA and tight-range setups were tested and dropped: no edge "
@@ -158,24 +171,70 @@ def _levels(setup: str, x: pd.DataFrame, i: int) -> tuple[float, float, float]:
     else:
         stop = entry - 2 * atr
     risk = max(entry - stop, entry * 0.005)
-    return float(entry), float(entry - risk), float(entry + TARGET_R[setup] * risk)
+    return float(entry), float(entry - risk), float(entry + T2_R * risk)
+
+
+def plan_levels(entry: float, stop: float) -> tuple[float, float]:
+    """(Target 1, Target 2) for a long trade under the standard plan."""
+    risk = entry - stop
+    return float(entry + T1_R * risk), float(entry + T2_R * risk)
+
+
+def commodity_plan(df: pd.DataFrame, setups: list[dict] | None = None) -> dict:
+    """Entry, stop-loss, Target 1 and Target 2 for a commodity under the standard plan.
+
+    With a tested setup today its own levels are used; otherwise the stop is 2x ATR(14) below today's close
+    (capped at MAX_RISK_PCT), i.e. the levels to use if you buy at today's price."""
+    out = {"plan_basis": "", "plan_entry": np.nan, "plan_stop": np.nan, "plan_t1": np.nan, "plan_t2": np.nan,
+           "plan_risk_pct": np.nan}
+    if setups:
+        z = setups[0]
+        e, st, basis = z["entry"], z["stop"], z["setup"]
+    else:
+        if len(df) < 20:
+            return out
+        x = _indicators(df)
+        e = float(x.c.iloc[-1])
+        atr = float(x.atr.iloc[-1]) if pd.notna(x.atr.iloc[-1]) and x.atr.iloc[-1] > 0 else e * 0.03
+        st, basis = max(e - 2 * atr, e * (1 - MAX_RISK_PCT)), "No setup: 2× ATR stop from today's close"
+    t1, t2 = plan_levels(e, st)
+    out.update(plan_basis=basis, plan_entry=e, plan_stop=st, plan_t1=t1, plan_t2=t2, plan_risk_pct=(e - st) / e)
+    return out
 
 
 def _outcome(x: pd.DataFrame, i: int, entry: float, stop: float, target: float,
              hold: int) -> tuple[float, int, str] | None:
-    """(R multiple after costs, trading days held, exit reason) or None if the trade is still open."""
+    """(R multiple after costs, trading days held, exit reason) or None if the trade is still open.
+
+    Follows the standard plan: half off at Target 1 (T1_R), stop on the rest moved to entry, rest off at
+    `target` (Target 2). When a day's range touches both the stop and a target, the stop is assumed first."""
     n = len(x)
     j = i + 1
     risk = entry - stop
     cost_r = entry * COST_PCT / risk
+    t1 = entry + T1_R * risk
+    banked, live_stop, k1 = 0.0, stop, None   # R already booked, current stop, day Target 1 was hit
     for k in range(j, min(n, j + hold)):
-        if x.l.iloc[k] <= stop:
-            return -1.0 - cost_r, k - i, "stop"
-        if x.h.iloc[k] >= target:
-            return (target - entry) / risk - cost_r, k - i, "target"
+        lo, hi = x.l.iloc[k], x.h.iloc[k]
+        if k1 is None:
+            if lo <= live_stop:
+                return -1.0 - cost_r, k - i, "stop"
+            if hi >= target:  # both targets the same day: half at Target 1, the rest at Target 2
+                return BOOK_AT_T1 * T1_R + (1 - BOOK_AT_T1) * (target - entry) / risk - cost_r, k - i, "target"
+            if hi >= t1:
+                banked, live_stop, k1 = BOOK_AT_T1 * T1_R, entry, k
+            continue
+        rest = 1 - BOOK_AT_T1
+        if lo <= live_stop:
+            return banked - cost_r, k - i, "target 1, rest at cost"
+        if hi >= target:
+            return banked + rest * (target - entry) / risk - cost_r, k - i, "target"
     if j + hold > n:
         return None
-    return (x.c.iloc[min(n - 1, j + hold - 1)] - entry) / risk - cost_r, hold, "time"
+    close_r = (x.c.iloc[min(n - 1, j + hold - 1)] - entry) / risk
+    if k1 is not None:
+        return banked + (1 - BOOK_AT_T1) * close_r - cost_r, hold, "target 1, rest on time"
+    return close_r - cost_r, hold, "time"
 
 
 def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = None,
@@ -214,7 +273,8 @@ def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = N
                     why.append(f"traded value below ₹{min_turnover:.0f} Cr")
                 if (e - st) / e > MAX_RISK_PCT:
                     why.append(f"stop more than {MAX_RISK_PCT:.0%} away")
-                today.append(dict(setup=setup, entry=e, stop=st, target=t, risk_pct=(e - st) / e,
+                today.append(dict(setup=setup, entry=e, stop=st, target1=plan_levels(e, st)[0], target=t,
+                                  risk_pct=(e - st) / e,
                                   filtered="; ".join(why),
                                   rsi14=float(x.rsi14.iloc[i]),
                                   vol_x=float(x.v.iloc[i] / x.vol20.iloc[i]) if x.vol20.iloc[i] else np.nan,
@@ -236,7 +296,7 @@ def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = N
 
 
 def summarize_trades(trades: pd.DataFrame, min_turnover: float = STATS_MIN_TURNOVER_CR) -> pd.DataFrame:
-    cols = ["setup", "trades", "win_rate", "avg_r", "days_to_target", "avg_days_held", "max_hold"]
+    cols = ["setup", "trades", "win_rate", "hit_t1", "avg_r", "days_to_target", "avg_days_held", "max_hold"]
     if trades.empty:
         return pd.DataFrame(columns=cols)
     if min_turnover and "turnover" in trades:
@@ -246,6 +306,8 @@ def summarize_trades(trades: pd.DataFrame, min_turnover: float = STATS_MIN_TURNO
     g = trades.groupby("setup")
     out = pd.DataFrame({"trades": g.r.size(), "win_rate": g.r.apply(lambda r: (r > 0).mean()),
                         "avg_r": g.r.mean()})
+    if "exit" in trades:  # share of trades that reached at least Target 1
+        out["hit_t1"] = g.exit.apply(lambda e: e.astype(str).str.startswith("target").mean())
     if "days" in trades:
         hit = trades[trades.exit == "target"].groupby("setup").days.median()
         out["days_to_target"] = hit.reindex(out.index)

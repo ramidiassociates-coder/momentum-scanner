@@ -1,4 +1,4 @@
-"""Options strategy helper for Nifty 50 and Bank Nifty (educational, not advice).
+"""Options strategy helper and option chain picker for NSE index options (educational, not advice).
 
 * Live option chain from NSE when reachable: PCR, max pain, highest call / put open interest (resistance /
   support), ATM implied volatility. If NSE blocks the request (it often blocks cloud servers), the page falls
@@ -25,7 +25,16 @@ INDEXES = {
     # (NSE's option-chain-contract-info API returns only expiryDates and strikePrice, no lot size.)
     "Nifty 50": ("NIFTY", "^NSEI", 50, 65),
     "Bank Nifty": ("BANKNIFTY", "^NSEBANK", 100, 30),
+    # Same circular: Fin Nifty 65 -> 60, Midcap Select 140 -> 120, Nifty Next 50 stays 25.
+    "Fin Nifty": ("FINNIFTY", "NIFTY_FIN_SERVICE.NS", 50, 60),
+    "Midcap Nifty": ("MIDCPNIFTY", "NIFTY_MID_SELECT.NS", 25, 120),
+    "Nifty Next 50": ("NIFTYNXT50", "^NSMIDCP", 100, 25),
+    # To add another NSE index with options: its NSE option-chain symbol, Yahoo ticker, strike gap and lot size.
 }
+WEEKLY = {"NIFTY"}  # indexes with weekly expiries (every Tuesday); the rest expire monthly (last Tuesday)
+# When NSE's live chain is unreachable, premiums are estimated from India VIX (a Nifty measure). Other indexes
+# usually trade at a higher implied volatility, so VIX is scaled by these rough factors.
+IV_FACTOR = {"BANKNIFTY": 1.2, "FINNIFTY": 1.1, "MIDCPNIFTY": 1.3, "NIFTYNXT50": 1.2}
 RISK_FREE = 0.065
 WARNING = ("**Options are high-risk.** SEBI's study (FY2022-24) found that about **9 in 10 individual F&O traders "
            "lost money**, with an average loss of about ₹1.1 lakh per person in FY2024. This page explains "
@@ -34,19 +43,20 @@ WARNING = ("**Options are high-risk.** SEBI's study (FY2022-24) found that about
 
 
 # ------------------------------------------------------------------ option chain
-def fetch_chain(symbol: str) -> dict:
-    """Option chain from NSE for the nearest expiry. Raises when NSE can't be reached."""
+def fetch_chain(symbol: str, expiry: str | None = None) -> dict:
+    """Option chain from NSE for `expiry` (NSE's "DD-Mon-YYYY" text) or the nearest expiry, plus the list of all
+    expiries. Raises when NSE can't be reached."""
     from fundamentals import NSE
     nse = NSE()
     nse._warm()
-    rows, expiry, spot = [], None, None
+    rows, spot, expiries, want = [], None, [], expiry
     # newer API (2025+): pick the expiry first, then fetch that expiry's chain
     try:
         info = nse.s.get("https://www.nseindia.com/api/option-chain-contract-info",
                          params={"symbol": symbol}, timeout=15).json()
         expiries = info.get("expiryDates") or []
         if expiries:
-            expiry = expiries[0]
+            expiry = want if want in expiries else expiries[0]
             js = nse.s.get("https://www.nseindia.com/api/option-chain-v3",
                            params={"type": "Indices", "symbol": symbol, "expiry": expiry}, timeout=20).json()
             rows = js.get("records", {}).get("data", [])
@@ -60,7 +70,8 @@ def fetch_chain(symbol: str) -> dict:
             raise RuntimeError(f"NSE refused the option chain request (HTTP {r.status_code})")
         js = r.json()
         rec = js.get("records", {})
-        expiry = (rec.get("expiryDates") or [None])[0]
+        expiries = rec.get("expiryDates") or []
+        expiry = want if want in expiries else (expiries or [None])[0]
         spot = rec.get("underlyingValue")
         rows = [r for r in rec.get("data", []) if r.get("expiryDate", r.get("expiryDates")) in (expiry, None)]
     out = []
@@ -77,7 +88,7 @@ def fetch_chain(symbol: str) -> dict:
     chain = pd.DataFrame(out).sort_values("strike").reset_index(drop=True)
     if chain.empty or not spot:
         raise RuntimeError("NSE option chain came back empty")
-    return {"chain": chain, "expiry": expiry, "spot": float(spot), "source": "NSE live"}
+    return {"chain": chain, "expiry": expiry, "expiries": list(expiries), "spot": float(spot), "source": "NSE live"}
 
 
 # ------------------------------------------------------------------ data providers
@@ -95,18 +106,109 @@ def fetch_chain(symbol: str) -> dict:
 BROKERS: dict = {}  # name -> function(symbol: str, cfg: dict) -> dict
 
 
-def get_chain(symbol: str, secrets: dict | None = None) -> dict:
+def get_chain(symbol: str, secrets: dict | None = None, expiry: str | None = None) -> dict:
     """Best available option chain: a configured broker API first, then the NSE website feed."""
     cfg = (secrets or {}).get("broker") or {}
     fn = BROKERS.get(str(cfg.get("name", "")).lower())
     if fn:
         try:
-            out = fn(symbol, cfg)
+            out = fn(symbol, cfg) if expiry is None else fn(symbol, cfg, expiry)
             out["source"] = f"{cfg['name']} (live)"
             return out
         except Exception as e:
             print(f"[fo] broker feed failed, using NSE: {e}")
-    return fetch_chain(symbol)
+    return fetch_chain(symbol, expiry)
+
+
+# ------------------------------------------------------------------ expiries (fallback when NSE is unreachable)
+def _last_tuesday(y: int, m: int) -> dt.date:
+    d = dt.date(y + m // 12, m % 12 + 1, 1) - dt.timedelta(days=1)
+    return d - dt.timedelta(days=(d.weekday() - 1) % 7)
+
+
+def estimated_expiries(symbol: str, today: dt.date | None = None, n: int = 4) -> list[dt.date]:
+    """Next expiry dates by the usual NSE rule: Nifty every Tuesday, others the last Tuesday of the month.
+    Exchange holidays move an expiry to the previous trading day, which this does not know about."""
+    today = today or dt.date.today()
+    out: list[dt.date] = []
+    if symbol in WEEKLY:
+        d = today + dt.timedelta(days=(1 - today.weekday()) % 7)
+        while len(out) < n:
+            if d >= today:
+                out.append(d)
+            d += dt.timedelta(days=7)
+        mon = [_last_tuesday(today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1)
+               for k in range(3)]
+        out = sorted(set(out) | {m for m in mon if m >= today})
+    else:
+        k = 0
+        while len(out) < n:
+            e = _last_tuesday(today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1)
+            if e >= today:
+                out.append(e)
+            k += 1
+    return out
+
+
+def parse_expiry(text: str) -> dt.date | None:
+    for fmt in ("%d-%b-%Y", "%Y-%m-%d"):
+        try:
+            return dt.datetime.strptime(str(text), fmt).date()
+        except ValueError:
+            pass
+    return None
+
+
+# ------------------------------------------------------------------ option chain picker
+RANGES = {
+    "Near the price (5 strikes each side)": 5,
+    "Wider (10 strikes each side)": 10,
+    "Widest (20 strikes each side)": 20,
+    "My own range": None,
+}
+
+
+def strike_range(spot: float, step: int, choice: str, lo: float | None = None, hi: float | None = None
+                 ) -> tuple[float, float]:
+    """(lowest, highest) strike to list. For 'My own range', lo / hi are rounded out to whole strikes."""
+    n = RANGES.get(choice)
+    if n is None:
+        lo, hi = sorted((float(lo or spot), float(hi or spot)))
+        return math.floor(lo / step) * step, math.ceil(hi / step) * step
+    atm = round(spot / step) * step
+    return atm - n * step, atm + n * step
+
+
+def option_list(kind: str, spot: float, lo: float, hi: float, step: int, days: float, iv: float, lot: int,
+                chain: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Every call (kind="CE") or put ("PE") with a strike in [lo, hi]: premium, cost of one lot, breakeven,
+    open interest and whether it is in or out of the money. Live prices where the chain has them, otherwise
+    Black-Scholes estimates (column 'live' says which)."""
+    strikes = np.arange(lo, hi + step / 2, step, dtype=float)
+    if chain is not None and not chain.empty:  # strikes NSE actually lists inside the range
+        listed = chain.strike[(chain.strike >= lo) & (chain.strike <= hi)].values
+        if len(listed):
+            strikes = np.union1d(strikes[np.isin(strikes, listed)], listed)
+    p = "ce" if kind == "CE" else "pe"
+    rows = []
+    atm = round(spot / step) * step
+    for k in strikes:
+        row = chain[chain.strike == k] if chain is not None and not chain.empty else pd.DataFrame()
+        ltp = float(row[f"{p}_ltp"].iloc[0]) if not row.empty and pd.notna(row[f"{p}_ltp"].iloc[0]) else np.nan
+        live = pd.notna(ltp) and ltp > 0
+        prem = ltp if live else round(bs_price(spot, k, days, iv, kind), 1)
+        intrinsic = max(0.0, spot - k) if kind == "CE" else max(0.0, k - spot)
+        money = "ATM" if k == atm else ("ITM" if intrinsic > 0 else "OTM")
+        rows.append({"strike": k, "option": f"{k:,.0f} {kind}", "moneyness": money, "premium": prem,
+                     "lot_cost": prem * lot,
+                     "breakeven": k + prem if kind == "CE" else k - prem,
+                     "move_needed": ((k + prem) / spot - 1) if kind == "CE" else (1 - (k - prem) / spot),
+                     "time_value": max(0.0, prem - intrinsic),
+                     "oi": float(row[f"{p}_oi"].iloc[0]) if not row.empty else np.nan,
+                     "chg_oi": float(row[f"{p}_chg_oi"].iloc[0]) if not row.empty else np.nan,
+                     "iv": float(row[f"{p}_iv"].iloc[0]) if not row.empty and live else iv * 100,
+                     "live": bool(live)})
+    return pd.DataFrame(rows)
 
 
 def chain_stats(chain: pd.DataFrame, spot: float) -> dict:
