@@ -1,6 +1,7 @@
 ticker,name,event,date
 DLF.NS,DLF Limited,Quarterly results,2027-01-14
 ICICIBANK.NS,ICICI Bank Limited,Quarterly results,2027-01-14
+RBLBANK.NS,RBL Bank Limited,Quarterly results,2027-01-14
 TECHM.NS,Tech Mahindra Limited,Quarterly results,2027-01-14
 FEDERALBNK.NS,The Federal Bank  Limited,Quarterly results,2027-01-14
 INDHOTEL.NS,The Indian Hotels Company Limited,Quarterly results,2027-01-14
@@ -9,7 +10,6 @@ OBEROIRLTY.NS,Oberoi Realty Limited,Quarterly results,2027-01-18
 BHEL.NS,Bharat Heavy Electricals Limited,Quarterly results,2027-01-19
 PERSISTENT.NS,Persistent Systems Limited,Quarterly results,2027-01-19
 PNB.NS,Punjab National Bank,Quarterly results,2027-01-19
-SRF.NS,SRF Limited,Quarterly results,2027-01-20
 COFORGE.NS,Coforge Limited,Quarterly results,2027-01-21
 DRREDDY.NS,Dr. Reddy's Laboratories Limited,Quarterly results,2027-01-21
 ETERNAL.NS,ETERNAL LIMITED,Quarterly results,2027-01-21
@@ -17,7 +17,6 @@ INDIGO.NS,InterGlobe Aviation Limited,Quarterly results,2027-01-21
 MCX.NS,Multi Commodity Exchange of India Limited,Quarterly results,2027-01-21
 LAURUSLABS.NS,Laurus Labs Limited,Quarterly results,2027-01-22
 IDFCFIRSTB.NS,IDFC First Bank Limited,Quarterly results,2027-01-23
-KAJARIACER.NS,Kajaria Ceramics Limited,Quarterly results,2027-01-23
 KOTAKBANK.NS,Kotak Mahindra Bank Limited,Quarterly results,2027-01-23
 AXISBANK.NS,Axis Bank Limited,Quarterly results,2027-01-25
 MANKIND.NS,Mankind Pharma Limited,Quarterly results,2027-01-26
@@ -32,3 +31,16 @@ TVSMOTOR.NS,TVS Motor Company Limited,Quarterly results,2027-01-28
 PHOENIXLTD.NS,The Phoenix Mills Limited,Quarterly results,2027-01-28
 GLENMARK.NS,Glenmark Pharmaceuticals Limited,Quarterly results,2027-01-29
 MARICO.NS,Marico Limited,Quarterly results,2027-01-29
+STARHEALTH.NS,Star Health and Allied Insurance Company Limited,Quarterly results,2027-01-29
+TATACHEM.NS,Tata Chemicals Limited,Quarterly results,2027-02-01
+ABCAPITAL.NS,Aditya Birla Capital Limited,Quarterly results,2027-02-03
+BHARTIARTL.NS,Bharti Airtel Limited,Quarterly results,2027-02-03
+SOLARINDS.NS,Solar Industries India Limited,Quarterly results,2027-02-03
+BAJAJHLDNG.NS,Bajaj Holdings & Investment Limited,Quarterly results,2027-02-04
+NYKAA.NS,FSN E-Commerce Ventures Limited,Quarterly results,2027-02-04
+PVRINOX.NS,PVR INOX Limited,Quarterly results,2027-02-04
+SBIN.NS,State Bank of India,Quarterly results,2027-02-04
+TRENT.NS,Trent Limited,Quarterly results,2027-02-04
+UNOMINDA.NS,UNO Minda Limited,Quarterly results,2027-02-04
+BOSCHLTD.NS,Bosch Limited,Quarterly results,2027-02-05
+DIVISLAB.NS,Divi's Laboratories Limited,Quarterly results,2027-02-06
