@@ -92,7 +92,7 @@ def breadth(prices: dict[str, pd.DataFrame]) -> dict:
 def commodities() -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
     """Commodity table in rupees with trend stage and today's swing setups."""
     from stock_report import trend_stage
-    from swing import analyze
+    from swing import analyze, commodity_plan
     tick = [v[0] for v in COMMODITIES.values()] + list(INDIAN_ETFS.values()) + [FX]
     data = _download(tick)
     fx = data.get(FX)
@@ -116,6 +116,7 @@ def commodities() -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:
         rows.append({"commodity": name, "price_inr": float(df.Close.iloc[-1]), "unit": unit, **_rets(df.Close),
                      "stage": ts["stage"], "detail": ts.get("detail", ""),
                      "swing_setup": ", ".join(s["setup"] for s in setups),
+                     **commodity_plan(df, setups),
                      "support": ts.get("support"), "resistance": ts.get("resistance")})
     return pd.DataFrame(rows), inr
 

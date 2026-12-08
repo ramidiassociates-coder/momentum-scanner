@@ -322,3 +322,18 @@ Streamlit Community Cloud puts the app to sleep when nobody visits it for a whil
 `.github/workflows/keep-awake.yml` runs every 6 hours, opens the app in a headless browser
 (`tools/keep_awake.py`) and presses the "Yes, get this app back up!" button if the app is asleep.
 To run it by hand: on GitHub open **Actions** > **Keep app awake** > **Run workflow**.
+
+## Standard swing plan and option chain picker
+
+- **One trade plan for every swing setup, stocks and commodities alike** (`swing.py`: `T1_R`, `T2_R`): stop-loss
+  at the setup's chart level (never more than 10% below entry); **Target 1 = 2× the risk (1:2)**, sell half and
+  move the stop on the rest to the buy price; **Target 2 = 3× the risk (1:3)**, sell the rest. The backtest
+  follows the same plan, so win rate and average R reflect it. Older saved setup files are shown with the new
+  targets too. The Commodities tab now lists entry, stop-loss, Target 1 and Target 2 for every commodity (the
+  setup's levels when one fired today, otherwise a 2× ATR stop from today's close).
+- **Option chain picker** (Derivatives tab): pick the index (Nifty 50, Bank Nifty, Fin Nifty, Midcap Nifty, Nifty
+  Next 50), the expiry and a strike range (near the price, wider, widest, or your own range such as
+  25,000–25,250). Every call and every put in that range is listed with expiry, premium, cost of one lot,
+  breakeven, open interest and IV; tap one to see the cost, max loss, breakeven and payoff chart. Live premiums
+  come from NSE when reachable, otherwise they are estimated from India VIX. To add another index with options,
+  add a line to `INDEXES` in `derivatives.py`.
