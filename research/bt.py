@@ -33,27 +33,55 @@ def prep(P):
         x["rs"] = rs[t].reindex(x.index) if t in rs else np.nan
         x = x.join(reg.reindex(x.index).ffill())
         x["ext20"] = (x.c - x.ema20) / x.atr
+        x["hi252_prev"] = d.High.rolling(252, min_periods=200).max().shift(1)
+        x["low3"] = d.Low.rolling(3).min()
         X[t] = x
+    above = pd.DataFrame({t: (x.c > x.ema50).where(x.turn >= 1) for t, x in X.items()})
+    br = above.mean(axis=1) * 100
+    for x in X.values():
+        x["breadth"] = br.reindex(x.index)
+        x["breadth_up"] = (br - br.shift(10)).reindex(x.index) > 0
     return X
 
+def raw_signals(x):
+    raw, _ = swing._signals(x, None, None, 0)
+    raw = {k: v.fillna(False) for k, v in raw.items()}
+    up = (x.c > x.ema50) & (x.ema50 > x.sma200) & x.sma200_up & (x.c >= 0.8 * x.hi52)
+    raw["Trend pullback"] = (up & ((x.l <= x.ema20 * 1.005) | (x.l <= x.ema10)) & (x.c > x.ema20)
+                             & (x.ret5 < 0) & (x.v < x.vol20)).fillna(False)
+    raw["52-week high breakout"] = ((x.c > x.hi252_prev) & (x.v >= 1.5 * x.vol20) & (x.close_pos >= 0.6)
+                                    & (x.c > x.ema50)).fillna(False)
+    return raw
+
 def sim(x, i, setup, *, entry="close", stop_mode="orig", stop_atr=2.0, t1=2.0, t2=3.0, book=0.5,
-        hold=15, exit_rule=None, be_after_t1=True, trail_atr=None, max_risk=0.10, gap_max=None):
+        hold=15, exit_rule=None, be_after_t1=True, trail_atr=None, max_risk=0.10, gap_max=None, trail_ema=None, trail_from_start=False):
     """Returns (r, pct, exit) or None (skipped/open)."""
     n = len(x)
     r = x.iloc[i]
     atr = r.atr if r.atr > 0 else r.c * 0.03
     if entry == "close":
         e, j0 = r.c, i + 1
-    else:
+    elif entry == "open":
         if i + 1 >= n: return None
         e, j0 = x.o.iloc[i + 1], i + 1
         if gap_max is not None and e > r.c * (1 + gap_max): return None
+    else:  # "stop": buy only if the next day trades above the signal day's high
+        if i + 1 >= n: return None
+        trig = r.h * 1.001
+        o1, h1 = x.o.iloc[i + 1], x.h.iloc[i + 1]
+        if o1 > trig: e = o1
+        elif h1 >= trig: e = trig
+        else: return None
+        if gap_max is not None and e > r.c * (1 + gap_max): return None
+        j0 = i + 1
     if stop_mode == "orig":
         _, st, _ = swing._levels(setup, x, i)
     elif stop_mode == "atr":
         st = r.c - stop_atr * atr
     elif stop_mode == "low_atr":   # below signal-day low with ATR buffer
         st = min(r.l - 0.25 * atr, r.c - stop_atr * atr)
+    elif stop_mode == "swing_low":
+        st = min(r.low3 - 0.25 * atr, r.c - 0.5 * atr)
     elif stop_mode == "none":
         st = e * (1 - 0.15)
     if e <= st: return None
@@ -67,6 +95,8 @@ def sim(x, i, setup, *, entry="close", stop_mode="orig", stop_atr=2.0, t1=2.0, t
     end = min(n, j0 + hold)
     for k in range(j0, end):
         lo, hi, cl = L[k], H[k], C[k]
+        if entry == "stop" and k == j0:   # bought intraday: only the close is known to come after the fill
+            lo, hi = min(cl, e), cl
         rest = 1 - book if got1 else 1.0
         if lo <= live:
             px = min(live, O[k]) if k > j0 or not entry_day_open else live  # gap through stop
@@ -81,6 +111,10 @@ def sim(x, i, setup, *, entry="close", stop_mode="orig", stop_atr=2.0, t1=2.0, t
             if book >= 1: return banked - cost_r, banked * risk / e - COST, "t1"
             if be_after_t1: live = max(live, e)
         hh = max(hh, cl)
+        if trail_ema and (got1 or trail_from_start) and cl < x[trail_ema].values[k]:
+            rest = 1 - book if got1 else 1.0
+            res = banked + rest * (cl - e) / risk
+            return res - cost_r, res * risk / e - COST, "trail"
         if trail_atr and got1:
             live = max(live, hh - trail_atr * x.atr.values[k])
         if exit_rule is not None and exit_rule(x, k):
@@ -92,18 +126,22 @@ def sim(x, i, setup, *, entry="close", stop_mode="orig", stop_atr=2.0, t1=2.0, t
     res = banked + rest * (C[end - 1] - e) / risk
     return res - cost_r, res * risk / e - COST, "time"
 
-def signals(x, setup, extra=None):
-    raw, _ = swing._signals(x, None, None, 0)
-    s = raw[setup].fillna(False)
-    m = s & (x.turn >= 5) & x.r50.fillna(False).astype(bool) & (x.rs >= swing.SETUP_MIN_RS.get(setup, 80))
+_RAW = {}
+def signals(x, setup, extra=None, rs_min=None, regime=True):
+    key = id(x)
+    if key not in _RAW: _RAW[key] = raw_signals(x)
+    s = _RAW[key][setup]
+    rs_min = swing.SETUP_MIN_RS.get(setup, 80) if rs_min is None else rs_min
+    m = s & (x.turn >= 5) & (x.rs >= rs_min)
+    if regime: m &= x.r50.fillna(False).astype(bool)
     if extra is not None:
         m &= extra(x).fillna(False)
     return m
 
-def run(X, setup, extra=None, start=None, **kw):
+def run(X, setup, extra=None, rs_min=None, regime=True, **kw):
     rows = []
     for t, x in X.items():
-        m = signals(x, setup, extra).values
+        m = signals(x, setup, extra, rs_min, regime).values
         idx = np.flatnonzero(m)
         last = -99
         for i in idx:
