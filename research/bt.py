@@ -150,8 +150,11 @@ def run(X, setup, extra=None, rs_min=None, regime=True, **kw):
             last = i
             o = sim(x, i, setup, **kw)
             if o is None: continue
-            rows.append((t, x.index[i], *o))
-    return pd.DataFrame(rows, columns=["t", "date", "r", "pct", "exit"])
+            rows.append((t, x.index[i], *o, x.rs.iloc[i], x.turn.iloc[i], x.breadth.iloc[i]))
+    return pd.DataFrame(rows, columns=["t", "date", "r", "pct", "exit", "rs", "turn", "breadth"])
+
+def top_per_day(df, n=5, by="rs"):
+    return df.sort_values(by, ascending=False).groupby("date").head(n)
 
 def stats(df):
     if df.empty: return {}
