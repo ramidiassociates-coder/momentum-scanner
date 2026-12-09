@@ -1,21 +1,25 @@
-"""Swing / short-term trade setups with entry, stop-loss, target and an honest 2-year backtest.
+"""Swing / short-term trade setups with entry, stop-loss, targets and an honest backtest.
 
-Only setups that showed a positive average result after costs on liquid stocks are kept
-(tested on the full NSE list, last ~500 trading days, 0.25% round-trip cost):
+Rules (revised Dec 2026 after a 6-year test on ~2,000 NSE stocks, research/ folder):
 
   * Momentum burst  – up 4%+ on 2x volume, closing near the high, above the 50 EMA
   * Base breakout   – closes above a tight 20-day range on 1.5x volume
-  * Oversold in uptrend – RSI(2) below 10 while above a rising 200 SMA (2-5 day bounce)
+  * RSI bullish divergence – the user's checklist (experimental)
 
-All three only fire when
+All of them only count as trade setups when
   * the stock's RS rating (momentum rank vs all NSE stocks that day) is 80 or more,
-  * the Nifty 50 closes above its 50 EMA (market in an uptrend), and
-  * the stock trades at least ₹5 crore a day (so the backtest reflects fills you can get).
+  * the Nifty 50 closes above its 50 EMA AND at least half of liquid NSE stocks close above their own
+    50 EMA (market breadth: breakouts fail far more often when most stocks are falling),
+  * the stock is calm enough: average daily range (ATR 14) at most 3% of the price. Wild, jumpy stocks
+    hit any sensible stop-loss on noise alone; this filter cut stop-outs the most in the test,
+  * the stock trades at least ₹5 crore a day.
 
-"Pullback to 20 EMA" and "Tight setup near highs" were tested too and showed no edge on
-liquid stocks, so they are not shown.
+Entry is NOT the signal day's close (nobody can buy at that price after seeing the scan): it is a buy-stop
+just above the signal day's high, so you only buy if the next day confirms the move. If the next day never
+trades above it, there is no trade. The backtest uses exactly this entry and the same stop and targets.
 
-Backtest statistics are computed only on stocks trading ≥ ₹1 crore a day and include costs.
+"Oversold in uptrend" (RSI(2) bounce), "Pullback to 20 EMA" and "Tight setup near highs" were tested and
+showed no edge after costs, so they are not shown.
 """
 from __future__ import annotations
 
@@ -24,8 +28,12 @@ import pandas as pd
 
 from scanner import rsi
 
-SETUPS = ["Momentum burst", "Base breakout", "Oversold in uptrend", "RSI bullish divergence"]
-HOLD_DAYS = {"Momentum burst": 15, "Base breakout": 25, "Oversold in uptrend": 5, "RSI bullish divergence": 20}
+SETUPS = ["Momentum burst", "Base breakout", "RSI bullish divergence"]
+HOLD_DAYS = {"Momentum burst": 15, "Base breakout": 25, "RSI bullish divergence": 20}
+MIN_BREADTH = 50.0           # % of liquid NSE stocks above their 50 EMA needed for any swing trade
+MAX_ATR_PCT = 0.03           # skip stocks whose ATR(14) is more than 3% of the price (too jumpy)
+STOP_ATR = 3.0               # stop-loss this many ATRs below the entry
+ENTRY_ABOVE_HIGH = 0.001     # buy-stop 0.1% above the signal day's high
 # One trade plan for every setup (stocks and commodities alike), in multiples of the risk R = entry - stop:
 #   * stop-loss at the setup's chart level, never more than MAX_RISK_PCT below entry
 #   * Target 1 at 2R (1:2): book half the position and move the stop on the rest to the entry price (no-loss trade)
@@ -35,8 +43,9 @@ T1_R = 2.0
 T2_R = 3.0
 BOOK_AT_T1 = 0.5             # share of the position sold at Target 1
 TARGET_R = {k: T2_R for k in SETUPS}  # final target, same for all setups (kept for older callers)
-PLAN_TEXT = (f"**Same plan for every swing trade (stocks and commodities):** stop-loss at the chart level, never more "
-             f"than 10% below entry. **Target 1 = {T1_R:.0f}× the risk (1:{T1_R:.0f})**: sell half and move the stop "
+PLAN_TEXT = (f"**Same plan for every swing trade:** buy only if the next day trades above the signal day's "
+             f"high (place a buy-stop order at the entry price; no fill, no trade). Stop-loss {STOP_ATR:.0f}× the "
+             f"stock's average daily range (ATR) below entry, never more than 10%. **Target 1 = {T1_R:.0f}× the risk (1:{T1_R:.0f})**: sell half and move the stop "
              f"on the rest up to your buy price, so the trade can no longer lose. **Target 2 = {T2_R:.0f}× the risk "
              f"(1:{T2_R:.0f})**: sell the rest. Example: buy at ₹1,000 with a stop at ₹970 (risk ₹30): Target 1 "
              f"₹1,060, Target 2 ₹1,090. If neither is hit within the holding period, exit at the close.")
@@ -52,22 +61,24 @@ DESCRIPTION = {
                       "the 50 EMA. Hold up to 15 days.",
     "Base breakout": "Closed above a tight 20-day range (≤15% wide) on at least 1.5x average volume. "
                      "Hold up to 25 days.",
-    "Oversold in uptrend": "RSI(2) below 10 while above a rising 200 SMA. Short 2-5 day bounce, hold up to 5 days.",
     "RSI bullish divergence": "(experimental, no proven edge) Your checklist: two completed swing lows where "
                               "price made a lower low but RSI(14) a higher low; confirmed by the first close above "
                               "the swing high between them, on 1.5x+ average volume, not a doji, not stretched "
                               "more than 3% past the trigger, with a rising 50 EMA and the close above the 20 EMA. "
-                              "Stop below the second low. Hold up to 20 days.",
+                              "Hold up to 20 days.",
 }
-FILTER_NOTE = (f"All setups require RS rating ≥ {MIN_RS}, Nifty 50 above its 50 EMA and ≥ ₹{MIN_TURNOVER_CR:.0f} Cr "
-               f"daily traded value; setups with a stop more than {MAX_RISK_PCT:.0%} below entry are skipped. Pullback-to-20-EMA and tight-range setups were tested and dropped: no edge "
-               "on liquid stocks.")
+FILTER_NOTE = (f"All setups require RS rating ≥ {MIN_RS}, the Nifty 50 above its 50 EMA, at least {MIN_BREADTH:.0f}% "
+               f"of liquid NSE stocks above their own 50 EMA (market breadth), a calm stock (average daily range "
+               f"at most {MAX_ATR_PCT:.0%} of the price) and ≥ ₹{MIN_TURNOVER_CR:.0f} Cr daily traded value. "
+               "Oversold-bounce, pullback-to-20-EMA and tight-range setups were tested and dropped: no edge after "
+               "costs. Companies flagged High risk (e.g. on NSE surveillance lists) are moved to the watchlist.")
 
 
 def _indicators(df: pd.DataFrame) -> pd.DataFrame:
     c, h, l, v = df.Close, df.High, df.Low, df.Volume
     x = pd.DataFrame(index=df.index)
     x["c"], x["h"], x["l"], x["v"] = c, h, l, v
+    x["o"] = df.Open if "Open" in df else c
     x["ema50"] = c.ewm(span=50, adjust=False).mean()
     x["sma200"] = c.rolling(200, min_periods=150).mean()
     x["sma200_up"] = x.sma200 > x.sma200.shift(20)
@@ -129,9 +140,15 @@ def _divergence(x: pd.DataFrame, k: int = 3, max_gap: int = 60, min_gap: int = 5
 
 
 def _signals(x: pd.DataFrame, rs: pd.Series | None, regime: pd.Series | None,
-             min_turnover: float) -> tuple[dict[str, pd.Series], dict[str, pd.Series]]:
-    """(raw pattern signals, filter mask per setup). Filters: RS, market regime, liquidity."""
+             min_turnover: float, breadth: pd.Series | None = None
+             ) -> tuple[dict[str, pd.Series], dict[str, pd.Series]]:
+    """(raw pattern signals, filter mask per setup). Filters: RS, market regime and breadth, volatility,
+    liquidity."""
     ok = pd.Series(True, index=x.index)
+    if breadth is not None:
+        ok &= breadth.reindex(x.index).ffill().fillna(0) >= MIN_BREADTH
+    if MAX_ATR_PCT and min_turnover:   # stocks only (commodities are left as they were)
+        ok &= (x.atr / x.c) <= MAX_ATR_PCT
     rsx = rs.reindex(x.index).fillna(0) if rs is not None else None
     if regime is not None:
         ok &= regime.reindex(x.index).ffill().fillna(False).astype(bool)
@@ -145,7 +162,6 @@ def _signals(x: pd.DataFrame, rs: pd.Series | None, regime: pd.Series | None,
     raw = {
         "Momentum burst": (x.chg >= 0.04) & (x.v >= 2 * x.vol20) & (x.close_pos >= 0.75) & (x.c > x.ema50),
         "Base breakout": (x.c > x.hi20_prev) & base_tight & (x.v >= 1.5 * x.vol20) & (x.close_pos >= 0.6),
-        "Oversold in uptrend": (x.rsi2 < 10) & (x.c > x.sma200) & x.sma200_up,
         "RSI bullish divergence": raw_div,
     }
     oks = {}
@@ -158,19 +174,12 @@ def _signals(x: pd.DataFrame, rs: pd.Series | None, regime: pd.Series | None,
 
 
 def _levels(setup: str, x: pd.DataFrame, i: int) -> tuple[float, float, float]:
+    """(entry, stop, Target 2). Entry is a buy-stop just above the signal day's high; the stop is STOP_ATR
+    average daily ranges below it (the same for every setup)."""
     r = x.iloc[i]
     atr = r.atr if pd.notna(r.atr) and r.atr > 0 else r.c * 0.03
-    entry = r.c
-    if setup == "Base breakout":
-        stop = max(x.l.iloc[max(0, i - 4):i + 1].min(), entry - 2.5 * atr, r.hi20_prev - 1.0 * atr)
-        stop = min(stop, entry - 0.5 * atr)
-    elif setup == "Momentum burst":
-        stop = min(r.l, entry - atr)
-    elif setup == "RSI bullish divergence":
-        stop = min(r.bull_div_low - 0.25 * atr, entry - 0.5 * atr)
-    else:
-        stop = entry - 2 * atr
-    risk = max(entry - stop, entry * 0.005)
+    entry = r.h * (1 + ENTRY_ABOVE_HIGH)
+    risk = max(STOP_ATR * atr, entry * 0.005)
     return float(entry), float(entry - risk), float(entry + T2_R * risk)
 
 
@@ -204,51 +213,66 @@ def commodity_plan(df: pd.DataFrame, setups: list[dict] | None = None) -> dict:
 
 def _outcome(x: pd.DataFrame, i: int, entry: float, stop: float, target: float,
              hold: int) -> tuple[float, int, str] | None:
-    """(R multiple after costs, trading days held, exit reason) or None if the trade is still open.
+    """(R multiple after costs, trading days held, exit reason), or None if the trade is still open or was
+    never triggered (the next day did not trade above the entry).
 
-    Follows the standard plan: half off at Target 1 (T1_R), stop on the rest moved to entry, rest off at
-    `target` (Target 2). When a day's range touches both the stop and a target, the stop is assumed first."""
+    Entry: buy-stop at `entry` on the day after the signal (at the open if it opens above). On that first day
+    only the close is known to come after the fill, so the stop is checked against the close only.
+    Then the standard plan: half off at Target 1 (T1_R), stop on the rest moved to the buy price, rest off at
+    Target 2. When a day's range touches both the stop and a target, the stop is assumed first."""
     n = len(x)
     j = i + 1
-    risk = entry - stop
-    cost_r = entry * COST_PCT / risk
-    t1 = entry + T1_R * risk
-    banked, live_stop, k1 = 0.0, stop, None   # R already booked, current stop, day Target 1 was hit
+    if j >= n:
+        return None
+    o1, h1 = x.o.iloc[j] if "o" in x else x.c.iloc[i], x.h.iloc[j]
+    if h1 < entry:
+        return None                       # not triggered
+    fill = max(entry, o1)
+    risk = fill - stop
+    if risk <= 0:
+        return -1.0 - COST_PCT * 4, 1, "stop"   # opened below the stop: shown as a full loss
+    t2 = fill + T2_R * risk
+    cost_r = fill * COST_PCT / risk
+    t1 = fill + T1_R * risk
+    banked, live_stop, got1 = 0.0, stop, False
+    rest = 1 - BOOK_AT_T1
     for k in range(j, min(n, j + hold)):
-        lo, hi = x.l.iloc[k], x.h.iloc[k]
-        if k1 is None:
+        lo, hi, cl = x.l.iloc[k], x.h.iloc[k], x.c.iloc[k]
+        if k == j:
+            lo, hi = min(cl, fill), cl
+        if not got1:
             if lo <= live_stop:
                 return -1.0 - cost_r, k - i, "stop"
-            if hi >= target:  # both targets the same day: half at Target 1, the rest at Target 2
-                return BOOK_AT_T1 * T1_R + (1 - BOOK_AT_T1) * (target - entry) / risk - cost_r, k - i, "target"
+            if hi >= t2:  # both targets the same day: half at Target 1, the rest at Target 2
+                return BOOK_AT_T1 * T1_R + rest * T2_R - cost_r, k - i, "target"
             if hi >= t1:
-                banked, live_stop, k1 = BOOK_AT_T1 * T1_R, entry, k
+                banked, live_stop, got1 = BOOK_AT_T1 * T1_R, fill, True
             continue
-        rest = 1 - BOOK_AT_T1
         if lo <= live_stop:
             return banked - cost_r, k - i, "target 1, rest at cost"
-        if hi >= target:
-            return banked + rest * (target - entry) / risk - cost_r, k - i, "target"
+        if hi >= t2:
+            return banked + rest * T2_R - cost_r, k - i, "target"
     if j + hold > n:
         return None
-    close_r = (x.c.iloc[min(n - 1, j + hold - 1)] - entry) / risk
-    if k1 is not None:
-        return banked + (1 - BOOK_AT_T1) * close_r - cost_r, hold, "target 1, rest on time"
+    close_r = (x.c.iloc[min(n - 1, j + hold - 1)] - fill) / risk
+    if got1:
+        return banked + rest * close_r - cost_r, hold, "target 1, rest on time"
     return close_r - cost_r, hold, "time"
 
 
 def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = None,
-            regime: pd.Series | None = None, min_turnover: float = MIN_TURNOVER_CR
-            ) -> tuple[list[dict], list[dict]]:
+            regime: pd.Series | None = None, min_turnover: float = MIN_TURNOVER_CR,
+            breadth: pd.Series | None = None) -> tuple[list[dict], list[dict]]:
     """(today's setups, historical trades) for one instrument.
 
-    rs: the stock's daily RS rating (1-99); regime: True on days the Nifty is above its 50 EMA.
+    rs: the stock's daily RS rating (1-99); regime: True on days the Nifty is above its 50 EMA;
+    breadth: daily % of liquid NSE stocks above their 50 EMA.
     Leave them None to skip those filters (e.g. commodities); pass min_turnover=0 for non-stocks.
     """
     if len(df) < 220:
         return [], []
     x = _indicators(df)
-    raw, oks = _signals(x, rs, regime, min_turnover)
+    raw, oks = _signals(x, rs, regime, min_turnover, breadth)
     today, trades = [], []
     n = len(x)
     start = max(220, n - backtest_days)
@@ -269,12 +293,19 @@ def analyze(df: pd.DataFrame, backtest_days: int = 500, rs: pd.Series | None = N
                     why.append(f"RS below {need_rs}")
                 if regime is not None and not bool(regime.reindex(x.index).ffill().fillna(False).iloc[i]):
                     why.append("Nifty below 50 EMA")
+                if breadth is not None:
+                    b_ = breadth.reindex(x.index).ffill().iloc[i]
+                    if not b_ >= MIN_BREADTH:
+                        why.append(f"weak market: only {b_:.0f}% of stocks above 50 EMA (need {MIN_BREADTH:.0f}%)")
+                atrp_ = x.atr.iloc[i] / x.c.iloc[i]
+                if MAX_ATR_PCT and min_turnover and not atrp_ <= MAX_ATR_PCT:
+                    why.append(f"too jumpy: moves {atrp_:.1%} a day on average (max {MAX_ATR_PCT:.0%})")
                 if min_turnover and not x.turn.iloc[i] >= min_turnover:
                     why.append(f"traded value below ₹{min_turnover:.0f} Cr")
                 if (e - st) / e > MAX_RISK_PCT:
                     why.append(f"stop more than {MAX_RISK_PCT:.0%} away")
                 today.append(dict(setup=setup, entry=e, stop=st, target1=plan_levels(e, st)[0], target=t,
-                                  risk_pct=(e - st) / e,
+                                  risk_pct=(e - st) / e, atr_pct=float(x.atr.iloc[i] / x.c.iloc[i]),
                                   filtered="; ".join(why),
                                   rsi14=float(x.rsi14.iloc[i]),
                                   vol_x=float(x.v.iloc[i] / x.vol20.iloc[i]) if x.vol20.iloc[i] else np.nan,
@@ -324,6 +355,23 @@ def rs_ratings(prices: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return (mom.rank(axis=1, pct=True) * 98 + 1).round()
 
 
+def market_breadth(prices: dict[str, pd.DataFrame], min_turnover_cr: float = 1.0) -> pd.Series:
+    """Daily % of liquid stocks (≥ ₹1 Cr a day) closing above their own 50 EMA."""
+    above, valid = {}, {}
+    for t, df in prices.items():
+        if t.startswith("^") or len(df) < 60:
+            continue
+        c = df.Close
+        liquid = (c * df.Volume).rolling(20).mean() / 1e7 >= min_turnover_cr
+        above[t] = (c > c.ewm(span=50, adjust=False).mean()) & liquid
+        valid[t] = liquid
+    if not above:
+        return pd.Series(dtype=float)
+    a = pd.DataFrame(above).sort_index().fillna(False)
+    v = pd.DataFrame(valid).sort_index().fillna(False)
+    return (100 * a.sum(axis=1) / v.sum(axis=1).replace(0, np.nan)).dropna()
+
+
 def market_regime(bench: pd.DataFrame | None) -> pd.Series | None:
     if bench is None or bench.empty:
         return None
@@ -341,13 +389,14 @@ def scan_swing(prices: dict[str, pd.DataFrame], names: dict | None = None,
     names = names or {}
     rs_all = rs_ratings(prices)
     regime = market_regime(prices.get(bench_ticker))
+    breadth = market_breadth(prices)
     rows, all_trades = [], []
     for t, df in prices.items():
         if t.startswith("^"):
             continue
         try:
             rs = rs_all[t] if t in rs_all else None
-            today, trades = analyze(df, rs=rs, regime=regime, min_turnover=min_turnover_cr)
+            today, trades = analyze(df, rs=rs, regime=regime, min_turnover=min_turnover_cr, breadth=breadth)
         except Exception:
             continue
         for tr in trades:
@@ -369,7 +418,9 @@ def scan_swing(prices: dict[str, pd.DataFrame], names: dict | None = None,
                                               "avg_r": "setup_avg_r"}), on="setup", how="left")
         res["reward_risk"] = (res.target - res.entry) / (res.entry - res.stop)
         res["watch_only"] = res.filtered.fillna("") != ""
-        res = res.sort_values(["watch_only", "setup_avg_r", "rs", "vol_x"], ascending=[True, False, False, False])
+        res = res.sort_values(["watch_only", "rs", "setup_avg_r", "vol_x"], ascending=[True, False, False, False])
+    if len(breadth):
+        stats.attrs["breadth"] = float(breadth.iloc[-1])
     return res, stats
 
 
@@ -382,7 +433,7 @@ def position_size(capital: float, risk_pct: float, entry: float, stop: float) ->
 
 
 def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | None,
-                is_stock: bool = True) -> dict:
+                is_stock: bool = True, breadth_today: float | None = None) -> dict:
     """Is this stock OK for a swing trade right now? Returns verdict, rule checks and levels."""
     if len(df) < 220:
         return {"verdict": "Not enough data", "checks": [], "setups": [], "watch": [], "history": pd.DataFrame(),
@@ -404,6 +455,12 @@ def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | No
     mkt = bool(regime.iloc[-1]) if regime is not None and len(regime) else None
     if mkt is not None:
         checks.append(("Market in an uptrend (Nifty above 50 EMA)", mkt, "yes" if mkt else "no"))
+    if breadth_today is not None and not pd.isna(breadth_today):
+        checks.append((f"Most stocks rising (≥ {MIN_BREADTH:.0f}% of liquid NSE stocks above their 50 EMA)",
+                       breadth_today >= MIN_BREADTH, f"{breadth_today:.0f}% today"))
+    atrp = last.atr / last.c
+    checks.append((f"Calm enough for a sensible stop (moves ≤ {MAX_ATR_PCT:.0%} a day on average)",
+                   bool(atrp <= MAX_ATR_PCT), f"average daily range {atrp:.1%} of the price"))
     if min_turn:
         checks.append((f"Liquid (≥ ₹{min_turn:.0f} Cr traded a day)", bool(last.turn >= min_turn),
                        f"₹{last.turn:,.1f} Cr/day"))
@@ -431,7 +488,8 @@ def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | No
         context.append("Today's candle is a doji (indecision): wait for the next close")
     rs_series = pd.Series(rs_today if rs_today is not None else np.nan, index=df.index[-1:]) \
         if rs_today is not None else None
-    today, _ = analyze(df, rs=rs_series, regime=regime, min_turnover=min_turn)
+    br_series = pd.Series(breadth_today, index=df.index[-1:]) if breadth_today is not None else None
+    today, _ = analyze(df, rs=rs_series, regime=regime, min_turnover=min_turn, breadth=br_series)
     setups = [z for z in today if not z.get("filtered")]
     watch = [z for z in today if z.get("filtered")]
     pat = ", ".join(z["setup"] for z in setups)
@@ -447,8 +505,6 @@ def check_stock(df: pd.DataFrame, rs_today: float | None, regime: pd.Series | No
     if pd.notna(last.hi20_prev) and pd.notna(last.lo20_prev) and last.hi20_prev / last.lo20_prev - 1 <= 0.15:
         nxt.append(f"Base breakout if it closes above ₹{max(last.hi20_prev, df.High.iloc[-1]):,.2f} "
                    f"on 1.5x average volume")
-    if up:
-        nxt.append(f"Oversold bounce if RSI(2) drops below 10 (now {last.rsi2:.0f})")
     nxt.append(f"Momentum burst if it rises 4%+ (above ₹{last.c * 1.04:,.2f}) on 2x volume, closing near the high")
     hard_fail = not up and last.c < last.sma200
     if setups:
