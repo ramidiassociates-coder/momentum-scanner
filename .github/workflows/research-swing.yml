@@ -3,7 +3,7 @@ name: Research swing data (temporary)
 on:
   push:
     branches: [claude/project-thread-m0ks2u]
-    paths: [research/fetch_prices.py, .github/workflows/research-swing.yml]
+    paths: ["research/*.py", .github/workflows/research-swing.yml]
 
 permissions:
   contents: write
@@ -18,9 +18,20 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: python research/fetch_prices.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/cache@v4
+        id: prices
         with:
-          name: prices
           path: research/prices.pkl.gz
-          retention-days: 3
+          key: swing-prices-2026-12-09
+      - if: steps.prices.outputs.cache-hit != 'true'
+        run: python research/fetch_prices.py
+      - name: Run the research script named in research/RUN
+        run: python research/$(cat research/RUN)
+      - name: Save the result tables (text only) to this branch
+        if: always()
+        run: |
+          git config user.name "research-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add research/results/*.txt || true
+          git diff --cached --quiet || git commit -m "Swing research results"
+          git pull --rebase origin ${{ github.ref_name }} && git push
