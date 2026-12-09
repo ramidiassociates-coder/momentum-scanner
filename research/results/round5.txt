@@ -1,0 +1,100 @@
+stocks 2025; breadth last 8 days: 2026-11-30:46% 2026-12-01:49% 2026-12-02:45% 2026-12-03:46% 2026-12-04:45% 2026-12-07:46% 2026-12-08:49% 2026-12-09:48%
+share of days breadth >= 50%, by year: {2021: 0.81, 2022: 0.57, 2023: 0.72, 2024: 0.68, 2025: 0.32, 2026: 0.45}
+
+NEW RULES (breadth>=50, ATR<=3%, buy above high, 3xATR stop, T1 2R / T2 3R)
+  ALL  n= 532 win=50% full-stop=33% reached-T1=16% avgR=+0.14   | before Jul-2024 n= 275 win=52% full-stop=32% reached-T1=20% avgR=+0.23   | since Jul-2024 n= 257 win=47% full-stop=33% reached-T1=11% avgR=+0.05
+  Base breakout            n= 293 win=49% full-stop=37% reached-T1=21% avgR=+0.19   | before n= 141 win=55% full-stop=35% reached-T1=29% avgR=+0.38   | since n= 152 win=43% full-stop=38% reached-T1=14% avgR=+0.01
+  Momentum burst           n= 200 win=52% full-stop=26% reached-T1=10% avgR=+0.10   | before n= 117 win=51% full-stop=27% reached-T1=10% avgR=+0.10   | since n=  83 win=54% full-stop=24% reached-T1=8% avgR=+0.09
+  RSI bullish divergence   n=  39 win=41% full-stop=33% reached-T1=8% avgR=+0.01   | before n=  17 win=29% full-stop=41% reached-T1=12% avgR=-0.14   | since n=  22 win=50% full-stop=27% reached-T1=5% avgR=+0.13
+    2022: n=  76 win=39% full-stop=49% reached-T1=12% avgR=-0.16
+    2023: n= 178 win=57% full-stop=25% reached-T1=22% avgR=+0.37
+    2024: n=  55 win=42% full-stop=47% reached-T1=20% avgR=-0.03
+    2025: n= 148 win=45% full-stop=32% reached-T1=13% avgR=+0.05
+    2026: n=  75 win=59% full-stop=23% reached-T1=8% avgR=+0.21
+  about 9.1 trades a month
+
+same, but 2xATR stop
+  ALL  n= 533 win=44% full-stop=47% reached-T1=25% avgR=+0.11   | before Jul-2024 n= 275 win=44% full-stop=48% reached-T1=28% avgR=+0.15   | since Jul-2024 n= 258 win=44% full-stop=46% reached-T1=23% avgR=+0.07
+  Base breakout            n= 294 win=42% full-stop=52% reached-T1=30% avgR=+0.12   | before n= 141 win=45% full-stop=50% reached-T1=35% avgR=+0.24   | since n= 153 win=39% full-stop=53% reached-T1=25% avgR=+0.01
+  Momentum burst           n= 200 win=47% full-stop=42% reached-T1=18% avgR=+0.08   | before n= 117 win=44% full-stop=46% reached-T1=19% avgR=+0.05   | since n=  83 win=51% full-stop=35% reached-T1=16% avgR=+0.13
+  RSI bullish divergence   n=  39 win=44% full-stop=38% reached-T1=31% avgR=+0.19   | before n=  17 win=35% full-stop=41% reached-T1=29% avgR=+0.01   | since n=  22 win=50% full-stop=36% reached-T1=32% avgR=+0.32
+    2022: n=  76 win=38% full-stop=53% reached-T1=21% avgR=-0.06
+    2023: n= 178 win=49% full-stop=44% reached-T1=31% avgR=+0.27
+    2024: n=  55 win=27% full-stop=71% reached-T1=22% avgR=-0.33
+    2025: n= 148 win=42% full-stop=45% reached-T1=24% avgR=+0.09
+    2026: n=  76 win=55% full-stop=36% reached-T1=21% avgR=+0.27
+  about 9.1 trades a month
+
+same, but T1 1R / T2 2R
+  ALL  n= 532 win=55% full-stop=31% reached-T1=40% avgR=+0.11   | before Jul-2024 n= 275 win=58% full-stop=30% reached-T1=43% avgR=+0.17   | since Jul-2024 n= 257 win=51% full-stop=32% reached-T1=37% avgR=+0.04
+  Base breakout            n= 293 win=55% full-stop=34% reached-T1=44% avgR=+0.13   | before n= 141 win=62% full-stop=31% reached-T1=51% avgR=+0.28   | since n= 152 win=49% full-stop=36% reached-T1=38% avgR=+0.00
+  Momentum burst           n= 200 win=56% full-stop=26% reached-T1=34% avgR=+0.08   | before n= 117 win=56% full-stop=26% reached-T1=32% avgR=+0.08   | since n=  83 win=55% full-stop=24% reached-T1=35% avgR=+0.09
+  RSI bullish divergence   n=  39 win=46% full-stop=33% reached-T1=41% avgR=+0.01   | before n=  17 win=41% full-stop=41% reached-T1=41% avgR=-0.12   | since n=  22 win=50% full-stop=27% reached-T1=41% avgR=+0.10
+    2022: n=  76 win=46% full-stop=46% reached-T1=30% avgR=-0.15
+    2023: n= 178 win=62% full-stop=24% reached-T1=47% avgR=+0.28
+    2024: n=  55 win=49% full-stop=40% reached-T1=42% avgR=-0.00
+    2025: n= 148 win=49% full-stop=32% reached-T1=35% avgR=+0.03
+    2026: n=  75 win=60% full-stop=23% reached-T1=41% avgR=+0.18
+  about 9.1 trades a month
+
+same, but 2xATR stop and T1 1R / T2 2R
+  ALL  n= 533 win=53% full-stop=41% reached-T1=51% avgR=+0.07   | before Jul-2024 n= 275 win=53% full-stop=42% reached-T1=51% avgR=+0.08   | since Jul-2024 n= 258 win=53% full-stop=40% reached-T1=51% avgR=+0.07
+  Base breakout            n= 294 win=52% full-stop=44% reached-T1=52% avgR=+0.06   | before n= 141 win=52% full-stop=45% reached-T1=52% avgR=+0.08   | since n= 153 win=53% full-stop=43% reached-T1=52% avgR=+0.04
+  Momentum burst           n= 200 win=55% full-stop=36% reached-T1=50% avgR=+0.09   | before n= 117 win=55% full-stop=38% reached-T1=50% avgR=+0.09   | since n=  83 win=55% full-stop=34% reached-T1=49% avgR=+0.10
+  RSI bullish divergence   n=  39 win=49% full-stop=38% reached-T1=49% avgR=+0.08   | before n=  17 win=47% full-stop=41% reached-T1=47% avgR=+0.00   | since n=  22 win=50% full-stop=36% reached-T1=50% avgR=+0.15
+    2022: n=  76 win=51% full-stop=45% reached-T1=49% avgR=-0.06
+    2023: n= 178 win=54% full-stop=40% reached-T1=52% avgR=+0.16
+    2024: n=  55 win=36% full-stop=62% reached-T1=36% avgR=-0.30
+    2025: n= 148 win=54% full-stop=38% reached-T1=52% avgR=+0.08
+    2026: n=  76 win=62% full-stop=30% reached-T1=57% avgR=+0.25
+  about 9.1 trades a month
+
+without the breadth gate
+  ALL  n= 779 win=48% full-stop=35% reached-T1=15% avgR=+0.08   | before Jul-2024 n= 288 win=51% full-stop=33% reached-T1=20% avgR=+0.21   | since Jul-2024 n= 491 win=46% full-stop=36% reached-T1=12% avgR=+0.01
+  Base breakout            n= 449 win=47% full-stop=41% reached-T1=19% avgR=+0.10   | before n= 148 win=54% full-stop=36% reached-T1=28% avgR=+0.35   | since n= 301 win=43% full-stop=43% reached-T1=14% avgR=-0.02
+  Momentum burst           n= 278 win=51% full-stop=27% reached-T1=9% avgR=+0.08   | before n= 121 win=51% full-stop=28% reached-T1=11% avgR=+0.11   | since n= 157 win=52% full-stop=25% reached-T1=8% avgR=+0.06
+  RSI bullish divergence   n=  52 win=37% full-stop=35% reached-T1=8% avgR=-0.05   | before n=  19 win=26% full-stop=42% reached-T1=11% avgR=-0.20   | since n=  33 win=42% full-stop=30% reached-T1=6% avgR=+0.03
+    2022: n=  76 win=39% full-stop=49% reached-T1=12% avgR=-0.16
+    2023: n= 184 win=57% full-stop=26% reached-T1=21% avgR=+0.35
+    2024: n=  62 win=40% full-stop=50% reached-T1=21% avgR=-0.04
+    2025: n= 330 win=47% full-stop=32% reached-T1=13% avgR=+0.08
+    2026: n= 127 win=44% full-stop=42% reached-T1=9% avgR=-0.07
+  about 13.2 trades a month
+
+without the volatility filter
+  ALL  n= 979 win=48% full-stop=32% reached-T1=15% avgR=+0.11   | before Jul-2024 n= 529 win=50% full-stop=31% reached-T1=19% avgR=+0.20   | since Jul-2024 n= 450 win=45% full-stop=34% reached-T1=10% avgR=-0.00
+  Base breakout            n= 455 win=48% full-stop=36% reached-T1=20% avgR=+0.18   | before n= 230 win=53% full-stop=33% reached-T1=27% avgR=+0.35   | since n= 225 win=43% full-stop=39% reached-T1=13% avgR=-0.01
+  Momentum burst           n= 467 win=49% full-stop=29% reached-T1=11% avgR=+0.05   | before n= 276 win=49% full-stop=28% reached-T1=13% avgR=+0.09   | since n= 191 win=48% full-stop=30% reached-T1=8% avgR=-0.01
+  RSI bullish divergence   n=  57 win=40% full-stop=28% reached-T1=7% avgR=+0.01   | before n=  23 win=35% full-stop=30% reached-T1=9% avgR=-0.03   | since n=  34 win=44% full-stop=26% reached-T1=6% avgR=+0.04
+    2022: n= 142 win=44% full-stop=41% reached-T1=15% avgR=-0.06
+    2023: n= 329 win=55% full-stop=25% reached-T1=21% avgR=+0.33
+    2024: n= 123 win=40% full-stop=43% reached-T1=15% avgR=-0.05
+    2025: n= 234 win=42% full-stop=35% reached-T1=11% avgR=-0.02
+    2026: n= 151 win=52% full-stop=28% reached-T1=9% avgR=+0.09
+  about 16.8 trades a month
+
+without breadth gate and volatility filter (only entry/stop changed)
+  ALL  n=1313 win=46% full-stop=34% reached-T1=14% avgR=+0.06   | before Jul-2024 n= 547 win=50% full-stop=31% reached-T1=19% avgR=+0.19   | since Jul-2024 n= 766 win=43% full-stop=37% reached-T1=10% avgR=-0.04
+  Base breakout            n= 647 win=46% full-stop=40% reached-T1=18% avgR=+0.10   | before n= 238 win=53% full-stop=34% reached-T1=27% avgR=+0.34   | since n= 409 win=42% full-stop=43% reached-T1=13% avgR=-0.05
+  Momentum burst           n= 590 win=48% full-stop=30% reached-T1=10% avgR=+0.03   | before n= 283 win=49% full-stop=29% reached-T1=13% avgR=+0.09   | since n= 307 win=46% full-stop=31% reached-T1=8% avgR=-0.03
+  RSI bullish divergence   n=  76 win=39% full-stop=28% reached-T1=7% avgR=-0.03   | before n=  26 win=35% full-stop=31% reached-T1=8% avgR=-0.07   | since n=  50 win=42% full-stop=26% reached-T1=6% avgR=-0.01
+    2022: n= 143 win=44% full-stop=41% reached-T1=15% avgR=-0.05
+    2023: n= 337 win=55% full-stop=25% reached-T1=20% avgR=+0.33
+    2024: n= 132 win=39% full-stop=45% reached-T1=15% avgR=-0.06
+    2025: n= 480 win=45% full-stop=34% reached-T1=11% avgR=+0.01
+    2026: n= 221 win=42% full-stop=40% reached-T1=8% avgR=-0.11
+  about 22.3 trades a month
+
+new rules with RS >= 90
+  ALL  n= 182 win=54% full-stop=29% reached-T1=16% avgR=+0.19   | before Jul-2024 n=  86 win=52% full-stop=33% reached-T1=16% avgR=+0.17   | since Jul-2024 n=  96 win=56% full-stop=26% reached-T1=16% avgR=+0.20
+  Base breakout            n=  78 win=55% full-stop=33% reached-T1=22% avgR=+0.26   | before n=  31 win=55% full-stop=35% reached-T1=26% avgR=+0.38   | since n=  47 win=55% full-stop=32% reached-T1=19% avgR=+0.18
+  Momentum burst           n=  65 win=62% full-stop=22% reached-T1=14% avgR=+0.21   | before n=  38 win=61% full-stop=26% reached-T1=11% avgR=+0.14   | since n=  27 win=63% full-stop=15% reached-T1=19% avgR=+0.30
+  RSI bullish divergence   n=  39 win=41% full-stop=33% reached-T1=8% avgR=+0.01   | before n=  17 win=29% full-stop=41% reached-T1=12% avgR=-0.14   | since n=  22 win=50% full-stop=27% reached-T1=5% avgR=+0.13
+    2022: n=  27 win=44% full-stop=44% reached-T1=15% avgR=-0.04
+    2023: n=  53 win=57% full-stop=25% reached-T1=19% avgR=+0.32
+    2024: n=  17 win=53% full-stop=47% reached-T1=12% avgR=-0.09
+    2025: n=  54 win=50% full-stop=24% reached-T1=22% avgR=+0.25
+    2026: n=  31 win=68% full-stop=23% reached-T1=3% avgR=+0.22
+  about 3.1 trades a month
+
+done 126s
