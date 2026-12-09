@@ -74,7 +74,7 @@ def sim(x, i, setup, *, entry="close", stop_mode="orig", stop_atr=2.0, t1=2.0, t
             return res - cost_r, res * risk / e - COST, ("stop" if not got1 else "t1+stop")
         if hi >= T2:
             res = banked + rest * (max(T2, O[k]) - e) / risk if not got1 else banked + rest * (T2 - e) / risk
-            if not got1: res = book * t1 + (1 - book) * t2 if book < 1 else t1 * 1
+            if not got1: res = book * min(t1, t2) + (1 - book) * t2 if book < 1 else t1
             return res - cost_r, res * risk / e - COST, "t2"
         if not got1 and hi >= T1 and t1 is not None:
             got1 = True; banked = book * t1
@@ -108,7 +108,6 @@ def run(X, setup, extra=None, start=None, **kw):
         last = -99
         for i in idx:
             if i < 260 or i - last < 5:
-                last = i if i - last < 5 else last
                 continue
             last = i
             o = sim(x, i, setup, **kw)
