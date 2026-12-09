@@ -7,7 +7,7 @@ Rules (revised Dec 2026 after a 6-year test on ~2,000 NSE stocks, research/ fold
   * RSI bullish divergence – the user's checklist (experimental)
 
 All of them only count as trade setups when
-  * the stock's RS rating (momentum rank vs all NSE stocks that day) is 80 or more,
+  * the stock's RS rating (momentum rank vs all NSE stocks that day) is 90 or more (divergence: 50),
   * the Nifty 50 closes above its 50 EMA AND at least half of liquid NSE stocks close above their own
     50 EMA (market breadth: breakouts fail far more often when most stocks are falling),
   * the stock is calm enough: average daily range (ATR 14) at most 3% of the price. Wild, jumpy stocks
@@ -49,7 +49,7 @@ PLAN_TEXT = (f"**Same plan for every swing trade:** buy only if the next day tra
              f"on the rest up to your buy price, so the trade can no longer lose. **Target 2 = {T2_R:.0f}× the risk "
              f"(1:{T2_R:.0f})**: sell the rest. Example: buy at ₹1,000 with a stop at ₹970 (risk ₹30): Target 1 "
              f"₹1,060, Target 2 ₹1,090. If neither is hit within the holding period, exit at the close.")
-MIN_RS = 80
+MIN_RS = 90                  # top 10% by momentum (6-year test: win rate 54% vs 50% at RS 80, profitable in both halves)
 # RS filter per setup (the divergence setup is a turn after a pullback, so it uses a softer RS floor)
 SETUP_MIN_RS = {"RSI bullish divergence": 50}
 MIN_TURNOVER_CR = 5.0        # for a signal to fire

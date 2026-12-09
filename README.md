@@ -337,3 +337,24 @@ To run it by hand: on GitHub open **Actions** > **Keep app awake** > **Run workf
   breakeven, open interest and IV; tap one to see the cost, max loss, breakeven and payoff chart. Live premiums
   come from NSE when reachable, otherwise they are estimated from India VIX. To add another index with options,
   add a line to `INDEXES` in `derivatives.py`.
+
+## Swing rules revised after a 6-year test (Dec 2026)
+
+Live picks were hitting the stop-loss far more often than the targets, so every swing pattern was re-tested on
+6 years of daily prices for ~2,000 NSE stocks (scripts and full result tables in `research/`). Findings:
+
+- The old backtest bought at the signal day's close, which nobody can do after seeing the scan. With a realistic
+  next-morning entry the old rules roughly broke even since mid-2024: about 40% winners and ~50% full stop-outs.
+- Two things explained most stop-outs: **jumpy stocks** (average daily range above ~3% of the price hit any
+  sensible stop on noise alone) and **weak markets** (when fewer than half of stocks are above their 50-day
+  average, breakouts fail far more often). Oversold-bounce setups had no edge after costs in any variant.
+
+New rules (`swing.py`): Nifty above its 50 EMA **and** at least 50% of liquid stocks above their 50 EMA; RS 90+;
+average daily range at most 3%; entry is a buy-stop just above the signal day's high (no fill, no trade); stop
+3× ATR below entry; Target 1 = 2R (sell half, stop to cost), Target 2 = 3R. "Oversold in uptrend" was removed and
+High-risk companies go to the watchlist. The app's own code tested on 6 years: 54% winners, 29% full stop-outs,
++0.19R a trade, positive both before and after mid-2024, about 3 trades a month (none while the market is weak).
+
+The Track record and "Still running" tables now follow the plan: Target 1 counts (half booked, rest at cost),
+trades close on their last planned day, buy-stop entries that never trigger are shown as "Not triggered", and a
+scan that runs before the day's prices are out can no longer log the previous day's setups twice.

@@ -995,15 +995,16 @@ def _active_swings(today_sw: pd.DataFrame) -> None:
         dt.datetime.now(IST).date().isoformat()
     log_ = log_[log_.date < today_d]
     st.markdown("#### 📌 Still running from earlier days")
-    st.caption("Swing setups from earlier scans stay here until they reach their target or stop-loss, so you can "
-               "keep track of trades you took. Each one keeps its original entry, stop-loss and target.")
+    st.caption("Swing setups from earlier scans stay here until the plan closes them: Target 2, the stop-loss, "
+               "the stop at your buy price after Target 1, or the last planned holding day. Each one keeps its "
+               "original entry, stop-loss and targets.")
     if log_.empty:
         st.caption("None yet: setups from today's scan will appear here from tomorrow until they finish.")
         return
     try:
         px_ = signal_prices(tuple(sorted(log_.ticker.unique())), log_.date.min())
-        long_ = log_.assign(planned=log_.max_hold, max_hold=250)  # follow until target or stop
-        ev_ = track_mod.evaluate(long_, px_)
+        ev_ = track_mod.evaluate(log_, px_)  # follows the plan: Target 1, stop to cost, planned holding days
+        ev_["planned"] = ev_.max_hold
     except Exception as e:
         print("[active swings]", e)
         st.caption("Prices for earlier setups are not available right now.")
@@ -1013,13 +1014,19 @@ def _active_swings(today_sw: pd.DataFrame) -> None:
     ev_["now"] = [float(px_[t].Close.iloc[-1]) if t in px_ else np.nan for t in ev_.ticker]
     ev_["pl"] = 100 * (ev_.now / ev_.entry - 1)
     ev_["to_target"] = 100 * (ev_.target / ev_.now - 1)
-    over_ = ev_.days > ev_.planned
-    ev_["note"] = np.where(ev_.status == "Open",
-                           np.where(over_, "Running · past planned " + ev_.planned.astype("Int64").astype(str) + " days",
-                                    "Running"),
-                           np.where(ev_.status == "Target hit", "✅ Target reached", "🛑 Stop-loss hit"))
-    open_ = ev_[ev_.status == "Open"].sort_values("date")
-    done_ = ev_[ev_.status.isin(["Target hit", "Stop hit"])].copy()
+    ev_["note"] = ev_.status.map({
+        "Open": "Running",
+        "Open · Target 1 booked": "Running · half booked at Target 1, stop now at your buy price",
+        "Target hit": "✅ Target 2 reached",
+        "Target 1 hit, rest at cost": "✅ Half booked at Target 1, rest closed at buy price",
+        "Target 1 hit, rest on time": "✅ Half booked at Target 1, rest sold on the last planned day",
+        "Stop hit": "🛑 Stop-loss hit",
+        "Time exit": "⏱ Planned days over: sell at the close",
+        "Waiting for entry": "Waiting: buy only if the price trades above the entry",
+        "Not triggered": "Not triggered (price never crossed the entry): no trade",
+    }).fillna(ev_.status)
+    open_ = ev_[ev_.status.isin(track_mod.OPEN)].sort_values("date")
+    done_ = ev_[ev_.status.isin(track_mod.CLOSED)].copy()
     if not done_.empty:  # finished in the last few trading days: show once so people can act
         last_day = {t: px_[t].index[-1] for t in done_.ticker if t in px_}
         done_ = done_[[(last_day.get(t) is not None and d_ >= len(px_[t][px_[t].index.date > dt.date.fromisoformat(dd)]) - 3)
@@ -1041,8 +1048,9 @@ def _active_swings(today_sw: pd.DataFrame) -> None:
                  "to_target": st.column_config.NumberColumn("To target", format="%+.1f%%"),
                  "days": st.column_config.NumberColumn("Days", format="%.0f"),
                  "note": "Status"})
-    st.caption("Running = neither target nor stop-loss touched yet. Finished trades show here for a few days, "
-               "then move to the Track record tab.")
+    st.caption("Running = the plan has not closed the trade yet. Finished trades show here for a few days, "
+               "then move to the Track record tab. A trade is closed on its last planned day even if neither "
+               "target nor stop was touched: holding longer turns a swing trade into a hope trade.")
 
 
 @st.cache_data(ttl=1800, show_spinner="Checking earlier signals against prices...")
@@ -1938,16 +1946,19 @@ holding and bulk/block deals.
 
 #### 2. Swing trades (for days to a few weeks)
 A swing setup fires only on the day a tested pattern appears **and** all filters pass:
-- **Filters:** RS 80 or more, Nifty 50 above its 50-day average (market uptrend), ₹5 crore or more traded a day,
-  stop-loss no more than 10% away.
+- **Market filters:** Nifty 50 above its 50-day average **and** at least half of liquid NSE stocks above their own
+  50-day average. When most stocks are falling, breakouts fail far more often, so the app shows no trades.
+- **Stock filters:** RS 90 or more (the strongest 10%), ₹5 crore or more traded a day, and calm enough for a sensible stop-loss
+  (average daily range at most 3% of the price). Jumpy stocks hit any stop on noise alone: in a 6-year test this
+  filter cut stop-outs more than anything else. Companies flagged High risk go to the watchlist.
+- **Entry:** a buy-stop just above the signal day's high. You only buy if the next day confirms the move.
+- **Stop-loss:** 3× the stock's average daily range below entry. **Targets:** Target 1 at 2× the risk (sell half,
+  move the stop to your buy price), Target 2 at 3× the risk.
 - **Momentum burst:** up 4%+ on 2× normal volume, closing near the day's high, above the 50-day average.
-  Target 3× the risk, hold up to 15 days.
-- **Base breakout:** closes above a tight 20-day range (15% wide or less) on 1.5× volume. Target 3× risk,
-  hold up to 25 days.
-- **Oversold in uptrend:** RSI(2) below 10 while above a rising 200-day average. Quick 2-5 day bounce,
-  target 1.5× risk.
+  Hold up to 15 days.
+- **Base breakout:** closes above a tight 20-day range (15% wide or less) on 1.5× volume. Hold up to 25 days.
 - **RSI bullish divergence** (your checklist, experimental): price makes a lower low while RSI makes a higher
-  low, confirmed by a breakout on 1.5× volume.
+  low, confirmed by a breakout on 1.5× volume. Hold up to 20 days.
 
 Each setup gives entry, stop-loss, target, quantity for your capital and risk, and an exit-by date. The win
 rates shown are from a 2-year test on all liquid NSE stocks, after costs.
@@ -2227,6 +2238,7 @@ with tab_swing:
         stats_f = scanner.RESULTS_DIR / "swing_stats.csv"
         stats = pd.read_csv(stats_f) if stats_f.exists() else pd.DataFrame()
         st.caption(f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) and 'scan_date' in sw else '-'}. "
+                   "Entry ₹ is a buy-stop for the next trading day: buy only if the price trades above it. "
                    "Win rate = share of past signals (last 2 years) that ended in profit under the plan below.")
         st.info(swing_mod.PLAN_TEXT)
         # ---------------- check any stock
@@ -2263,7 +2275,12 @@ with tab_swing:
                     row_c = res[res.ticker == tk_c]
                     rs_c = float(row_c.rs_rating.iloc[0]) if not row_c.empty else None
                     regime_c = swing_mod.market_regime(history("^NSEI", "5y"))
-                    chk = swing_mod.check_stock(dfc, rs_c, regime_c, is_stock=not tk_c.endswith(".BO"))
+                    try:
+                        br_c = json.loads((scanner.RESULTS_DIR / "breadth.json").read_text()).get("swing_breadth_pct")
+                    except Exception:
+                        br_c = None
+                    chk = swing_mod.check_stock(dfc, rs_c, regime_c, is_stock=not tk_c.endswith(".BO"),
+                                                breadth_today=br_c)
                     with st.spinner("Checking the company..."):
                         fc = company_check(tk_c)
                     # blunt verdict
@@ -2362,8 +2379,11 @@ with tab_swing:
         watch = sw[sw.watch_only.astype(bool)].copy()
         sw = sw[~sw.watch_only.astype(bool)].copy()
         if "ticker" not in sw.columns or sw.empty:
-            st.info("No swing setups today. Setups only fire when the Nifty is above its 50-day average and the "
-                    "stock is among the strongest 20% (RS ≥ 80) with good liquidity.")
+            st.info("No swing trades today. Setups only count when the market is healthy (Nifty above its 50-day "
+                    f"average and at least {swing_mod.MIN_BREADTH:.0f}% of liquid stocks above theirs), the stock is "
+                    f"among the strongest 10% (RS ≥ {swing_mod.MIN_RS}), calm enough for a sensible stop-loss and liquid. In a weak "
+                    "market most breakouts fail, so standing aside IS the trade: patterns that formed anyway are "
+                    "on the watchlist below with the reason.")
             sw = pd.DataFrame(columns=["ticker", "setup", "entry", "stop", "own_win_rate"])
         w1, w2, w3 = st.columns([3, 1, 1])
         setups = w1.multiselect("Setups", swing_mod.SETUPS, default=[])
@@ -2423,8 +2443,10 @@ with tab_swing:
             "mcap_cr": st.column_config.NumberColumn("Mkt cap ₹ Cr", format="%,.0f"),
             "price": st.column_config.NumberColumn("Close ₹", format="%.2f"),
             "chg_1d": st.column_config.NumberColumn("Day", format="%+.1f%%"),
-            "entry": st.column_config.NumberColumn("Entry ₹", format="%.2f"),
             "stop": st.column_config.NumberColumn("Stop-loss ₹", format="%.2f"),
+            "entry": st.column_config.NumberColumn("Entry ₹ (buy above)", format="%.2f",
+                                                   help="Buy-stop for the next trading day, just above the signal "
+                                                        "day's high. If the price never trades above it, skip the trade."),
             "target1": st.column_config.NumberColumn("Target 1 ₹", format="%.2f",
                                                      help="2× the risk (1:2): sell half here, then move the stop to entry"),
             "target": st.column_config.NumberColumn("Target 2 ₹", format="%.2f",
@@ -2467,9 +2489,11 @@ with tab_swing:
             st.markdown(swing_mod.FILTER_NOTE)
             for k_, d_ in swing_mod.DESCRIPTION.items():
                 st.markdown(f"- **{k_}** (hold up to {swing_mod.HOLD_DAYS[k_]} days): {d_}")
-            st.markdown("Entry is today's close. Win rates and average R are from the last 2 years of daily data on "
-                        "stocks trading at least ₹1 Cr a day, after 0.25% round-trip costs. Past results don't "
-                        "guarantee future ones; the edge is modest, so position sizing and stop-losses matter most.")
+            st.markdown("Entry is a buy-stop just above the signal day's high: you only buy if the next day confirms "
+                        "the move. Win rates and average R are from the last 2 years of daily data on stocks trading "
+                        "at least ₹1 Cr a day, using that same entry, after 0.25% round-trip costs. Past results "
+                        "don't guarantee future ones; the edge is modest, so position sizing and stop-losses matter "
+                        "most.")
 
 with tab_picks:
     c1, c2, c3, c4, c5 = st.columns(5)
@@ -2810,8 +2834,8 @@ with tab_detail:
                         f"Target 1 ₹{z['target1']:,.2f} (sell half), Target 2 ₹{z['target']:,.2f} "
                         f"(risk {z['risk_pct']:.1%}); {q_:,} shares for your capital/risk.")
         else:
-            st.caption("No swing setup on this stock today (market and liquidity filters applied; the RS ≥ 80 "
-                       "filter is applied in the Swing trades tab).")
+            st.caption(f"No swing setup on this stock today (market, volatility and liquidity filters applied; the "
+                       f"RS ≥ {swing_mod.MIN_RS} filter and the market-breadth check are applied in the Swing trades tab).")
         if past_sw:
             ps = swing_mod.summarize_trades(pd.DataFrame(past_sw))
             ps["win_rate"] *= 100
@@ -3122,8 +3146,8 @@ with tab_hist:
                 e_ = ev[mask_]
                 if e_.empty:
                     continue
-                closed = e_[e_.status.isin(["Target hit", "Stop hit", "Time exit"])]
-                wins = closed[(closed.status == "Target hit") | ((closed.status == "Time exit") & (closed.ret > 0))]
+                closed = e_[e_.status.isin(track_mod.CLOSED)]
+                wins = closed[closed.ret > 0]
                 st.markdown(f"#### {title_} (since {since})")
                 k_ = st.columns(5)
                 k_[0].metric("Signals", len(e_))
