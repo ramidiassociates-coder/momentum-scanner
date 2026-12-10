@@ -73,7 +73,9 @@ NEGATIVE = [
     ("Weak results", r"(profit|earnings|pat|ebitda|revenue|sales).{0,30}\b(falls?|fell|drops?|dropped|declines?|"
                      r"declined|plunges?|plunged|slumps?|slumped|tanks?|down \d)|"
                      r"\bloss(es)? (widen|widens|widened)|swings? to (a )?loss|net loss of"),
-    ("Order cancelled", r"order.{0,30}\b(cancel|terminat|withdrawn)|contract.{0,30}\b(cancel|terminat)"),
+    ("Order cancelled", r"order.{0,30}\b(cancel|terminat|withdrawn)|contract.{0,30}\b(cancel|terminat)|"
+                        r"letter of termination|terminat\w* (of )?(the )?(contract|agreement|order)"),
+    ("Licence withdrawn", r"(withdrawal|cancellation|suspension|surrender) of .{0,30}(licen[cs]e|approval|registration)"),
 ]
 POSITIVE = [
     ("Order win", r"\b(bag|bags|bagged|win|wins|won|secur\w*|receiv\w*|award\w*|bags?)\b.{0,60}\b(orders?|contracts?|"
@@ -116,7 +118,10 @@ ROUTINE = re.compile(
     r"\bagm\b|closure of trading|intimation of (board )?meeting|prior intimation|board meeting intimation|"
     r"change in (registered office|rta|registrar)|secretarial compliance|reconciliation of share capital|"
     r"statement of deviation|integrated filing|copy of newspaper|disclosure of related party|"
-    r"credit rating.{0,20}reaffirm|reaffirm",
+    r"credit rating.{0,20}reaffirm|reaffirm|machine[- ]readable|legible copy|re-?submi|sought clarification|"
+    r"typographical|substantial acquisition of shares|regulation 29\s?\(|regulation 31\s?\(|"
+    r"incorporation of (a )?(wholly|subsidiary|step)|in (its|our) wholly[- ]owned subsidiary|"
+    r"amalgamation .{0,80}wholly[- ]owned|spurt in volume|price movement|news verification",
     re.I)
 _NEG = [(lab, re.compile(p, re.I)) for lab, p in NEGATIVE]
 _POS = [(lab, re.compile(p, re.I)) for lab, p in POSITIVE]
@@ -132,7 +137,7 @@ def classify(text: str) -> tuple[str, str]:
         if rx.search(t):
             return "negative", lab
     # routine paperwork can mention "bonus" or "acquisition" in passing; only skip it when nothing bad matched
-    if ROUTINE.search(t[:160]):
+    if ROUTINE.search(t[:400]):
         return "", ""
     for lab, rx in _POS:
         if rx.search(t):
@@ -141,6 +146,61 @@ def classify(text: str) -> tuple[str, str]:
         if rx.search(t):
             return "info", lab
     return "", ""
+
+
+# NSE files every announcement under a category ("desc"). Some categories are the news; some are never news;
+# the rest ("General Updates", "Press Release"...) are read by their text.
+NSE_CATEGORY = [  # (category words, tone, label); tone None = decide from the text, label is the fallback
+    (r"bagging/receiving of orders", "positive", "Order win"),
+    (r"awarding of order", None, "Order win"),
+    (r"commencement of commercial production", "positive", "New plant / capacity"),
+    (r"capacity addition", "positive", "New plant / capacity"),
+    (r"^buyback|public announcement - buyback|stock split|^bonus", "positive", "Bonus / split / buyback"),
+    (r"arrangements for strategic", "positive", "Partnership / JV"),
+    (r"granting/withdrawal", None, "Approval / licence"),
+    (r"corporate insolvency", "negative", "Default / insolvency"),
+    (r"action\(s\) (taken|initiated) or orders passed", "negative", "Regulator action"),
+    (r"pendency of litigation", "negative", "Legal dispute"),
+    (r"suspension of trading", "negative", "Trading suspended"),
+    (r"fraud|default", "negative", "Fraud / default"),
+    (r"analysts/institutional|newspaper|shareholders meeting|clarification - financial|reply to clarification|"
+     r"spurt in volume|price movement|news verification|esop|^appointment|allotment of securities|trading window|"
+     r"certificate under|registrar|amendment to aoa|committee meeting|cessation|change in director|"
+     r"change in management|giving guarantees|investor presentation|loss of share|record date|"
+     r"credit rating- new|credit rating- others|^credit rating$|addendum|conversion|demise|post buyback", "", ""),
+]
+_NSE_CAT = [(re.compile(p, re.I), tone, lab) for p, tone, lab in NSE_CATEGORY]
+
+
+def classify_filing(category: str, text: str) -> tuple[str, str]:
+    """Tone and label for an exchange filing: the category first, then the words of the filing."""
+    cat = str(category or "").strip()
+    for rx, tone, lab in _NSE_CAT:
+        if rx.search(cat):
+            if tone == "":
+                return "", ""
+            t2, l2 = classify(text)  # the text only: category names list both outcomes ("grant/withdrawal")
+            if tone is None:  # e.g. "Awarding of order" can be a termination letter
+                return (t2, l2) if t2 in ("negative", "positive") else ("positive", lab)
+            if t2 == tone and l2:
+                return t2, l2
+            return tone, lab
+    return classify(f"{cat}. {text}")
+
+
+_INFORMED = re.compile(r"^.{0,120}?has (informed|submitted to) the exchange (about|regarding|that)?\s*[:'\"]*\s*", re.I)
+
+
+def filing_headline(category: str, text: str) -> str:
+    """'PTC Industries Limited has informed the Exchange regarding a press release ... titled "X"' -> 'X'."""
+    t = re.sub(r"\s+", " ", html.unescape(str(text or ""))).strip()
+    m = re.search(r"titled\s*[\"']?(.+?)[\"']?\s*(\.|is attached|$)", t, re.I)
+    if m and len(m.group(1)) > 15:
+        return m.group(1).strip(" '\"")
+    t = _INFORMED.sub("", t).strip(" '\".")
+    if not t or t.lower().startswith(str(category or "").lower()[:20]) and len(t) < len(category or "") + 5:
+        return str(category or "").strip()
+    return t[:1].upper() + t[1:]
 
 
 # ------------------------------------------------------------------ company names -> NSE symbols
@@ -222,8 +282,9 @@ def _rss(url: str, headers: dict | None = None) -> list[dict]:
             for it in re.findall(r"<item[ >](.*?)</item>", r.text, re.S | re.I)]
 
 
-def _row(published, symbol, company, source, headline, details, link, text_for_tone=None) -> dict | None:
-    tone, what = classify(text_for_tone if text_for_tone is not None else f"{headline} {details}")
+def _row(published, symbol, company, source, headline, details, link, text_for_tone=None,
+         tone_what: tuple[str, str] | None = None) -> dict | None:
+    tone, what = tone_what or classify(text_for_tone if text_for_tone is not None else f"{headline} {details}")
     if not tone:
         return None
     symbol = str(symbol or "").strip().upper()
@@ -249,7 +310,8 @@ def nse_announcements(days: int = 3) -> list[dict]:
         for a in items or []:
             subj, text = (a.get("desc") or "").strip(), (a.get("attchmntText") or "").strip()
             x = _row(_ist(a.get("an_dt") or a.get("sort_date")), a.get("symbol"), a.get("sm_name"), "NSE filing",
-                     subj, text, a.get("attchmntFile"))
+                     filing_headline(subj, text), html.unescape(f"{subj}: {text}"), a.get("attchmntFile"),
+                     tone_what=classify_filing(subj, text))
             if x:
                 rows.append(x)
         print(f"[news] NSE API: {len(items or [])} announcements, {len(rows)} important")
@@ -290,6 +352,8 @@ def bse_announcements(days: int = 2, pages: int = 6) -> list[dict]:
             r.raise_for_status()
             table = (r.json() or {}).get("Table") or []
             if not table:
+                if p == 1:
+                    print(f"[news] BSE gave no rows: {r.text[:200]!r}")
                 break
             seen += len(table)
             for a in table:
@@ -300,7 +364,9 @@ def bse_announcements(days: int = 2, pages: int = 6) -> list[dict]:
                 link = f"https://www.bseindia.com/xml-data/corpfiling/AttachLive/{att}" if att else \
                     (a.get("NSURL") or "https://www.bseindia.com/corporates/ann.html")
                 sym = names.get(norm(company), "")
-                x = _row(_ist(a.get("NEWS_DT") or a.get("DT_TM")), sym, company, "BSE filing", subj, text, link)
+                x = _row(_ist(a.get("NEWS_DT") or a.get("DT_TM")), sym, company, "BSE filing",
+                         filing_headline(subj, subj), text, link,
+                         tone_what=classify_filing(a.get("SUBCATNAME") or a.get("CATEGORYNAME") or "", f"{subj} {text}"))
                 if x:
                     if not sym and a.get("SCRIP_CD"):  # BSE-only company: keep it with its BSE code
                         x["ticker"] = f"{a['SCRIP_CD']}.BO"
