@@ -219,7 +219,7 @@ def load_news(_v: float = 0) -> pd.DataFrame:
 
 
 def news_badges(news: pd.DataFrame, days: int = NEWS_BADGE_DAYS) -> pd.DataFrame:
-    """One row per symbol: news_badge ('🔴 Auditor quit' if any bad news, else '🟢 Order win', '🔵 Results out'),
+    """One row per symbol: news_badge ('🔴 Auditor quit' if any bad news, else '🟢 Order win', else '🔵 Results out'),
     news_bad (bool) and news_text (the headlines). Bad news always wins: it is a reason to skip the trade."""
     out_cols = ["symbol", "news_badge", "news_bad", "news_text"]
     if news is None or news.empty:
@@ -245,6 +245,7 @@ def _show_news_table(n_: pd.DataFrame, key: str, height: int | None = None) -> N
     d_ = n_.copy()
     d_["tone_lbl"] = d_.tone.map(TONE_ICON).fillna("")
     d_["tk"] = d_.ticker.where(d_.ticker != "", d_.symbol + ".NS")
+    d_["symbol"] = d_.symbol.where(d_.symbol != "", d_.company.str[:28])  # BSE-only companies have no NSE symbol
     cols_ = (["published", "symbol", "tone_lbl", "what", "headline", "in_lists", "source", "link"] if not PHONE
              else ["symbol", "tone_lbl", "what", "headline", "in_lists", "published", "link"])
     cols_ = [c_ for c_ in cols_ if c_ in d_.columns]
