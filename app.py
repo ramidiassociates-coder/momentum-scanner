@@ -1254,7 +1254,9 @@ def _mn_pick(key: str, opts: dict) -> None:
 
 with tab_macro:
     st.subheader(T("🌍 Market news: what is happening and what it means"))
-    st.caption("The big events in India and around the world that move Indian shares: RBI and US Fed rate "
+    st.caption("Big events in India and the world that move Indian shares, each with a one-line verdict. "
+               "Refreshed 3 times a day." if PHONE else
+               "The big events in India and around the world that move Indian shares: RBI and US Fed rate "
                "decisions, wars and ceasefires, sanctions, tariffs and trade deals, import duties and export bans, "
                "GST and income tax, the Budget, crude oil, the rupee, inflation, growth, the monsoon and foreign "
                "investors. Each item has a one-line verdict. Sources: RBI and US Fed (official), Economic Times, "
@@ -1266,12 +1268,13 @@ with tab_macro:
         if mn_.empty:
             st.info("No market news yet. It is collected a few times a day; please check back later.")
         else:
-            c1_, c2_, c3_ = st.columns([2, 1, 1])
+            c1_, c2_, c3_, c4_ = st.columns([2, 1, 1, 1])
             q_ = c1_.text_input("Search the news", key="mn_q", placeholder="e.g. RBI, tariff, crude, rupee")
             topics_ = ["All topics"] + sorted(mn_.topic.unique().tolist())
             tp_ = c2_.selectbox("Topic", topics_, key="mn_topic")
             dd_ = c3_.selectbox("Period", [1, 3, 7, 14], index=2, format_func=lambda d_: f"Last {d_} day(s)",
                                 key="mn_days")
+            sort_ = c4_.selectbox("Show", ["Biggest news first", "Newest first"], key="mn_sort")
             mn_ = mn_[mn_["when"] >= pd.Timestamp.now() - pd.Timedelta(days=dd_)]
             if tp_ != "All topics":
                 mn_ = mn_[mn_.topic == tp_]
@@ -1280,7 +1283,11 @@ with tab_macro:
             if "story" not in mn_.columns:  # older file without story numbers: every headline is its own story
                 mn_["story"], mn_["lead"] = range(len(mn_)), "yes"
             more_ = mn_[mn_.lead != "yes"]
-            mn_ = mn_[mn_.lead == "yes"]
+            mn_ = mn_[mn_.lead == "yes"].copy()
+            if sort_ == "Biggest news first":  # how many papers carried it, official decisions first, then newest
+                mn_["_n"] = (pd.to_numeric(mn_.reports, errors="coerce").fillna(1)
+                             + 50 * mn_.official.eq("yes")) * (1 + (mn_["when"] >= pd.Timestamp.now() - pd.Timedelta(days=2)))
+                mn_ = mn_.sort_values(["_n", "when"], ascending=[False, False])
             pos_, neg_, mix_ = (int((mn_.mood == m_).sum()) for m_ in ("pos", "neg", "mixed"))
             m1_, m2_, m3_ = st.columns(3)
             m1_.metric("🟢 Positive for the market", pos_)

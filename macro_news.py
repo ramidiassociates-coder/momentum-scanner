@@ -144,7 +144,7 @@ UP_W = r"\b(hikes?|hiked|hiking|raises?|raised|raising|increases?|increased|rise
        r"quickens?|record high|all-time high|multi-year high|\d+-(month|year|week) high)\b"
 DOWN_W = r"\b(cuts?|cutting|reduces?|reduced|reduction|lowers?|lowered|lowering|slash\w*|eases?|eased|easing|falls?|" \
          r"fell|falling|drops?|dropped|declines?|declined|slips?|slipped|plunges?|plunged|slides?|slid|tumbles?|tumbled|" \
-         r"cools?|cooled|retreats?|retreated|softer|weaker|slows?|slowed|softens?|softened|dips?|dipped|record low|all-time low|lifetime low|" \
+         r"cools?|cooled|retreats?|retreated|softer|weaker|slumps?|slumped|slows?|slowed|softens?|softened|dips?|dipped|record low|all-time low|lifetime low|" \
          r"multi-year low|\d+-(month|year|week) low)\b"
 HOLD_W = r"\b(unchanged|holds?|held|keeps?|kept|pauses?|paused|status quo|retains?|retained|steady|on hold|maintains?)\b"
 
@@ -152,6 +152,7 @@ THEMES = [
     {"id": "rbi_policy", "topic": "🏦 RBI & interest rates",
      "rx": r"\brbi\b|reserve bank|\bmpc\b|monetary policy committee|malhotra",
      "also": r"repo|policy rate|rate (cut|hike)|interest rates?|\bcrr\b|monetary policy|\bmpc\b|basis points|\bbps\b",
+     "not": r"forex reserves?",
      "dirs": [("up", UP_W), ("down", DOWN_W), ("hold", HOLD_W)],
      "fx": {
          "up": ("RBI raised interest rates", "neg",
@@ -306,9 +307,10 @@ THEMES = [
      "rx": r"tariffs?|trade (deal|pact|agreement|talks|war|truce|negotiations?)|\bftas?\b|free trade|\bceta\b|\bbta\b",
      "not": r"(power|electricity|telecom|mobile|gas|transmission|water|toll|feed-in|rail|metro|bus|airport|"
             r"cable|dth) tariffs?|tariff (order|petition|plan|hike for (power|electricity))|data tariffs?",
-     "dirs": [("down", r"\b(deals?|pacts?|agreements?|ftas?|ceta|cuts?|reduc\w*|lowers?|lowered|relief|remov\w*|"
-                       r"exempt\w*|signs?|signed|conclud\w*|truce|rollback|rolls? back|pause[sd]?|eases?|eased|"
-                       r"breakthrough|clears?)\b"),
+     "dirs": [("down", r"\b(signs?|signed|signing|seals?|sealed|conclud\w*|finali[sz]\w*|clears?|cleared|nod|"
+                       r"approv\w*|cuts?|reduc\w*|lowers?|lowered|relief|remov\w*|exempt\w*|truce|rollback|"
+                       r"rolls? back|pause[sd]?|eases?|eased|breakthrough|nears?|close to|wrap up|in place|"
+                       r"set for cuts|resolve[sd]?|rise|rises|jump\w*|surge\w*|grow\w*)\b"),
               ("up", r"\b(impos\w*|hikes?|hiked|raises?|raised|slaps?|threat\w*|additional|penalt\w*|reciprocal|"
                      r"retaliat\w*|escalat\w*|trade war|steep|higher|doubles?|doubled)\b")],
      "fx": {
@@ -323,6 +325,10 @@ THEMES = [
                   "goods become cheaper for foreign buyers, so exporters can win more orders. Some Indian makers may "
                   "also face more competition from imports covered by the deal.",
                   [NAMED, "textiles", "seafood", "jewellery", "autoparts"], []),
+         "stall": ("Trade deal delayed or stuck", "neg",
+                   "A trade deal or tariff relief that exporters were hoping for is delayed or stuck. Indian goods stay "
+                   "costlier for those foreign buyers for longer, so export-heavy sectors keep waiting.",
+                   [], [NAMED, "textiles", "seafood", "jewellery", "autoparts"]),
          "": ("Trade and tariff news", "mixed",
               "News about tariffs (taxes on imported goods) or trade deals between countries. Lower tariffs on Indian "
               "goods help exporters; higher tariffs hurt them.", [], []),
@@ -332,7 +338,8 @@ THEMES = [
            r"banks?|exports?)|(russia|iran|venezuela|us|u\.s\.|eu|uk|western|new|fresh|secondary|treasury)\S* "
            r"(\w+ )?sanctions|(impos|lift|eas|tighten)\w* sanctions|embargo",
      "dirs": [("down", r"\b(lifts?|lifted|eases?|eased|remov\w*|waiv\w*|exempt\w*|relief|rolls? back|suspend\w*)\b"),
-              ("up", r"\b(impos\w*|new|fresh|tighten\w*|expand\w*|threat\w*|more|slaps?|sanctions? on|hits?)\b")],
+              ("up", r"\b(impos\w*|new|fresh|tighten\w*|expand\w*|threat\w*|more|slaps?|sanctions? on|hits?|"
+                     r"(treasury|us|u\.s\.|eu|uk|washington) sanctions)\b")],
      "fx": {
          "up": ("New sanctions", "neg",
                 "Sanctions are penalties that stop others from trading with a country or company. If the target sells "
@@ -348,7 +355,9 @@ THEMES = [
               "matter most for India, because India imports most of its oil.", [], []),
      }, "watch": ["refiners", "omc"]},
     {"id": "crude", "topic": "🛢️ Oil, gold & rupee", "rx": r"\bcrude\b|\bbrent\b|oil prices?|\bopec\+?|oil price",
-     "dirs": [("up", UP_W + r"|\b(output cut|production cut|supply cut)\b"), ("down", DOWN_W)],
+     "dirs": [("up", UP_W + r"|\b(output cut|production cut|supply cut)\b"),
+              ("down", DOWN_W + r"|\b(pullback|slump\w*|glut|oversupply)\b"),
+              ("hold", r"\b(stable|steady|flat|unchanged|range-?bound)\b")],
      "fx": {
          "up": ("Crude oil prices rising", "neg",
                 "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger "
@@ -366,7 +375,9 @@ THEMES = [
     {"id": "war", "topic": "⚔️ Wars & world tension",
      "rx": r"(?<!trade )(?<!price )(?<!currency )(?<!tariff )\bwars?\b|missiles?|air ?strikes?|drone (strike|attack)s?|"
            r"military (strike|action|operation)|invasion|troops|hostilities|ceasefire|cease-fire|truce|"
-           r"border (tension|clash)|geopolitical|terror attack|conflict",
+           r"border (tension|clash)|terror attack|(military|armed|border|middle east|west asia|russia|ukraine|israel|"
+           r"iran|gaza|pakistan|taiwan|red sea)\S* conflict|conflict (escalat\w*|in (the )?(middle east|west asia|"
+           r"ukraine|gaza))",
      "dirs": [("down", r"\b(ceasefire|cease-fire|truce|peace|de-?escalat\w*|calm|end of (the )?war|talks)\b"),
               ("up", r".")], "first_listed_wins": True,
      "fx": {
@@ -400,7 +411,7 @@ THEMES = [
               "News about the rupee. A weaker rupee helps exporters and hurts importers; a stronger rupee does the "
               "opposite.", [], []),
      }, "watch": ["it", "omc"]},
-    {"id": "gold", "topic": "🛢️ Oil, gold & rupee", "rx": r"\bgold\b|\bsilver\b",
+    {"id": "gold", "topic": "🛢️ Oil, gold & rupee", "rx": r"\bgold\b|\bsilver\b", "not": r"gold loans?|gold bonds?|\bsgb\b",
      "also": r"price|rates?|record|ounce|\boz\b|rall\w*|high|low|falls?|rises?|jumps?|slips?",
      "dirs": [("up", UP_W + r"|\b(rall\w*|gains?)\b"), ("down", DOWN_W)],
      "fx": {
@@ -430,8 +441,9 @@ THEMES = [
               "rates, which helps shares; higher inflation does the opposite.", [], []),
      }, "watch": ["banks", "fmcg"]},
     {"id": "growth", "topic": "📈 Economy: inflation & growth",
-     "rx": r"\bgdp\b|economic growth|growth (forecast|estimate|projection|outlook|rate)|\biip\b|industrial (output|production)|"
-           r"\bpmi\b|core sector|eight core",
+     "rx": r"\bgdp (growth|grows|grew|expan\w*|contract\w*|data|numbers?|forecast|estimate|projection)|"
+           r"economic growth|growth (forecast|estimate|projection|outlook|rate)|\biip\b|industrial (output|production)|"
+           r"\bpmi\b|core sector|eight core|(services?|manufacturing) (sector )?(growth|activity)",
      "dirs": [("up", UP_W + r"|\b(expands?|expanded|grows?|grew|beats?|strong|robust|upgrades?|upgraded|lifts?)\b"),
               ("down", DOWN_W + r"|\b(contracts?|contracted|weak|downgrades?|downgraded|misses?|missed)\b")],
      "fx": {
@@ -449,7 +461,9 @@ THEMES = [
      }, "watch": ["banks", "infra"]},
     {"id": "fii", "topic": "💸 Foreign investors (FII/FPI)",
      "rx": r"\bfpis?\b|\bfiis?\b|foreign (portfolio )?investors?|foreign funds|foreign outflows?|foreign inflows?",
-     "dirs": [("up", r"\b(buy\w*|bought|inflows?|pump\w*|invest\w*|net buyers?|return\w*|pour\w*)\b"),
+     "also": r"\b(buy\w*|bought|sell\w*|sold|inflows?|outflows?|pull\w* out|withdraw\w*|pump\w*|invest(ed|s)\b|"
+             r"net (buyers?|sellers?)|dump\w*|offload\w*|pour\w*)",
+     "dirs": [("up", r"\b(buy\w*|bought|inflows?|pump\w*|invest(ed|s)|net buyers?|pour\w*)\b"),
               ("down", r"\b(sell\w*|sold|outflows?|pull\w* out|withdraw\w*|dump\w*|exit\w*|net sellers?|offload\w*)\b")],
      "fx": {
          "up": ("Foreign investors buying", "pos",
@@ -465,8 +479,9 @@ THEMES = [
     {"id": "monsoon", "topic": "🌾 Monsoon & farming",
      "rx": r"monsoon|rainfall|el ni[nñ]o|la ni[nñ]a|kharif|rabi (sowing|crop|output)|heatwave|drought|reservoirs?",
      "dirs": [("down", r"\b(below[- ]normal|deficit|deficient|weak|delay\w*|drought|el ni[nñ]o|heatwave|scanty|"
-                       r"below \d+%|falls?|fell|lower)\b"),
+                       r"falls?|fell|lower|hit|hits)\b|below \d+%"),
               ("up", r"\b(above[- ]normal|normal|surplus|excess|good|strong|la ni[nñ]a|bountiful|record|higher|rises?)\b")],
+     "first_listed_wins": True,
      "fx": {
          "up": ("Good monsoon / farm news", "pos",
                 "Good rains mean better crops and more money for farmers, who then buy more tractors, two-wheelers, "
@@ -495,10 +510,13 @@ THEMES = [
               "traded. Brokers and exchanges feel these changes first.", [], []),
      }, "watch": ["brokers"]},
     {"id": "rbi_rules", "topic": "⚖️ Market & banking rules",
-     "rx": r"\brbi\b|reserve bank", "also": r"banks?|nbfcs?|lenders?|loans?|credit|deposits?|microfinance|gold loans?|"
-                                           r"unsecured|risk weights?",
+     "rx": r"\brbi\b|reserve bank",
+     "also": r"(?=.*\b(banks?|nbfcs?|lenders?|loans?|credit|microfinance|unsecured)\b)"
+             r"(?=.*\b(rules?|norms?|guidelines?|framework|directions?|circular|scrutiny|curbs?|eases?|relax\w*|"
+             r"tighten\w*|screws|proposal|proposes?|draft|risk weights?|penalt\w*|bars?|bans?)\b)",
+     "not": r"fd rates?|fixed deposits?|repo",
      "dirs": [("up", r"\b(tighten\w*|stricter|curbs?|restrict\w*|penalt\w*|fines?|bars?|bans?|higher risk|"
-                     r"raises? risk|hikes? risk|screws)\b"),
+                     r"raises? risk|hikes? risk|screws|scrutiny|crack\w* down)\b"),
               ("down", r"\b(eases?|eased|relax\w*|lowers?|simplif\w*|reduc\w*|cuts?|boosts?|liquidity)\b")],
      "fx": {
          "up": ("RBI tightens rules for lenders", "neg",
@@ -529,10 +547,20 @@ for _t in THEMES:
     _t["_dirs"] = [(d, re.compile(p, re.I)) for d, p in _t["dirs"]]
 
 MAYBE = re.compile(r"\b(may|might|likely|expected|expects?|could|seen|sees|plans?|planning|proposes?|proposed|proposal|"
-                   r"draft|mulls?|considers?|weighs?|eyes|eyeing|mooted|set to|poll|ahead of|hopes?|looms?|nears?)\b", re.I)
+                   r"draft|mulls?|considers?|weighs?|eyes|eyeing|mooted|set to|poll|ahead of|hopes?|looms?|nears?|talks|"
+                   r"negotiat\w*|close to|wants?|seeks?|pushes|presses)\b", re.I)
 # opinion pieces, explainers and tips that mention a theme word but are not news events
 NOT_NEWS = re.compile(r"\b(opinion|column|podcast|quiz|webinar|stocks? to buy|best .{0,20} to buy|"
                       r"how to (save|invest|read)|personal finance|mutual funds? to)\b", re.I)
+# explainers, previews and questions are not events; the event itself is usually reported in another headline
+QUESTION = re.compile(r"^(why|how|what|when|where|which|who|can|could|should|will|would|is|are|does|do|did|has|have|"
+                      r"inside|seizing|data recap|explained|opinion|view|editorial|analysis)\b|\?\s*$|\?\s|"
+                      r"\b(outlook for|prediction|preview|explainer|recap|newsletter|says expert|experts? says?|"
+                      r"how many times|at (one|two|three)\b|years? of)\b|:\s*experts?\s*$|"
+                      r"ahead of .{0,25}\b(fed|rbi|mpc|policy|budget)\b", re.I)
+TRADE_STALL = re.compile(r"\b(not|no|won't|wont|unlikely|fails?|failed|stall\w*|delay\w*|collaps\w*|snags?|hurdles? remain|"
+                         r"stuck|breaks? down|deadlock|row remains|dispute persists)\b", re.I)
+KEEP_UNCLEAR = {"budget", "govt_scheme", "sebi_rules", "rbi_rules"}
 NOT_INDIA_INFL = re.compile(r"\b(us|u\.s\.|american|euro ?zone|uk|british|japan\w*|china|chinese|german\w*)\b", re.I)
 
 
@@ -546,7 +574,8 @@ def _direction(theme: dict, text: str) -> str:
         best = None
         for d, rx in theme["_dirs"]:
             for m in rx.finditer(text):
-                dist = m.start() - m0.end() if m.start() >= m0.end() else m0.start() - m.end()
+                # a word right after the subject ("oil prices retreat") beats one before it ("stocks higher as oil")
+                dist = m.start() - m0.end() if m.start() >= m0.end() else 25 + m0.start() - m.end()
                 if best is None or dist < best[0]:
                     best = (dist, d)
         return best[1] if best else ""
@@ -560,7 +589,7 @@ def _direction(theme: dict, text: str) -> str:
     return best[1] if best else ""
 
 
-def _stocks(keys: list[str], limit: int = 8) -> list[str]:
+def _stocks(keys: list[str], limit: int = 6) -> list[str]:
     out = []
     for k in keys:
         for s in SECTORS[k][2]:
@@ -601,10 +630,22 @@ def verdict(mood: str, gain_k: list[str], lose_k: list[str], watch_k: list[str])
     return ". ".join(parts)
 
 
+def _event_part(h: str) -> str:
+    """'RBI hikes repo rate to 6%: What it means for your EMIs' -> 'RBI hikes repo rate to 6%'."""
+    parts = re.split(r"\s*(?::|\||—| - )\s*", h)
+    keep = [parts[0]] if parts else [h]
+    for p_ in parts[1:]:
+        if re.match(r"(what|how|why|check|know|here|all you|explained|key|full list|details|sectors|impact|"
+                     r"will|should|can|is|are)\b", p_, re.I):
+            break
+        keep.append(p_)
+    return ": ".join(x for x in keep if x)
+
+
 def explain(headline: str, details: str = "") -> dict | None:
     """Theme, direction and plain-language effects for one headline, or None if it isn't big-picture news."""
-    h = re.sub(r"\s+", " ", str(headline or "")).strip()
-    if not h or NOT_NEWS.search(h):
+    h = _event_part(re.sub(r"\s+", " ", str(headline or "")).strip().lstrip("| "))
+    if not h or NOT_NEWS.search(h) or QUESTION.search(h) or "?" in str(headline):
         return None
     for th in THEMES:
         if not th["_rx"].search(h):
@@ -621,12 +662,15 @@ def explain(headline: str, details: str = "") -> dict | None:
         d = _direction(th, h)
         if th["id"] == "gst" and re.search(r"collection|mop-?up|revenue", h, re.I):
             d = "coll_up" if d == "up" else "coll_down" if d == "down" else ""
-        fx = th["fx"].get(d) or th["fx"].get("")
-        if fx is None:  # no neutral text for this theme: the default direction is the first one listed
-            d = th["dirs"][-1][0] if th["dirs"] else ""
-            fx = th["fx"].get(d)
-            if fx is None:
+        if th["id"] == "trade" and d != "up" and TRADE_STALL.search(h) and \
+                re.search(r"deals?|pacts?|agreements?|\bftas?\b|talks|negotiations?", h, re.I):
+            d = "stall"
+        fx = th["fx"].get(d) if d else None
+        if fx is None:
+            # no clear direction: keep it only for themes where the news itself is the event (Budget, new rules)
+            if (th["dirs"] and th["id"] not in KEEP_UNCLEAR) or "" not in th["fx"]:
                 continue
+            d, fx = "", th["fx"][""]
         title, mood, simple, gain, lose = fx
         gain_k, lose_k = _expand(gain, named), _expand(lose, named)
         lose_k = [k for k in lose_k if k not in gain_k]
@@ -784,11 +828,11 @@ def _words(s: str) -> set[str]:
 
 
 def _same_story(a: dict, b: dict) -> bool:
-    if a["theme"] != b["theme"] or a["direction"] != b["direction"]:
+    if a["theme"] != b["theme"]:
         return False
     days = abs((a["when"].normalize() - b["when"].normalize()).days)
     if a["theme"] in ONE_EVENT_DAYS:
-        return days <= ONE_EVENT_DAYS[a["theme"]]
+        return a["direction"] == b["direction"] and days <= ONE_EVENT_DAYS[a["theme"]]
     if days > 3:
         return False
     wa, wb = a["_w"], b["_w"]
@@ -887,6 +931,23 @@ def _selftest() -> None:
         ("Nashik DPC sanctions Rs3cr for 150 agricultural drones for women", None, None),
         ("Maldives braces for severe cyclone Kaani on Friday as IMD warns of gale-force winds", None, None),
         ("US Treasury announces new sanctions on Iran shipping network", "sanctions", "up"),
+        ("Ireland edges past Singapore in FPI assets under custody in India", None, None),
+        ("1 in 4 major Indian reservoirs filled below 40% of capacity", "monsoon", "down"),
+        ("RBI steps up scrutiny of gold loans as bullion price slump raises collateral risks", "rbi_rules", "up"),
+        ("Global industry bodies back Sebi's plan to scrap FPI disclosure framework", "sebi_rules", ""),
+        ("Gov Malhotra at two: RBI's policy pendulum swings from rate cuts to hikes", None, None),
+        ("MPC Forex Level: Forex reserves drop $1.51 billion to $699.39 billion", None, None),
+        ("8th pay panel hikes may raise fiscal burden by 0.6% of GDP in FY28: Icra", None, None),
+        ("GCCs cut planned hiring by 30-50% amid AI, geopolitical uncertainty: Report", None, None),
+        ("IndiGo, Asian Paints, HPCL shares surge: Oil-sensitive stocks gain on 4.6% pullback in crude", "crude", "down"),
+        ("Indian Stocks Edge Higher as Oil Prices Remain Stable, Rupee Weakens", "rupee", "down"),
+        ("US not prepared to announce trade deal with India at G20: Secretary of State Rubio", "trade", "stall"),
+        ("Why Canada needs a trade agreement with India", None, None),
+        ("US Fed rate decision on December 9: Will gold prices fall in India if the central bank raises rates?", None, None),
+        ("EU Council clears India-EU FTA signing ahead of Modi's visit to Brussels", "trade", "down"),
+        ("India, U.S. hold 'positive, forward-looking' discussions on trade pact", None, None),
+        ("GST registration cancellation to go automatic from Dec 1, refund streamlined", None, None),
+        ("RBI hikes repo rate by 50 bps to 6%: What it means for your loans, EMIs and savings", "rbi_policy", "up"),
         ("Indian Stocks Edge Higher as Oil Prices Retreat", "crude", "down"),
     ]
     bad = 0
@@ -907,6 +968,7 @@ def _selftest() -> None:
         "US Federal Reserve raises rates by 25 bps, sees multiple hikes in 2027",
         "U.S. Fed raises interest rates despite extraordinary Trump pressure",
         "EU Council clears India-EU FTA signing ahead of Modi's visit to Brussels"])]
+    rows = [r for r in rows if r]
     m = merge(rows, pd.DataFrame(columns=COLS))
     stories = m.groupby("story").headline.apply(list).tolist()
     print("\nStories:", *stories, sep="\n  ")
