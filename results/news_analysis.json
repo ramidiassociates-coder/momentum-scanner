@@ -967,18 +967,6 @@
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
 },
-"AVG|Results out|2026-12-07 20:04": {
-"verdict": "🟢 Strong: sales and profit both up well",
-"tone_hint": "positive",
-"quarter": "Sep 2026",
-"sales_yoy": 6.0,
-"profit_yoy": 39.6,
-"sales_qoq": 14.4,
-"profit_qoq": 9.8,
-"margin": 13.83,
-"margin_prev_year": 16.97,
-"analysis": "Sep 2026 quarter vs a year ago: sales up 6%, net profit up 40%; operating margin 14% (was 17%): less profit on each ₹100 of sales; vs last quarter: sales up 14%, profit up 10%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
-},
 "PROZONER|Bonus / split / buyback|2026-12-07 17:04": {
 "verdict": "🟢 Bonus / split / buyback",
 "analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
@@ -1038,18 +1026,6 @@
 "ZYDUSLIFE|Acquisition / merger|2026-12-07 12:00": {
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"AKG|Results out|2026-12-07 11:28": {
-"verdict": "🔴 Weak: slipped into a loss",
-"tone_hint": "negative",
-"quarter": "Sep 2026",
-"sales_yoy": -43.3,
-"profit_yoy": -109.1,
-"sales_qoq": -36.4,
-"profit_qoq": -111.1,
-"margin": 1.67,
-"margin_prev_year": 1.68,
-"analysis": "Sep 2026 quarter: loss ₹1 lakh (a year ago profit ₹0.1 Cr), sales down 43%; operating margin 2% (was 2%); vs last quarter: sales down 36%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
 },
 "JUBLFOOD|Top executive quit|2026-12-07 11:01": {
 "verdict": "🔴 Top executive quit",
@@ -1118,5 +1094,9 @@
 "margin": 1.67,
 "margin_prev_year": 1.68,
 "analysis": "Sep 2026 quarter: loss ₹1 lakh (a year ago profit ₹0.1 Cr), sales down 43%; operating margin 2% (was 2%); vs last quarter: sales down 36%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"POWERGRID|Partnership / JV|2026-12-10 23:37": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
 }
 }
