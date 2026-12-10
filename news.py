@@ -159,8 +159,9 @@ NSE_CATEGORY = [  # (category words, tone, label); tone None = decide from the t
     (r"arrangements for strategic", "positive", "Partnership / JV"),
     (r"granting/withdrawal", None, "Approval / licence"),
     (r"corporate insolvency", "negative", "Default / insolvency"),
-    (r"action\(s\) (taken|initiated) or orders passed", "negative", "Regulator action"),
-    (r"pendency of litigation", "negative", "Legal dispute"),
+    # mostly routine tax / GST / EPFO orders: shown as "check this" (blue), red only if the text says something bad
+    (r"action\(s\) (taken|initiated) or orders passed", "info", "Tax / regulatory order"),
+    (r"pendency of litigation", "info", "Legal case"),
     (r"suspension of trading", "negative", "Trading suspended"),
     (r"fraud|default", "negative", "Fraud / default"),
     (r"analysts/institutional|newspaper|shareholders meeting|clarification - financial|reply to clarification|"
@@ -183,6 +184,8 @@ def classify_filing(category: str, text: str) -> tuple[str, str]:
             if tone is None:  # e.g. "Awarding of order" can be a termination letter
                 return (t2, l2) if t2 in ("negative", "positive") else ("positive", lab)
             if t2 == tone and l2:
+                return t2, l2
+            if tone == "info" and t2 == "negative":
                 return t2, l2
             return tone, lab
     return classify(f"{cat}. {text}")
@@ -345,32 +348,35 @@ def bse_announcements(days: int = 2, pages: int = 6) -> list[dict]:
          "Origin": "https://www.bseindia.com"}
     seen = 0
     try:
-        for p in range(1, pages + 1):
-            r = requests.get(BSE_ANN_API, headers=h, timeout=30, params={
-                "pageno": p, "strCat": "-1", "strPrevDate": f"{to - dt.timedelta(days=days):%Y%m%d}", "strScrip": "",
-                "strSearch": "P", "strToDate": f"{to:%Y%m%d}", "strType": "C", "subcategory": "-1"})
-            r.raise_for_status()
-            table = (r.json() or {}).get("Table") or []
-            if not table:
-                if p == 1:
-                    print(f"[news] BSE gave no rows: {r.text[:200]!r}")
-                break
-            seen += len(table)
-            for a in table:
-                company = (a.get("SLONGNAME") or "").strip()
-                subj = (a.get("NEWSSUB") or "").strip()
-                text = (a.get("HEADLINE") or "").strip()
-                att = (a.get("ATTACHMENTNAME") or "").strip()
-                link = f"https://www.bseindia.com/xml-data/corpfiling/AttachLive/{att}" if att else \
-                    (a.get("NSURL") or "https://www.bseindia.com/corporates/ann.html")
-                sym = names.get(norm(company), "")
-                x = _row(_ist(a.get("NEWS_DT") or a.get("DT_TM")), sym, company, "BSE filing",
-                         filing_headline(subj, subj), text, link,
-                         tone_what=classify_filing(a.get("SUBCATNAME") or a.get("CATEGORYNAME") or "", f"{subj} {text}"))
-                if x:
-                    if not sym and a.get("SCRIP_CD"):  # BSE-only company: keep it with its BSE code
-                        x["ticker"] = f"{a['SCRIP_CD']}.BO"
-                    rows.append(x)
+        for day in (to - dt.timedelta(days=k) for k in range(days)):  # BSE answers one day at a time
+            for p in range(1, pages + 1):
+                r = requests.get(BSE_ANN_API, headers=h, timeout=30, params={
+                    "pageno": p, "strCat": "-1", "strPrevDate": f"{day:%Y%m%d}", "strScrip": "",
+                    "strSearch": "P", "strToDate": f"{day:%Y%m%d}", "strType": "C", "subcategory": "-1"})
+                r.raise_for_status()
+                table = (r.json() or {}).get("Table") or []
+                if not table:
+                    if p == 1:
+                        print(f"[news] BSE gave no rows for {day}: {r.text[:120]!r}")
+                    break
+                seen += len(table)
+                for a in table:
+                    company = (a.get("SLONGNAME") or "").strip()
+                    # "Progrex Ventures Ltd - 531265 - Announcement under Regulation 30 (LODR)-Resignation of Director"
+                    subj = re.sub(r"^.*?-\s*\d{6}\s*-\s*", "", (a.get("NEWSSUB") or "").strip())
+                    subj = re.sub(r"^Announcement under Regulation 30 \(LODR\)\s*-\s*", "", subj, flags=re.I)
+                    text = (a.get("HEADLINE") or "").strip()
+                    att = (a.get("ATTACHMENTNAME") or "").strip()
+                    link = f"https://www.bseindia.com/xml-data/corpfiling/AttachLive/{att}" if att else \
+                        (a.get("NSURL") or "https://www.bseindia.com/corporates/ann.html")
+                    sym = names.get(norm(company), "")
+                    x = _row(_ist(a.get("NEWS_DT") or a.get("DT_TM")), sym, company, "BSE filing",
+                             filing_headline(subj, subj), text, link,
+                             tone_what=classify_filing(a.get("SUBCATNAME") or a.get("CATEGORYNAME") or "", f"{subj} {text}"))
+                    if x:
+                        if not sym and a.get("SCRIP_CD"):  # BSE-only company: keep it with its BSE code
+                            x["ticker"] = f"{a['SCRIP_CD']}.BO"
+                        rows.append(x)
         print(f"[news] BSE: {seen} announcements, {len(rows)} important")
     except Exception as e:
         print(f"[news] BSE not readable ({e.__class__.__name__}: {e}); got {len(rows)} before that")

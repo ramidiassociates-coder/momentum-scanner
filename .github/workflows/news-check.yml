@@ -12,7 +12,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pandas requests yfinance numpy
-      - run: python -c "import sys; sys.path.insert(0, '.'); exec(open('tools/_news_dbg.py').read())"
       - run: python news.py --test
       - run: python news.py
       - run: python news_swing.py

@@ -237,7 +237,7 @@ def news_badges(news: pd.DataFrame, days: int = NEWS_BADGE_DAYS) -> pd.DataFrame
     return pd.DataFrame(rows, columns=out_cols)
 
 
-TONE_ICON = {"positive": "🟢 Good", "negative": "🔴 Bad", "info": "🔵 Results"}
+TONE_ICON = {"positive": "🟢 Good", "negative": "🔴 Bad", "info": "🔵 Check"}
 
 
 def _show_news_table(n_: pd.DataFrame, key: str, height: int | None = None) -> None:
@@ -2402,12 +2402,12 @@ with tab_news:
             m1, m2, m3 = st.columns(3)
             m1.metric("🟢 Good news", len(g_))
             m2.metric("🔴 Warnings", len(b_))
-            m3.metric("🔵 Results out", len(i_))
+            m3.metric("🔵 Results & orders", len(i_))
             nt1, nt2, nt3 = st.tabs([f"🟢 Good news ({len(g_)})", f"🔴 Warnings ({len(b_)})",
-                                     f"🔵 Results out ({len(i_)})"])
+                                     f"🔵 Results & orders ({len(i_)})"])
             for tab_x, d_x, k_x, empty_x in ((nt1, g_, "news_good", "No good news in this period."),
                                              (nt2, b_, "news_bad", "No warnings in this period."),
-                                             (nt3, i_, "news_info", "No results announcements in this period.")):
+                                             (nt3, i_, "news_info", "No results, tax orders or court cases in this period.")):
                 with tab_x:
                     if d_x.empty:
                         st.caption(empty_x)
@@ -2674,7 +2674,7 @@ with tab_swing:
             "news_badge": st.column_config.TextColumn(
                 "News", help=f"Important company news in the last {NEWS_BADGE_DAYS} days (NSE/BSE filings and "
                              "headlines). 🟢 good news backs up the chart setup, 🔴 bad news is a reason to skip, "
-                             "🔵 results are out (check the numbers). Details in the 📰 News tab."),
+                             "🔵 results, a tax order or a court case: read the details. Details in the 📰 News tab."),
             "business": st.column_config.TextColumn("Business"),
             "what_they_do": st.column_config.TextColumn("What they do", width="large"),
             "size": st.column_config.TextColumn("Size", help="By market value: Large ₹1 lakh Cr+, Mid ₹33,000 Cr+, "
