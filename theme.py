@@ -270,6 +270,20 @@ def bd_learn():
     return _svg(body)
 
 
+def bd_news():
+    body = _glow(1150, 350, 600, "#f97316", 0.2) + _glow(300, 850, 420, "#3b82f6", 0.2)
+    # a folded newspaper: headline bar, columns of text, a small chart
+    body += ("<g fill='none' stroke='#fdba74' stroke-width='5' opacity='0.32' stroke-linejoin='round'>"
+             "<rect x='980' y='200' width='520' height='560' rx='14'/><line x1='980' y1='300' x2='1500' y2='300'/></g>")
+    body += "<rect x='1020' y='228' width='300' height='40' rx='8' fill='#f97316' opacity='0.28'/>"
+    for k in range(7):
+        body += (f"<line x1='1020' y1='{350 + k * 42}' x2='1220' y2='{350 + k * 42}' stroke='#fed7aa' "
+                 f"stroke-width='3' opacity='0.22'/>")
+    body += _poly([1260 + 30 * i for i in range(8)], [640, 610, 625, 570, 585, 520, 470, 430], "#fb923c", 5, 0.45)
+    body += _poly(_xs(45), _walk(45, 900, -4, 12, 23), "#f97316", 3, 0.4)
+    return _svg(body)
+
+
 def bd_about():
     body = _glow(800, 400, 650, "#facc15", 0.22) + _glow(200, 900, 400, "#3b82f6", 0.2)
     for k in range(7):
@@ -284,7 +298,7 @@ def bd_about():
     return _svg(body)
 
 
-BACKDROPS = [bd_market, bd_picks, bd_swing, bd_longterm, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_ipo, bd_live,
+BACKDROPS = [bd_market, bd_picks, bd_swing, bd_news, bd_longterm, bd_search, bd_technical, bd_fo, bd_commodities, bd_funds, bd_ipo, bd_live,
              bd_history, bd_guide, bd_paper, bd_tools, bd_learn, bd_about]
 
 OVERLAY = "linear-gradient(180deg, rgba(6,10,24,0.50) 0%, rgba(8,12,28,0.62) 45%, rgba(6,10,24,0.74) 100%)"

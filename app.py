@@ -198,6 +198,128 @@ def company_info(_v: float = 0) -> pd.DataFrame:
     return d_[["ticker", "business", "what_they_do", "mcap_cr"]]
 
 
+NEWS_BADGE_DAYS = 7  # how far back company news counts as a badge on a swing pick
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def load_news(_v: float = 0) -> pd.DataFrame:
+    """Important company news (results/company_news.csv, built by news.py on GitHub). Empty if missing or broken."""
+    cols = ["published", "symbol", "ticker", "company", "source", "tone", "what", "headline", "details", "link"]
+    try:
+        d_ = pd.read_csv(scanner.RESULTS_DIR / "company_news.csv", dtype=str).fillna("")
+        for c_ in cols:
+            if c_ not in d_.columns:
+                d_[c_] = ""
+        d_["when"] = pd.to_datetime(d_.published, errors="coerce")
+        return d_.sort_values("published", ascending=False)
+    except Exception as e:
+        if not isinstance(e, FileNotFoundError):
+            print("[news]", repr(e))
+        return pd.DataFrame(columns=cols + ["when"])
+
+
+def news_badges(news: pd.DataFrame, days: int = NEWS_BADGE_DAYS) -> pd.DataFrame:
+    """One row per symbol: news_badge ('🔴 Auditor quit' if any bad news, else '🟢 Order win', else '🔵 Results out'),
+    news_bad (bool) and news_text (the headlines). Bad news always wins: it is a reason to skip the trade."""
+    out_cols = ["symbol", "news_badge", "news_bad", "news_text"]
+    if news is None or news.empty:
+        return pd.DataFrame(columns=out_cols)
+    cut = pd.Timestamp.now() - pd.Timedelta(days=days)
+    n_ = news[(news.symbol != "") & (news["when"] >= cut)]
+    rows = []
+    for sym_, g_ in n_.groupby("symbol"):
+        bad_, good_, info_ = (g_[g_.tone == t_] for t_ in ("negative", "positive", "info"))
+        top_ = bad_ if len(bad_) else good_ if len(good_) else info_
+        icon_ = "🔴" if len(bad_) else "🟢" if len(good_) else "🔵"
+        rows.append({"symbol": sym_, "news_badge": f"{icon_} {top_.what.iloc[0]}"
+                     + (f" +{len(g_) - 1}" if len(g_) > 1 else ""), "news_bad": bool(len(bad_)),
+                     "news_text": " | ".join(f"{w_[:10]} {h_}" for w_, h_ in zip(g_.published, g_.headline))[:300]})
+    return pd.DataFrame(rows, columns=out_cols)
+
+
+TONE_ICON = {"positive": "🟢 Good", "negative": "🔴 Bad", "info": "🔵 Check"}
+
+
+def _show_news_table(n_: pd.DataFrame, key: str, height: int | None = None) -> None:
+    """Company news as a table; tapping a row opens the stock (when it has an NSE symbol)."""
+    d_ = n_.copy()
+    d_["tone_lbl"] = d_.tone.map(TONE_ICON).fillna("")
+    d_["tk"] = d_.ticker.where(d_.ticker != "", d_.symbol + ".NS")
+    d_["symbol"] = d_.symbol.where(d_.symbol != "", d_.company.str[:28])  # BSE-only companies have no NSE symbol
+    cols_ = (["published", "symbol", "tone_lbl", "what", "headline", "in_lists", "source", "link"] if not PHONE
+             else ["symbol", "tone_lbl", "what", "headline", "in_lists", "published", "link"])
+    cols_ = [c_ for c_ in cols_ if c_ in d_.columns]
+    kw_ = {"height": height} if height else {}
+    drill_df(d_[cols_], d_.tk, key, hide_index=True, width="stretch", **kw_, column_config={
+        "published": st.column_config.TextColumn("When (IST)"), "symbol": "Symbol", "tone_lbl": "News",
+        "what": "What happened", "headline": st.column_config.TextColumn("Headline / filing", width="large"),
+        "in_lists": "In today's lists",
+        "source": "Source", "link": st.column_config.LinkColumn("Link", display_text="Open")})
+
+
+def _news_setups(capital: float, risk_pct: float, swing_mod) -> None:
+    """Swing setups started by good company news and confirmed by price and volume (results/news_swing.csv)."""
+    f_ = scanner.RESULTS_DIR / "news_swing.csv"
+    st.subheader(T("📰 News-driven swing setups"))
+    st.caption("Stocks NOT in the chart setups above, where important good news (new plant, big order, strong "
+               "results, fund raise...) came out in the last few days **and the price confirmed it**: closed up on "
+               "high volume, still above its 50-day average, not already overextended, liquid, market healthy. "
+               "Same plan: buy only above the entry price, Target 1 = 2× risk, Target 2 = 3× risk, exit within "
+               "10 trading days.")
+    st.warning("These are **newer and not backtested** like the chart setups above, so the quantity shown uses "
+               "**half** your usual risk. News can be priced in within hours; if the stock opens far above the "
+               "entry, skip it rather than chase.")
+    if not f_.exists():
+        st.info("No news-driven setups yet. They are built with the daily scan after market close.")
+        return
+    d_ = pd.read_csv(f_)
+    if d_.empty:
+        st.info("No news-driven setups today: no fresh good news where the price and volume confirmed it.")
+        return
+    d_["watch_only"] = d_.watch_only.astype(str).str.lower().eq("true")
+    ok_, wl_ = d_[~d_.watch_only].copy(), d_[d_.watch_only].copy()
+    if "scan_date" in d_:
+        st.caption(f"Prices as of {d_.scan_date.iloc[0]}.")
+    if ok_.empty:
+        st.info("No news-driven setup passed all the price checks today. Stocks with good news that didn't "
+                "qualify are listed below with the reason.")
+    else:
+        ok_["qty"] = [swing_mod.position_size(capital, risk_pct / 2, e, s_) for e, s_ in zip(ok_.entry, ok_.stop)]
+        ok_["capital_needed"] = ok_.qty * ok_.entry
+        ok_["exit_by"] = [str(np.busday_offset(dt.date.today(), int(h_), roll="forward")) for h_ in ok_.hold_days]
+        for c_ in ("move_since_news", "risk_pct"):
+            ok_[c_] = ok_[c_] * 100
+        cols_ = (["symbol", "what", "entry", "stop", "target1", "target", "qty", "hold_days", "headline", "link"]
+                 if PHONE else
+                 ["symbol", "name", "what", "headline", "news_date", "move_since_news", "vol_x", "entry", "stop",
+                  "target1", "target", "risk_pct", "qty", "capital_needed", "hold_days", "exit_by", "source", "link"])
+        drill_df(ok_[[c_ for c_ in cols_ if c_ in ok_.columns]], ok_.ticker, "news_swing_tbl", hide_index=True,
+                 width="stretch", column_config={
+                     "symbol": "Symbol", "name": "Company", "what": "News",
+                     "headline": st.column_config.TextColumn("Headline / filing", width="large"),
+                     "news_date": "News date",
+                     "move_since_news": st.column_config.NumberColumn("Move since news", format="%+.1f%%"),
+                     "vol_x": st.column_config.NumberColumn("Volume x avg", format="%.1fx"),
+                     "entry": st.column_config.NumberColumn("Entry ₹ (buy above)", format="%.2f"),
+                     "stop": st.column_config.NumberColumn("Stop-loss ₹", format="%.2f",
+                                                           help="Below the news day's low (at least 1.5 ATR, "
+                                                                "at most 10% below entry)"),
+                     "target1": st.column_config.NumberColumn("Target 1 ₹", format="%.2f"),
+                     "target": st.column_config.NumberColumn("Target 2 ₹", format="%.2f"),
+                     "risk_pct": st.column_config.NumberColumn("Risk %", format="%.1f%%"),
+                     "qty": st.column_config.NumberColumn("Qty (half risk)"),
+                     "capital_needed": st.column_config.NumberColumn("Capital ₹", format="%,.0f"),
+                     "hold_days": st.column_config.NumberColumn("Hold (max days)"),
+                     "exit_by": "Exit by", "source": "Source",
+                     "link": st.column_config.LinkColumn("Link", display_text="Open")})
+    if not wl_.empty:
+        with st.expander(f"Good news, but the price didn't confirm ({len(wl_)}) — watch, don't buy"):
+            drill_df(wl_[["symbol", "what", "headline", "news_date", "reason"]], wl_.ticker, "news_swing_watch",
+                     hide_index=True, width="stretch", column_config={
+                         "symbol": "Symbol", "what": "News", "headline": st.column_config.TextColumn("Headline", width="large"),
+                         "news_date": "News date", "reason": st.column_config.TextColumn("Why not a trade", width="large")})
+
+
 def load_watchlist() -> list[str]:
     if WATCHLIST.exists():
         return json.loads(WATCHLIST.read_text())
@@ -350,7 +472,7 @@ def fmt_cr(x) -> str:
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
 SHARED_FILES = ["ipo_nse.csv", "ipo.csv", "longterm.csv", "events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
                 "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv",
-                "momentum_backtest.csv"]
+                "momentum_backtest.csv", "company_news.csv", "news_swing.csv"]
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -594,7 +716,7 @@ def _flat(html: str) -> str:
 
 import theme as theme_mod
 
-_N_MAIN_TABS = 17  # 16 tabs + About; the backdrop follows the selected one
+_N_MAIN_TABS = 18  # 17 tabs + About; the backdrop follows the selected one
 st.markdown(
     THEME_CSS + "<style>" + theme_mod.backdrop_css(_N_MAIN_TABS) + theme_mod.cards_css() + theme_mod.EXTRA_CSS
     + "</style>" + _flat(f"""
@@ -712,10 +834,10 @@ if PHONE:
                     "asleep it takes about 30 seconds to wake up the first time.")
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
-_labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "🌳 Long-term", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
+_labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "📰 News", "🌳 Long-term", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
             "💰 Funds", "🆕 IPOs", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools", "🎓 Learn"]
            if PHONE else
-           ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "🌳 Long-term ideas", "🔍 Stock search", "📐 Technical analysis",
+           ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "📰 Company news", "🌳 Long-term ideas", "🔍 Stock search", "📐 Technical analysis",
             "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🆕 IPOs & GMP", "🔴 Live tracker", "🏆 Track record",
             "📘 How it works", "🎯 Paper trading", "🧮 Tax & money tools", "🎓 Learn corner"])
 if "unsubscribe" in st.query_params:
@@ -1096,11 +1218,11 @@ def signal_prices(tickers: tuple[str, ...], start: str) -> dict:
     return out
 
 
-st.session_state["_search_label"] = _labels[4]
+st.session_state["_search_label"] = _labels[5]
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
-(tab_mkt, tab_picks, tab_swing, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_ipo, tab_live, tab_hist,
- tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:16]
-tab_about = _tabs[16] if SHOW_ABOUT else None
+(tab_mkt, tab_picks, tab_swing, tab_news, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_ipo, tab_live,
+ tab_hist, tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:17]
+tab_about = _tabs[17] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
 
@@ -1109,6 +1231,8 @@ with tab_mkt:
 
     with st.expander("🆕 What's new in Aasha Signals"):
         st.markdown(
+            "- 📰 **Company news**: new tab with important NSE/BSE filings and headlines, 🟢/🔴 news badges on "
+            "swing picks, and *news-driven swing setups* (good news confirmed by price and volume)\n"
             "- 🎓 **Learn corner**: 14 short lessons, each with a narrated video and a quick quiz\n"
             "- ⚖️ **Compare 2-3 stocks** side by side (Stock search tab)\n"
             "- 🔔 **Price alerts by e-mail**: on any stock in Stock search; see yours in the Live tab\n"
@@ -2237,6 +2361,66 @@ if tab_about is not None:
         st.caption("Aasha Signals is a personal project of the author. It is not a service of Ramidi & Associates, "
                    "involves no fee, and nothing in it is investment advice or a recommendation.")
 
+with tab_news:
+    st.subheader(T("📰 Company news that can move a stock"))
+    st.caption("Important company news from the last 10 days: official NSE and BSE filings first, then headlines "
+               "from Economic Times and Moneycontrol. Only news that clearly matters is kept (orders, new plants, "
+               "results, fund raising, approvals, and warnings like fraud probes, auditor or CEO exits, promoter "
+               "pledges). Routine paperwork is left out. Refreshed before market open, at midday and after close.")
+    st.info("**How to use it:** news is a reason to look, not a reason to buy. 🟢 Good news on a stock that also "
+            "has a swing setup makes that setup stronger. 🔴 Bad news is a reason to skip, however good the chart. "
+            "Good news where the price confirmed it shows up as a *News-driven setup* in the 🔁 Swing tab.")
+    try:
+        _nf = scanner.RESULTS_DIR / "company_news.csv"
+        nw_ = load_news(_nf.stat().st_mtime if _nf.exists() else 0).copy()
+        if nw_.empty:
+            st.info("No company news yet. It is collected a few times a day; please check back later.")
+        else:
+            _lists = {}
+            for f_, lbl_ in (("swing_latest.csv", "⭐ Swing setup"), ("news_swing.csv", "📰 News setup")):
+                try:
+                    _d = pd.read_csv(scanner.RESULTS_DIR / f_)
+                    if "watch_only" in _d:
+                        _d = _d[~_d.watch_only.astype(str).str.lower().eq("true")]
+                    for t_ in _d.ticker.astype(str).str.split(".").str[0]:
+                        _lists.setdefault(t_, lbl_)
+                except Exception:
+                    pass
+            nw_["in_lists"] = nw_.symbol.map(_lists).fillna("")
+            f1, f2, f3 = st.columns([2, 1, 1])
+            q_ = f1.text_input("Search company or news", key="news_q", placeholder="e.g. order, plant, TATAMOTORS")
+            days_ = f2.selectbox("Period", [1, 3, 7, 10], index=1, format_func=lambda d_: f"Last {d_} day(s)",
+                                 key="news_days")
+            only_ = f3.checkbox("Only stocks in today's lists", key="news_only_lists")
+            nw_ = nw_[nw_["when"] >= pd.Timestamp.now() - pd.Timedelta(days=days_)]
+            if q_:
+                m_ = (nw_.symbol + " " + nw_.company + " " + nw_.headline + " " + nw_.what).str.contains(
+                    re.escape(q_), case=False)
+                nw_ = nw_[m_]
+            if only_:
+                nw_ = nw_[nw_.in_lists != ""]
+            g_, b_, i_ = (nw_[nw_.tone == t_] for t_ in ("positive", "negative", "info"))
+            m1, m2, m3 = st.columns(3)
+            m1.metric("🟢 Good news", len(g_))
+            m2.metric("🔴 Warnings", len(b_))
+            m3.metric("🔵 Results & orders", len(i_))
+            nt1, nt2, nt3 = st.tabs([f"🟢 Good news ({len(g_)})", f"🔴 Warnings ({len(b_)})",
+                                     f"🔵 Results & orders ({len(i_)})"])
+            for tab_x, d_x, k_x, empty_x in ((nt1, g_, "news_good", "No good news in this period."),
+                                             (nt2, b_, "news_bad", "No warnings in this period."),
+                                             (nt3, i_, "news_info", "No results, tax orders or court cases in this period.")):
+                with tab_x:
+                    if d_x.empty:
+                        st.caption(empty_x)
+                    else:
+                        _show_news_table(d_x.head(300), k_x, height=min(600, 38 + 35 * min(len(d_x), 300)))
+            st.caption("Labels are set by keywords in the filing or headline, so an occasional item can be "
+                       "mislabelled: open the link before acting. Headlines are matched to companies by name. "
+                       "For information only. Not investment advice.")
+    except Exception as e:
+        print("[news tab]", repr(e))
+        st.warning("Company news can't be shown right now. Please refresh in a minute.")
+
 if not LATEST.exists():
     for t_ in (tab_picks, tab_swing, tab_detail, tab_live, tab_hist):
         with t_:
@@ -2322,6 +2506,16 @@ with tab_swing:
                     if fc.get("verdict") == "Weak":
                         risky.append(f"Weak fundamentals: {fc.get('fund_notes', '')}")
                     sym_c = tk_c.split(".")[0]
+                    try:  # recent company news: bad news is a warning, good news backs up a setup
+                        _nfc = scanner.RESULTS_DIR / "company_news.csv"
+                        _nbc = news_badges(load_news(_nfc.stat().st_mtime if _nfc.exists() else 0))
+                        _nbc = _nbc[_nbc.symbol == sym_c]
+                        if len(_nbc) and _nbc.news_bad.iloc[0]:
+                            risky.append(f"Bad company news recently: {_nbc.news_text.iloc[0]}")
+                        elif len(_nbc):
+                            st.caption(f"📰 Recent company news: {_nbc.news_badge.iloc[0]} · {_nbc.news_text.iloc[0]}")
+                    except Exception as e:
+                        print("[swing check news]", repr(e))
                     import technical as ta_mod
                     rt_ = ta_mod.rating(dfc)
                     if risky and (fc.get("genuine") == "High risk" or "Avoid" in chk["verdict"] or last_turn < 1):
@@ -2414,7 +2608,13 @@ with tab_swing:
         setups = w1.multiselect("Setups", swing_mod.SETUPS, default=[])
         min_wr = w2.slider("Min win rate on this stock", 0, 100, 0, 5)
         hide_risky = w3.checkbox("Hide high-risk companies", value=True)
+        hide_bad_news = w3.checkbox("Hide stocks with bad news", value=False,
+                                    help="Hide setups where the company had bad news in the last "
+                                         f"{NEWS_BADGE_DAYS} days (fraud probe, auditor quit, promoter pledge...)")
         v = sw.copy()
+        _news = load_news((scanner.RESULTS_DIR / "company_news.csv").stat().st_mtime
+                          if (scanner.RESULTS_DIR / "company_news.csv").exists() else 0)
+        _badges = news_badges(_news)
         if setups:
             v = v[v.setup.isin(setups)]
         if min_wr:
@@ -2446,21 +2646,36 @@ with tab_swing:
             v["size"] = v.mcap_cr.map(_size_bucket)
         except Exception:
             pass
+        v = v.merge(_badges, on="symbol", how="left")
+        v["news_badge"] = v.news_badge.fillna("")
+        v["news_bad"] = v.news_bad.fillna(False).astype(bool)
+        if hide_bad_news and v.news_bad.any():
+            st.caption(f"{int(v.news_bad.sum())} setup(s) hidden because of bad company news. "
+                       "Untick 'Hide stocks with bad news' to see them.")
+            v = v[~v.news_bad]
+        elif v.news_bad.any():
+            st.warning(f"🔴 {int(v.news_bad.sum())} of today's setups had **bad company news** in the last "
+                       f"{NEWS_BADGE_DAYS} days (see the News column). A good chart doesn't fix bad news: "
+                       "most traders skip these.")
         for c_ in ["risk_pct", "chg_1d", "own_win_rate", "setup_win_rate"]:
             if c_ in v.columns:
                 v[c_] = v[c_] * 100
-        cols_sw = [c_ for c_ in ["symbol", "name", "business", "what_they_do", "size", "mcap_cr", "setup", "price",
+        cols_sw = [c_ for c_ in ["symbol", "news_badge", "name", "business", "what_they_do", "size", "mcap_cr", "setup", "price",
                                  "chg_1d", "entry", "stop", "target1", "target",
                                  "risk_pct", "qty", "capital_needed", "hold_days", "days_to_target", "exit_by", "own_trades", "own_win_rate",
                                  "setup_win_rate", "setup_avg_r", "rs", "vol_x", "rsi14", "sector", "genuine",
                                  "red_flags", "verdict"] if c_ in v.columns]
         if PHONE:
-            cols_sw = [c_ for c_ in ["symbol", "size", "entry", "stop", "target1", "target", "hold_days", "business",
-                                     "what_they_do"] if c_ in v.columns]
+            cols_sw = [c_ for c_ in ["symbol", "size", "entry", "stop", "target1", "target", "hold_days", "news_badge",
+                                     "business", "what_they_do"] if c_ in v.columns]
             st.caption("Mobile view: entry, stop-loss, target and days to hold, then the company's size and what it "
                        "does (swipe left). Tap a row for full details.")
         drill_df(v[cols_sw], v.ticker, "swing_tbl", hide_index=True, width="stretch", height=(min(420, 38 + 35 * len(v)) if PHONE else 520), column_config={
             "symbol": "Symbol", "name": "Company", "setup": "Setup",
+            "news_badge": st.column_config.TextColumn(
+                "News", help=f"Important company news in the last {NEWS_BADGE_DAYS} days (NSE/BSE filings and "
+                             "headlines). 🟢 good news backs up the chart setup, 🔴 bad news is a reason to skip, "
+                             "🔵 results, a tax order or a court case: read the details. Details in the 📰 News tab."),
             "business": st.column_config.TextColumn("Business"),
             "what_they_do": st.column_config.TextColumn("What they do", width="large"),
             "size": st.column_config.TextColumn("Size", help="By market value: Large ₹1 lakh Cr+, Mid ₹33,000 Cr+, "
@@ -2493,6 +2708,15 @@ with tab_swing:
             "rs": st.column_config.NumberColumn("RS", format="%.0f"),
             "genuine": "Company check", "red_flags": "Red flags", "verdict": "Fundamentals", "sector": "Sector"})
         st.download_button("Download swing list (CSV)", v[cols_sw].to_csv(index=False), "swing_setups.csv")
+        _picks_news = _news[_news.symbol.isin(set(v.symbol))] if len(_news) else _news
+        if len(_picks_news):
+            with st.expander(f"📰 Company news on today's setups ({_picks_news.symbol.nunique()} stocks)"):
+                _show_news_table(_picks_news, "swing_picks_news")
+        try:  # news-driven setups: good news confirmed by price and volume (news_swing.py)
+            _news_setups(capital, risk_pct, swing_mod)
+        except Exception as e:
+            print("[news setups]", repr(e))
+            st.caption("News-driven setups can't be shown right now. Please refresh in a minute.")
         try:  # a problem in this extra section must not stop the rest of the page (and every tab after it)
             _active_swings(sw)
         except Exception as e:

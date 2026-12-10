@@ -358,3 +358,22 @@ High-risk companies go to the watchlist. The app's own code tested on 6 years: 5
 The Track record and "Still running" tables now follow the plan: Target 1 counts (half booked, rest at cost),
 trades close on their last planned day, buy-stop entries that never trigger are shown as "Not triggered", and a
 scan that runs before the day's prices are out can no longer log the previous day's setups twice.
+
+## Company news for swing trades
+
+- `news.py` collects important company news a few times a day (GitHub Actions) into `results/company_news.csv`:
+  official **NSE** corporate announcements first, then **BSE** announcements, then headlines from Economic Times and
+  Moneycontrol RSS. Each item is labelled 🟢 good (order win, new plant/capacity, acquisition, fund raise, bonus/split/
+  buyback, approvals, strong results), 🔴 bad (fraud/probe, regulator action, auditor or CEO/CFO exit, promoter pledge
+  or selling, default/insolvency, US FDA warning, weak results) or 🔵 check (results out, tax order, court case).
+  Routine paperwork is ignored. If a source can't be read the others are used; if none can, the old file is kept.
+  Test the labels with `python news.py --test`.
+- **Swing tab:** a News column on every setup (🔴 bad news wins), a warning when a setup has bad news, an option to
+  hide those, and a list of the news behind today's setups.
+- **News-driven setups** (`news_swing.py`, after the daily scan, `results/news_swing.csv`): stocks with fresh good news
+  that are not in the chart setups, where the price confirmed the news (closed up on 1.5×+ volume, above the 50-day
+  average, RSI under 80, not 15%+ above the 20-day average, ATR under 5%, ₹5 Cr+ a day, market healthy, no bad news in
+  10 days, not High risk). Same plan as other swings (buy above the high, stop below the news day's low, 2R/3R targets,
+  10-day hold). Not backtested yet, so the app sizes them at half the usual risk.
+- **📰 Company news tab:** good news, warnings and results/orders for the last 1-10 days, with search and links to
+  the filings, marking stocks that are in today's swing lists.
