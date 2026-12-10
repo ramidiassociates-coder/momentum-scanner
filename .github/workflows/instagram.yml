@@ -46,7 +46,10 @@ jobs:
           else
             python instagram.py --send
           fi
-          if [ "${{ github.event_name }}" = "push" ]; then python instagram.py --lesson; fi
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python instagram.py --lesson
+            python -c "import json,instagram as i; print('::notice::SNAP=' + json.dumps(i.index_snapshot()))"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: instagram-post
