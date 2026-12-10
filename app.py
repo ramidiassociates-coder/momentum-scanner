@@ -28,6 +28,31 @@ pio.templates.default = "plotly_dark+aasha"
 import streamlit as st
 from plotly.subplots import make_subplots
 
+
+def _reload_changed_helpers() -> None:
+    """Streamlit re-runs app.py on every visit but keeps the app's other .py files (track, swing, scanner...)
+    in memory from the first time they were imported. After an update is pulled, app.py is new while those
+    stay old, so a name added to them (e.g. track.OPEN) is "missing" and the page errors. Reload any of our
+    own modules whose file changed since it was loaded."""
+    import importlib
+    import os
+    import sys
+    here = os.path.dirname(os.path.abspath(__file__))
+    for name, mod in list(sys.modules.items()):
+        f = getattr(mod, "__file__", None)
+        if not f or name == "__main__" or os.path.dirname(os.path.abspath(f)) != here:
+            continue
+        try:
+            mtime = os.path.getmtime(f)
+            if getattr(mod, "_aasha_mtime", None) != mtime:  # no stamp yet = loaded before this check existed
+                mod = importlib.reload(mod)
+                mod._aasha_mtime = mtime
+        except Exception as e:  # never let a reload problem stop the page
+            print("[reload]", name, e)
+
+
+_reload_changed_helpers()
+
 import scanner
 
 ROOT = Path(__file__).parent
@@ -2468,7 +2493,11 @@ with tab_swing:
             "rs": st.column_config.NumberColumn("RS", format="%.0f"),
             "genuine": "Company check", "red_flags": "Red flags", "verdict": "Fundamentals", "sector": "Sector"})
         st.download_button("Download swing list (CSV)", v[cols_sw].to_csv(index=False), "swing_setups.csv")
-        _active_swings(sw)
+        try:  # a problem in this extra section must not stop the rest of the page (and every tab after it)
+            _active_swings(sw)
+        except Exception as e:
+            print("[active swings]", repr(e))
+            st.caption("Setups from earlier days can't be shown right now. Please refresh in a minute.")
         if not watch.empty:
             st.subheader(f"Watchlist ({len(watch)})")
             st.caption("The chart pattern formed today, but at least one filter failed, so these are not trade "
