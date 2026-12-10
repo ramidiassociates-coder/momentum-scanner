@@ -393,3 +393,10 @@ Ten minutes a day to learn to read the Indian market:
   (same private storage as paper trading).
 
 `daily.py` keeps `results/market_diary.csv` (one row per trading day); the evening GitHub Action updates it.
+- **News verdicts** (`news_analysis.py`, run inside `news.py`): results are compared with the same quarter last year
+  and the quarter before (sales, net profit, operating margin, from Screener's quarterly table) and labelled Strong /
+  Good / Mixed / Flat / Weak; free analyst estimates aren't available, so this is not "vs expectations". Order wins get
+  their value read from the filing (text, else the PDF) and sized against the last 12 months of sales ("about 1.4
+  months of sales", Big / Medium / Small). Fund raises, plants, acquisitions, tax orders and penalties are sized
+  against market value, and every item gets a one-line "what it means". Cached in `results/news_analysis.json`.
+  Test: `python news_analysis.py --test`.
