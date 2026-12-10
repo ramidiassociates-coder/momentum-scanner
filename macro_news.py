@@ -38,7 +38,7 @@ IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 KEEP_DAYS = 14
 COLS = ["published", "source", "official", "theme", "topic", "direction", "title", "mood", "verdict", "headline",
         "details", "simple", "gain_sectors", "gain_stocks", "lose_sectors", "lose_stocks", "watch_sectors", "watch_stocks",
-        "maybe", "reports", "link"]
+        "maybe", "reports", "link"]  # merge() adds: story (same number = same event) and lead (the row to show)
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
                     "Chrome/124.0 Safari/537.36", "Accept-Language": "en-US,en;q=0.9"}
 
@@ -144,7 +144,7 @@ UP_W = r"\b(hikes?|hiked|hiking|raises?|raised|raising|increases?|increased|rise
        r"quickens?|record high|all-time high|multi-year high|\d+-(month|year|week) high)\b"
 DOWN_W = r"\b(cuts?|cutting|reduces?|reduced|reduction|lowers?|lowered|lowering|slash\w*|eases?|eased|easing|falls?|" \
          r"fell|falling|drops?|dropped|declines?|declined|slips?|slipped|plunges?|plunged|slides?|slid|tumbles?|tumbled|" \
-         r"cools?|cooled|slows?|slowed|softens?|softened|dips?|dipped|record low|all-time low|lifetime low|" \
+         r"cools?|cooled|retreats?|retreated|softer|weaker|slows?|slowed|softens?|softened|dips?|dipped|record low|all-time low|lifetime low|" \
          r"multi-year low|\d+-(month|year|week) low)\b"
 HOLD_W = r"\b(unchanged|holds?|held|keeps?|kept|pauses?|paused|status quo|retains?|retained|steady|on hold|maintains?)\b"
 
@@ -304,6 +304,8 @@ THEMES = [
      }, "watch": [NAMED]},
     {"id": "trade", "topic": "🚢 Trade, tariffs & sanctions",
      "rx": r"tariffs?|trade (deal|pact|agreement|talks|war|truce|negotiations?)|\bftas?\b|free trade|\bceta\b|\bbta\b",
+     "not": r"(power|electricity|telecom|mobile|gas|transmission|water|toll|feed-in|rail|metro|bus|airport|"
+            r"cable|dth) tariffs?|tariff (order|petition|plan|hike for (power|electricity))|data tariffs?",
      "dirs": [("down", r"\b(deals?|pacts?|agreements?|ftas?|ceta|cuts?|reduc\w*|lowers?|lowered|relief|remov\w*|"
                        r"exempt\w*|signs?|signed|conclud\w*|truce|rollback|rolls? back|pause[sd]?|eases?|eased|"
                        r"breakthrough|clears?)\b"),
@@ -325,7 +327,10 @@ THEMES = [
               "News about tariffs (taxes on imported goods) or trade deals between countries. Lower tariffs on Indian "
               "goods help exporters; higher tariffs hurt them.", [], []),
      }, "watch": [NAMED, "textiles", "seafood", "autoparts"]},
-    {"id": "sanctions", "topic": "🚢 Trade, tariffs & sanctions", "rx": r"sanctions?|blacklist\w*|embargo",
+    {"id": "sanctions", "topic": "🚢 Trade, tariffs & sanctions",
+     "rx": r"sanctions? (on|against)|sanctions?\b.{0,40}(russia|iran|venezuela|north korea|oil|tankers?|shipping|"
+           r"banks?|exports?)|(russia|iran|venezuela|us|u\.s\.|eu|uk|western|new|fresh|secondary|treasury)\S* "
+           r"(\w+ )?sanctions|(impos|lift|eas|tighten)\w* sanctions|embargo",
      "dirs": [("down", r"\b(lifts?|lifted|eases?|eased|remov\w*|waiv\w*|exempt\w*|relief|rolls? back|suspend\w*)\b"),
               ("up", r"\b(impos\w*|new|fresh|tighten\w*|expand\w*|threat\w*|more|slaps?|sanctions? on|hits?)\b")],
      "fx": {
@@ -458,7 +463,7 @@ THEMES = [
                   [], ["banks", "it"]),
      }, "watch": ["banks"]},
     {"id": "monsoon", "topic": "🌾 Monsoon & farming",
-     "rx": r"monsoon|\bimd\b|rainfall|el ni[nñ]o|la ni[nñ]a|kharif|rabi sowing|heatwave|drought|reservoirs?",
+     "rx": r"monsoon|rainfall|el ni[nñ]o|la ni[nñ]a|kharif|rabi (sowing|crop|output)|heatwave|drought|reservoirs?",
      "dirs": [("down", r"\b(below[- ]normal|deficit|deficient|weak|delay\w*|drought|el ni[nñ]o|heatwave|scanty|"
                        r"below \d+%|falls?|fell|lower)\b"),
               ("up", r"\b(above[- ]normal|normal|surplus|excess|good|strong|la ni[nñ]a|bountiful|record|higher|rises?)\b")],
@@ -520,19 +525,31 @@ THEMES = [
 for _t in THEMES:
     _t["_rx"] = re.compile(_t["rx"], re.I)
     _t["_also"] = re.compile(_t["also"], re.I) if _t.get("also") else None
+    _t["_not"] = re.compile(_t["not"], re.I) if _t.get("not") else None
     _t["_dirs"] = [(d, re.compile(p, re.I)) for d, p in _t["dirs"]]
 
 MAYBE = re.compile(r"\b(may|might|likely|expected|expects?|could|seen|sees|plans?|planning|proposes?|proposed|proposal|"
-                   r"draft|mulls?|considers?|weighs?|eyes|eyeing|mooted|set to|poll|forecast|ahead of|hopes?|"
-                   r"what (to|it) (expect|means)|explained|\?)", re.I)
+                   r"draft|mulls?|considers?|weighs?|eyes|eyeing|mooted|set to|poll|ahead of|hopes?|looms?|nears?)\b", re.I)
 # opinion pieces, explainers and tips that mention a theme word but are not news events
 NOT_NEWS = re.compile(r"\b(opinion|column|podcast|quiz|webinar|stocks? to buy|best .{0,20} to buy|"
                       r"how to (save|invest|read)|personal finance|mutual funds? to)\b", re.I)
 NOT_INDIA_INFL = re.compile(r"\b(us|u\.s\.|american|euro ?zone|uk|british|japan\w*|china|chinese|german\w*)\b", re.I)
 
 
+NEAREST = {"crude", "rupee", "gold", "inflation", "growth"}
+
+
 def _direction(theme: dict, text: str) -> str:
     """The direction whose word appears first in the headline ('' if none)."""
+    if theme["id"] in NEAREST:  # prices: the move word next to the thing that moved ("stocks up as oil retreats")
+        m0 = theme["_rx"].search(text)
+        best = None
+        for d, rx in theme["_dirs"]:
+            for m in rx.finditer(text):
+                dist = m.start() - m0.end() if m.start() >= m0.end() else m0.start() - m.end()
+                if best is None or dist < best[0]:
+                    best = (dist, d)
+        return best[1] if best else ""
     if theme.get("first_listed_wins"):
         return next((d for d, rx in theme["_dirs"] if rx.search(text)), "")
     best = None
@@ -593,6 +610,8 @@ def explain(headline: str, details: str = "") -> dict | None:
         if not th["_rx"].search(h):
             continue
         if th["_also"] is not None and not th["_also"].search(h):
+            continue
+        if th["_not"] is not None and th["_not"].search(h):
             continue
         if th["id"] == "inflation" and NOT_INDIA_INFL.search(h) and not re.search(r"\bindia", h, re.I):
             continue  # foreign inflation: only matters through the Fed, which has its own theme
@@ -750,18 +769,35 @@ def news_feeds() -> list[dict]:
     return out
 
 
-# ------------------------------------------------------------------ merging
+# ------------------------------------------------------------------ merging into stories
 _STOP = set("the a an of to in on for and or as at by with from is are be its it this that after over into amid "
-            "says said will may could india india's indian rs crore".split())
+            "says said will may could india india's indian rs crore what means how why impact market markets stock "
+            "stocks sensex nifty investors new more check here know latest today amid despite against us u.s. "
+            "rate rates interest hike hikes hiked cut cuts repo policy tariff tariffs trade deal rbi fed rupee dollar "
+            "crude oil price prices".split())
+# for these, every headline of the same theme and direction within a few days is the same event
+ONE_EVENT_DAYS = {"rbi_policy": 3, "fed": 3, "rupee": 0, "crude": 0, "gold": 0, "fii": 1, "inflation": 2}
 
 
 def _words(s: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z0-9%.]+", str(s).lower()) if w not in _STOP and len(w) > 1}
+    return {w for w in re.findall(r"[a-z0-9%]+", str(s).lower()) if w not in _STOP and len(w) > 1}
+
+
+def _same_story(a: dict, b: dict) -> bool:
+    if a["theme"] != b["theme"] or a["direction"] != b["direction"]:
+        return False
+    days = abs((a["when"].normalize() - b["when"].normalize()).days)
+    if a["theme"] in ONE_EVENT_DAYS:
+        return days <= ONE_EVENT_DAYS[a["theme"]]
+    if days > 3:
+        return False
+    wa, wb = a["_w"], b["_w"]
+    return bool(wa and wb) and (len(wa & wb) >= 2 or len(wa & wb) / len(wa | wb) >= 0.3)
 
 
 def merge(rows: list[dict], old: pd.DataFrame) -> pd.DataFrame:
-    """Old + new, newest first; the same story from several papers is kept once (official > first seen) and
-    'reports' counts how many sources carried it."""
+    """Old + new, newest first. Headlines about the same event (from several papers) share a 'story' number; the
+    first row of each story (official first, then the newest) is the one the app shows."""
     new = pd.DataFrame(rows)
     d = pd.concat([new, old], ignore_index=True) if len(old) else new
     if d.empty:
@@ -773,28 +809,29 @@ def merge(rows: list[dict], old: pd.DataFrame) -> pd.DataFrame:
     d["when"] = pd.to_datetime(d.published, errors="coerce")
     cut = pd.Timestamp(dt.datetime.now(IST).replace(tzinfo=None)) - pd.Timedelta(days=KEEP_DAYS)
     d = d[d["when"].notna() & (d["when"] >= cut)]
-    d = d.drop_duplicates("link", keep="first").drop_duplicates(["headline", "source"], keep="first")
-    d = d.assign(_o=d.official.eq("yes").map({True: 0, False: 1})).sort_values(["_o", "when"], ascending=[True, False])
-    kept, kept_words = [], []
-    for _, r in d.iterrows():
-        w = _words(r.headline)
-        dup = None
-        for i, (k, kw) in enumerate(zip(kept, kept_words)):
-            if k["theme"] == r.theme and abs((k["when"] - r["when"]).days) <= 2 and w and kw and \
-                    len(w & kw) / len(w | kw) >= 0.45:
-                dup = i
+    d = d.drop_duplicates("link", keep="first").drop_duplicates("headline", keep="first")
+    d["_o"] = d.official.eq("yes").map({True: 0, False: 1})
+    d = d.sort_values(["_o", "when"], ascending=[True, False])
+    recs = d.to_dict("records")
+    leaders: list[dict] = []
+    for r in recs:
+        r["_w"] = _words(r["headline"])
+        for ld in leaders:
+            if _same_story(ld, r) or any(_same_story(m, r) for m in ld["_members"][-5:]):
+                r["story"] = ld["story"]
+                ld["_members"].append(r)
                 break
-        if dup is None:
-            kept.append(r.to_dict())
-            kept_words.append(w)
         else:
-            k = kept[dup]
-            try:
-                k["reports"] = int(k["reports"] or 1) + int(r.reports or 1)
-            except (TypeError, ValueError):
-                k["reports"] = 2
-    out = pd.DataFrame(kept)
-    return out.sort_values("when", ascending=False)[COLS]
+            r["story"] = len(leaders) + 1
+            r["_members"] = [r]
+            leaders.append(r)
+    for ld in leaders:
+        n = len(ld["_members"])
+        for m in ld["_members"]:
+            m["reports"] = n
+            m["lead"] = "yes" if m is ld else ""
+    out = pd.DataFrame([{k: v for k, v in r.items() if not k.startswith("_")} for r in recs])
+    return out.sort_values(["when", "lead"], ascending=[False, False])[COLS + ["story", "lead"]]
 
 
 def build() -> pd.DataFrame:
@@ -806,6 +843,7 @@ def build() -> pd.DataFrame:
             print(f"[market news] {fn.__name__} failed: {e!r}")
     try:
         old = pd.read_csv(OUT, dtype=str).fillna("")
+        old = old.drop(columns=[c for c in ("story", "lead") if c in old.columns])
     except Exception:
         old = pd.DataFrame(columns=COLS)
     if not rows:
@@ -814,7 +852,8 @@ def build() -> pd.DataFrame:
     d = merge(rows, old)
     OUT.parent.mkdir(exist_ok=True)
     d.to_csv(OUT, index=False)
-    print(f"[market news] saved {len(d)} items to {OUT.name}:", d.theme.value_counts().to_dict())
+    print(f"[market news] saved {len(d)} headlines in {d.story.nunique()} stories to {OUT.name}:",
+          d[d.lead == "yes"].theme.value_counts().to_dict())
     return d
 
 
@@ -844,6 +883,11 @@ def _selftest() -> None:
         ("Union Budget 2027: What the market expects from the finance minister", "budget", ""),
         ("Hemraj Group builds rice plants in Nigeria, expands export reach", None, None),
         ("Seeing COP31 through a metaphor", None, None),
+        ("Jharkhand utilities propose major power tariff hikes for FY 2027-28", None, None),
+        ("Nashik DPC sanctions Rs3cr for 150 agricultural drones for women", None, None),
+        ("Maldives braces for severe cyclone Kaani on Friday as IMD warns of gale-force winds", None, None),
+        ("US Treasury announces new sanctions on Iran shipping network", "sanctions", "up"),
+        ("Indian Stocks Edge Higher as Oil Prices Retreat", "crude", "down"),
     ]
     bad = 0
     for h, theme, d in cases:
@@ -856,6 +900,19 @@ def _selftest() -> None:
             print("     ", fx["title"])
     fx = explain("Govt imposes anti-dumping duty on Chinese steel imports for five years")
     print("\nExample:", fx["title"], "|", fx["verdict"], "|", fx["gain_stocks"], "|", fx["simple"][:100])
+    now = pd.Timestamp.now().floor("min")
+    rows = [_row(str(now - pd.Timedelta(hours=i)), "test", h, "", f"x{i}") for i, h in enumerate([
+        "Scotch whisky tariff row: UK presses India to fully implement trade deal",
+        "India, UK ease Scotch whisky standoff with release of 50,000 litres; wider tariff dispute persists",
+        "US Federal Reserve raises rates by 25 bps, sees multiple hikes in 2027",
+        "U.S. Fed raises interest rates despite extraordinary Trump pressure",
+        "EU Council clears India-EU FTA signing ahead of Modi's visit to Brussels"])]
+    m = merge(rows, pd.DataFrame(columns=COLS))
+    stories = m.groupby("story").headline.apply(list).tolist()
+    print("\nStories:", *stories, sep="\n  ")
+    if m.story.nunique() != 3:
+        bad += 1
+        print("BAD story grouping: expected 3 stories")
     if bad:
         sys.exit(f"{bad} sample headline(s) explained wrongly")
 
