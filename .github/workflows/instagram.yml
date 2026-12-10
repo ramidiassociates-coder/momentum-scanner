@@ -16,8 +16,6 @@ on:
         default: recap
         type: choice
         options: [recap, lesson]
-  push:   # TEMPORARY: preview on the feature branch; removed before merge
-    branches: [claude/project-thread-ivdkrf]
 
 jobs:
   post:
@@ -27,7 +25,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}   # main has the newest scan results
+          ref: main   # main has the newest scan results
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -45,10 +43,6 @@ jobs:
             python instagram.py --lesson --send
           else
             python instagram.py --send
-          fi
-          if [ "${{ github.event_name }}" = "push" ]; then
-            python instagram.py --lesson
-            python -c "import json,instagram as i; print('::notice::SNAP=' + json.dumps(i.index_snapshot()))"
           fi
       - uses: actions/upload-artifact@v4
         with:
