@@ -13,4 +13,8 @@ jobs:
           python-version: "3.12"
       - run: pip install pandas requests
       - run: echo skip probe
-      - run: if [ -f macro_news.py ]; then python macro_news.py --test && python macro_news.py && python -c "import pandas as pd; d=pd.read_csv('results/market_news.csv'); pd.set_option('display.width',250); pd.set_option('display.max_colwidth',110); print(d[['published','source','theme','direction','headline']].to_string()); print(d.verdict.head(15).to_string())"; fi
+      - run: python macro_news.py --test && python macro_news.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-news
+          path: results/market_news.csv
