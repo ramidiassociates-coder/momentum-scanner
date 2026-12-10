@@ -377,3 +377,10 @@ scan that runs before the day's prices are out can no longer log the previous da
   10-day hold). Not backtested yet, so the app sizes them at half the usual risk.
 - **📰 Company news tab:** good news, warnings and results/orders for the last 1-10 days, with search and links to
   the filings, marking stocks that are in today's swing lists.
+
+## Instagram page: daily posts for new learners
+
+`instagram.py` turns each day's scan into a ready-to-post Instagram carousel (1080 × 1350 images and a caption):
+a weekday "Market in 60 seconds" recap and a weekend lesson from the Learn corner. Education only, no stock calls.
+The **Instagram post** GitHub Action builds it after the daily scan and e-mails it to the `INSTAGRAM_TO` secret.
+Account setup, page name, bio, profile picture and posting rules: [docs/INSTAGRAM.md](docs/INSTAGRAM.md).

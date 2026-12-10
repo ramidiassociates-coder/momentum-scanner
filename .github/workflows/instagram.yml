@@ -1,0 +1,54 @@
+name: Instagram post
+
+# Builds a ready-to-post Instagram carousel (images + caption) and e-mails it to INSTAGRAM_TO.
+# Weekdays: market recap, right after the daily scan finishes. Weekends: a lesson from the Learn corner.
+# Download the images any time from the run's "instagram-post" artifact (Actions tab > this workflow > a run).
+on:
+  workflow_run:
+    workflows: ["Daily scan"]
+    types: [completed]
+  schedule:
+    - cron: "30 3 * * 0,6"   # 9:00 AM IST, Saturday and Sunday: weekend lesson
+  workflow_dispatch:
+    inputs:
+      kind:
+        description: "recap = today's market recap; lesson = a lesson carousel"
+        default: recap
+        type: choice
+        options: [recap, lesson]
+  push:   # TEMPORARY: preview on the feature branch; removed before merge
+    branches: [claude/project-thread-ivdkrf]
+
+jobs:
+  post:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'push' && github.ref || 'main' }}   # main has the newest scan results
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get install -y fonts-inter >/dev/null || echo "Inter font not installed, using DejaVu"
+      - run: pip install pandas yfinance pillow
+      - name: Build the post
+        env:
+          INSTAGRAM_HANDLE: ${{ vars.INSTAGRAM_HANDLE }}
+          INSTAGRAM_TO: ${{ secrets.INSTAGRAM_TO }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "${{ inputs.kind }}" = "lesson" ]; then
+            python instagram.py --lesson --send
+          else
+            python instagram.py --send
+          fi
+          if [ "${{ github.event_name }}" = "push" ]; then python instagram.py --lesson; fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: instagram-post
+          path: instagram_out/
+          retention-days: 14
