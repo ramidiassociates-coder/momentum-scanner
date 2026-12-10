@@ -53,7 +53,7 @@ The GitHub Action **Instagram post** builds the post for you:
 
 | When (IST) | What | Slides |
 |---|---|---|
-| Mon–Fri, about 5:30 PM (after the daily scan) | **Market in 60 seconds** recap | Nifty / Bank Nifty / Midcap / VIX · how many stocks rose or fell · sectors · company news explained · lesson + quiz · results calendar · follow |
+| Mon–Fri evening, when the daily scan finishes (usually 6–7 PM) | **Market in 60 seconds** recap | Nifty / Bank Nifty / Midcap / VIX · how many stocks rose or fell · sectors · company news explained · lesson + quiz · results calendar · follow |
 | Sat and Sun, 9 AM | **Weekend lesson** from the app's Learn corner | Cover · 2–4 lesson slides · quiz · follow |
 
 To post:
