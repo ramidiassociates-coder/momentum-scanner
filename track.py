@@ -10,21 +10,30 @@ from __future__ import annotations
 import datetime as dt
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 LOG = Path(__file__).parent / "results" / "signal_log.csv"
-COLS = ["date", "ticker", "kind", "entry", "stop", "target", "max_hold"]
+COLS = ["date", "ticker", "kind", "entry", "stop", "target", "max_hold", "target1", "entry_type"]
+# entry_type "buy_stop": buy only if the day after the signal trades above `entry` (swing rules from Dec 2026);
+# empty: bought at `entry` (the signal day's close), as older rows were logged
+T1_R = 2.0      # Target 1 in multiples of the risk, for rows logged before target1 was stored
+BOOK_AT_T1 = 0.5
 MOMENTUM_HOLD = 21  # trading days a momentum pick is followed (about a month)
 
 
 def log_swing(sw: pd.DataFrame, day: str | None = None) -> None:
+    """day: the date of the last price bar the setups were found on (not the date the scan ran), so a
+    scan that runs before the day's prices are out does not log yesterday's setups again under today's date."""
     if sw is None or sw.empty or "ticker" not in sw:
         return
     ok = sw[~sw.get("watch_only", pd.Series(False, index=sw.index)).fillna(False).astype(bool)]
     rows = pd.DataFrame({"date": day or dt.date.today().isoformat(), "ticker": ok.ticker,
                          "kind": "Swing: " + ok.setup.astype(str), "entry": ok.entry.round(2),
                          "stop": ok.stop.round(2), "target": ok.target.round(2),
-                         "max_hold": ok.get("max_hold", pd.Series(15, index=ok.index))})
+                         "max_hold": ok.get("max_hold", pd.Series(15, index=ok.index)),
+                         "target1": ok.get("target1", pd.Series(np.nan, index=ok.index)).round(2),
+                         "entry_type": "buy_stop"})
     _append(rows)
 
 
@@ -41,34 +50,86 @@ def _append(rows: pd.DataFrame) -> None:
     if rows.empty:
         return
     old = pd.read_csv(LOG) if LOG.exists() else pd.DataFrame(columns=COLS)
-    allr = pd.concat([old, rows[COLS]], ignore_index=True)
-    allr = allr.drop_duplicates(["date", "ticker", "kind"], keep="first")  # same-day re-runs don't double count
+    allr = pd.concat([old.reindex(columns=COLS), rows.reindex(columns=COLS)], ignore_index=True)
+    allr = dedupe(allr)
     LOG.parent.mkdir(exist_ok=True)
     allr.to_csv(LOG, index=False)
 
 
+def dedupe(log: pd.DataFrame) -> pd.DataFrame:
+    """One row per trade. A scan that ran before the day's prices were out re-logged the previous day's
+    setups (same stock, setup, entry and stop) under a new date; only the first one is a real signal."""
+    if log.empty:
+        return log
+    log = log.drop_duplicates(["date", "ticker", "kind"], keep="first")
+    key = log[["ticker", "kind"]].astype(str).agg("|".join, axis=1) + "|" + \
+        log.entry.round(2).astype(str) + "|" + log.stop.round(2).astype(str)
+    swing_ = log.kind.astype(str).str.startswith("Swing")
+    return log[~(swing_ & key.duplicated(keep="first"))].reset_index(drop=True)
+
+
 def evaluate(log: pd.DataFrame, closes: dict[str, pd.DataFrame]) -> pd.DataFrame:
-    """closes: ticker -> daily OHLC frame. Adds status, exit, return and days held."""
+    """closes: ticker -> daily OHLC frame. Adds status, exit, return and days held.
+
+    Swing trades follow the app's plan: at Target 1 half is sold and the stop on the rest moves to the
+    entry price; the rest is sold at the final target, at the entry price, or at the close on the last
+    planned day ("Time exit"). When one day touches both the stop and a target, the stop is assumed first.
+    ret is the blended result of the whole position."""
     out = []
+    log = dedupe(log)
     for r in log.itertuples():
         h = closes.get(r.ticker)
         rec = r._asdict()
         rec.update(status="No data", ret=None, days=None, exit=None)
-        if h is not None and not h.empty:
-            after = h[h.index.date > dt.date.fromisoformat(r.date)].iloc[: int(r.max_hold or 15)]
+        hold = int(r.max_hold) if pd.notna(r.max_hold) and r.max_hold else 15
+        if h is not None and not h.empty and r.entry:
+            after = h[h.index.date > dt.date.fromisoformat(r.date)].iloc[:hold]
             rec["status"], rec["days"] = "Open", len(after)
-            last = after.Close.iloc[-1] if len(after) else r.entry
+            buy_stop = str(getattr(r, "entry_type", "")) == "buy_stop"
+            if buy_stop:
+                if after.empty:
+                    rec["status"] = "Waiting for entry"
+                    out.append(rec)
+                    continue
+                if after.High.iloc[0] < r.entry:
+                    rec.update(status="Not triggered", days=1)
+                    out.append(rec)
+                    continue
+            last = float(after.Close.iloc[-1]) if len(after) else r.entry
+            t1 = getattr(r, "target1", np.nan)
+            if pd.notna(r.stop) and pd.notna(r.target) and not (pd.notna(t1) and t1 > 0):
+                t1 = r.entry + T1_R * (r.entry - r.stop)
+            if not (pd.notna(t1) and pd.notna(r.target) and t1 < r.target):
+                t1 = np.nan          # no partial booking (momentum picks, or old rows)
+            stop, got1, booked = r.stop, False, 0.0
             for i, (_, b) in enumerate(after.iterrows(), 1):
-                if pd.notna(r.stop) and b.Low <= r.stop:
-                    rec.update(status="Stop hit", exit=r.stop, days=i)
+                lo_, hi_ = b.Low, b.High
+                if buy_stop and i == 1:   # bought intraday: only the close is known to come after the fill
+                    lo_, hi_ = min(b.Close, r.entry), b.Close
+                if pd.notna(stop) and lo_ <= stop:
+                    if got1:
+                        rec.update(status="Target 1 hit, rest at cost", exit=r.entry, days=i)
+                    else:
+                        rec.update(status="Stop hit", exit=r.stop, days=i)
                     break
-                if pd.notna(r.target) and b.High >= r.target:
+                if pd.notna(r.target) and hi_ >= r.target:
                     rec.update(status="Target hit", exit=r.target, days=i)
+                    if pd.notna(t1) and not got1:
+                        got1, booked = True, t1
                     break
+                if pd.notna(t1) and not got1 and hi_ >= t1:
+                    got1, booked, stop = True, t1, r.entry
+                    rec["status"] = "Open · Target 1 booked"
             else:
-                if len(after) >= int(r.max_hold or 15):
-                    rec.update(status="Time exit", exit=last)
+                if len(after) >= hold:
+                    rec.update(status="Target 1 hit, rest on time" if got1 else "Time exit", exit=last)
             px = rec["exit"] if rec["exit"] is not None else last
-            rec["ret"] = px / r.entry - 1 if r.entry else None
+            if got1:
+                px = BOOK_AT_T1 * booked + (1 - BOOK_AT_T1) * px
+            rec["ret"] = px / r.entry - 1
         out.append(rec)
     return pd.DataFrame(out).drop(columns=["Index"], errors="ignore")
+
+
+OPEN = ("Open", "Open · Target 1 booked", "Waiting for entry")
+CLOSED = ("Target hit", "Target 1 hit, rest at cost", "Target 1 hit, rest on time", "Stop hit", "Time exit")

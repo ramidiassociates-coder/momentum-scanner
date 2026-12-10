@@ -1,0 +1,240 @@
+stocks 2018 prep 40s
+
+== Momentum burst (stop low_atr1.0, hold 15) ==
+Momentum b open base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n= 1501 win=44% stop=45% t1=14% pct=+0.53% pf=1.14 | OUT n= 1418 win=42% stop=46% t1=11% pct=+0.03% pf=1.01
+Momentum b open base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n= 1501 win=54% stop=39% t1=37% pct=+0.38% pf=1.11 | OUT n= 1425 win=50% stop=41% t1=34% pct=-0.15% pf=0.95
+Momentum b open base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n= 1501 win=47% stop=44% t1=6% pct=+0.46% pf=1.12 | OUT n= 1417 win=44% stop=45% t1=6% pct=-0.13% pf=0.96
+Momentum b stop base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n= 1084 win=45% stop=44% t1=13% pct=+0.58% pf=1.15 | OUT n=  969 win=42% stop=45% t1=10% pct=-0.16% pf=0.96
+Momentum b stop base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n= 1084 win=54% stop=38% t1=36% pct=+0.45% pf=1.14 | OUT n=  972 win=48% stop=41% t1=30% pct=-0.45% pf=0.87
+Momentum b stop base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n= 1084 win=47% stop=42% t1=4% pct=+0.47% pf=1.13 | OUT n=  969 win=43% stop=44% t1=5% pct=-0.25% pf=0.94
+Momentum b open breadth>50                                 plan 2R/3R  | IN n= 1410 win=44% stop=46% t1=14% pct=+0.38% pf=1.10 | OUT n=  998 win=44% stop=46% t1=13% pct=+0.37% pf=1.10
+Momentum b open breadth>50                                 plan 1R/2R  | IN n= 1410 win=53% stop=40% t1=37% pct=+0.29% pf=1.09 | OUT n=  998 win=51% stop=42% t1=34% pct=-0.00% pf=1.00
+Momentum b open breadth>50                                 plan 1.5R+trail | IN n= 1410 win=46% stop=44% t1=6% pct=+0.34% pf=1.09 | OUT n=  998 win=45% stop=45% t1=6% pct=+0.22% pf=1.06
+Momentum b stop breadth>50                                 plan 2R/3R  | IN n= 1023 win=44% stop=45% t1=12% pct=+0.40% pf=1.10 | OUT n=  708 win=43% stop=44% t1=11% pct=+0.08% pf=1.02
+Momentum b stop breadth>50                                 plan 1R/2R  | IN n= 1023 win=53% stop=39% t1=36% pct=+0.31% pf=1.09 | OUT n=  708 win=49% stop=41% t1=30% pct=-0.26% pf=0.93
+Momentum b stop breadth>50                                 plan 1.5R+trail | IN n= 1023 win=46% stop=43% t1=4% pct=+0.28% pf=1.08 | OUT n=  708 win=44% stop=44% t1=5% pct=-0.01% pf=1.00
+Momentum b open breadth>50 + RS90                          plan 2R/3R  | IN n=  666 win=43% stop=47% t1=14% pct=+0.28% pf=1.07 | OUT n=  503 win=46% stop=45% t1=14% pct=+0.76% pf=1.20
+Momentum b open breadth>50 + RS90                          plan 1R/2R  | IN n=  666 win=52% stop=42% t1=37% pct=+0.08% pf=1.02 | OUT n=  503 win=54% stop=41% t1=39% pct=+0.30% pf=1.09
+Momentum b open breadth>50 + RS90                          plan 1.5R+trail | IN n=  666 win=46% stop=46% t1=6% pct=+0.25% pf=1.07 | OUT n=  503 win=48% stop=44% t1=8% pct=+0.63% pf=1.17
+Momentum b stop breadth>50 + RS90                          plan 2R/3R  | IN n=  483 win=43% stop=47% t1=12% pct=+0.09% pf=1.02 | OUT n=  370 win=47% stop=44% t1=13% pct=+0.64% pf=1.17
+Momentum b stop breadth>50 + RS90                          plan 1R/2R  | IN n=  483 win=52% stop=42% t1=35% pct=-0.07% pf=0.98 | OUT n=  370 win=54% stop=40% t1=36% pct=+0.25% pf=1.07
+Momentum b stop breadth>50 + RS90                          plan 1.5R+trail | IN n=  483 win=46% stop=46% t1=4% pct=-0.07% pf=0.98 | OUT n=  370 win=48% stop=43% t1=7% pct=+0.55% pf=1.15
+Momentum b open breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=  628 win=45% stop=46% t1=14% pct=+0.55% pf=1.14 | OUT n=  461 win=47% stop=44% t1=14% pct=+0.97% pf=1.27
+Momentum b open breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=  628 win=53% stop=41% t1=37% pct=+0.20% pf=1.06 | OUT n=  461 win=55% stop=39% t1=39% pct=+0.53% pf=1.16
+Momentum b open breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=  628 win=48% stop=44% t1=6% pct=+0.47% pf=1.12 | OUT n=  461 win=49% stop=42% t1=8% pct=+0.79% pf=1.23
+Momentum b stop breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=  448 win=45% stop=46% t1=12% pct=+0.41% pf=1.10 | OUT n=  338 win=49% stop=42% t1=13% pct=+1.07% pf=1.30
+Momentum b stop breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=  448 win=53% stop=42% t1=35% pct=+0.09% pf=1.03 | OUT n=  338 win=55% stop=38% t1=37% pct=+0.61% pf=1.19
+Momentum b stop breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=  448 win=47% stop=45% t1=4% pct=+0.19% pf=1.05 | OUT n=  338 win=50% stop=41% t1=7% pct=+0.94% pf=1.27
+Momentum b open breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=  459 win=43% stop=47% t1=13% pct=-0.20% pf=0.95 | OUT n=  395 win=43% stop=44% t1=10% pct=+0.37% pf=1.11
+Momentum b open breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=  459 win=53% stop=39% t1=36% pct=-0.01% pf=1.00 | OUT n=  395 win=51% stop=40% t1=31% pct=+0.06% pf=1.02
+Momentum b open breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=  459 win=46% stop=44% t1=4% pct=-0.08% pf=0.98 | OUT n=  395 win=44% stop=44% t1=4% pct=+0.03% pf=1.01
+Momentum b stop breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=  322 win=42% stop=46% t1=11% pct=-0.25% pf=0.94 | OUT n=  270 win=43% stop=42% t1=8% pct=-0.03% pf=0.99
+Momentum b stop breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=  322 win=51% stop=40% t1=32% pct=-0.20% pf=0.94 | OUT n=  270 win=46% stop=40% t1=25% pct=-0.48% pf=0.86
+Momentum b stop breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=  322 win=45% stop=44% t1=4% pct=-0.25% pf=0.94 | OUT n=  270 win=43% stop=42% t1=5% pct=-0.33% pf=0.91
+Momentum b open breadth>50 + RS90 + large                  plan 2R/3R  | IN n=  201 win=42% stop=47% t1=10% pct=-0.30% pf=0.93 | OUT n=  192 win=45% stop=44% t1=11% pct=+0.69% pf=1.19
+Momentum b open breadth>50 + RS90 + large                  plan 1R/2R  | IN n=  201 win=52% stop=39% t1=33% pct=-0.06% pf=0.98 | OUT n=  192 win=50% stop=41% t1=33% pct=+0.10% pf=1.03
+Momentum b open breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=  201 win=45% stop=45% t1=4% pct=-0.26% pf=0.93 | OUT n=  192 win=46% stop=44% t1=6% pct=+0.37% pf=1.10
+Momentum b stop breadth>50 + RS90 + large                  plan 2R/3R  | IN n=  130 win=39% stop=48% t1=5% pct=-1.16% pf=0.73 | OUT n=  129 win=46% stop=43% t1=10% pct=+0.36% pf=1.10
+Momentum b stop breadth>50 + RS90 + large                  plan 1R/2R  | IN n=  130 win=49% stop=41% t1=32% pct=-0.67% pf=0.81 | OUT n=  129 win=50% stop=40% t1=30% pct=-0.02% pf=1.00
+Momentum b stop breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=  130 win=42% stop=46% t1=2% pct=-1.05% pf=0.74 | OUT n=  129 win=47% stop=42% t1=8% pct=+0.05% pf=1.01
+Momentum b open breadth>55 + RS90                          plan 2R/3R  | IN n=  623 win=43% stop=48% t1=14% pct=+0.32% pf=1.08 | OUT n=  454 win=46% stop=44% t1=14% pct=+0.76% pf=1.20
+Momentum b open breadth>55 + RS90                          plan 1R/2R  | IN n=  623 win=52% stop=42% t1=37% pct=+0.15% pf=1.04 | OUT n=  454 win=54% stop=41% t1=38% pct=+0.29% pf=1.09
+Momentum b open breadth>55 + RS90                          plan 1.5R+trail | IN n=  623 win=46% stop=46% t1=6% pct=+0.29% pf=1.08 | OUT n=  454 win=48% stop=43% t1=8% pct=+0.66% pf=1.18
+Momentum b stop breadth>55 + RS90                          plan 2R/3R  | IN n=  458 win=43% stop=48% t1=12% pct=+0.09% pf=1.02 | OUT n=  338 win=47% stop=44% t1=12% pct=+0.57% pf=1.15
+Momentum b stop breadth>55 + RS90                          plan 1R/2R  | IN n=  458 win=52% stop=43% t1=36% pct=-0.10% pf=0.97 | OUT n=  338 win=53% stop=39% t1=35% pct=+0.24% pf=1.07
+Momentum b stop breadth>55 + RS90                          plan 1.5R+trail | IN n=  458 win=45% stop=47% t1=4% pct=-0.06% pf=0.98 | OUT n=  338 win=47% stop=43% t1=6% pct=+0.51% pf=1.14
+
+== Momentum burst (stop atr3.0, hold 15) ==
+Momentum b open base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n=  244 win=50% stop=30% t1=4% pct=+0.47% pf=1.13 | OUT n=  346 win=49% stop=28% t1=3% pct=+0.08% pf=1.03
+Momentum b open base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n=  244 win=55% stop=28% t1=18% pct=+0.30% pf=1.09 | OUT n=  347 win=54% stop=26% t1=16% pct=+0.28% pf=1.09
+Momentum b open base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n=  244 win=51% stop=29% t1=2% pct=+0.45% pf=1.13 | OUT n=  346 win=51% stop=28% t1=2% pct=+0.29% pf=1.09
+Momentum b stop base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n=  123 win=55% stop=23% t1=4% pct=+0.99% pf=1.35 | OUT n=  170 win=52% stop=22% t1=2% pct=+0.53% pf=1.19
+Momentum b stop base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n=  123 win=56% stop=23% t1=14% pct=+0.80% pf=1.29 | OUT n=  170 win=54% stop=21% t1=10% pct=+0.60% pf=1.23
+Momentum b stop base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n=  123 win=55% stop=23% t1=1% pct=+0.93% pf=1.33 | OUT n=  170 win=52% stop=22% t1=1% pct=+0.51% pf=1.19
+Momentum b open breadth>50                                 plan 2R/3R  | IN n=  233 win=51% stop=28% t1=4% pct=+0.56% pf=1.16 | OUT n=  188 win=52% stop=26% t1=2% pct=+0.49% pf=1.17
+Momentum b open breadth>50                                 plan 1R/2R  | IN n=  233 win=55% stop=26% t1=18% pct=+0.42% pf=1.13 | OUT n=  188 win=56% stop=25% t1=15% pct=+0.72% pf=1.26
+Momentum b open breadth>50                                 plan 1.5R+trail | IN n=  233 win=52% stop=28% t1=2% pct=+0.54% pf=1.16 | OUT n=  188 win=52% stop=26% t1=1% pct=+0.54% pf=1.19
+Momentum b stop breadth>50                                 plan 2R/3R  | IN n=  119 win=55% stop=22% t1=4% pct=+0.96% pf=1.35 | OUT n=   94 win=55% stop=18% t1=2% pct=+1.15% pf=1.49
+Momentum b stop breadth>50                                 plan 1R/2R  | IN n=  119 win=56% stop=22% t1=13% pct=+0.80% pf=1.29 | OUT n=   94 win=56% stop=18% t1=10% pct=+1.15% pf=1.50
+Momentum b stop breadth>50                                 plan 1.5R+trail | IN n=  119 win=55% stop=22% t1=1% pct=+0.91% pf=1.33 | OUT n=   94 win=55% stop=18% t1=1% pct=+1.08% pf=1.46
+Momentum b open breadth>50 + RS90                          plan 2R/3R  | IN n=   69 win=49% stop=29% t1=4% pct=+0.35% pf=1.11 | OUT n=   61 win=69% stop=13% t1=3% pct=+2.91% pf=2.67
+Momentum b open breadth>50 + RS90                          plan 1R/2R  | IN n=   69 win=56% stop=28% t1=25% pct=+0.10% pf=1.03 | OUT n=   61 win=74% stop=13% t1=23% pct=+3.05% pf=2.93
+Momentum b open breadth>50 + RS90                          plan 1.5R+trail | IN n=   69 win=51% stop=29% t1=3% pct=+0.38% pf=1.12 | OUT n=   61 win=70% stop=13% t1=3% pct=+3.22% pf=2.94
+Momentum b stop breadth>50 + RS90                          plan 2R/3R  | IN n=   38 win=58% stop=29% t1=8% pct=+0.65% pf=1.21 | OUT n=   31 win=64% stop=13% t1=6% pct=+2.89% pf=2.63
+Momentum b stop breadth>50 + RS90                          plan 1R/2R  | IN n=   38 win=60% stop=29% t1=18% pct=+0.40% pf=1.13 | OUT n=   31 win=68% stop=13% t1=16% pct=+2.68% pf=2.62
+Momentum b stop breadth>50 + RS90                          plan 1.5R+trail | IN n=   38 win=58% stop=29% t1=3% pct=+0.47% pf=1.15 | OUT n=   31 win=64% stop=13% t1=3% pct=+2.61% pf=2.47
+Momentum b open breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=   65 win=49% stop=29% t1=5% pct=+0.40% pf=1.12 | OUT n=   60 win=68% stop=13% t1=3% pct=+2.92% pf=2.65
+Momentum b open breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=   65 win=57% stop=28% t1=26% pct=+0.13% pf=1.04 | OUT n=   60 win=73% stop=13% t1=23% pct=+3.01% pf=2.88
+Momentum b open breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=   65 win=51% stop=29% t1=3% pct=+0.43% pf=1.13 | OUT n=   60 win=70% stop=13% t1=3% pct=+3.14% pf=2.86
+Momentum b stop breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=   34 win=59% stop=29% t1=9% pct=+0.86% pf=1.28 | OUT n=   31 win=64% stop=13% t1=6% pct=+2.89% pf=2.63
+Momentum b stop breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=   34 win=62% stop=29% t1=21% pct=+0.58% pf=1.20 | OUT n=   31 win=68% stop=13% t1=16% pct=+2.68% pf=2.62
+Momentum b stop breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=   34 win=59% stop=29% t1=3% pct=+0.66% pf=1.22 | OUT n=   31 win=64% stop=13% t1=3% pct=+2.61% pf=2.47
+Momentum b open breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=  128 win=51% stop=27% t1=4% pct=+0.59% pf=1.19 | OUT n=  107 win=53% stop=19% t1=1% pct=+0.94% pf=1.41
+Momentum b open breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=  128 win=58% stop=25% t1=17% pct=+0.72% pf=1.26 | OUT n=  107 win=58% stop=18% t1=14% pct=+1.25% pf=1.58
+Momentum b open breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=  128 win=53% stop=27% t1=1% pct=+0.72% pf=1.24 | OUT n=  107 win=54% stop=19% t1=0% pct=+1.03% pf=1.46
+Momentum b stop breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=   73 win=52% stop=23% t1=3% pct=+0.44% pf=1.15 | OUT n=   62 win=58% stop=14% t1=2% pct=+1.37% pf=1.68
+Momentum b stop breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=   73 win=56% stop=23% t1=14% pct=+0.35% pf=1.13 | OUT n=   62 win=58% stop=14% t1=8% pct=+1.39% pf=1.69
+Momentum b stop breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=   73 win=52% stop=23% t1=0% pct=+0.27% pf=1.10 | OUT n=   62 win=58% stop=14% t1=0% pct=+1.30% pf=1.65
+Momentum b open breadth>50 + RS90 + large                  plan 2R/3R  | IN n=   42 win=50% stop=31% t1=2% pct=-0.79% pf=0.78 | OUT n=   34 win=71% stop=6% t1=3% pct=+3.85% pf=4.16
+Momentum b open breadth>50 + RS90 + large                  plan 1R/2R  | IN n=   42 win=57% stop=31% t1=17% pct=-0.73% pf=0.78 | OUT n=   34 win=74% stop=6% t1=21% pct=+3.82% pf=4.56
+Momentum b open breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=   42 win=52% stop=31% t1=2% pct=-0.66% pf=0.81 | OUT n=   34 win=74% stop=6% t1=0% pct=+4.12% pf=4.83
+Momentum b stop breadth>50 + RS90 + large                  plan 2R/3R  | IN n=   25 win=56% stop=28% t1=4% pct=-0.23% pf=0.92 | OUT n=   16 win=75% stop=0% t1=6% pct=+4.89% pf=9.42
+Momentum b stop breadth>50 + RS90 + large                  plan 1R/2R  | IN n=   25 win=60% stop=28% t1=12% pct=-0.31% pf=0.89 | OUT n=   16 win=75% stop=0% t1=12% pct=+4.41% pf=8.60
+Momentum b stop breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=   25 win=56% stop=28% t1=0% pct=-0.40% pf=0.87 | OUT n=   16 win=75% stop=0% t1=0% pct=+4.40% pf=8.58
+Momentum b open breadth>55 + RS90                          plan 2R/3R  | IN n=   68 win=48% stop=29% t1=4% pct=+0.33% pf=1.10 | OUT n=   54 win=68% stop=15% t1=2% pct=+2.52% pf=2.30
+Momentum b open breadth>55 + RS90                          plan 1R/2R  | IN n=   68 win=56% stop=28% t1=25% pct=+0.08% pf=1.02 | OUT n=   54 win=74% stop=15% t1=24% pct=+2.75% pf=2.56
+Momentum b open breadth>55 + RS90                          plan 1.5R+trail | IN n=   68 win=50% stop=29% t1=3% pct=+0.36% pf=1.11 | OUT n=   54 win=70% stop=15% t1=2% pct=+2.83% pf=2.53
+Momentum b stop breadth>55 + RS90                          plan 2R/3R  | IN n=   37 win=57% stop=30% t1=8% pct=+0.64% pf=1.20 | OUT n=   24 win=62% stop=17% t1=4% pct=+2.05% pf=1.93
+Momentum b stop breadth>55 + RS90                          plan 1R/2R  | IN n=   37 win=60% stop=30% t1=19% pct=+0.38% pf=1.12 | OUT n=   24 win=67% stop=17% t1=17% pct=+1.94% pf=1.95
+Momentum b stop breadth>55 + RS90                          plan 1.5R+trail | IN n=   37 win=57% stop=30% t1=3% pct=+0.46% pf=1.14 | OUT n=   24 win=62% stop=17% t1=0% pct=+1.62% pf=1.73
+
+== Base breakout (stop orig0, hold 25) ==
+Base break open base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n=  552 win=43% stop=52% t1=24% pct=+1.22% pf=1.36 | OUT n=  863 win=35% stop=60% t1=20% pct=-0.28% pf=0.92
+Base break open base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n=  552 win=52% stop=45% t1=46% pct=+0.46% pf=1.16 | OUT n=  866 win=48% stop=49% t1=43% pct=-0.41% pf=0.86
+Base break open base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n=  552 win=46% stop=50% t1=6% pct=+1.08% pf=1.33 | OUT n=  862 win=41% stop=55% t1=7% pct=-0.26% pf=0.92
+Base break stop base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n=  387 win=44% stop=50% t1=22% pct=+1.27% pf=1.36 | OUT n=  561 win=38% stop=57% t1=20% pct=-0.06% pf=0.98
+Base break stop base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n=  387 win=54% stop=42% t1=44% pct=+0.80% pf=1.27 | OUT n=  563 win=50% stop=47% t1=43% pct=-0.15% pf=0.95
+Base break stop base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n=  387 win=47% stop=48% t1=5% pct=+1.03% pf=1.30 | OUT n=  561 win=43% stop=54% t1=5% pct=+0.03% pf=1.01
+Base break open breadth>50                                 plan 2R/3R  | IN n=  527 win=43% stop=52% t1=24% pct=+1.28% pf=1.38 | OUT n=  514 win=37% stop=57% t1=21% pct=+0.06% pf=1.02
+Base break open breadth>50                                 plan 1R/2R  | IN n=  527 win=53% stop=45% t1=47% pct=+0.49% pf=1.17 | OUT n=  514 win=50% stop=47% t1=45% pct=-0.17% pf=0.94
+Base break open breadth>50                                 plan 1.5R+trail | IN n=  527 win=46% stop=50% t1=6% pct=+1.15% pf=1.35 | OUT n=  514 win=42% stop=53% t1=7% pct=-0.03% pf=0.99
+Base break stop breadth>50                                 plan 2R/3R  | IN n=  372 win=44% stop=49% t1=23% pct=+1.41% pf=1.40 | OUT n=  337 win=39% stop=55% t1=20% pct=+0.14% pf=1.04
+Base break stop breadth>50                                 plan 1R/2R  | IN n=  372 win=54% stop=42% t1=45% pct=+0.90% pf=1.31 | OUT n=  337 win=51% stop=45% t1=44% pct=-0.06% pf=0.98
+Base break stop breadth>50                                 plan 1.5R+trail | IN n=  372 win=47% stop=48% t1=5% pct=+1.15% pf=1.34 | OUT n=  337 win=44% stop=52% t1=5% pct=+0.27% pf=1.08
+Base break open breadth>50 + RS90                          plan 2R/3R  | IN n=  157 win=46% stop=50% t1=24% pct=+2.34% pf=1.67 | OUT n=  183 win=38% stop=55% t1=24% pct=+0.27% pf=1.08
+Base break open breadth>50 + RS90                          plan 1R/2R  | IN n=  157 win=54% stop=44% t1=47% pct=+1.10% pf=1.36 | OUT n=  183 win=51% stop=45% t1=44% pct=+0.02% pf=1.01
+Base break open breadth>50 + RS90                          plan 1.5R+trail | IN n=  157 win=47% stop=48% t1=4% pct=+2.26% pf=1.66 | OUT n=  183 win=43% stop=51% t1=6% pct=+0.02% pf=1.01
+Base break stop breadth>50 + RS90                          plan 2R/3R  | IN n=  108 win=48% stop=46% t1=24% pct=+2.19% pf=1.64 | OUT n=  123 win=43% stop=50% t1=24% pct=+0.63% pf=1.18
+Base break stop breadth>50 + RS90                          plan 1R/2R  | IN n=  108 win=56% stop=39% t1=45% pct=+1.62% pf=1.56 | OUT n=  123 win=54% stop=42% t1=44% pct=+0.36% pf=1.12
+Base break stop breadth>50 + RS90                          plan 1.5R+trail | IN n=  108 win=50% stop=44% t1=6% pct=+2.20% pf=1.67 | OUT n=  123 win=46% stop=47% t1=5% pct=+0.72% pf=1.22
+Base break open breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=  153 win=46% stop=49% t1=25% pct=+2.49% pf=1.73 | OUT n=  174 win=39% stop=54% t1=24% pct=+0.35% pf=1.10
+Base break open breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=  153 win=54% stop=43% t1=48% pct=+1.26% pf=1.43 | OUT n=  174 win=52% stop=44% t1=45% pct=+0.18% pf=1.06
+Base break open breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=  153 win=48% stop=48% t1=3% pct=+2.44% pf=1.73 | OUT n=  174 win=44% stop=51% t1=6% pct=+0.03% pf=1.01
+Base break stop breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=  104 win=49% stop=45% t1=25% pct=+2.42% pf=1.73 | OUT n=  117 win=44% stop=50% t1=24% pct=+0.73% pf=1.22
+Base break stop breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=  104 win=58% stop=38% t1=46% pct=+1.88% pf=1.68 | OUT n=  117 win=55% stop=41% t1=44% pct=+0.50% pf=1.18
+Base break stop breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=  104 win=51% stop=43% t1=5% pct=+2.46% pf=1.77 | OUT n=  117 win=47% stop=47% t1=5% pct=+0.66% pf=1.21
+Base break open breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=  217 win=45% stop=49% t1=26% pct=+1.50% pf=1.50 | OUT n=  284 win=37% stop=56% t1=19% pct=+0.09% pf=1.03
+Base break open breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=  217 win=57% stop=42% t1=52% pct=+0.82% pf=1.33 | OUT n=  284 win=50% stop=46% t1=44% pct=+0.01% pf=1.00
+Base break open breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=  217 win=49% stop=47% t1=7% pct=+1.19% pf=1.41 | OUT n=  284 win=42% stop=52% t1=5% pct=-0.10% pf=0.97
+Base break stop breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=  159 win=43% stop=49% t1=20% pct=+1.38% pf=1.43 | OUT n=  184 win=38% stop=55% t1=17% pct=-0.21% pf=0.94
+Base break stop breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=  159 win=55% stop=41% t1=46% pct=+0.99% pf=1.39 | OUT n=  184 win=50% stop=46% t1=40% pct=-0.21% pf=0.93
+Base break stop breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=  159 win=48% stop=46% t1=4% pct=+1.21% pf=1.41 | OUT n=  184 win=43% stop=51% t1=4% pct=-0.08% pf=0.97
+Base break open breadth>50 + RS90 + large                  plan 2R/3R  | IN n=   59 win=39% stop=54% t1=20% pct=+0.53% pf=1.13 | OUT n=  107 win=39% stop=51% t1=22% pct=+0.62% pf=1.19
+Base break open breadth>50 + RS90 + large                  plan 1R/2R  | IN n=   59 win=52% stop=46% t1=48% pct=+0.14% pf=1.04 | OUT n=  107 win=50% stop=45% t1=41% pct=+0.28% pf=1.10
+Base break open breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=   59 win=42% stop=51% t1=5% pct=+0.43% pf=1.11 | OUT n=  107 win=42% stop=50% t1=3% pct=-0.00% pf=1.00
+Base break stop breadth>50 + RS90 + large                  plan 2R/3R  | IN n=   44 win=46% stop=48% t1=25% pct=+1.23% pf=1.34 | OUT n=   66 win=44% stop=47% t1=21% pct=+0.83% pf=1.26
+Base break stop breadth>50 + RS90 + large                  plan 1R/2R  | IN n=   44 win=55% stop=39% t1=46% pct=+0.90% pf=1.31 | OUT n=   66 win=53% stop=42% t1=38% pct=+0.46% pf=1.16
+Base break stop breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=   44 win=50% stop=43% t1=4% pct=+1.62% pf=1.49 | OUT n=   66 win=47% stop=46% t1=2% pct=+0.67% pf=1.22
+Base break open breadth>55 + RS90                          plan 2R/3R  | IN n=  152 win=46% stop=50% t1=24% pct=+2.43% pf=1.70 | OUT n=  167 win=39% stop=54% t1=24% pct=+0.45% pf=1.13
+Base break open breadth>55 + RS90                          plan 1R/2R  | IN n=  152 win=54% stop=44% t1=47% pct=+1.11% pf=1.37 | OUT n=  167 win=52% stop=44% t1=46% pct=+0.17% pf=1.06
+Base break open breadth>55 + RS90                          plan 1.5R+trail | IN n=  152 win=47% stop=49% t1=4% pct=+2.32% pf=1.69 | OUT n=  167 win=44% stop=50% t1=5% pct=+0.20% pf=1.06
+Base break stop breadth>55 + RS90                          plan 2R/3R  | IN n=  104 win=49% stop=47% t1=25% pct=+2.31% pf=1.67 | OUT n=  113 win=43% stop=50% t1=24% pct=+0.77% pf=1.23
+Base break stop breadth>55 + RS90                          plan 1R/2R  | IN n=  104 win=57% stop=39% t1=45% pct=+1.62% pf=1.56 | OUT n=  113 win=54% stop=42% t1=45% pct=+0.39% pf=1.14
+Base break stop breadth>55 + RS90                          plan 1.5R+trail | IN n=  104 win=51% stop=45% t1=6% pct=+2.28% pf=1.69 | OUT n=  113 win=47% stop=47% t1=4% pct=+0.87% pf=1.27
+
+== 52-week high breakout (stop low_atr1.0, hold 20) ==
+52-week hi open base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n= 1736 win=41% stop=53% t1=20% pct=+0.34% pf=1.09 | OUT n= 1333 win=38% stop=56% t1=17% pct=-0.08% pf=0.98
+52-week hi open base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n= 1736 win=51% stop=46% t1=41% pct=-0.07% pf=0.98 | OUT n= 1343 win=49% stop=47% t1=41% pct=-0.21% pf=0.94
+52-week hi open base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n= 1736 win=44% stop=51% t1=7% pct=+0.21% pf=1.06 | OUT n= 1335 win=41% stop=53% t1=7% pct=-0.21% pf=0.94
+52-week hi stop base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n= 1082 win=44% stop=49% t1=19% pct=+0.79% pf=1.20 | OUT n=  851 win=40% stop=52% t1=16% pct=+0.20% pf=1.05
+52-week hi stop base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n= 1082 win=54% stop=42% t1=41% pct=+0.40% pf=1.12 | OUT n=  862 win=51% stop=44% t1=41% pct=-0.03% pf=0.99
+52-week hi stop base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n= 1082 win=46% stop=48% t1=6% pct=+0.52% pf=1.14 | OUT n=  855 win=44% stop=49% t1=5% pct=+0.18% pf=1.05
+52-week hi open breadth>50                                 plan 2R/3R  | IN n= 1654 win=42% stop=53% t1=20% pct=+0.40% pf=1.10 | OUT n=  989 win=38% stop=56% t1=18% pct=+0.01% pf=1.00
+52-week hi open breadth>50                                 plan 1R/2R  | IN n= 1654 win=51% stop=46% t1=41% pct=-0.03% pf=0.99 | OUT n=  994 win=50% stop=46% t1=42% pct=-0.06% pf=0.98
+52-week hi open breadth>50                                 plan 1.5R+trail | IN n= 1654 win=44% stop=51% t1=7% pct=+0.28% pf=1.07 | OUT n=  991 win=42% stop=53% t1=7% pct=-0.05% pf=0.99
+52-week hi stop breadth>50                                 plan 2R/3R  | IN n= 1043 win=44% stop=49% t1=19% pct=+0.86% pf=1.22 | OUT n=  634 win=39% stop=52% t1=16% pct=+0.16% pf=1.04
+52-week hi stop breadth>50                                 plan 1R/2R  | IN n= 1043 win=54% stop=42% t1=41% pct=+0.43% pf=1.13 | OUT n=  639 win=51% stop=44% t1=41% pct=+0.00% pf=1.00
+52-week hi stop breadth>50                                 plan 1.5R+trail | IN n= 1043 win=46% stop=48% t1=6% pct=+0.58% pf=1.15 | OUT n=  638 win=43% stop=49% t1=6% pct=+0.16% pf=1.04
+52-week hi open breadth>50 + RS90                          plan 2R/3R  | IN n=  846 win=40% stop=54% t1=20% pct=+0.46% pf=1.11 | OUT n=  621 win=36% stop=57% t1=20% pct=-0.11% pf=0.97
+52-week hi open breadth>50 + RS90                          plan 1R/2R  | IN n=  846 win=50% stop=47% t1=42% pct=-0.11% pf=0.97 | OUT n=  623 win=49% stop=47% t1=42% pct=-0.20% pf=0.94
+52-week hi open breadth>50 + RS90                          plan 1.5R+trail | IN n=  846 win=43% stop=52% t1=8% pct=+0.24% pf=1.06 | OUT n=  621 win=40% stop=54% t1=7% pct=-0.17% pf=0.96
+52-week hi stop breadth>50 + RS90                          plan 2R/3R  | IN n=  525 win=44% stop=50% t1=21% pct=+0.97% pf=1.23 | OUT n=  411 win=40% stop=53% t1=18% pct=+0.35% pf=1.08
+52-week hi stop breadth>50 + RS90                          plan 1R/2R  | IN n=  525 win=52% stop=43% t1=42% pct=+0.27% pf=1.08 | OUT n=  412 win=50% stop=45% t1=41% pct=+0.03% pf=1.01
+52-week hi stop breadth>50 + RS90                          plan 1.5R+trail | IN n=  525 win=45% stop=49% t1=6% pct=+0.40% pf=1.10 | OUT n=  411 win=43% stop=51% t1=6% pct=+0.22% pf=1.06
+52-week hi open breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=  846 win=40% stop=54% t1=20% pct=+0.46% pf=1.11 | OUT n=  621 win=36% stop=57% t1=20% pct=-0.11% pf=0.97
+52-week hi open breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=  846 win=50% stop=47% t1=42% pct=-0.11% pf=0.97 | OUT n=  623 win=49% stop=47% t1=42% pct=-0.20% pf=0.94
+52-week hi open breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=  846 win=43% stop=52% t1=8% pct=+0.24% pf=1.06 | OUT n=  621 win=40% stop=54% t1=7% pct=-0.17% pf=0.96
+52-week hi stop breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=  525 win=44% stop=50% t1=21% pct=+0.97% pf=1.23 | OUT n=  411 win=40% stop=53% t1=18% pct=+0.35% pf=1.08
+52-week hi stop breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=  525 win=52% stop=43% t1=42% pct=+0.27% pf=1.08 | OUT n=  412 win=50% stop=45% t1=41% pct=+0.03% pf=1.01
+52-week hi stop breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=  525 win=45% stop=49% t1=6% pct=+0.40% pf=1.10 | OUT n=  411 win=43% stop=51% t1=6% pct=+0.22% pf=1.06
+52-week hi open breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=  629 win=43% stop=52% t1=20% pct=+0.67% pf=1.18 | OUT n=  503 win=39% stop=55% t1=17% pct=+0.07% pf=1.02
+52-week hi open breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=  629 win=54% stop=43% t1=43% pct=+0.24% pf=1.08 | OUT n=  508 win=51% stop=45% t1=41% pct=+0.11% pf=1.04
+52-week hi open breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=  629 win=46% stop=49% t1=6% pct=+0.51% pf=1.15 | OUT n=  505 win=43% stop=52% t1=5% pct=+0.03% pf=1.01
+52-week hi stop breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=  417 win=46% stop=49% t1=18% pct=+0.90% pf=1.25 | OUT n=  316 win=42% stop=50% t1=16% pct=+0.49% pf=1.14
+52-week hi stop breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=  417 win=55% stop=42% t1=40% pct=+0.49% pf=1.16 | OUT n=  320 win=52% stop=42% t1=40% pct=+0.29% pf=1.09
+52-week hi stop breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=  417 win=48% stop=48% t1=6% pct=+0.57% pf=1.16 | OUT n=  319 win=46% stop=46% t1=5% pct=+0.43% pf=1.13
+52-week hi open breadth>50 + RS90 + large                  plan 2R/3R  | IN n=  295 win=40% stop=54% t1=19% pct=+0.47% pf=1.12 | OUT n=  314 win=38% stop=56% t1=19% pct=-0.05% pf=0.99
+52-week hi open breadth>50 + RS90 + large                  plan 1R/2R  | IN n=  295 win=50% stop=46% t1=39% pct=-0.02% pf=0.99 | OUT n=  316 win=50% stop=46% t1=40% pct=-0.06% pf=0.98
+52-week hi open breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=  295 win=43% stop=51% t1=8% pct=+0.06% pf=1.02 | OUT n=  314 win=41% stop=54% t1=5% pct=-0.17% pf=0.95
+52-week hi stop breadth>50 + RS90 + large                  plan 2R/3R  | IN n=  178 win=40% stop=52% t1=18% pct=+0.24% pf=1.06 | OUT n=  200 win=44% stop=51% t1=18% pct=+0.65% pf=1.17
+52-week hi stop breadth>50 + RS90 + large                  plan 1R/2R  | IN n=  178 win=51% stop=43% t1=36% pct=+0.05% pf=1.01 | OUT n=  201 win=52% stop=44% t1=39% pct=+0.31% pf=1.10
+52-week hi stop breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=  178 win=43% stop=50% t1=6% pct=-0.31% pf=0.92 | OUT n=  200 win=46% stop=48% t1=4% pct=+0.47% pf=1.13
+52-week hi open breadth>55 + RS90                          plan 2R/3R  | IN n=  818 win=41% stop=54% t1=20% pct=+0.56% pf=1.13 | OUT n=  574 win=37% stop=57% t1=20% pct=+0.09% pf=1.02
+52-week hi open breadth>55 + RS90                          plan 1R/2R  | IN n=  818 win=50% stop=47% t1=42% pct=-0.04% pf=0.99 | OUT n=  575 win=49% stop=47% t1=43% pct=-0.22% pf=0.94
+52-week hi open breadth>55 + RS90                          plan 1.5R+trail | IN n=  818 win=44% stop=52% t1=8% pct=+0.29% pf=1.07 | OUT n=  573 win=40% stop=54% t1=7% pct=-0.02% pf=0.99
+52-week hi stop breadth>55 + RS90                          plan 2R/3R  | IN n=  506 win=44% stop=50% t1=22% pct=+1.06% pf=1.26 | OUT n=  380 win=41% stop=53% t1=20% pct=+0.56% pf=1.14
+52-week hi stop breadth>55 + RS90                          plan 1R/2R  | IN n=  506 win=53% stop=44% t1=42% pct=+0.29% pf=1.08 | OUT n=  380 win=51% stop=45% t1=42% pct=+0.07% pf=1.02
+52-week hi stop breadth>55 + RS90                          plan 1.5R+trail | IN n=  506 win=46% stop=49% t1=6% pct=+0.49% pf=1.12 | OUT n=  379 win=44% stop=51% t1=5% pct=+0.41% pf=1.10
+
+== Trend pullback (stop swing_low0, hold 15) ==
+Trend pull open base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n= 4210 win=39% stop=59% t1=32% pct=+0.26% pf=1.11 | OUT n= 4165 win=32% stop=66% t1=25% pct=-0.57% pf=0.77
+Trend pull open base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n= 4210 win=52% stop=47% t1=50% pct=-0.03% pf=0.99 | OUT n= 4184 win=46% stop=53% t1=44% pct=-0.56% pf=0.73
+Trend pull open base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n= 4210 win=44% stop=54% t1=13% pct=+0.33% pf=1.15 | OUT n= 4147 win=37% stop=61% t1=12% pct=-0.64% pf=0.73
+Trend pull stop base (RS80, Nifty>50EMA)                   plan 2R/3R  | IN n= 1699 win=44% stop=50% t1=25% pct=+0.97% pf=1.31 | OUT n= 1649 win=35% stop=60% t1=19% pct=-0.56% pf=0.84
+Trend pull stop base (RS80, Nifty>50EMA)                   plan 1R/2R  | IN n= 1699 win=55% stop=42% t1=49% pct=+0.51% pf=1.20 | OUT n= 1663 win=48% stop=49% t1=42% pct=-0.48% pf=0.83
+Trend pull stop base (RS80, Nifty>50EMA)                   plan 1.5R+trail | IN n= 1699 win=48% stop=47% t1=10% pct=+0.90% pf=1.31 | OUT n= 1645 win=39% stop=56% t1=7% pct=-0.61% pf=0.81
+Trend pull open breadth>50                                 plan 2R/3R  | IN n= 3880 win=39% stop=58% t1=32% pct=+0.25% pf=1.10 | OUT n= 2883 win=32% stop=66% t1=25% pct=-0.53% pf=0.80
+Trend pull open breadth>50                                 plan 1R/2R  | IN n= 3880 win=52% stop=47% t1=50% pct=-0.04% pf=0.98 | OUT n= 2883 win=46% stop=52% t1=44% pct=-0.51% pf=0.76
+Trend pull open breadth>50                                 plan 1.5R+trail | IN n= 3880 win=44% stop=54% t1=13% pct=+0.34% pf=1.15 | OUT n= 2883 win=37% stop=61% t1=12% pct=-0.56% pf=0.77
+Trend pull stop breadth>50                                 plan 2R/3R  | IN n= 1568 win=44% stop=50% t1=25% pct=+0.99% pf=1.32 | OUT n= 1133 win=36% stop=58% t1=20% pct=-0.21% pf=0.94
+Trend pull stop breadth>50                                 plan 1R/2R  | IN n= 1568 win=55% stop=42% t1=49% pct=+0.51% pf=1.20 | OUT n= 1133 win=48% stop=49% t1=42% pct=-0.33% pf=0.88
+Trend pull stop breadth>50                                 plan 1.5R+trail | IN n= 1568 win=48% stop=47% t1=9% pct=+0.92% pf=1.31 | OUT n= 1133 win=40% stop=55% t1=7% pct=-0.24% pf=0.92
+Trend pull open breadth>50 + RS90                          plan 2R/3R  | IN n= 1739 win=39% stop=59% t1=32% pct=+0.19% pf=1.07 | OUT n= 1426 win=32% stop=65% t1=25% pct=-0.43% pf=0.84
+Trend pull open breadth>50 + RS90                          plan 1R/2R  | IN n= 1739 win=50% stop=48% t1=48% pct=-0.16% pf=0.93 | OUT n= 1426 win=46% stop=52% t1=44% pct=-0.43% pf=0.80
+Trend pull open breadth>50 + RS90                          plan 1.5R+trail | IN n= 1739 win=43% stop=55% t1=13% pct=+0.27% pf=1.11 | OUT n= 1426 win=38% stop=60% t1=11% pct=-0.47% pf=0.82
+Trend pull stop breadth>50 + RS90                          plan 2R/3R  | IN n=  720 win=45% stop=49% t1=27% pct=+1.02% pf=1.32 | OUT n=  569 win=38% stop=56% t1=21% pct=+0.05% pf=1.01
+Trend pull stop breadth>50 + RS90                          plan 1R/2R  | IN n=  720 win=55% stop=42% t1=48% pct=+0.42% pf=1.15 | OUT n=  569 win=51% stop=46% t1=44% pct=-0.14% pf=0.95
+Trend pull stop breadth>50 + RS90                          plan 1.5R+trail | IN n=  720 win=48% stop=47% t1=9% pct=+1.01% pf=1.33 | OUT n=  569 win=42% stop=52% t1=6% pct=+0.11% pf=1.03
+Trend pull open breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n= 1572 win=40% stop=58% t1=33% pct=+0.31% pf=1.12 | OUT n= 1316 win=32% stop=65% t1=25% pct=-0.45% pf=0.84
+Trend pull open breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n= 1572 win=52% stop=47% t1=50% pct=-0.04% pf=0.98 | OUT n= 1316 win=46% stop=52% t1=44% pct=-0.46% pf=0.79
+Trend pull open breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n= 1572 win=44% stop=54% t1=14% pct=+0.43% pf=1.18 | OUT n= 1316 win=37% stop=60% t1=11% pct=-0.51% pf=0.80
+Trend pull stop breadth>50 + RS90 + 52w-high within 15%    plan 2R/3R  | IN n=  646 win=45% stop=49% t1=27% pct=+1.08% pf=1.34 | OUT n=  530 win=38% stop=55% t1=22% pct=+0.18% pf=1.05
+Trend pull stop breadth>50 + RS90 + 52w-high within 15%    plan 1R/2R  | IN n=  646 win=55% stop=42% t1=50% pct=+0.49% pf=1.18 | OUT n=  530 win=51% stop=46% t1=44% pct=-0.04% pf=0.98
+Trend pull stop breadth>50 + RS90 + 52w-high within 15%    plan 1.5R+trail | IN n=  646 win=48% stop=47% t1=9% pct=+1.03% pf=1.33 | OUT n=  530 win=42% stop=52% t1=6% pct=+0.24% pf=1.07
+Trend pull open breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n= 1320 win=38% stop=60% t1=31% pct=+0.04% pf=1.02 | OUT n= 1271 win=33% stop=65% t1=25% pct=-0.41% pf=0.83
+Trend pull open breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n= 1320 win=50% stop=49% t1=47% pct=-0.14% pf=0.93 | OUT n= 1271 win=47% stop=52% t1=44% pct=-0.42% pf=0.78
+Trend pull open breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n= 1320 win=43% stop=56% t1=11% pct=+0.27% pf=1.12 | OUT n= 1271 win=38% stop=60% t1=12% pct=-0.53% pf=0.76
+Trend pull stop breadth>50 + large (turnover>=50Cr)        plan 2R/3R  | IN n=  559 win=46% stop=48% t1=26% pct=+1.18% pf=1.41 | OUT n=  519 win=35% stop=59% t1=19% pct=-0.47% pf=0.85
+Trend pull stop breadth>50 + large (turnover>=50Cr)        plan 1R/2R  | IN n=  559 win=56% stop=40% t1=50% pct=+0.66% pf=1.28 | OUT n=  519 win=47% stop=50% t1=41% pct=-0.46% pf=0.83
+Trend pull stop breadth>50 + large (turnover>=50Cr)        plan 1.5R+trail | IN n=  559 win=50% stop=46% t1=9% pct=+1.19% pf=1.44 | OUT n=  519 win=39% stop=56% t1=7% pct=-0.50% pf=0.84
+Trend pull open breadth>50 + RS90 + large                  plan 2R/3R  | IN n=  571 win=38% stop=59% t1=30% pct=-0.03% pf=0.99 | OUT n=  635 win=30% stop=68% t1=22% pct=-0.60% pf=0.78
+Trend pull open breadth>50 + RS90 + large                  plan 1R/2R  | IN n=  571 win=49% stop=49% t1=46% pct=-0.23% pf=0.90 | OUT n=  635 win=44% stop=55% t1=41% pct=-0.61% pf=0.72
+Trend pull open breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=  571 win=42% stop=55% t1=11% pct=+0.23% pf=1.09 | OUT n=  635 win=36% stop=63% t1=11% pct=-0.66% pf=0.74
+Trend pull stop breadth>50 + RS90 + large                  plan 2R/3R  | IN n=  247 win=47% stop=47% t1=26% pct=+1.21% pf=1.39 | OUT n=  260 win=37% stop=58% t1=20% pct=-0.29% pf=0.92
+Trend pull stop breadth>50 + RS90 + large                  plan 1R/2R  | IN n=  247 win=56% stop=41% t1=47% pct=+0.57% pf=1.21 | OUT n=  260 win=48% stop=49% t1=41% pct=-0.46% pf=0.84
+Trend pull stop breadth>50 + RS90 + large                  plan 1.5R+trail | IN n=  247 win=50% stop=45% t1=8% pct=+1.30% pf=1.44 | OUT n=  260 win=41% stop=55% t1=6% pct=-0.24% pf=0.93
+Trend pull open breadth>55 + RS90                          plan 2R/3R  | IN n= 1622 win=39% stop=59% t1=32% pct=+0.22% pf=1.08 | OUT n= 1291 win=32% stop=65% t1=25% pct=-0.46% pf=0.83
+Trend pull open breadth>55 + RS90                          plan 1R/2R  | IN n= 1622 win=51% stop=48% t1=49% pct=-0.14% pf=0.94 | OUT n= 1291 win=46% stop=52% t1=44% pct=-0.46% pf=0.79
+Trend pull open breadth>55 + RS90                          plan 1.5R+trail | IN n= 1622 win=44% stop=55% t1=13% pct=+0.34% pf=1.14 | OUT n= 1291 win=38% stop=60% t1=11% pct=-0.48% pf=0.81
+Trend pull stop breadth>55 + RS90                          plan 2R/3R  | IN n=  673 win=46% stop=48% t1=27% pct=+1.20% pf=1.38 | OUT n=  512 win=37% stop=56% t1=21% pct=-0.10% pf=0.97
+Trend pull stop breadth>55 + RS90                          plan 1R/2R  | IN n=  673 win=55% stop=42% t1=48% pct=+0.53% pf=1.19 | OUT n=  512 win=50% stop=46% t1=43% pct=-0.24% pf=0.92
+Trend pull stop breadth>55 + RS90                          plan 1.5R+trail | IN n=  673 win=49% stop=46% t1=10% pct=+1.24% pf=1.41 | OUT n=  512 win=41% stop=53% t1=6% pct=-0.03% pf=0.99
+
+== Top 5 per day (by RS) across all breakout setups, breadth>50, RS90, confirmation entry, 2R/3R ==
+all setups                                                             | IN n= 1836 win=44% stop=49% t1=21% pct=+0.83% pf=1.22 | OUT n= 1473 win=41% stop=51% t1=19% pct=+0.33% pf=1.09
+      by year: 2021: n=4 win=50% pct=+6.92% | 2022: n=478 win=38% pct=-0.86% | 2023: n=927 win=51% pct=+2.04% | 2024: n=784 win=37% pct=-0.30% | 2025: n=523 win=40% pct=+0.23% | 2026: n=593 win=46% pct=+1.04%
+top 5 a day                                                            | IN n= 1396 win=44% stop=50% t1=21% pct=+0.75% pf=1.20 | OUT n=  885 win=41% stop=52% t1=20% pct=+0.42% pf=1.11
+      by year: 2021: n=4 win=50% pct=+6.92% | 2022: n=387 win=37% pct=-0.84% | 2023: n=663 win=50% pct=+1.94% | 2024: n=610 win=37% pct=-0.18% | 2025: n=331 win=41% pct=+0.64% | 2026: n=286 win=45% pct=+1.16%
+top 3 a day                                                            | IN n=  976 win=43% stop=50% t1=21% pct=+0.61% pf=1.16 | OUT n=  576 win=40% stop=53% t1=21% pct=+0.42% pf=1.11
+      by year: 2021: n=3 win=67% pct=+9.25% | 2022: n=289 win=39% pct=-0.67% | 2023: n=447 win=48% pct=+1.59% | 2024: n=417 win=36% pct=-0.19% | 2025: n=218 win=40% pct=+0.50% | 2026: n=178 win=46% pct=+1.50%
+
+== Oversold bounce on large caps (turnover>=50Cr), exit close>SMA5 ==
+Oversold large stop 2.0ATR hold 7                                      | IN n=  556 win=63% stop=22% t1=0% pct=-0.07% pf=0.97 | OUT n= 1052 win=62% stop=16% t1=0% pct=-0.08% pf=0.95
+      by year: 2022: n=106 win=56% pct=-0.91% | 2023: n=203 win=72% pct=+0.78% | 2024: n=437 win=57% pct=-0.57% | 2025: n=611 win=65% pct=+0.08% | 2026: n=251 win=62% pct=+0.09%
+Oversold large stop 3.0ATR hold 7                                      | IN n=  157 win=64% stop=13% t1=0% pct=+0.08% pf=1.05 | OUT n=  498 win=65% stop=7% t1=0% pct=+0.13% pf=1.12
+      by year: 2022: n=35 win=51% pct=-1.42% | 2023: n=66 win=73% pct=+0.72% | 2024: n=107 win=59% pct=-0.54% | 2025: n=358 win=68% pct=+0.35% | 2026: n=89 win=60% pct=+0.16%
+Oversold large + breadth>50 stop 2.0ATR hold 7                         | IN n=  432 win=66% stop=17% t1=0% pct=+0.27% pf=1.16 | OUT n=  592 win=60% stop=16% t1=0% pct=-0.20% pf=0.87
+      by year: 2022: n=96 win=56% pct=-0.93% | 2023: n=187 win=76% pct=+1.22% | 2024: n=317 win=57% pct=-0.53% | 2025: n=247 win=62% pct=-0.03% | 2026: n=177 win=62% pct=+0.19%
+Oversold large + breadth>50 stop 3.0ATR hold 7                         | IN n=  125 win=66% stop=11% t1=0% pct=+0.37% pf=1.27 | OUT n=  253 win=63% stop=6% t1=0% pct=+0.09% pf=1.08
+      by year: 2022: n=33 win=58% pct=-1.14% | 2023: n=59 win=76% pct=+1.43% | 2024: n=80 win=57% pct=-0.74% | 2025: n=136 win=65% pct=+0.27% | 2026: n=70 win=63% pct=+0.67%
+done 613s

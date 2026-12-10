@@ -15,6 +15,7 @@ What it looks for (the pattern multibaggers like SG Mart showed during their run
 from __future__ import annotations
 
 import argparse
+import json
 import datetime as dt
 import os
 import pickle
@@ -427,14 +428,32 @@ def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
                 sw = sw.merge(f, on="ticker", how="left")
         except Exception as e:
             print(f"[swing] fundamentals skipped: {e}")
+    if not sw.empty and "genuine" in sw:  # surveillance-list / red-flag companies: watch only, never a trade
+        risky = sw.genuine.fillna("") == "High risk"
+        if risky.any():
+            sw.loc[risky, "filtered"] = sw.loc[risky, "filtered"].fillna("").map(
+                lambda f_: (f_ + "; " if f_ else "") + "company flagged High risk")
+            sw.loc[risky, "watch_only"] = True
     if save:
         RESULTS_DIR.mkdir(exist_ok=True)
-        sw.insert(0, "scan_date", dt.date.today().isoformat())
+        # date the setups by the last price bar they were found on: a scan that runs before the day's
+        # prices are out must not re-log yesterday's setups under today's date
+        bench = prices.get(BENCHMARK)
+        bar_day = (bench.index[-1].date() if bench is not None and len(bench) else dt.date.today()).isoformat()
+        sw.insert(0, "scan_date", bar_day)
         sw.to_csv(RESULTS_DIR / "swing_latest.csv", index=False)
         stats.to_csv(RESULTS_DIR / "swing_stats.csv", index=False)
+        if "breadth" in stats.attrs:  # the swing market-breadth gate, for the app's stock checker
+            bf = RESULTS_DIR / "breadth.json"
+            try:
+                b_ = json.loads(bf.read_text()) if bf.exists() else {}
+                b_["swing_breadth_pct"] = round(stats.attrs["breadth"], 1)
+                bf.write_text(json.dumps(b_))
+            except Exception as e:
+                print(f"[swing] breadth not saved: {e}")
         try:
             import track
-            track.log_swing(sw)
+            track.log_swing(sw, day=bar_day)
         except Exception as e:
             print(f"[track] swing log skipped: {e}")
     n_ok = int((~sw.watch_only).sum()) if "watch_only" in sw else len(sw)
