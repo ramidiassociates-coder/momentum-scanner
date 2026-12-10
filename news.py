@@ -30,7 +30,8 @@ ROOT = Path(__file__).parent
 OUT = ROOT / "results" / "company_news.csv"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 KEEP_DAYS = 10
-COLS = ["published", "symbol", "ticker", "company", "source", "tone", "what", "headline", "details", "link"]
+COLS = ["published", "symbol", "ticker", "company", "source", "tone", "what", "headline", "details", "link",
+        "verdict", "analysis"]
 BROWSER = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
                          "(KHTML, like Gecko) Chrome/124.0 Safari/537.36",
            "Accept-Language": "en-US,en;q=0.9"}
@@ -451,6 +452,14 @@ def build() -> pd.DataFrame:
     df["_rank"] = df.source.map({"NSE filing": 0, "BSE filing": 1}).fillna(2)
     df = df.sort_values(["_rank", "published"], ascending=[True, False]).drop_duplicates("_k")
     df = df.drop(columns=["_k", "_rank"]).sort_values("published", ascending=False)
+    try:  # plain-language verdicts: results vs last year, order size vs sales, amounts vs market value
+        import news_analysis
+        df = news_analysis.enrich(df[[c for c in COLS if c not in ("verdict", "analysis")]])
+    except Exception as e:
+        print(f"[news] analysis skipped ({e.__class__.__name__}: {e})")
+    for c in ("verdict", "analysis"):
+        if c not in df.columns:
+            df[c] = ""
     OUT.parent.mkdir(exist_ok=True)
     df[COLS].to_csv(OUT, index=False)
     return df[COLS]
