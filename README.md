@@ -384,3 +384,11 @@ scan that runs before the day's prices are out can no longer log the previous da
 a weekday "Market in 60 seconds" recap and a weekend lesson from the Learn corner. Education only, no stock calls.
 The **Instagram post** GitHub Action builds it after the daily scan and e-mails it to the `INSTAGRAM_TO` secret.
 Account setup, page name, bio, profile picture and posting rules: [docs/INSTAGRAM.md](docs/INSTAGRAM.md).
+
+- **News verdicts** (`news_analysis.py`, run inside `news.py`): results are compared with the same quarter last year
+  and the quarter before (sales, net profit, operating margin, from Screener's quarterly table) and labelled Strong /
+  Good / Mixed / Flat / Weak; free analyst estimates aren't available, so this is not "vs expectations". Order wins get
+  their value read from the filing (text, else the PDF) and sized against the last 12 months of sales ("about 1.4
+  months of sales", Big / Medium / Small). Fund raises, plants, acquisitions, tax orders and penalties are sized
+  against market value, and every item gets a one-line "what it means". Cached in `results/news_analysis.json`.
+  Test: `python news_analysis.py --test`.

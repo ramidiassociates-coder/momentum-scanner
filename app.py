@@ -204,7 +204,8 @@ NEWS_BADGE_DAYS = 7  # how far back company news counts as a badge on a swing pi
 @st.cache_data(ttl=600, show_spinner=False)
 def load_news(_v: float = 0) -> pd.DataFrame:
     """Important company news (results/company_news.csv, built by news.py on GitHub). Empty if missing or broken."""
-    cols = ["published", "symbol", "ticker", "company", "source", "tone", "what", "headline", "details", "link"]
+    cols = ["published", "symbol", "ticker", "company", "source", "tone", "what", "headline", "details", "link",
+            "verdict", "analysis"]
     try:
         d_ = pd.read_csv(scanner.RESULTS_DIR / "company_news.csv", dtype=str).fillna("")
         for c_ in cols:
@@ -231,7 +232,8 @@ def news_badges(news: pd.DataFrame, days: int = NEWS_BADGE_DAYS) -> pd.DataFrame
         bad_, good_, info_ = (g_[g_.tone == t_] for t_ in ("negative", "positive", "info"))
         top_ = bad_ if len(bad_) else good_ if len(good_) else info_
         icon_ = "🔴" if len(bad_) else "🟢" if len(good_) else "🔵"
-        rows.append({"symbol": sym_, "news_badge": f"{icon_} {top_.what.iloc[0]}"
+        _v = str(top_.verdict.iloc[0]) if "verdict" in top_ and str(top_.verdict.iloc[0]).strip() else ""
+        rows.append({"symbol": sym_, "news_badge": (_v if _v else f"{icon_} {top_.what.iloc[0]}")
                      + (f" +{len(g_) - 1}" if len(g_) > 1 else ""), "news_bad": bool(len(bad_)),
                      "news_text": " | ".join(f"{w_[:10]} {h_}" for w_, h_ in zip(g_.published, g_.headline))[:300]})
     return pd.DataFrame(rows, columns=out_cols)
@@ -246,15 +248,42 @@ def _show_news_table(n_: pd.DataFrame, key: str, height: int | None = None) -> N
     d_["tone_lbl"] = d_.tone.map(TONE_ICON).fillna("")
     d_["tk"] = d_.ticker.where(d_.ticker != "", d_.symbol + ".NS")
     d_["symbol"] = d_.symbol.where(d_.symbol != "", d_.company.str[:28])  # BSE-only companies have no NSE symbol
-    cols_ = (["published", "symbol", "tone_lbl", "what", "headline", "in_lists", "source", "link"] if not PHONE
-             else ["symbol", "tone_lbl", "what", "headline", "in_lists", "published", "link"])
+    for c_ in ("verdict", "analysis"):
+        if c_ not in d_.columns:
+            d_[c_] = ""
+    d_["verdict"] = d_.verdict.where(d_.verdict.astype(str) != "", d_.tone_lbl.str[:2] + " " + d_.what)
+    cols_ = (["published", "symbol", "verdict", "headline", "analysis", "in_lists", "source", "link"] if not PHONE
+             else ["symbol", "verdict", "analysis", "headline", "in_lists", "published", "link"])
     cols_ = [c_ for c_ in cols_ if c_ in d_.columns]
     kw_ = {"height": height} if height else {}
     drill_df(d_[cols_], d_.tk, key, hide_index=True, width="stretch", **kw_, column_config={
         "published": st.column_config.TextColumn("When (IST)"), "symbol": "Symbol", "tone_lbl": "News",
         "what": "What happened", "headline": st.column_config.TextColumn("Headline / filing", width="large"),
+        "verdict": st.column_config.TextColumn("Verdict", help="Results: compared with the same quarter last year. "
+                                               "Orders: size compared with the company's yearly sales."),
+        "analysis": st.column_config.TextColumn("What it means", width="large",
+                                                help="Plain-language reading of the news. Tap the row and widen "
+                                                     "the column to read it all."),
         "in_lists": "In today's lists",
         "source": "Source", "link": st.column_config.LinkColumn("Link", display_text="Open")})
+
+
+def _news_cards(n_: pd.DataFrame, key: str, limit: int = 25) -> None:
+    """The latest news as short cards: verdict, what it means in plain words, and the filing link."""
+    for j_, r_ in enumerate(n_.head(limit).itertuples()):
+        verdict_ = str(getattr(r_, "verdict", "") or "").strip() or f"{TONE_ICON.get(r_.tone, '')[:2]} {r_.what}"
+        name_ = r_.symbol or r_.company
+        with st.expander(f"{verdict_}  ·  **{name_}**  ·  {str(r_.headline)[:90]}"):
+            an_ = str(getattr(r_, "analysis", "") or "").strip()
+            if an_:
+                st.markdown(f"**What it means:** {an_}")
+            st.caption(f"{r_.published} IST · {r_.source} · {r_.company}"
+                       + (f" · in today's lists: {r_.in_lists}" if getattr(r_, "in_lists", "") else ""))
+            st.markdown(f"**Filing / headline:** {r_.headline}")
+            if str(r_.link).startswith("http"):
+                st.markdown(f"[Open the filing]({r_.link})")
+    if len(n_) > limit:
+        st.caption(f"Showing the latest {limit}. All {len(n_)} are in the table below.")
 
 
 def _news_setups(capital: float, risk_pct: float, swing_mod) -> None:
@@ -1231,6 +1260,7 @@ with tab_mkt:
 
     with st.expander("🆕 What's new in Aasha Signals"):
         st.markdown(
+            "- 📊 **News verdicts**: results vs last year, order size vs yearly sales, and what each news means\n"
             "- 📰 **Company news**: new tab with important NSE/BSE filings and headlines, 🟢/🔴 news badges on "
             "swing picks, and *news-driven swing setups* (good news confirmed by price and volume)\n"
             "- 🎓 **Learn corner**: 14 short lessons, each with a narrated video and a quick quiz\n"
@@ -2369,7 +2399,11 @@ with tab_news:
                "pledges). Routine paperwork is left out. Refreshed before market open, at midday and after close.")
     st.info("**How to use it:** news is a reason to look, not a reason to buy. 🟢 Good news on a stock that also "
             "has a swing setup makes that setup stronger. 🔴 Bad news is a reason to skip, however good the chart. "
-            "Good news where the price confirmed it shows up as a *News-driven setup* in the 🔁 Swing tab.")
+            "Good news where the price confirmed it shows up as a *News-driven setup* in the 🔁 Swing tab.\n\n"
+            "**Verdicts:** results are compared with the same quarter last year (sales, profit, margin), because free "
+            "analyst estimates aren't available. Orders are sized against the company's sales over the last 12 "
+            "months (\"about 3 months of sales\" is big; a few days is small). Fund raises, plants, acquisitions, "
+            "tax orders and penalties are sized against the company's market value.")
     try:
         _nf = scanner.RESULTS_DIR / "company_news.csv"
         nw_ = load_news(_nf.stat().st_mtime if _nf.exists() else 0).copy()
@@ -2413,7 +2447,9 @@ with tab_news:
                     if d_x.empty:
                         st.caption(empty_x)
                     else:
-                        _show_news_table(d_x.head(300), k_x, height=min(600, 38 + 35 * min(len(d_x), 300)))
+                        _news_cards(d_x, k_x)
+                        with st.expander(f"📋 Table view ({len(d_x)}): tap a row to open the stock"):
+                            _show_news_table(d_x.head(300), k_x, height=min(600, 38 + 35 * min(len(d_x), 300)))
             st.caption("Labels are set by keywords in the filing or headline, so an occasional item can be "
                        "mislabelled: open the link before acting. Headlines are matched to companies by name. "
                        "For information only. Not investment advice.")
