@@ -35,6 +35,8 @@ jobs:
         run: python events.py || echo "Events build failed, keeping yesterday's file"
       - name: Long-term ideas (quality and value screen)
         run: python longterm.py || echo "Long-term build failed, keeping yesterday's file"
+      - name: Market diary for Daily practice (story, quiz, weekly recap)
+        run: python daily.py || echo "Diary build failed, keeping the old file"
       - name: Evening pop-up (only on unusual market days)
         run: python autonotices.py --evening || true
       - name: Save results to the repository
