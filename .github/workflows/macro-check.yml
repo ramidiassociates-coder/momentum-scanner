@@ -1,0 +1,16 @@
+name: Market news sources check (temporary)
+on:
+  push:
+    branches: [claude/project-thread-bkorkb]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pandas requests
+      - run: python tools/_macro_probe.py
+      - run: if [ -f macro_news.py ]; then python macro_news.py --test && python macro_news.py && head -c 6000 results/market_news.csv; fi
