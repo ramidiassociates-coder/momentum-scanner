@@ -377,6 +377,13 @@ scan that runs before the day's prices are out can no longer log the previous da
   10-day hold). Not backtested yet, so the app sizes them at half the usual risk.
 - **📰 Company news tab:** good news, warnings and results/orders for the last 1-10 days, with search and links to
   the filings, marking stocks that are in today's swing lists.
+- **News verdicts** (`news_analysis.py`, run inside `news.py`): results are compared with the same quarter last year
+  and the quarter before (sales, net profit, operating margin, from Screener's quarterly table) and labelled Strong /
+  Good / Mixed / Flat / Weak; free analyst estimates aren't available, so this is not "vs expectations". Order wins get
+  their value read from the filing (text, else the PDF) and sized against the last 12 months of sales ("about 1.4
+  months of sales", Big / Medium / Small). Fund raises, plants, acquisitions, tax orders and penalties are sized
+  against market value, and every item gets a one-line "what it means". Cached in `results/news_analysis.json`.
+  Test: `python news_analysis.py --test`.
 
 ## Market news (big-picture events with a verdict)
 
