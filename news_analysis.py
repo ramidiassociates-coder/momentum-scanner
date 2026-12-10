@@ -90,6 +90,7 @@ def order_value_cr(text: str, usd_inr: float = USD_INR_FALLBACK, ctx_rx: re.Patt
 def order_size(order_cr: float, sales_ttm_cr: float | None, mcap_cr: float | None) -> dict:
     """Size of one order in words."""
     out = {"order_cr": round(order_cr, 2)}
+    sales_ttm_cr, mcap_cr = _good(sales_ttm_cr), _good(mcap_cr)
     parts = [f"Order worth about ₹{order_cr:,.0f} Cr" if order_cr >= 1 else f"Order worth about ₹{order_cr * 100:,.0f} lakh"]
     if sales_ttm_cr and sales_ttm_cr > 0:
         pct = order_cr / sales_ttm_cr * 100
@@ -218,10 +219,22 @@ def results_verdict(q: pd.DataFrame, news_day: dt.date | None = None) -> dict | 
                                           "aren't available), not with what the market expected."}
 
 
+def _cr(x: float) -> str:
+    return f"₹{x:,.0f} Cr" if abs(x) >= 10 else f"₹{x:,.1f} Cr" if abs(x) >= 0.1 else f"₹{x * 100:,.0f} lakh"
+
+
 def _pl(x: float | None) -> str:
     if x is None:
         return "n/a"
-    return f"profit ₹{x:,.0f} Cr" if x >= 0 else f"loss ₹{-x:,.0f} Cr"
+    return f"profit {_cr(x)}" if x >= 0 else f"loss {_cr(-x)}"
+
+
+def _good(x) -> float | None:
+    try:
+        x = float(x)
+    except (TypeError, ValueError):
+        return None
+    return x if pd.notna(x) and x > 0 else None
 
 
 # ------------------------------------------------------------------ every other kind of news, in plain words
@@ -275,6 +288,7 @@ SIZE_AGAINST_MCAP = {"New plant / capacity", "Acquisition / merger", "Fund raise
 def explain(what: str, tone: str, amount_cr: float | None, mcap_cr: float | None, sales_cr: float | None) -> dict:
     """Verdict and plain-language analysis for news other than results and order wins."""
     meaning = MEANING.get(what, "")
+    mcap_cr, sales_cr = _good(mcap_cr), _good(sales_cr)
     icon = {"positive": "🟢", "negative": "🔴"}.get(tone, "🔵")
     verdict, size = f"{icon} {what}", ""
     if amount_cr and what in SIZE_AGAINST_MCAP:
@@ -377,7 +391,9 @@ def enrich(df: pd.DataFrame) -> pd.DataFrame:
                     and str(r.get("link", "")).lower().endswith(".pdf"):
                 n_pdf += 1
                 amt = order_value_cr(pdf_text(r["link"]), usd or USD_INR_FALLBACK, _AMOUNT_CTX)
-            cache[k] = explain(r["what"], r["tone"], amt, mc.get(r["symbol"]), None)
+            m_ = _good(mc.get(r["symbol"]))
+            st_ = sales_ttm(quarters(r["symbol"])) if amt and not m_ and r["symbol"] else None
+            cache[k] = explain(r["what"], r["tone"], amt, m_, st_)
             continue
         if not r["symbol"]:
             continue

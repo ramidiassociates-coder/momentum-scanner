@@ -124,6 +124,9 @@ ROUTINE = re.compile(
     r"incorporation of (a )?(wholly|subsidiary|step)|in (its|our) wholly[- ]owned subsidiary|"
     r"amalgamation .{0,80}wholly[- ]owned|spurt in volume|price movement|news verification",
     re.I)
+_TAX_ORDER = re.compile(r"\border\b.{0,60}\b(commissioner|appeals?|appellate|customs|gst|cgst|sgst|income[- ]tax|"
+                        r"tax officer|assessing officer|tribunal|nclt|court|deputy commissioner|adjudicating|"
+                        r"directorate|epfo)\b|\b(assessment|demand|penalty) order", re.I)
 _NEG = [(lab, re.compile(p, re.I)) for lab, p in NEGATIVE]
 _POS = [(lab, re.compile(p, re.I)) for lab, p in POSITIVE]
 _INFO = [(lab, re.compile(p, re.I)) for lab, p in INFO]
@@ -140,6 +143,8 @@ def classify(text: str) -> tuple[str, str]:
     # routine paperwork can mention "bonus" or "acquisition" in passing; only skip it when nothing bad matched
     if ROUTINE.search(t[:400]):
         return "", ""
+    if _TAX_ORDER.search(t):  # "received an order from the Commissioner (Appeals)" is not an order win
+        return "info", "Tax / regulatory order"
     for lab, rx in _POS:
         if rx.search(t):
             return "positive", lab
@@ -483,6 +488,8 @@ def _selftest() -> None:
         "Outcome of Board Meeting - Financial Results for quarter ended September 2026": ("info", "Results out"),
         "Promoter sells 2% stake via block deal": ("negative", "Promoter selling"),
         "Credit rating reaffirmed at AA": ("", ""),
+        "The Company has received Order from Office of the Commissioner (Appeals), Customs": ("info", "Tax / regulatory order"),
+        "Hindustan Aeronautics bags order from Indian Air Force": ("positive", "Order win"),
     }
     bad = 0
     for text, want in cases.items():
