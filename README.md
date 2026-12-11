@@ -443,3 +443,11 @@ The file is published to a separate branch, `live-data`, so the frequent updates
 restart the app. To update right now: Actions tab > "Today's market" > Run workflow. Prices come from Yahoo
 Finance and can be about 15 minutes behind NSE. Picks are still made once a day after the close on purpose: a
 half-finished day's candle can show a breakout that is gone by 3:30 PM.
+
+## Weekend Market Masala (Aasha Anna)
+
+Every weekend the Market tab opens with a short talking video: Aasha Anna, the app's market-uncle mascot,
+explains the week's market in simple words with a few jokes, plus what to watch next week. It comes in English,
+Telugu-English and Hindi-English (the app language is picked by default). On weekdays the latest episode stays
+in a folded section at the top of the Market tab. Videos are in `videos/anna/` (listed in `episodes.json`); the
+generator is in `tools/anna_video/`.
