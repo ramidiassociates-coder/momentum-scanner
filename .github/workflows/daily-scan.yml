@@ -29,6 +29,8 @@ jobs:
         run: python mf.py || echo "MF build failed, keeping yesterday's file"
       - name: Company news (NSE/BSE filings and headlines)
         run: python news.py || echo "News build failed, keeping the old file"
+      - name: Market news (RBI, Fed, wars, tariffs, tax, oil, rupee) with a simple verdict
+        run: python macro_news.py || echo "Market news failed, keeping the old file"
       - name: News-driven swing setups (good news confirmed by price)
         run: python news_swing.py || echo "News setups failed, keeping the old file"
       - name: Upcoming results and dividend dates

@@ -863,10 +863,10 @@ if PHONE:
                     "asleep it takes about 30 seconds to wake up the first time.")
 
 SHOW_ABOUT = True  # profile tab (text approved by the author)
-_labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "📰 News", "🌳 Long-term", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
+_labels = (["📊 Market", "🚀 Picks", "🔁 Swing", "📰 News", "🌍 Economy", "🌳 Long-term", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
             "💰 Funds", "🆕 IPOs", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools", "🎓 Learn"]
            if PHONE else
-           ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "📰 Company news", "🌳 Long-term ideas", "🔍 Stock search", "📐 Technical analysis",
+           ["📊 Market", "🚀 Momentum picks", "🔁 Swing trades", "📰 Company news", "🌍 Market news", "🌳 Long-term ideas", "🔍 Stock search", "📐 Technical analysis",
             "⚡ Derivatives", "🪙 Commodities", "💰 Mutual funds", "🆕 IPOs & GMP", "🔴 Live tracker", "🏆 Track record",
             "📘 How it works", "🎯 Paper trading", "🧮 Tax & money tools", "🎓 Learn corner"])
 if "unsubscribe" in st.query_params:
@@ -1247,13 +1247,123 @@ def signal_prices(tickers: tuple[str, ...], start: str) -> dict:
     return out
 
 
-st.session_state["_search_label"] = _labels[5]
+st.session_state["_search_label"] = _labels[6]
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
-(tab_mkt, tab_picks, tab_swing, tab_news, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_ipo, tab_live,
- tab_hist, tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:17]
-tab_about = _tabs[17] if SHOW_ABOUT else None
+(tab_mkt, tab_picks, tab_swing, tab_news, tab_macro, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf, tab_ipo,
+ tab_live, tab_hist, tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:18]
+tab_about = _tabs[18] if SHOW_ABOUT else None
 
 STAGE_BOX = {"Uptrend": st.success, "Downtrend": st.error}
+
+
+# ---------------------------------------------------------------- 🌍 Market news: big-picture events and a verdict
+@st.cache_data(ttl=600, show_spinner=False)
+def load_market_news(_v: float = 0) -> pd.DataFrame:
+    """Big-picture market news with a one-line verdict (results/market_news.csv, built by macro_news.py)."""
+    try:
+        d_ = pd.read_csv(scanner.RESULTS_DIR / "market_news.csv", dtype=str).fillna("")
+        d_["when"] = pd.to_datetime(d_.published, errors="coerce")
+        return d_.sort_values("published", ascending=False)
+    except Exception as e:
+        if not isinstance(e, FileNotFoundError):
+            print("[market news]", repr(e))
+        return pd.DataFrame()
+
+
+def _md_safe(s_: str) -> str:
+    """Headline text shown as markdown: $ would start a maths formula, * and _ would change the style."""
+    return re.sub(r"([$*_`\\[\]])", r"\\\1", str(s_))
+
+
+def _mn_pick(key: str, opts: dict) -> None:
+    sel_ = st.session_state.get(key)
+    if sel_ in opts:
+        go_stock(opts[sel_])
+
+
+with tab_macro:
+    st.subheader(T("🌍 Market news: what is happening and what it means"))
+    st.caption("Big events in India and the world that move Indian shares, each with a one-line verdict. "
+               "Refreshed 3 times a day." if PHONE else
+               "The big events in India and around the world that move Indian shares: RBI and US Fed rate "
+               "decisions, wars and ceasefires, sanctions, tariffs and trade deals, import duties and export bans, "
+               "GST and income tax, the Budget, crude oil, the rupee, inflation, growth, the monsoon and foreign "
+               "investors. Each item has a one-line verdict. Sources: RBI and US Fed (official), Economic Times, "
+               "Mint, Business Standard, BusinessLine, The Hindu. Refreshed before market open, at midday and after "
+               "close.")
+    try:
+        _mf = scanner.RESULTS_DIR / "market_news.csv"
+        mn_ = load_market_news(_mf.stat().st_mtime if _mf.exists() else 0).copy()
+        if mn_.empty:
+            st.info("No market news yet. It is collected a few times a day; please check back later.")
+        else:
+            c1_, c2_, c3_, c4_ = st.columns([2, 1, 1, 1])
+            q_ = c1_.text_input("Search the news", key="mn_q", placeholder="e.g. RBI, tariff, crude, rupee")
+            topics_ = ["All topics"] + sorted(mn_.topic.unique().tolist())
+            tp_ = c2_.selectbox("Topic", topics_, key="mn_topic")
+            dd_ = c3_.selectbox("Period", [1, 3, 7, 14], index=2, format_func=lambda d_: f"Last {d_} day(s)",
+                                key="mn_days")
+            sort_ = c4_.selectbox("Show", ["Biggest news first", "Newest first"], key="mn_sort")
+            mn_ = mn_[mn_["when"] >= pd.Timestamp.now() - pd.Timedelta(days=dd_)]
+            if tp_ != "All topics":
+                mn_ = mn_[mn_.topic == tp_]
+            if q_:
+                mn_ = mn_[(mn_.headline + " " + mn_.title + " " + mn_.topic).str.contains(re.escape(q_), case=False)]
+            if "story" not in mn_.columns:  # older file without story numbers: every headline is its own story
+                mn_["story"], mn_["lead"] = range(len(mn_)), "yes"
+            more_ = mn_[mn_.lead != "yes"]
+            mn_ = mn_[mn_.lead == "yes"].copy()
+            if sort_ == "Biggest news first":  # how many papers carried it, official decisions first, then newest
+                mn_["_n"] = (pd.to_numeric(mn_.reports, errors="coerce").fillna(1)
+                             + 50 * mn_.official.eq("yes")) * (1 + (mn_["when"] >= pd.Timestamp.now() - pd.Timedelta(days=2)))
+                mn_ = mn_.sort_values(["_n", "when"], ascending=[False, False])
+            pos_, neg_, mix_ = (int((mn_.mood == m_).sum()) for m_ in ("pos", "neg", "mixed"))
+            m1_, m2_, m3_ = st.columns(3)
+            m1_.metric("🟢 Positive for the market", pos_)
+            m2_.metric("🔴 Negative for the market", neg_)
+            m3_.metric("🟡 Mixed", mix_)
+            if mn_.empty:
+                st.caption("No market news matches these filters.")
+            for i_, r_ in enumerate(mn_.head(60).itertuples()):
+                with st.container(border=True):
+                    st.markdown(f"**{_md_safe(r_.headline)}**" + (f"  [Open ↗]({r_.link})" if r_.link else ""))
+                    meta_ = [r_.topic, r_.published, r_.source]
+                    if r_.official == "yes":
+                        meta_.append("✅ Official")
+                    others_ = more_[more_.story == r_.story]
+                    if len(others_):
+                        meta_.append(f"{len(others_) + 1} headlines on this")
+                    st.caption(" · ".join(m_ for m_ in meta_ if m_))
+                    st.markdown(f"**Verdict:** {r_.verdict}")
+                    if r_.maybe == "yes":
+                        st.caption("⏳ Not final yet: this is a plan, proposal or expectation, so the effect is "
+                                   "smaller until it actually happens.")
+                    opts_ = {}
+                    for icon_, col_ in (("🟢", r_.gain_stocks), ("🔴", r_.lose_stocks), ("👀", r_.watch_stocks)):
+                        for s_ in str(col_).split():
+                            opts_.setdefault(f"{icon_} {s_}", f"{s_}.NS")
+                    if opts_:
+                        st.pills("Example stocks (tap to open)", list(opts_), key=f"mn_pick_{i_}",
+                                 on_change=_mn_pick, args=(f"mn_pick_{i_}", opts_))
+                    if len(others_):
+                        with st.expander(f"More headlines on this ({len(others_)})"):
+                            st.markdown("\n".join(
+                                f"- {_md_safe(o_.headline)} · {o_.source}" + (f" · [Open ↗]({o_.link})" if o_.link else "")
+                                for o_ in others_.head(15).itertuples()))
+                    with st.expander("Why?"):
+                        st.markdown(r_.simple)
+                        if r_.gain_sectors:
+                            st.markdown(f"🟢 **Usually helped:** {r_.gain_sectors}")
+                        if r_.lose_sectors:
+                            st.markdown(f"🔴 **Usually hurt:** {r_.lose_sectors}")
+                        if r_.watch_sectors:
+                            st.markdown(f"👀 **Sectors to watch:** {r_.watch_sectors}")
+            st.caption("Verdicts show how markets usually react to this kind of news; the real move also depends on "
+                       "how much was already expected. Example stocks are well-known names in each sector, for "
+                       "learning, not tips. Educational only, not investment advice.")
+    except Exception as e:
+        print("[market news tab]", repr(e))
+        st.warning("Market news can't be shown right now. Please refresh in a minute.")
 
 with tab_mkt:
     import market as market_mod
