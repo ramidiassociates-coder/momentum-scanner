@@ -1370,6 +1370,8 @@ with tab_mkt:
 
     with st.expander("🆕 What's new in Aasha Signals"):
         st.markdown(
+            "- 🏋️ **Daily practice** (Learn tab): a 2-minute market story with reasons and numbers to quote, a "
+            "daily quiz, swing practice on real past charts, a daily Nifty call, and a 30-day streak\n"
             "- 📊 **News verdicts**: results vs last year, order size vs yearly sales, and what each news means\n"
             "- 📰 **Company news**: new tab with important NSE/BSE filings and headlines, 🟢/🔴 news badges on "
             "swing picks, and *news-driven swing setups* (good news confirmed by price and volume)\n"
@@ -2396,6 +2398,288 @@ with tab_ipo:
 
 with tab_learn:
     import learn as learn_mod
+    import daily as daily_mod
+    import practice as prac_mod
+    import paper as _pt
+
+    # ---------------------------------------------------------------- 🏋️ Daily practice
+    @st.cache_data(ttl=1800, show_spinner="Loading the market diary...")
+    def market_diary(_v: float = 0) -> pd.DataFrame:
+        d_ = daily_mod.load_diary()
+        try:  # add today's (and any missing) days from live prices
+            d_ = daily_mod.merge(d_, daily_mod.add_breadth_and_news(
+                daily_mod.rows_from_prices(daily_mod._download("1y"))))
+        except Exception as e:
+            print("[daily] live:", e)
+        return d_.dropna(subset=["nifty"]).sort_values("date").reset_index(drop=True)
+
+    def _prac_key() -> str | None:
+        em_ = st.session_state.get("user_email")
+        return _pt.user_key(em_, "daily-practice", _secret("UNSUB_SECRET")) if em_ else None
+
+    def _prac() -> dict:
+        if "prac" not in st.session_state:
+            p_, k_ = None, _prac_key()
+            if k_:
+                try:
+                    p_ = _pt.load(k_, _secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY"))
+                except Exception as e:
+                    print("[practice] load:", e)
+            st.session_state["prac"] = p_ or prac_mod.new_progress()
+        return st.session_state["prac"]
+
+    def _prac_save() -> None:
+        k_ = _prac_key()
+        if k_:
+            try:
+                p_ = dict(_prac(), public=False)
+                _pt.save(k_, p_, _secret("SUBSCRIBERS_URL"), _secret("SUBSCRIBERS_KEY"))
+            except Exception as e:
+                print("[practice] save:", e)
+
+    st.subheader(T("🏋️ Daily practice: 10 minutes a day"))
+    st.caption("Read today's market story, answer the quiz, practise one swing trade on a real past chart and "
+               "make your call for tomorrow. Do it every trading day for a month and you will be able to explain "
+               "what the Indian market did, why, and back it with numbers.")
+    try:
+        diary_ = market_diary((daily_mod.DIARY.stat().st_mtime if daily_mod.DIARY.exists() else 0))
+    except Exception as e:
+        diary_ = pd.DataFrame(columns=daily_mod.DIARY_COLS); print("[daily]", e)
+    prog_ = _prac()
+    _today = dt.date.today().isoformat()
+    _nact = len(prac_mod.active_days(prog_))
+    _bdg, _nxt = prac_mod.badge(_nact)
+    pc1, pc2, pc3 = st.columns(3)
+    pc1.metric("🔥 Streak", f"{prac_mod.streak(prog_, _today)} day" + ("" if prac_mod.streak(prog_, _today) == 1 else "s"))
+    pc2.metric("📅 Days practised", f"{_nact} of 30")
+    pc3.metric("🏅 Badge", _bdg or "None yet", f"next at {_nxt[0]} days" if _nxt else "all earned!",
+               delta_color="off")
+    st.progress(min(_nact, 30) / 30, text=f"30-day path: day {min(_nact, 30)} of 30")
+    if not st.session_state.get("user_email"):
+        st.caption("🔐 Sign in (top of the page) to keep your streak and scores. Without signing in they last "
+                   "only until you close the app.")
+
+    if diary_.empty:
+        st.info("The market diary isn't available right now (prices couldn't be loaded). Please try again in a "
+                "few minutes.")
+    else:
+        _days = diary_.date.tolist()[::-1]
+        _pick = st.selectbox("Market day", _days[:30], index=0, key="dp_day",
+                             format_func=lambda d: dt.date.fromisoformat(d).strftime("%a %d %b %Y")
+                             + (" (latest)" if d == _days[0] else ""),
+                             help="Missed a day? Pick it here to read that day's story and take its quiz.")
+        _row = diary_[diary_.date == _pick].iloc[-1]
+        dp1, dp2, dp3, dp4, dp5 = st.tabs(["📖 Market story", "❓ Quiz", "🎯 Swing practice", "🔮 My call",
+                                           "📈 My progress"])
+
+        with dp1:
+            s_ = daily_mod.story(_row, diary_)
+            st.markdown(f"#### {s_['headline']}")
+            st.markdown("**What happened**\n\n" + "\n".join(f"- {x}" for x in s_["what"]))
+            st.markdown("**Possible reasons** (likely drivers, not certainties)\n\n"
+                        + "\n".join(f"- {x}" for x in s_["why"]))
+            st.markdown("**The trend, and what it means for swing traders**\n\n"
+                        + "\n".join(f"- {x}" for x in s_["trend"]))
+            st.success("**🗣️ 3 numbers to quote today**\n\n" + "\n".join(f"- {x}" for x in s_["facts"]))
+            _w = daily_mod.word_for(_pick)
+            st.info(f"**📚 Word of the day: {_w[0]}**\n\n{_w[1]}\n\n**Why it matters:** {_w[2]}")
+            wr_ = daily_mod.weekly_recap(diary_[diary_.date <= _pick])
+            if wr_:
+                with st.expander("🗓️ This week in one minute"):
+                    ln_ = [f"**Nifty:** {daily_mod.pct(wr_['nifty'])} from {wr_['from']} to {wr_['to']} "
+                           f"({wr_['up_days']} up days out of {wr_['days']})",
+                           f"**Best day:** {wr_['best_day'][0]} ({daily_mod.pct(wr_['best_day'][1])}); "
+                           f"**worst day:** {wr_['worst_day'][0]} ({daily_mod.pct(wr_['worst_day'][1])})"]
+                    if "best_sector" in wr_:
+                        ln_.append(f"**Sector of the week:** {wr_['best_sector'][0]} "
+                                   f"({daily_mod.pct(wr_['best_sector'][1])}); **weakest:** "
+                                   f"{wr_['worst_sector'][0]} ({daily_mod.pct(wr_['worst_sector'][1])})")
+                    if "usdinr" in wr_:
+                        ln_.append(f"**Rupee:** {wr_['usdinr'][0]:.2f} → {wr_['usdinr'][1]:.2f} per dollar "
+                                   f"({'weaker' if wr_['usdinr'][1] > wr_['usdinr'][0] else 'stronger'})")
+                    if "crude" in wr_:
+                        ln_.append(f"**Brent crude:** ${wr_['crude'][0]:.1f} → ${wr_['crude'][1]:.1f}")
+                    if "vix" in wr_:
+                        ln_.append(f"**India VIX:** {wr_['vix'][0]:.1f} → {wr_['vix'][1]:.1f}")
+                    st.markdown("\n".join(f"- {x}" for x in ln_))
+            if st.button("✅ I've read today's story", key=f"dp_read_{_pick}"):
+                prac_mod.record(prog_, _today, "story", 1, 1)
+                _prac_save()
+                st.toast("Story done. Now try the quiz!")
+            st.caption("Story built automatically from index, sector, currency, commodity and company-filing "
+                       "data. The 'possible reasons' are the usual drivers of such moves, not confirmed causes.")
+
+        with dp2:
+            qs_ = daily_mod.quiz(_row, diary_)
+            _qk = f"dp_quiz_{_pick}"
+            with st.form(_qk):
+                ans_ = [st.radio(f"{n_ + 1}. {q_[0]}", q_[1], index=None, key=f"{_qk}_{n_}")
+                        for n_, q_ in enumerate(qs_)]
+                sub_ = st.form_submit_button("Check my answers")
+            if sub_ or st.session_state.get(_qk + "_done"):
+                if None in ans_:
+                    st.warning("Please answer every question first.")
+                else:
+                    ok_ = [q_[1].index(a_) == q_[2] for a_, q_ in zip(ans_, qs_)]
+                    if sub_ and not st.session_state.get(_qk + "_done"):
+                        prac_mod.record(prog_, _today, "quiz", sum(ok_), len(ok_))
+                        _prac_save()
+                        st.session_state[_qk + "_done"] = True
+                    st.metric("Your score", f"{sum(ok_)} / {len(ok_)}")
+                    for n_, (q_, o_) in enumerate(zip(qs_, ok_)):
+                        (st.success if o_ else st.error)(
+                            f"**{n_ + 1}.** {'Correct' if o_ else 'Answer: ' + q_[1][q_[2]]}. {q_[3]}")
+
+        with dp3:
+            st.markdown("A real swing setup from the last few years on a large NSE stock, shown **up to the "
+                        "signal day only**. The name and date stay hidden so you judge the chart, not the "
+                        "company. Decide how it ends, then reveal the rest.")
+            _rk = "dp_swing_round"
+            _round = st.session_state.setdefault(_rk, 0)
+            _seed = f"{_today}-{st.session_state.get('user_email', '')}-{_round}"
+            _tk = prac_mod.round_ticker(_seed)
+            try:
+                _hist = history(_tk, "5y")
+                case_ = prac_mod.make_case(_hist, _seed)
+            except Exception as e:
+                case_ = None; print("[practice]", e)
+            if case_ is None:
+                st.info("Couldn't load a practice chart right now.")
+                if st.button("Try another stock", key="dp_sw_retry"):
+                    st.session_state[_rk] += 1
+                    st.rerun()
+            else:
+                import swing as _swm
+                _i = case_["i"]
+                _shown = _hist.iloc[max(0, _i - 160): _i + 1]
+                _revealed = st.session_state.get(f"dp_sw_rev_{_seed}", False)
+                _view = _hist.iloc[max(0, _i - 160): _i + case_["hold"] + 8] if _revealed else _shown
+
+                def _levels_fig(df_, title_):
+                    f_ = price_chart(df_, title_)
+                    for y_, lbl_, col_ in [(case_["entry"], "Entry", "#2563eb"), (case_["stop"], "Stop", "#dc2626"),
+                                           (case_["t1"], "Target 1", "#16a34a"), (case_["t2"], "Target 2", "#15803d")]:
+                        f_.add_hline(y=y_, line_dash="dash", line_color=col_, annotation_text=f"{lbl_} {y_:,.1f}",
+                                     row=1, col=1)
+                    if _revealed:
+                        f_.add_vline(x=_hist.index[_i], line_dash="dot", line_color="#64748b")
+                    f_.update_layout(height=520)
+                    return f_
+                _name = _tk.replace(".NS", "") if _revealed else "Stock X"
+                show_chart(_levels_fig(_view, f"{_name}: {case_['setup']}"
+                                       + (f" on {case_['date']}" if _revealed else " (date hidden)")))
+                st.markdown(f"**Setup:** {case_['setup']}. {_swm.DESCRIPTION.get(case_['setup'], '')}")
+                st.markdown("**Clues on the signal day**\n\n" + "\n".join(f"- {k_}: **{v_}**"
+                                                                        for k_, v_ in case_["clues"].items()))
+                st.caption(f"Plan: buy only if the next day trades above the entry; half off at Target 1, stop "
+                           f"then moves to the buy price; the rest at Target 2; closed after {case_['hold']} "
+                           f"trading days at the latest.")
+                _g = st.radio("How will this trade end?", prac_mod.OUTCOMES, index=None, key=f"dp_sw_g_{_seed}",
+                              disabled=_revealed)
+                _why = st.multiselect("What did you base it on? (optional, helps you see your own habits)",
+                                      ["Trend (above averages)", "Volume", "RSI", "Stop distance",
+                                       "Chart pattern", "Gut feeling"], key=f"dp_sw_w_{_seed}",
+                                      disabled=_revealed)
+                if not _revealed and st.button("Reveal what happened", key=f"dp_sw_btn_{_seed}",
+                                               disabled=_g is None):
+                    st.session_state[f"dp_sw_rev_{_seed}"] = True
+                    ok_ = prac_mod.OUTCOMES.index(_g) == case_["answer"]
+                    prac_mod.record(prog_, _today, "swing", int(ok_), 1)
+                    prog_.setdefault("swing_log", []).append(
+                        {"d": _today, "ok": bool(ok_), "why": _why, "setup": case_["setup"],
+                         "ans": case_["answer"]})
+                    prog_["swing_log"] = prog_["swing_log"][-200:]
+                    _prac_save()
+                    st.rerun()
+                if _revealed:
+                    ok_ = _g is not None and prac_mod.OUTCOMES.index(_g) == case_["answer"]
+                    (st.success if ok_ else st.warning)(
+                        ("✅ Right call! " if ok_ else f"❌ It was: {prac_mod.OUTCOMES[case_['answer']]}. ")
+                        + prac_mod.explain(case_))
+                    if not case_["trend_ok"]:
+                        st.info("Note: this stock was below its 50- or 200-day average on the signal day. Live "
+                                "swing picks also need the stock in an uptrend, a strong market and RS 90+.")
+                    if st.button("Next chart ➡️", key=f"dp_sw_next_{_seed}"):
+                        st.session_state[_rk] += 1
+                        st.rerun()
+
+        with dp4:
+            _last = diary_.date.iloc[-1]
+            st.markdown(f"Will the **Nifty 50 close higher or lower** on the next trading day after **{_last}**? "
+                        "Make your call and pick your main reason. The app checks it once that day's close is in.")
+            st.caption("The Nifty rises on a bit more than half of all days, so being right 60% of the time over a "
+                       "month is a real skill. Your reasons show which kind of analysis works best for you.")
+            _have = prog_.get("calls", {}).get(_last)
+            if _have:
+                st.success(f"Your call for the day after {_last}: **{_have['call']}** "
+                           f"(reason: {_have.get('reason', '-')}). Come back after the next close.")
+            else:
+                cc1, cc2 = st.columns(2)
+                _c = cc1.radio("My call", ["Up", "Down"], index=None, horizontal=True, key="dp_call")
+                _r = cc2.selectbox("Main reason", ["Global cues (US market, crude, rupee)",
+                                                   "Trend (Nifty vs its averages)",
+                                                   "Breadth (how many stocks are rising)", "News and events",
+                                                   "Sector rotation", "Gut feeling"], key="dp_call_r")
+                if st.button("Lock my call", key="dp_call_btn", disabled=_c is None):
+                    prog_.setdefault("calls", {})[_last] = {"call": _c, "reason": _r}
+                    prog_.setdefault("days", {}).setdefault(_today, {})["call_made"] = 1
+                    _prac_save()
+                    st.rerun()
+            sc_ = prac_mod.score_calls(prog_, diary_)
+            done_ = [x for x in sc_ if "right" in x]
+            if done_:
+                right_ = sum(x["right"] for x in done_)
+                st.metric("Calls right", f"{right_} / {len(done_)}", f"{right_ / len(done_):.0%}",
+                          delta_color="off")
+                cdf_ = pd.DataFrame(done_)[["date", "call", "reason", "next_day", "move", "right"]].iloc[::-1]
+                cdf_["move"] = cdf_["move"] * 100
+                cdf_["right"] = np.where(cdf_["right"], "✅", "❌")
+                st.dataframe(cdf_, hide_index=True, width="stretch", column_config={
+                    "date": "Called after", "call": "Call", "reason": "Reason", "next_day": "Day checked",
+                    "move": st.column_config.NumberColumn("Nifty move", format="%+.2f%%"), "right": "Result"})
+                by_ = pd.DataFrame(done_).groupby("reason").right.agg(["mean", "count"])
+                if len(by_) > 1:
+                    st.caption("Accuracy by reason: " + "; ".join(
+                        f"{k_}: {v_['mean']:.0%} of {int(v_['count'])}" for k_, v_ in by_.iterrows()))
+
+        with dp5:
+            qc_, qt_ = prac_mod.totals(prog_, "quiz")
+            sc1_, st1_ = prac_mod.totals(prog_, "swing")
+            sc_all = [x for x in prac_mod.score_calls(prog_, diary_) if "right" in x]
+            m1_, m2_, m3_ = st.columns(3)
+            m1_.metric("Quiz", f"{qc_ / qt_:.0%}" if qt_ else "-", f"{qc_} of {qt_} right", delta_color="off")
+            m2_.metric("Swing calls", f"{sc1_ / st1_:.0%}" if st1_ else "-", f"{sc1_} of {st1_} right",
+                       delta_color="off")
+            m3_.metric("Market calls", f"{sum(x['right'] for x in sc_all) / len(sc_all):.0%}" if sc_all else "-",
+                       f"{sum(x['right'] for x in sc_all)} of {len(sc_all)} right", delta_color="off")
+            log_ = pd.DataFrame(prog_.get("swing_log", []))
+            if len(log_) >= 5:
+                ex_ = log_.explode("why").dropna(subset=["why"])
+                if len(ex_):
+                    g_ = ex_.groupby("why").ok.agg(["mean", "count"]).sort_values("mean", ascending=False)
+                    st.markdown("**Your swing calls by what you based them on**")
+                    st.caption("; ".join(f"{k_}: {v_['mean']:.0%} right ({int(v_['count'])})"
+                                         for k_, v_ in g_.iterrows()))
+            days_ = prog_.get("days", {})
+            if days_:
+                hdf_ = pd.DataFrame([{"Date": d_, "Story": "✅" if v_.get("story") else "",
+                                      "Quiz": f"{v_['quiz'][0]}/{v_['quiz'][1]}" if v_.get("quiz") else "",
+                                      "Swing": f"{v_['swing'][0]}/{v_['swing'][1]}" if v_.get("swing") else "",
+                                      "Call": "✅" if v_.get("call_made") else ""}
+                                     for d_, v_ in sorted(days_.items(), reverse=True)])
+                st.dataframe(hdf_, hide_index=True, width="stretch", height=min(400, 38 + 35 * len(hdf_)))
+            else:
+                st.info("Your daily record will appear here once you start.")
+            st.markdown("**The 30-day path**\n\n"
+                        "- **Week 1, read the market:** do the story and quiz daily; learn the numbers people "
+                        "quote (Nifty move, best/worst sector, breadth, VIX, rupee, crude).\n"
+                        "- **Week 2, find the why:** before reading the story, guess why the market moved; then "
+                        "check. Start daily market calls.\n"
+                        "- **Week 3, practise swing trades:** 3 practice charts a day; note which clues you got "
+                        "right; read the Swing trades tab's live setups with the same eyes.\n"
+                        "- **Week 4, argue with numbers:** use the weekly recap and memory questions to explain "
+                        "the month: what moved, why, and what it means next.")
+    st.divider()
     st.subheader(T("🎓 Learn corner: 2-minute lessons"))
     st.caption(T("Short, plain-language lessons. Each ends with one quick question to check yourself."))
     st.caption("▶️ Each lesson has a short narrated video (about a minute). Tap play, or read the text below it.")

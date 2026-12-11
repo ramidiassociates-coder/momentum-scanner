@@ -377,6 +377,22 @@ scan that runs before the day's prices are out can no longer log the previous da
   10-day hold). Not backtested yet, so the app sizes them at half the usual risk.
 - **📰 Company news tab:** good news, warnings and results/orders for the last 1-10 days, with search and links to
   the filings, marking stocks that are in today's swing lists.
+
+## Daily practice (Learn tab)
+
+Ten minutes a day to learn to read the Indian market:
+
+- **Market story:** a plain-language brief of the day (Nifty, banks, mid/small caps, sectors, breadth, VIX,
+  rupee, crude, gold, US cue, company news), the likely reasons, what it means for swing trading, 3 numbers to
+  quote, a word of the day (30 words over a month) and a weekly recap.
+- **Quiz:** questions from that day's real numbers, the word of the day, and a memory question from a week ago.
+- **Swing practice:** a real past setup on a large NSE stock, shown up to the signal day (name and date
+  hidden); predict the result, then reveal the rest of the chart.
+- **My call:** predict the Nifty's next close (up or down) with a reason; it is checked the next day.
+- **My progress:** streak, badges, scores, and which reasons work best for you. Saved for signed-in users
+  (same private storage as paper trading).
+
+`daily.py` keeps `results/market_diary.csv` (one row per trading day); the evening GitHub Action updates it.
 - **News verdicts** (`news_analysis.py`, run inside `news.py`): results are compared with the same quarter last year
   and the quarter before (sales, net profit, operating margin, from Screener's quarterly table) and labelled Strong /
   Good / Mixed / Flat / Weak; free analyst estimates aren't available, so this is not "vs expectations". Order wins get
