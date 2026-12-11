@@ -1429,7 +1429,7 @@ def today_banner() -> None:
     if not td_:
         return
     age_, old_ = _today_age(td_)
-    box_ = {"down": st.error, "up": st.success}.get(td_.get("mood"), st.info)
+    box_ = {"down": st.error, "up": st.success, "mixed_up": st.warning, "mixed_down": st.warning}.get(td_.get("mood"), st.info)
     first_ = " ".join(td_.get("summary", [])[:2])
     if "last trading day" in age_:
         box_ = st.info
@@ -1454,7 +1454,7 @@ with tab_today:
             if "last trading day" in age_:
                 st.info("The market has not opened yet today (or it is a holiday), so this is the last trading "
                         "day's picture. Today's first update comes about 15 minutes after 9:15 AM.")
-            box_ = {"down": st.error, "up": st.success}.get(td_.get("mood"), st.info)
+            box_ = {"down": st.error, "up": st.success, "mixed_up": st.warning, "mixed_down": st.warning}.get(td_.get("mood"), st.info)
             box_(f"### {td_.get('headline', '')}\n" + "\n".join(f"- {_md_safe(l_)}" for l_ in td_.get("summary", [])))
 
             ix_ = td_.get("indices", [])
