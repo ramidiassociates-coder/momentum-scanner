@@ -1,6 +1,6 @@
 # Aasha Signals
 
-*by Ramidi* · Made for Ruhi & Jai Veer
+*by Aasha Anna* · Made for Ruhi & Jai Veer
 
 
 Scans every NSE stock once a day and lists the ones in a strong, sustained uptrend, the kind of

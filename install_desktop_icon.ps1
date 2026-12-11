@@ -8,6 +8,6 @@ $lnk.TargetPath = Join-Path $here "launch.bat"
 $lnk.WorkingDirectory = $here
 $lnk.IconLocation = (Join-Path $here "assets\icon.ico") + ",0"
 $lnk.WindowStyle = 7   # start minimized
-$lnk.Description = "Aasha Signals by Ramidi"
+$lnk.Description = "Aasha Signals by Aasha Anna"
 $lnk.Save()
 Write-Host "Desktop icon created: Aasha Signals"

@@ -141,7 +141,7 @@ def _html(text: str, app_url: str) -> str:
     body = "<br>".join(escape(l) for l in text.split("\n"))
     return (f"<div style='font-family:Arial,sans-serif;font-size:15px;color:#0f172a;max-width:560px'>"
             f"<div style='font-size:22px;font-weight:800;color:#b45309'>Aasha Signals</div>"
-            f"<div style='color:#64748b;margin-bottom:12px'>by Ramidi</div>{body}"
+            f"<div style='color:#64748b;margin-bottom:12px'>by Aasha Anna</div>{body}"
             f"<p><a href='{escape(app_url)}' style='background:#facc15;color:#0f172a;padding:10px 16px;"
             f"border-radius:8px;text-decoration:none;font-weight:700'>Open Aasha Signals</a></p></div>")
 
