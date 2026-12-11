@@ -1,0 +1,1547 @@
+{
+ "date": "2026-12-11",
+ "updated": "2026-12-11 12:45",
+ "status": "open",
+ "mood": "up",
+ "headline": "📈 The market is rising today",
+ "summary": [
+  "Nifty 50 is +0.40% and Sensex +0.24%.",
+  "863 of 1,257 stocks are down and 394 are up; 30 have fallen 5% or more and 23 have risen 5% or more.",
+  "Small companies are doing worse than big ones (smallcaps -1.1%, midcaps -0.1%).",
+  "Falling most: Metal Fabrication -2.3%, Electrical Equipment & Parts -2.1%, Aerospace & Defense -2.0%.",
+  "Rising most: Specialty Business Services +2.7%, Specialty Chemicals +1.1%, Drug Manufacturers - Specialty & Generic +0.6%."
+ ],
+ "indices": [
+  {
+   "name": "Nifty 50",
+   "level": 25823.35,
+   "pct": 0.00404
+  },
+  {
+   "name": "Sensex",
+   "level": 84041.37,
+   "pct": 0.0024
+  },
+  {
+   "name": "Bank Nifty",
+   "level": 64070.65,
+   "pct": 0.00315
+  },
+  {
+   "name": "Nifty Midcap 50",
+   "level": 17978.05,
+   "pct": -0.00074
+  },
+  {
+   "name": "Smallcaps (ETF)",
+   "level": 181.59,
+   "pct": -0.01089
+  },
+  {
+   "name": "India VIX",
+   "level": 14.97,
+   "pct": 0.03082
+  }
+ ],
+ "global": [
+  {
+   "name": "US futures (Dow)",
+   "level": 49007.0,
+   "pct": -0.0036
+  },
+  {
+   "name": "Japan (Nikkei)",
+   "level": 57564.61,
+   "pct": -0.03761
+  },
+  {
+   "name": "Hong Kong (Hang Seng)",
+   "level": 22225.92,
+   "pct": -0.00885
+  },
+  {
+   "name": "Brent crude",
+   "level": 87.12,
+   "pct": -0.03393
+  },
+  {
+   "name": "Gold",
+   "level": 3685.3,
+   "pct": -0.01615
+  },
+  {
+   "name": "US dollar in ₹",
+   "level": 92.62,
+   "pct": 0.0013
+  }
+ ],
+ "breadth": {
+  "adv": 394,
+  "dec": 863,
+  "unch": 35,
+  "total": 1292,
+  "up5": 23,
+  "down5": 30
+ },
+ "groups_down": [
+  {
+   "group": "Metal Fabrication",
+   "pct": -0.02306,
+   "n": 7,
+   "leaders": "NELCAST -4.6%, MANAKCOAT -3.1%, ALICON -2.6%"
+  },
+  {
+   "group": "Electrical Equipment & Parts",
+   "pct": -0.02064,
+   "n": 4,
+   "leaders": "SPECTRUM -6.5%, KSHINTL -2.6%, MARINE -1.6%"
+  },
+  {
+   "group": "Aerospace & Defense",
+   "pct": -0.01999,
+   "n": 4,
+   "leaders": "ROSSTECH -3.0%, SWANDEF -2.6%, CYIENTDLM -1.4%"
+  },
+  {
+   "group": "Auto Parts",
+   "pct": -0.01894,
+   "n": 11,
+   "leaders": "WHEELS -5.8%, CARRARO -4.2%, RACLGEAR -3.9%"
+  },
+  {
+   "group": "Information Technology",
+   "pct": -0.01711,
+   "n": 40,
+   "leaders": "AURIONPRO -10.7%, E2E -8.6%, EBGNG -5.8%"
+  },
+  {
+   "group": "Software - Application",
+   "pct": -0.01527,
+   "n": 4,
+   "leaders": "63MOONS -3.3%, SUBEXLTD -1.6%, NPST -1.4%"
+  }
+ ],
+ "groups_up": [
+  {
+   "group": "Specialty Business Services",
+   "pct": 0.02669,
+   "n": 5,
+   "leaders": "KAPSTON +5.4%, BLSE +3.1%, BLUSPRING +2.7%"
+  },
+  {
+   "group": "Specialty Chemicals",
+   "pct": 0.01093,
+   "n": 7,
+   "leaders": "SHALPAINTS +6.1%, KINGFA +1.8%, GULFOILLUB +1.1%"
+  },
+  {
+   "group": "Drug Manufacturers - Specialty & Generic",
+   "pct": 0.006,
+   "n": 12,
+   "leaders": "HIKAL +11.3%, AAREYDRUGS +4.3%, APLLTD +2.3%"
+  },
+  {
+   "group": "Textile Manufacturing",
+   "pct": 0.00287,
+   "n": 10,
+   "leaders": "FAZE3Q +8.6%, GHCLTEXTIL +4.3%, SWARAJ +2.3%"
+  },
+  {
+   "group": "Automobile and Auto Components",
+   "pct": 0.00182,
+   "n": 49,
+   "leaders": "BANCOINDIA +12.7%, CRAFTSMAN +7.6%, CEATLTD +4.8%"
+  },
+  {
+   "group": "Confectioners",
+   "pct": 0.00134,
+   "n": 6,
+   "leaders": "DWARKESH +1.1%, DHAMPURSUG +0.4%, MAGADSUGAR +0.2%"
+  }
+ ],
+ "reasons_data": [
+  "🌏 Asian markets are down too (Japan -3.8%, Hong Kong -0.9%). Indian shares often follow Asia.",
+  "🛢️ Crude oil is down -3.4%. Cheaper oil is good for India."
+ ],
+ "reasons_news": [
+  "US interest rates are in focus. When US rates stay high, money flows out of markets like India.",
+  "Inflation data. High inflation means interest rates stay high for longer."
+ ],
+ "market_headlines": [
+  {
+   "title": "Market Midday, 11 December 2026: Sensex and Nifty 50 Trade in Red; Broader Markets Also Under Pressure",
+   "source": "Kotak Neo",
+   "time": "12:35",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNRWVnZ3l1ZGU3UHhNMlU4cFUxSlZwSVB4SnVOSDAzS2lNX3ZJRDg4dl9FaFA1ZE5WRjF0aC1SLTk4bWZJSE54Z2dJSWVHcy1sWWhrRDZLN3BhdDV1SkNIMGtvVmJLUllpMlJQQlpCeDVSMjh5eDZLS1h5ZmhoVUE3dWhsYUxNWnctQjJQdTA2SWxGNjZDSnd4a0dDcVRVMUdWUEtINWt6cE9lbzdWYWJnR21jYXhUbEVjUl9ETEFZX2M1UDJ4bnZmNkw3WWZvRTR2Y1BTeGhGNHVydw?oc=5"
+  },
+  {
+   "title": "ICICI Direct picks 9 stocks for Nifty’s march towards 30,000 in 2027. Do you own any?",
+   "source": "Economic Times",
+   "time": "11:35",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/icici-direct-picks-9-stocks-for-niftys-march-towards-30000-in-2027-do-you-own-any/slideshow/136645804.cms"
+  },
+  {
+   "title": "Nifty Prediction Today – December 11, 2026: Nifty 50 Futures: Crucial support coming up",
+   "source": "BusinessLine",
+   "time": "10:48",
+   "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPRFEzVE9WMU00eXRhR0tCcGZmaWNja0M3YjZCVDFLX2ZENmlwQVZQdWxrbEJpbGVrODZrbWJJeExjTTQtX3cwd0dwRkY4cU50azhObXJCUnYxLUk5M2VfQUs1eGNINXdMWG5wMTBTejkycFJhX0szcVN6YWFJWTJPNlVUeGlFODNHNExhWHhhNjdDM1lJU2xmQl9FNGRwNVFnSDAzYmRadUwtY2VJNERMYnN4Z0F4aGFpTWZnNFJzS1YyNVh5enRlY2RwRndCR3hMY09paFBha3ZxaHNMbjNmYUUyTWs5U01CVDRvVnNwZGpGNGk1LVpUMmJxaXHSAYMCQVVfeXFMTXZYWF9vODhUWXZoa3haWVdKT2JCZzVrajBIdUZzS1dZWnVQM1VpN3d0cXhES0diVXdLY05GRWllVUd2ZDJhMmY0dTdCd3JycXlmNTZnamZCeE1meG9oYVJkRWlPUWUtLWJUOGk2X19acm5JcjBmbTBRcGpVajFKSUl5aFktbUR4YzVSMnMyLVZUSGYyNmNjdDNsaVp2bGJ2cHVzUU5nMmF3UndWcm1OMURJaDBnUmhlTDVfTzBIVGdEZ2tZdW11bGJiOXh0QUc0THdVZTNWNFZkMmVndXVuVTlHSUhFMEE1T01MSVA2ZmJfbFRzZmcwcTRLSW9ETDZjaURaRQ?oc=5"
+  },
+  {
+   "title": "Stock Market Today: Nifty Opens 129 Points Lower at 25,590, Sensex Declines 292 Points Amid Weak Global Cues",
+   "source": "Analytics Insight",
+   "time": "10:37",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOYTZrMEtsNDdXd1Z5Nk92eGVOeWVvSDkwS3A1d3lrUy00Z1NZaTFZaVRKS0FUbnFPeUVTcEotUE1ZdWJmMWNhdVJEeXRkWS1QbHJQMjlPeXZkSUdMOUpWNGcyZTdMdVpvcW5MNEhWY3ZQUlFRZVdrc3AtdUJVcWVwQklDX1NraU1aRDVOMm1XN3JMdUxVVkoxZ2RFcF9CTWtyYnF4TmVfbFZRQVdreU5ZNkR3THRwcE43NloybXFWbTJQOHNEZjhkcnpteUdJcXN6d3BNNGh3TVk0SU5IZ1HSAesBQVVfeXFMTWtpMmVTYlBYcWZ1dHpocW14MVhZbm9tSGF6clBxM0dzSjhmOWRyZXNjeTBfTDNMaHA1a2ZLS2JIdHVjRnNnU3FaWUtGR2hBckdoalhpZlJ3THVNLVRCMFF3X0VoQ25fWHh1a1Z2RjFXRVpmZ0ZXSDFHMWtYT1BHTFhSMXY1cUt6aldNOWpLOVk0ZG9pRDBWbFRFdkhhTzA1ckZncXktdHE5NTI5RzZLQWgxWEVCRTdGNzlEamlXeUJScnpCbzd4Y0R3cjcyRXZIWFI3YS1Hd1o4Mjh2MHBQTFBtZDlLeDlVOFNhTQ?oc=5"
+  },
+  {
+   "title": "Stock Market Today: Sensex, Nifty Fall on Fed Fears",
+   "source": "HDFC Sky",
+   "time": "10:35",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOV1ZveE94QWo1Q3Vpc3QyWEktUnRkbFhkS1ZhWEp0bzBjbkRJMmNsNExuNXhsRzRsa2JjUWREWXFZX044U0R3b21aMnVJYkhkZ0dYS3hNQ2wzbUN5ZjJrZUxSRHBPYVZUbkZIdmNDT01JQkdxQTA0Q1hTQk5qQThtM2R2YXB2dUFXbjdWUW40TzJmRUZTVVdkQkhnaF9KU0p5STVMUWlFbE1Wc2pBTkFXMndDdEhhd3E3eVB3eWpTWTg5X0J2MFhfOTFVWWZEdGwzbkFXZ21R?oc=5"
+  },
+  {
+   "title": "Sensex sheds 522 points, Nifty slips below 25,550 in volatile trade amid weak global cues",
+   "source": "Telegraph India",
+   "time": "10:34",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPanZraFIzaGdxU2ZTcEZ2cUo5UGJIWGprT2FjZmdwcngtbkFSazNYVFN2OFlnOXlkNlBkR3FxWXZYUjhEdnlrMkVMMTNWamZFRkZNUmNGZmkzbUVSZGQxTWNfSzVINVdqRUtkd0dKeUE5cm9WTWhfVzRDbnFncFoxaE5BcC1NZi1wWTU3eE5fTDNPS1JXU1UwSk52enBSWGhoUHZrSTU2NEo1Y3EwWmVhZTlBSklUazdIZ1pxV1NCSUNfUURoVGV5Q3JlRTEzVE96QmFnNmRR0gHbAUFVX3lxTE1XUlB4TzlFeW1nU1g0T3MtQzRIbnZXX0daOGRUNHJLUm03dHdzZFdpbExNcXJoZEtoSll4S0k2RU12TzN2SWczc1VWTGQ1Qmx4MGtrcFRtekhKVTgzeWRNVGpkS0JOX0FJcjhxZl80N1hGWmhLQWNJcVhHUFEtQ3hmcmhOSEtMeUhnTmhwNWRLckNwLS1lYk45QzZtZzAydnlRc2NEOWVITjNVSGdDZl9SdC0wazZ4ZmxjWW9ENEJQNnVlVENYSFFRVG9jNU15NDNvWGlER0lYTDhDVQ?oc=5"
+  },
+  {
+   "title": "Sensex recovers after falling 400 points, now in positive territory: Trading at 83,850; metal and IT stocks...",
+   "source": "Bhaskar English",
+   "time": "10:31",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQN2Qya2liSjU3b09GRmY1VmRvNi1WUmh5YVJ6UlI1c05qUmNsQUU3OHotdHN0eW0zcVVqYUwwWU5BYzdkZWdtZVhzOUFudmxEWG9haEhjTlQ1NU41ZTVqb3pHaEJXWThHQTQ1WF9jazlRdGFKSXFQTDNKeHlubUltY05vSC1QMmdvNHNfMkJNamtOQUx1NnpZTTl0bTlpRTRUd1dRbFJ6VWNLYXV0LXRYNzBsdWFLQ1JkbEdz0gHAAUFVX3lxTE10eDQ2OXlzZjRsUVR3ZHVDUi0xelZRUFVxNVhveUdyUE5Vd3VkTWJGaVJqckpHTm5FQnAzR1BybVlsdjFRSG5SN2pqR3FfRkd3d200NXpsaldPWVc4c2o3dmxUNmdEN2JsRjhXY0pVdXRYa0lEbGp1NEZmQkJwcHZ1STZfTmpvZHdPSXlkLTFHUHpocXFmNTZNaW1rOFRwMGE3dzgtTVk4bTFMT2hzZUt3VlpUSFVaUDhIamNDZFpyMQ?oc=5"
+  },
+  {
+   "title": "Vedanta Aluminium Share Price Today, December 11, 2026: NSE, BSE, Nifty 50 & Sensex Updates",
+   "source": "Business News This Week",
+   "time": "10:24",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNYW5YbWpUcVpJTDhpZjF5MWpURGg5emFneEg0dzlGcVdsQkFzMzRSdUdZbHJhTkFmbDI1bGZPdFh1U3Bldy1CME1fcjBLUGhuOHdrX0xDTHdFRWNtdTItYWZBeTlrOTNQVTNKajBscVJpVkIwdDFMdk9UNkVPWW81ZHBIMXFmMWRSdDh4cGE5VHpCeHhsRmFyZFFWVk1tRWtOc0N6c2k5MURZWmptak9PWmcyYmdhdkREUS1fRlRLeUlWVzh0TWc?oc=5"
+  },
+  {
+   "title": "Stock Market Today: Sensex falls 292 points, Nifty drops 129 at open as US inflation fears and global sell-off hit markets",
+   "source": "News24Online",
+   "time": "10:17",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxObnhjMEctUWQxbHhfc2dmN0R4eHdCdmtYVFZvRGNERmpMNWpFdUNLWDR6WWpwdGlpOU9ybG82ZFA3RlowRnVScmhUR1kwZkxIYzR6V25LeFdLaVVoVjFOazI1S2ZpcVhmMkpaR2RLNmZMRnhvSzU4QTcxc2RJWDJpbHJCQTFUdW94RDQwRkxMRUQ4cWZmWWVPTjVwZXl3cUlPdGY0VTczMnloX1ZqeUJ5aThKamRlY3RwRnVGbGpKcjhtMTRpQUstYjktTkkwbHBDM2FiaEEyaHZEVWfSAd8BQVVfeXFMUEJ6RDljd3MwZnlhWFpUZE1xeFdEYWxzdm5qQjFkZXR1emJ4T0hZRml0ZFVDM3VhaExQelo0MkV3X2dUUzJHOGZpeDYwa3k4czJ3V2hZUzJKbEVlSmlFeXBzMl94Y3JTeEYtUzQ5MEo1SjI0ckRNNUtDYndlLThEanNXMkxxRFN4RDRBTlV6ZHEwSG5kekNGazNoOWJTUG56Q1lCbC1YQWZqSWJsQndnVDNTWFdHTjlkVU9MLVlKMGZIa0xrRFpwNHZRMy1mSkhmN05FUDIzdlFOLWJ2a3lsQQ?oc=5"
+  },
+  {
+   "title": "Today’s Stock Market Update: Signs of Recovery",
+   "source": "Business News This Week",
+   "time": "10:14",
+   "link": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNMmtjcmNKcUU1MF9CZlJkYm5QUmFqNVdWUGMzQzQzbjFqZjRjeUQ1VTFnTTRnY01DbXJ5ZjRQTXNvQmU5MkU0SXJJLWpHVGNEaHdNRURONzY2Xy1NRVNVVmJOd0xmUnkwandyMWhhVlFGY2pLWklWQ0wzRFJDNzI1V20wZDl1bVlrWkZMNFNIbTlFRVREUTdSYnIyNG5SYXJIdF92ZVRsTUlnUEYtN0Y2S0tCbkItaXc3eHFfUHhGSUFfQjc2QWw0MXhwZ2g3S2RuRlFxVVEtY1hna2lPVjVSN2swTUVOV2p4Nzl0el9nNHU?oc=5"
+  },
+  {
+   "title": "Sensex, Nifty open lower amid negative global cues",
+   "source": "The Hans India",
+   "time": "10:05",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQVWREOGdJYmRYbHpzcTM5cjlxQTdsM01EYXlPNlN4bEhxOExNTDU4aTJDeWdwMDV3QVBwZDNHUnFNQ2F5MnNzaU1acm5RUW12Rl9aNkhscWc0ZU1kT2tzaXNQbTdBVXlyUWhIY2VoNjc5b0YtczRYZEF2ZWNGTHJrV2xQNlhqZ0NhMlZTR1hsVHhjd3R0MWFyVkJVTWFlak5IdURLSHJLYUJXUWtJNlFOTG1WelfSAbQBQVVfeXFMUFVkRDhnSWJkWGx6c3EzOXI5cUE3bDNNRGF5TzZTeGxIcThMTUw1OGkyQ3lncDA1d0FQcGQzR1JxTUNheTJzc2lNWnJuUVFtdkZfWjZIbHFnNGVNZE9rc2lzUG03QVV5clFoSGNlaDY3OW9GLXM0WGRBdmVjRkxya1dsUDZYamdDYTJWU0dYbFR4Y3d0dDFhclZCVU1hZWpOSHVES0hyS2FCV1FrSTZRTkxtVnpX?oc=5"
+  },
+  {
+   "title": "US inflation concerns rattle Indian markets; Sensex falls 292 points, Nifty slips 129 points at open",
+   "source": "ChiniMandi",
+   "time": "09:52",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOUVAwbDh4WjFmTXUzOGZhN01BbC05Y2JBRUthOV93RXIwTElKSFAxTlZIU2taSnJJM1ZtSjJOaGljQ0F3OFJxSGpieHJubUszbDR5UGZsUERFUFFIMW9tX01PZ0prdFZrclA3bW9kSTU2UmNIUW96YVJQLVppdVRDOFhGZUJMdjZILThXVmtBem1rYzFtNnJxWkVlSC1GSE9fTzQwWUhjWEhfRTBjT1lkV21Bd0VFMnh2ZG1sdUVMZ1g0ZHNy?oc=5"
+  },
+  {
+   "title": "Stock Market Today: Sensex, Nifty Drop In Early Trade",
+   "source": "ETV Bharat",
+   "time": "09:48",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPWS0wdFBjUGlSUktidmtrc0x1MkU2VFpmbVloWTRPRzF3RXNKcFhhamhGNXB4Z0QtUnlnY2tVQk0xZWV5My04enVHbDdtZG83ZzNGZkkyZjJ5V0s5RVhxc05kc29jRUNqYXA2bVR0bG5KNUtLZHA2WVZObkE4YXJOYy1xX1Y2aDNOQUpaUmxBU2c3Vy1lWmI5Q2FQN2ttRUdGWXo5OGFHSGF3Q1lFaWM2bWVfMV80NWlIaDNJWUdjQWlHTm9nQ0VwdjZ0RVbSAdIBQVVfeXFMT1VSUjNCSVZ6MVdOZWh3YnF5VFlRODZsVVd5akZxcUYwbXZ5WTJDdTRMM1dLSWloaEVmcUUxZU41TFJ2TmtiVnNVUV9rVjJnVFRuS3NGX3A2eEZhb24wRVFRTy1PdHAxMHktSHY2SHVqMm82Y2x3ZDJQWTNMWWxneXFxVXU2ZGw2UFRFN29CX2w5LVNqdUdGQzZBQ3FOY3VUdkQ4bkU4MWJ6aEwzUmJIZ1N3aTNjYTR3V0xkMzk0Um8tc1Q0cnpHTzRSSEQ5bk0xY2V3?oc=5"
+  },
+  {
+   "title": "BT Opening Bell: Sensex falls 500 pts in line with rout in global markets",
+   "source": "Business Today",
+   "time": "09:46",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPdDFzYWRuNWh4amRxUlpSZGJGRG9mRkVEdnRTcnNVeklJSkJjU20tX2pxWEQ2Y1lQLU9NaS0yLW02ZFVLVWpXck01a3JzZS1VNEtnRUtQTVo3YjNZSko3RXp4Vzk2M0tPR2RuRDlMMC1TUkZ1NVBuY2Zvd1E1alpDbUJ5LXNwUTBCNGxmS2NPemFMd2thQmFsMURHTEIxR0xCZTctRnBGTmE0aGt6TnAtZXdyY3h2c1p0aTkwQ3g3b0xjWldpZlpRRFhlMmRULU13RmtF0gHYAUFVX3lxTE5LRGRpb0I2RDlpbkNuUnF0bWVaUFpRNHRiVEo1bkxjczZ6aTBpZWVQSlc1bWh2MWgwV3gydlg3b0dKYWtWRWZsenQ1RVh5amE4VFQ4ZU00QkZSQWhXWUlwTWh1RFVlbFVxM19VSXNEYzlpeXBsUXhlZkpnTGhxbnV6STRNYnRVLWhMOWhHRk9RRmhEcWJLal9hRkpZYW9MSEZSRjJNdHRKTnpDRWtHVkJqQTJUUS1ybHVDbXF3eERQNS1MRENHV1NxSlRkSnJEcWEtTE5KbTNyMw?oc=5"
+  },
+  {
+   "title": "Indian Stock Market Today: Why Are Sensex and Nifty Falling? 5 Reasons Why Dalal Street Will Remain Under Pressure After Global Market Crash",
+   "source": "Jagran Josh",
+   "time": "09:28",
+   "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNcmpZX2hpTE5nM1JjWW1ybWNDRTl6M092MVFwQmFyMWhuQjVvcUs2bFBJWU5RdTNMZVZjNmNsU3pzdHhmS1VpUlIzc1U2MEtzeVRWbERkeUpFMFVjZGhmeGNUZkFmTlpqYy1OQ2JUYkQ4V2xTeGhHbTZVRTRqSFc4eEJqNUhib1U5bXluUHdoOEpSTVpqSmJOODAwd1VqZmNKYzB6aEtTTGZQZ1lPRmprbEk0NDBZbDZFZy1fRFpybTJmUVBOSXVVTjFsMllNVV9ERXBTWkNrVEpJdHBpdHJMalFXOEZEQk1mSHNNSlNaN0p6UUs4cTRaaHhYWVZXdTI0X0ZCRUtCT1JYTHVZNXNTYjJuU2NtT2VEWmlGU2tKeXQzUdIBqAJBVV95cUxNSGt0T2oyaWNKMzFSSmFmcXdyQzgycE9MV2hVOHFseXlzVGZuQVE5MGN6NlJwNERld0tsLW80OFp4VnpXZ2loUE05ZTV4LUxRSEk1UGlvZDRZNzFRTWMzY2RmUDFLcTZCZkhld0xwUm5qcF9oT3Rrb2NTTTF0bnMwZy1OX2U3UnhsM29CbGdOcERPaG1GWHZXeVppZThJbUU0dUtOQUZnRG02N2RBd1NST3JIT0hIYlBVTlBZZ1hBTWo2NVdsaEc3NmNIdElsNHJEeGVIbTRtY19HQnBMclBCNDlIZ0VjQmRDd20tSHNQel9xMHJTWEpHbE1wcXRSM1Z2VXpya2hlZkt5TnBfalg5NzlKM3BTU1lwcHBKak5mR2w4MUNoY28yNg?oc=5"
+  },
+  {
+   "title": "Sensex falls 200 pts, Nifty near 25,650: Weak global cues among key factors behind market decline",
+   "source": "Moneycontrol.com",
+   "time": "09:28",
+   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxObmJuaTdkZHRoendPZUctVGFZeVM3bWtNb1B5U3B4N3JFTmltUC1sd0NwQWlmSmoyclFmTkQ1ZzQyaTRvWFZyVlQ1Tk10NDZIRzlVdEh3eGZ6Z09yTXQ1WHpJTFpiM0RWTkQ5a2xpQl9zeWdEWU5wN2tlRUZJTm05Z2JyeTdIa1BkV25EZnY0YXJMSXlmaUlZZUlmNTczYnZHRk9zaEwxSU5BeE9LQUt5S3pOa1BST2VJR2dDVVNJcFhmdGxDMHQ1Z1NEcDVEUGd4bGtZb3dHcDBEdDBZTTlBNTc1R0xfLTRDZ3dTbWFTU2ZtUdIB9wFBVV95cUxOREZXbk1PMk15Ti1iZUh2WmNaSjZPWW5TdFZJWmVHZTRiUmtQc3hwRzJjcGtUdnJXTWNNN1hYNFAtN3RHdWI4eDFZSGpSWTlydkxUTUpxYnByNl82cTVfSXc5QXREeHJRUjNXR2VyZjRVcC1yWlZVSnREU1NHOXkxNVBkMzV5bDBhZmNGZ1lhNVg4d0FaSGJmZm5KNWlzQjBLNElDc1diVEFzRTRLNVh0bGFURnFaM2tHR194NlJvSTJTeXBZNktwQ2tOcWV6TDNSTXlmSHE0d29DTGZhZXF6dDlpeXI5dkVpVUZwREhYcVhSOFhnZ1ZB?oc=5"
+  },
+  {
+   "title": "Stock market today: NIFTY50 slips below 25,600, SENSEX drops 230 pts at open; Infy, Titan, BSE top losers",
+   "source": "Upstox",
+   "time": "09:27",
+   "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxONE9hMmxQUjkweExRZW0zN3BUNGozUXpWSXhNMVFzSjRWRmVPYlRsa2RWYTF1MzNqam9Oc2V0YUlfb0lWbHE1bFV3QksyeVp6TXl2V29ROUZlOVNwbWNRdnZGSlNmQTl0VkVoa01UbzBSTGZ5bk9zdTdtb0kxU0Rja0lzU2R1STVoME1oNzAzRU9IVUVuUE95Zl9QMHFIQjhXcFQ3b2Itc0psNnF6NHJoaGhZekpxM1lOUGhOX05COFRIM0NyOEdGa01PUUFjVmE1ZFBPa1k4OFZ1M3RBR01nRXM0UjQ4MjB5U3EyMlFweUxTOTQ?oc=5"
+  },
+  {
+   "title": "Market Today: Sensex Falls Over 350 Points, Nifty Opens Below 25,600 Amid Global Sell-Off",
+   "source": "News18",
+   "time": "09:24",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxONHZwMjI0dU1yRTdscmhtQ0U5Qy1iaHF6dC1YbjJmZGkzSkJIbnBndU03Q2hCTVQxc3RZckpkcmZJSDFlcnZqX1ZpWTlhcmxnbU54eDJqYklzLUlXX25zTW1DZnlTbnlmV3Utd1ljSndaTlVKZS1Wcm55ZTVXQktsMGJDd3ZRMzJLeUR3N3lJbG9FUmNPbmZSaS1qQ2NISXdQNlFGd1pLbmRVN0dSR3diM2hGNFd4Y2RaYmJaUk9uMFVMZVFQei1JLWQ3emJia1AzT1F1ZUVfVHdXRG9CNWfSAeMBQVVfeXFMT3BnTHo3amp3UzN6ZWdBME9uSUY5TXJPUjZLLUtUYmRWTTA3cVp2Y2tCVlo0SWU5cnJBT20xaUpsRzJMZW4zUUgzMUdzcnVjVzYzVlIwRFFScWE4Y3hxRXVpSTFCbHYxdjRXNUpCSkVaSDFkZmRzY3VEZGZHNGFnZEFiRmJxOXRhU2taUDduaGdjN2tBVWVoekNVNTdkSzFyMEVsM1JncGZMNHFQTk1Zb2Z3Ykk4cjBuMF85bk5sbG5haU5kYWpIeEVONlRCengyMWpIblppLTN0c3VmRllfbTMwTFk?oc=5"
+  },
+  {
+   "title": "Sensex opens 300 points lower, Nifty below 25,600; Titan down 2%",
+   "source": "India Today",
+   "time": "09:19",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNeHNwVzJjcWRrOFluR2szQ2VpOFJfSGthUkZzX0xsdTltdWRYaXkyNDNoRi1JTXNDOXc5VV8ybEVlU3V6OE5RS1FtVmpBWS14VU83dzV5ZEFKWXNEN2Z2bkRoZEw2eEZyT25DSGpRbXcwb0lQVlNPZml3cFRrQUlaZEZyTDJKcjF2emVja2R5VDc1dTZlWl9HNWwyVDF0T3YxbG1OZGc2WDFlbHJfaWpKUDJjbDFzcW1hZ3ltQ1E4ZkJuWVYyMWE0aVF0d3pVRGdHODhBVkZPQTh4X1hfOUJj0gHfAUFVX3lxTE14c3BXMmNxZGs4WW5HazNDZWk4Ul9Ia2FSRnNfTGx1OW11ZFhpeTI0M2hGLUlNc0M5dzlVXzJsRWVTdXo4TlFLUW1WakFZLXhVTzd3NXlkQUpZc0Q3ZnZuRGhkTDZ4RnJPbkNIalFtdzBvSVBWU09maXdwVGtBSVpkRnJMMkpyMXZ6ZWNrZHlUNzV1NmVaX0c1bDJUMXRPdjFsbU5kZzZYMWVscl9pakpQMmNsMXNxbWFneW1DUThmQm5ZVjIxYTRpUXR3elVEZ0c4OEFWRk9BOHhfWF85QmM?oc=5"
+  },
+  {
+   "title": "Stock Market Today: Sensex down 400 pts, Nifty below 25,600; metal and realty stocks drag",
+   "source": "Zee Business",
+   "time": "09:19",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNSEJid3lOVTVoN0pGTVBRSHBlZU5KbFMtOWx1bTlNU0k4WTZ4T2R3SEwzZkUtRDU0MDBuclBCRm04MkFHa21PSUxJelZsRk9NTjZkVWQ4VVdRNVN1SUJ2VlpablFRekZlc1F4Z3pDWklNTk50R1ZYOHVkYXV0UThpX0dLWmtad2dhUTJXU1hONXVxR2R2Y3AtLXJSSE9SdVN5QkhTWlU4NWU3eW1NM1JnTVJFTmhrZ2t4NWVrMTN3dU1EaXg0cTg2TldWOHA?oc=5"
+  },
+  {
+   "title": "11 December, 2026 Stock Market Updates: Sensex, Nifty fall amid sharp weakness in global risk sentiment",
+   "source": "India TV News",
+   "time": "09:17",
+   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxQT1MwdXFsTHd4d0twM1M2TS1QdFF3b2d2S0RPd2VraWd3SU15VEhTNENyUEw4RXRkRno3TU85djMtdjk0UDdaWVpkZU5wZE42S2VWbHotR3I3b2QySDlJcmw1QnBLbHFkQnNLTmNreGxtSTAtQXlnbnZMQkZBX1FseGhycmFpWkQxcmxXNTFxQXJpcXZCVGh2TXdUR09BSUVVSk9zM2NLdlVUTzNKTW5PNktXUGNKbTd1MHNoNnhSak1SRmFUMmpqRXJ1U1JwNnZjOVI3TUhOeUpaZ2Z1MU5vZ0E2QkJQVzRDcnBhdGFiQWFmNDVHYWVr0gH8AUFVX3lxTE1WZ3AyQTU0ZG1KTmIzN2dYNG9sWU52ZEU3cWw2TlMtdkFMaVlSWG83eXM5czNYMjRpYUNiSDJ0Sjh4Wnd6Y1FuTVRmaG9RVGpUVDNPTHoydUJQaXNLMi1fZlFmNUZkVS1HNUNVTFdmMjduZGdiR0Qxdm9KQmlhUFJvNEJJYjRQWjUyOTIxMDJwcUM0NXMteEgzMUluOHVDZnBZZWhBQ1hBbmxUUUNGcnFyUVN0aTZIYzg4bHdCRVdOS1hUVE9rcENBOE9JZ2NIMVkyQ0x6cHh2ZTdvM01YaUJUSDBVYXBwYU4tVTV2STgtTEFxbTVJUzV5XzhTXw?oc=5"
+  },
+  {
+   "title": "Stock Market Today: Sensex Turns Flat, Nifty Around 25,700; Hindalco, Infosys , HCL Tech Top Drags",
+   "source": "NDTV Profit",
+   "time": "09:16",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQZU4tOFlHQkNsQXhMdVYtWUlLZHRjOUZyWE1yWHlkSDB4MFJBelc2cWw1ME9Ob01kaTYzVUoyZm5LcFI4R0U2VmUwd1FaZEpIVHB0TXpnMEZXVXhWRjRJWGQ5Nkp3djU5dVBZY0dRRmRZb09xc05DWWRubWJYb0RvS3dCTDhJNzhDZmFnWU12aGVJOVdvalY0blNJM3YzSXpycUNJWWw5aEhOZ1ktS3BtNTFCOXJoTVJUZGQtbDlBUVVVLTJ2R2t2RExPV0JZdTBBMmpyYzlyX3F2VGQ2dWhwNFk3SjZSQTDSAe8BQVVfeXFMTlNDdDZMRXZJa1puVUhZVmtiMVAybl9seXR0NDBoX0k1dUh1R0d0UEpTS0Y0WkhicmtmZkFWd1dRNmJrbUd2V2R1VmxFUlpHejZIdVhjWnd3RnVoTEptTWE4RUlRYTVfeGg0cGYwMzVZSDU4UGNmWUJzT2t3MHpNMXhZcnZMS3VwWEE1cGN5NnJzbEo4NVp6aDB4U3dlVWhzSnlnM1JkUC1QVnhEeHBNbExBaFdBLXp6SUZ5VS00djRSVUN0RGgtNW5XRkhUS29mSnBsNDVwUzRNY1lSN1FvX2hkNm5rQ1lZSWlNRi1ZdVk?oc=5"
+  },
+  {
+   "title": "Swiggy among 4 Nifty 500 stocks showing RSI trending up",
+   "source": "Economic Times",
+   "time": "09:11",
+   "link": "https://economictimes.indiatimes.com/markets/stocks/news/swiggy-among-4-nifty-500-stocks-showing-rsi-trending-up/slideshow/136641911.cms"
+  },
+  {
+   "title": "Can Indian stocks recover today? GIFT NIFTY futures signal weak open on Dec 11 amid global selloff; key things to watch",
+   "source": "Dailyhunt",
+   "time": "08:42",
+   "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxOMXg5TXpaSkV0cFVMbmtRUUxRRVQtcjRRamlmRXhpVWdoWXc4SXpqZ1lqS25QZGVjZ1k0Z082QWhXVzdLanNrbUZ6TFFuZXdabWxhOUNHc01WWW1QX2V0cW9UWG5DakNWay1DRGhETDNwTXJaVVdBUnRrLWNPZWlzQkktUEc5Z3p2blBzYzB3WFN1RDFHX0xPMF9qMURSZnZ6cjBLdjFkUnYzd0JwS1gzLTgyaDlLeDV0N3V5SlBTX3RLeEUydFVmTGtpM1BPOFkzY2xEemdCOVF1ZTBLRDYxV1dWTHV3NzdSOVotelNMelZCZkhYN3FPcHc5MFpUSUE5Zzc0X1NWeGtUVjVWV3lSUWlFZjNGWmx2WnlMaFpkcGNkSHFx?oc=5"
+  },
+  {
+   "title": "Stock Market Today: Nifty, Sensex Face Weak Opening Signals as AI Sell-Off and Fed Concerns Hit Global Markets",
+   "source": "theopenpress.in",
+   "time": "08:26",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbHdwR21yM2lHaXUwaTNzNVlFdVRtWUJfdG9vQUJfekl3aGk3TkR6YkFmYmMwdW9qdWlUSk1ONDg2WnBKOUZMblowLTlkcVRWdC0xZHIzbWpjZlpyeEZRY3FsQ2JfMEdkTDB1TkdrVEF3ZWhxZHdzem1ybkpmZzZUWnRmSU9hSGxwMkxVeGdkZzZwc3YxN0trY1N3?oc=5"
+  }
+ ],
+ "losers": [
+  {
+   "symbol": "AURIONPRO",
+   "ticker": "AURIONPRO.NS",
+   "name": "Aurionpro Solutions Limited",
+   "group": "Information Technology",
+   "price": 626.4,
+   "pct": -0.10674,
+   "prev_pct": 0.03102,
+   "vol_x": 0.3,
+   "why": [
+    "📰 In the news today: Aurionpro Partners with Digital Trade Expert Merisa Lee Gimpel to Accelerate Global Trade Finance Innovation",
+    "🏭 Its whole sector is falling: Information Technology stocks are -1.7% on average today, so this is a sector move, not only this company."
+   ],
+   "news": [
+    {
+     "title": "Aurionpro Partners with Digital Trade Expert Merisa Lee Gimpel to Accelerate Global Trade Finance Innovation",
+     "source": "Yahoo Finance Singapore",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMThORHdocHRFaDNJbGRmX1pZNy1rQXZYUExzdkNLcXBXSGhnM2pKZDVMZG9jdDMtZWVXRHJYaVlGekZ4RlFueWxkLUUxZFlRek1jdXBFaFQzRlJLS3F2c1R5MW55c0tEM0RXaTVhNExxRWtWcjJrSngtTzlUUXYxMFdsbE1JWjZFQ2dMdFlqQWRGQQ?oc=5",
+     "time": "11:10"
+    },
+    {
+     "title": "IT sector stocks today, December 11: Aurionpro Solutions falls 2.56%, Mphasis down 2.11%, L&T Tech declines 1.77%",
+     "source": "Business Upturn",
+     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQUDF1R2lDSThWX0pnTFMtMTF1SzhzLV9acFRDSGtibUVxdVJTM3V3OV9LUWpGS09zZm1zX2dJYXM1bjlqVW55U0dySjhBeTcwZmVhWXJST19MOGdHazhaWXVMSS1EWExnLTNEZ0dNdThIa2drSUViWVhIRlNyQTdvSzhOc3ZQNnVpMW1iLVRCdkhpc1RPdm1EdDhKWk1CbWlSeEEyMVVyQ1JUc1QxcF9YY0Fwa1FsMkM4M0tkQnphZzJxZGVkWTJoVzFPNmhmX005ZjhwVXk5TW1JRmgxdTdBbUJObHNnZlV2QjNR?oc=5",
+     "time": "10:25"
+    }
+   ],
+   "filings": []
+  },
+  {
+   "symbol": "PIIND",
+   "ticker": "PIIND.NS",
+   "name": "PI Industries Limited",
+   "group": "Chemicals",
+   "price": 1431.9,
+   "pct": -0.1,
+   "prev_pct": -0.00761,
+   "vol_x": 3.2,
+   "why": [
+    "📰 In the news today: BofA downgrades PI Industries to ‘Underperform’, cuts target price by 37%. Here’s why",
+    "🔊 Very heavy trading: about 3x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal."
+   ],
+   "news": [
+    {
+     "title": "BofA downgrades PI Industries to ‘Underperform’, cuts target price by 37%. Here’s why",
+     "source": "The Economic Times",
+     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxPYzA2X0lrYmw1OW5DSUxuTGNVYmFfU3ptQnhva3g3NW84cU1Cd2JaWFhtTElidWQySy1Tdmg0WVVVUHE3QVBqMkhQNzZPYTJoWW5rQTNhbHJ5VzRNYWpaMXo3RnNXYXM0SVpqZzJtODNnb3dVNHRqdzZXQjJ0VzN1UWxyU0N5Z1EtdjZUbjlYU3h6U0ZJNV9KS2tsQWRJR0t3a1VUbFdza1VMcUpiSnY2bjMycVpleVVNU1QzY0Rldm50U2x6UVJrSjFHWjd0ZGdYTVVmUWZNdWE1ZXBqaEFDVjYtc1V3TDNa0gHuAUFVX3lxTE1qaUd6RVlldUxZNm52ZXNPR3NEQnB0V1ZiMjJ3a0ZzQU5CV2hnTlhHOXFkbTB2cktjYlFkRUNQUHdMMkc3MGkwUVo4Z3FvdTFfYU5NaG04RFlaN3ZiVGktS0NmcDVyTllPenQ3SUg3TEZfeG9YTDNDRXA5Q1JaWnUwYUtnc0xUYnpCOEVtZU9aZnV0aGRjREhSVnNEcmFjTWU1Y3Vja2hBSy1pck44dE1ZcGVTUXJvLXFsUW5GaXRaNW8tYlFKXzd2cGI0bkoybGpwVk1HczgwZlZVbmk1SzlnMTJPcUVVYkJ2MWFQbWc?oc=5",
+     "time": "10:23"
+    },
+    {
+     "title": "Is Raspberry Pi Holdings (LSE:RPI) Fully Priced After Record First Half?",
+     "source": "Yahoo Finance",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNNThmTFpMMzk4VmxNSXc4dmh0ejJCMkUxdVFybno5ckxXXzdhRDEzaEhTSEstaG1vSWtDcmJXVTdBSmF4Sll2WnYwaC03T09Pal8wM3pETE5KUlQzazhpQzJDVFVMWElDbThRYkRyOTVXSlhpU1dtXzg0MnZBbGxNNG9IcEV4d1A4VnAwdjZHRnlqZEhpYWhEaGFB?oc=5",
+     "time": "07:45"
+    }
+   ],
+   "filings": []
+  },
+  {
+   "symbol": "PASHUPATI",
+   "ticker": "PASHUPATI.NS",
+   "name": "Pashupati Cotspin Limited",
+   "group": "",
+   "price": 21.85,
+   "pct": -0.09673,
+   "prev_pct": -0.04988,
+   "vol_x": 0.0,
+   "why": [
+    "📰 In the news today: Craft Emerging Market Fund acquires 3.55% stake in Pashupati Cotspin"
+   ],
+   "news": [
+    {
+     "title": "Craft Emerging Market Fund acquires 3.55% stake in Pashupati Cotspin",
+     "source": "scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQQzhwSHVpNFdvdXN6enAxc3ZtUWJsYWstcDk1NUpaUnRIZEM4REVRR1NVc3lIOXVQSkJfUG1VakpIXzUydENWZUhpWFR2ZFpuS0RzS0tiNVc2MVUzZ1JLQzBpLUF4T1hrenpuYlp1Tl9ObEs4T0E5S2xRQ0JjWFh6YjNEUFJQRjFWUUU0QWx5NkZvZy1RTU0yR3RaWF9iQXRLdXBjWmJiRmJIV0l4SlVlVkc0SVVxZDhO?oc=5",
+     "time": "03:59"
+    }
+   ],
+   "filings": []
+  },
+  {
+   "symbol": "E2E",
+   "ticker": "E2E.NS",
+   "name": "E2E Networks Limited",
+   "group": "Information Technology",
+   "price": 462.0,
+   "pct": -0.08587,
+   "prev_pct": 0.02839,
+   "vol_x": 1.3,
+   "why": [
+    "📰 In the news today: AI crash hits D-Street! E2E Networks, Hitachi Energy, other AI-linked multibagger stocks drop up to 5% ami",
+    "🏭 Its whole sector is falling: Information Technology stocks are -1.7% on average today, so this is a sector move, not only this company."
+   ],
+   "news": [
+    {
+     "title": "AI crash hits D-Street! E2E Networks, Hitachi Energy, other AI-linked multibagger stocks drop up to 5% ami",
+     "source": "The Economic Times",
+     "link": "https://news.google.com/rss/articles/CBMinAJBVV95cUxNaHFlN2trYmpwbWhfY1dQV1c3TDNZVUFYYU5jSkNUZ0JMcmZ6LVVfdnc5LVRfcjRnaUlrWGlDU05IM0FwUHdUWm1jX2hQaGRVblluVFR5c2tzWGJuTUcwVks0RU9rWHhfcXpjaWdaYmNvY3Y0U1o3WTRaM1hlcmh2dVhaWXZ1QWExODJTYUJISFd1YXdYT0hJRFdiZHVsWE1fMDlNcjgwb2tqQVM2aVQ4YnNua1lnNTRXWVNBT1R2Q1BjYTZ5ZldUTkIxQllCQWVmSUlGWW9TY29va0s3dWxEaHRDaFBsLWc1eURfaFVfblJRWTI1ek5TRklFM2xWQkU1UWtrOGNOTkljclRHWDZHMlpxZm1EZkhYT1dBWNIBogJBVV95cUxObGwzdlZsZFh4LVg3S3ZVSFYyaHNwZG1yVVhDeC0wS2xXWEVyOFBkVjZ1TmU0Mk1GM0JaSzdsM2xZaVh6OGlQQVhuRHZZUFVkZUlrSGNzNnpZWXVhN0FCcjk1TjJONlo5OHRPMmVLUVU0VGVUSjJGZlRObFdWeW1Gc1RVSjdrdFRzU1I4VWR1b3RKWnQtU2pxQTBmaUF5ZzRwSHY0ZTF4SXVJQ2tpRnhQdjdnSURGdUxkcE1fSU53bG0yR0hveC1ROHdMdXQxeVh1dnlYWGRua0JzWjFvVkpjNmNMaWFtUUVxcTlZaHdGeFVnMmtCOW5HbnItS1ZNYWF2b3l0bHU5NnBESEQ2WFVVdmFuZ09TRExIRE0xb0NDNndtdw?oc=5",
+     "time": "12:06"
+    },
+    {
+     "title": "E2E Networks, Hitachi Energy India, other AI-related stocks fall up to 4% on renewed fears of AI funding",
+     "source": "Moneycontrol.com",
+     "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQcUdqVU1LQjdtMEdocjYtTkVwcF96R1cwSUtKd2xHT1M5Ukk5Qi1iVFhjT3FhcHhpdHZmOE81aEJEQUtkYTVXRHc5QW5teXZIVzVGZF9xblpJUnhSNWFsNFBiS1ltTVZFR09KRk1QNU9aeTNUYmhxM2hiNmdUcGRoRjc2TXkyUDlrbGFKSjdCOUIwNlpXekVkYUl6OFdOcm83b0luQVpnS19kZ3dJVGpFbTZ5ZHVJU2RYR3haOWlZckhMaVg1Nk9tRGxSZUJad1BHSXh6T1RsdnV6NTRXdzQxR1FHYjJkX01pUEg3OUl1RkhBMzQzNDBaNjN30gH_AUFVX3lxTFBDUFZWRUlTOWZ6Z3RxcHp3QXlqTlUtQUFMc3pLeFZpQUEwdXJwRzZtdWFfRUhzTzEwbjk4TjNsb3pJRmdyRGZxUXhrUmpaTVI0eW03UF9vT1dBSTFCMnpZYXBXbV9tSkplYl9JcXdUU0JiclR1eGYxLVpoQjNyV2prOXVUMm1yR0RSb0JXeTF6N1hEUlc4Ql9uRC13Vm41ZFd4c3I0WXpRNkFSYjRDSm9iOHRpMkVWSWZ6SWx3dlNZZ0NLSmpzRU4xaFBTdVc4Vmpob3dFMS1FaUxSR3VWMWVPRWNTcGhYVEhfbld6aGZ6UTZSSXRickt3NTdKakVNZw?oc=5",
+     "time": "10:04"
+    }
+   ],
+   "filings": []
+  },
+  {
+   "symbol": "THOMASCOTT",
+   "ticker": "THOMASCOTT.NS",
+   "name": "Thomas Scott (India) Limited",
+   "group": "",
+   "price": 320.0,
+   "pct": -0.07474,
+   "prev_pct": -0.04999,
+   "vol_x": 0.3,
+   "why": [
+    "📰 In the news today: Thomas Scott India Ltd Valuation Shifts Signal Renewed Price Attractiveness"
+   ],
+   "news": [
+    {
+     "title": "Thomas Scott India Ltd Valuation Shifts Signal Renewed Price Attractiveness",
+     "source": "MarketsMojo",
+     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOb2ZZclNudGVHU1RTQkZaZjc3dTR2Nm5WbmhFYU1CelBqcW5ON1VJYjlsWXB3cGNybGttMlRIY0Znd0dINkNfNUcxZ3ZxRGQtcGRZOV9EQUt4SzF3RnlIQmtyaGNjanM4UU90ZUs3aF93bmphZmdtNl9vaTBIV3pQdV9KMnhsbzdmRnBvTjRXMWxFU2E5ckp3Zkw1Z3poTk1lX2t4RC1sWlY0NU5McWp5OWExR0E0Q2ZsZ3NaUXA4SzJjSjRHX0tBdG9ja3g4UQ?oc=5",
+     "time": "03:31"
+    }
+   ],
+   "filings": []
+  },
+  {
+   "symbol": "TPLPLASTEH",
+   "ticker": "TPLPLASTEH.NS",
+   "name": "TPL Plastech Limited",
+   "group": "Packaging & Containers",
+   "price": 79.65,
+   "pct": -0.07038,
+   "prev_pct": -0.0278,
+   "vol_x": 0.4,
+   "why": [
+    "❓ No clear reason found yet: no company filing or news headline, and its sector is not moving the same way. Moves without news can come from rumours, block deals or operators, so be careful."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "APARINDS",
+   "ticker": "APARINDS.NS",
+   "name": "Apar Industries Limited",
+   "group": "Capital Goods",
+   "price": 14756.0,
+   "pct": -0.06708,
+   "prev_pct": 0.00996,
+   "vol_x": 0.9,
+   "why": [
+    "❓ No clear reason found yet: no company filing or news headline, and its sector is not moving the same way. Moves without news can come from rumours, block deals or operators, so be careful."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "TFCILTD",
+   "ticker": "TFCILTD.NS",
+   "name": "Tourism Finance Corporation of India Limited",
+   "group": "Credit Services",
+   "price": 164.83,
+   "pct": -0.06702,
+   "prev_pct": 0.00085,
+   "vol_x": 2.0,
+   "why": [
+    "❓ No clear reason found yet: no company filing or news headline, and its sector is not moving the same way. Moves without news can come from rumours, block deals or operators, so be careful."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "NIITLTD",
+   "ticker": "NIITLTD.NS",
+   "name": "NIIT Limited",
+   "group": "",
+   "price": 75.4,
+   "pct": -0.06579,
+   "prev_pct": 0.17516,
+   "vol_x": 0.4,
+   "why": [
+    "💰 Profit booking: it jumped +17.5% yesterday, so traders who bought are selling to lock in their gains. A fall after a big jump is common and does not always mean bad news.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "SPAL",
+   "ticker": "SPAL.NS",
+   "name": "S. P. Apparels Limited",
+   "group": "Apparel Manufacturing",
+   "price": 200.3,
+   "pct": -0.06424,
+   "prev_pct": 0.08765,
+   "vol_x": 1.0,
+   "why": [
+    "💰 Profit booking: it jumped +8.8% yesterday, so traders who bought are selling to lock in their gains. A fall after a big jump is common and does not always mean bad news.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "PCJEWELLER",
+   "ticker": "PCJEWELLER.NS",
+   "name": "PC Jeweller Limited",
+   "group": "Consumer Durables",
+   "price": 14.07,
+   "pct": -0.06387,
+   "prev_pct": -0.0297,
+   "vol_x": 2.0,
+   "why": [
+    "📰 In the news today: Kalyan Jewellers, PC Jeweller, Titan shares tumble up to 6%; what’s impacting gold jewellery stocks on December 11?"
+   ],
+   "news": [
+    {
+     "title": "Kalyan Jewellers, PC Jeweller, Titan shares tumble up to 6%; what’s impacting gold jewellery stocks on December 11?",
+     "source": "Upstox",
+     "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNck1vbmw5Z0ZmcUYzMmt3VFZYMWlRT1pEYzhZWlZHcGZjVzk3NUJYaU53aC1DSkRCcG1Rd0FtYlFNUDlLYlZLLWlXdWRQaDdRX0NKZ3UwcjB2NUVJTEljTDdTWTRtZVhiek5wUkQ1bmM4X0JoZ2lzR2xSQTZqbDI5bUdTVXljSFNsRUJtOHNmNXBwSHVjbHhWTy1OdXBoQ1k3R084a3hrYW4yeUExLWJmdTJ5MFp4QTJsUlBYcFlnTXFINTJES19WNDd1eWlfYVoxZmxmYUpqbW9pMzJNMzhpaWI5eW1hY2h1eE9GMW82SU1IUXktSk1qWDl1SXo5UQ?oc=5",
+     "time": "10:10"
+    },
+    {
+     "title": "PC Jeweller raises Rs.520-Cr via QIP",
+     "source": "Venture Intelligence News",
+     "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOR2VaTldXY2EyVkk3WDN4TkUwajJLXzZVWEhKVFRCeFRXOGNXdGY3Rk9yczNOTHNlMkdaVDhyN2psVFRRWUdvWmZFMmtvVE43Z2IyX01odS1aU001ekJyTWVQcFlXd04xR2tPb2FhYzZ1Rk1FREZlUW9KT3lCM1RuXzFUWTF5amh0bWc5d3h6b1k?oc=5",
+     "time": "10:52"
+    }
+   ],
+   "filings": []
+  },
+  {
+   "symbol": "BECTORFOOD",
+   "ticker": "BECTORFOOD.NS",
+   "name": "Mrs. Bectors Food Specialities Limited",
+   "group": "Fast Moving Consumer Goods",
+   "price": 216.74,
+   "pct": -0.06307,
+   "prev_pct": -0.02112,
+   "vol_x": 2.3,
+   "why": [
+    "❓ No clear reason found yet: no company filing or news headline, and its sector is not moving the same way. Moves without news can come from rumours, block deals or operators, so be careful."
+   ],
+   "news": [],
+   "filings": []
+  }
+ ],
+ "gainers": [
+  {
+   "symbol": "HPL",
+   "ticker": "HPL.NS",
+   "name": "HPL Electric & Power Limited",
+   "group": "",
+   "price": 315.32,
+   "pct": 0.31197,
+   "prev_pct": 0.00117,
+   "vol_x": 1010.5,
+   "why": [
+    "📰 In the news today: Small-cap stock HPL Electric & Power share price soars 38% in 4 days, rallies 13% today - Can it sustain the rally?",
+    "🔊 Very heavy trading: about 1010x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal."
+   ],
+   "news": [
+    {
+     "title": "Small-cap stock HPL Electric & Power share price soars 38% in 4 days, rallies 13% today - Can it sustain the rally?",
+     "source": "Livemint",
+     "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNZk9qQ0syTDlkR3hsUi0yQTh0MHpvRGJhWEZHWnAzenJyRHdmaHc4VDd1QmhGZ0ZNc2ZpQWp3YU9ndHlQZHM5cE5fUmJUbWd6aXpjbHd5dXRiN25KelFEbHRURURjWDBTWjVsdnFiVHlfeVZoRmhkUUJ1dlJSYmY1SVJvcVdaNXRsdDJOUjEwYVRucl9jYWlMZGdnbGhuZUFUaUhpZEtWTTRqQ3Q2dlBiTF9ZOGVNZGh1elZJWno4aWpMSDl3LVVHTmtxZlNiclZJNmZSb3RvMW1oLVBhQVF3OGtHbFlOSVNDYVBxcjBBU0tOSFhSS0JmREZJMTRvakg2aE80QjUyVdIBjAJBVV95cUxNT3d0MzVPT0hkZU9keFRjM1dHR1BFYTg5WDhPSEZBdGtGUXhRdExnay1DazB6ZVhTeE9rZXBMejBqRjdGVHhteHRWQXBWMVBRZVRER1FqeFc0T09OUVhrMHY5RXQxb3J6T3ZYNUlXUzR6c1VHMUxrWTJhMUxUbTlBM21oUHZnd0Jmbm9CcVBiS2p5RmNyNXpDRHBZNWcwQjdRYnNsVklDTFZxWDdkVk5wR3NfOVZac1lCSkZ2bmt4d0ZaQUFVcTFMcTRuVFZCYnFsaHp4aXhadTFfaTdYNEtqdUE0LVZ4Y2w2dGpGUlRVOFhoWFB0aVYzcEVEMzA1T0ZXc285OElJcGMwRThR?oc=5",
+     "time": "11:50"
+    }
+   ],
+   "filings": []
+  },
+  {
+   "symbol": "BANCOINDIA",
+   "ticker": "BANCOINDIA.NS",
+   "name": "Banco Products (I) Limited",
+   "group": "Automobile and Auto Components",
+   "price": 789.6,
+   "pct": 0.12687,
+   "prev_pct": 0.00121,
+   "vol_x": 76.1,
+   "why": [
+    "🔊 Very heavy trading: about 76x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "SWIGGY",
+   "ticker": "SWIGGY.NS",
+   "name": "Swiggy Limited",
+   "group": "Consumer Services",
+   "price": 216.2,
+   "pct": 0.12137,
+   "prev_pct": 0.05754,
+   "vol_x": 10.9,
+   "why": [
+    "🔊 Very heavy trading: about 11x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "HIMATSEIDE",
+   "ticker": "HIMATSEIDE.NS",
+   "name": "Himatsingka Seide Limited",
+   "group": "",
+   "price": 68.29,
+   "pct": 0.11841,
+   "prev_pct": 0.00115,
+   "vol_x": 3.4,
+   "why": [
+    "🔊 Very heavy trading: about 3x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "HIKAL",
+   "ticker": "HIKAL.NS",
+   "name": "Hikal Limited",
+   "group": "Drug Manufacturers - Specialty & Generic",
+   "price": 257.47,
+   "pct": 0.11343,
+   "prev_pct": -0.01679,
+   "vol_x": 144.8,
+   "why": [
+    "🔊 Very heavy trading: about 145x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "FAZE3Q",
+   "ticker": "FAZE3Q.NS",
+   "name": "Faze Three Limited",
+   "group": "Textile Manufacturing",
+   "price": 618.25,
+   "pct": 0.08589,
+   "prev_pct": 0.02116,
+   "vol_x": 9.4,
+   "why": [
+    "🔊 Very heavy trading: about 9x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "CRAFTSMAN",
+   "ticker": "CRAFTSMAN.NS",
+   "name": "Craftsman Automation Limited",
+   "group": "Automobile and Auto Components",
+   "price": 13507.0,
+   "pct": 0.07591,
+   "prev_pct": -0.0004,
+   "vol_x": 6.8,
+   "why": [
+    "🔊 Very heavy trading: about 7x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "PATELENG",
+   "ticker": "PATELENG.NS",
+   "name": "Patel Engineering Limited",
+   "group": "",
+   "price": 26.09,
+   "pct": 0.07543,
+   "prev_pct": -0.00696,
+   "vol_x": 19.3,
+   "why": [
+    "🟢 Good news: Bagging/Receiving of orders/contracts (🟢 Very big order)",
+    "🔊 Very heavy trading: about 19x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal."
+   ],
+   "news": [],
+   "filings": [
+    {
+     "headline": "Bagging/Receiving of orders/contracts",
+     "tone": "positive",
+     "what": "Order win",
+     "verdict": "🟢 Very big order",
+     "link": "https://nsearchives.nseindia.in/corporate/PATELENG_11122026092917_nsesigned.pdf",
+     "source": "NSE filing"
+    }
+   ]
+  },
+  {
+   "symbol": "CARBORUNIV",
+   "ticker": "CARBORUNIV.NS",
+   "name": "Carborundum Universal Limited",
+   "group": "Capital Goods",
+   "price": 1120.4,
+   "pct": 0.07359,
+   "prev_pct": 0.02304,
+   "vol_x": 39.7,
+   "why": [
+    "🟢 Good news: Strategic Partnership Agreement with M/s. Infineon Technologies AG for setting up a Silicon carbide substrate wafer manufacturing facility under the ISM 2.0 scheme (🟢 Partnership / JV)",
+    "🔊 Very heavy trading: about 40x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal."
+   ],
+   "news": [],
+   "filings": [
+    {
+     "headline": "Strategic Partnership Agreement with M/s. Infineon Technologies AG for setting up a Silicon carbide substrate wafer manufacturing facility under the ISM 2.0 scheme",
+     "tone": "positive",
+     "what": "Partnership / JV",
+     "verdict": "🟢 Partnership / JV",
+     "link": "https://nsearchives.nseindia.in/corporate/CARBORUNIV_10122026193104_reg_30_sd.pdf",
+     "source": "NSE filing"
+    }
+   ]
+  },
+  {
+   "symbol": "DBREALTY",
+   "ticker": "DBREALTY.NS",
+   "name": "Valor Estate Limited",
+   "group": "Realty",
+   "price": 82.58,
+   "pct": 0.06103,
+   "prev_pct": 0.00335,
+   "vol_x": 3.1,
+   "why": [
+    "🔊 Very heavy trading: about 3x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "JUBLPHARMA",
+   "ticker": "JUBLPHARMA.NS",
+   "name": "Jubilant Pharmova Limited",
+   "group": "Healthcare",
+   "price": 1134.7,
+   "pct": 0.06052,
+   "prev_pct": 0.07945,
+   "vol_x": 7.7,
+   "why": [
+    "🔊 Very heavy trading: about 8x its normal volume for this time of day. Big buyers or sellers are active, which usually means news or a large deal.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "SHALPAINTS",
+   "ticker": "SHALPAINTS.NS",
+   "name": "Shalimar Paints Limited",
+   "group": "Specialty Chemicals",
+   "price": 138.3,
+   "pct": 0.0605,
+   "prev_pct": 0.02847,
+   "vol_x": 2.0,
+   "why": [
+    "🟢 Good news: Ketan Construction, a subsidiary of Infra (🟢 Very big order)"
+   ],
+   "news": [],
+   "filings": [
+    {
+     "headline": "Ketan Construction, a subsidiary of Infra",
+     "tone": "positive",
+     "what": "Order win",
+     "verdict": "🟢 Very big order",
+     "link": "https://nsearchives.nseindia.in/corporate/SHALPAINTS_11122026104632_BSENSEReg30Ketan.pdf",
+     "source": "NSE filing"
+    }
+   ]
+  }
+ ],
+ "reversals": [
+  {
+   "symbol": "INDSWFTLAB",
+   "ticker": "INDSWFTLAB.NS",
+   "name": "Ind-Swift Laboratories Limited",
+   "group": "Drug Manufacturers - Specialty & Generic",
+   "price": 332.1,
+   "pct": -0.05277,
+   "prev_pct": 0.10617,
+   "vol_x": 0.5,
+   "why": [
+    "💰 Profit booking: it jumped +10.6% yesterday, so traders who bought are selling to lock in their gains. A fall after a big jump is common and does not always mean bad news.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "DSSL",
+   "ticker": "DSSL.NS",
+   "name": "Dynacons Systems & Solutions Limited",
+   "group": "",
+   "price": 1195.0,
+   "pct": -0.05196,
+   "prev_pct": 0.11727,
+   "vol_x": 0.4,
+   "why": [
+    "💰 Profit booking: it jumped +11.7% yesterday, so traders who bought are selling to lock in their gains. A fall after a big jump is common and does not always mean bad news.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "SUDEEPPHRM",
+   "ticker": "SUDEEPPHRM.NS",
+   "name": "Sudeep Pharma Limited",
+   "group": "Chemicals",
+   "price": 1535.0,
+   "pct": -0.04906,
+   "prev_pct": 0.0666,
+   "vol_x": 0.5,
+   "why": [
+    "💰 Profit booking: it jumped +6.7% yesterday, so traders who bought are selling to lock in their gains. A fall after a big jump is common and does not always mean bad news.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "NIITMTS",
+   "ticker": "NIITMTS.NS",
+   "name": "NIIT Learning Systems Limited",
+   "group": "",
+   "price": 200.08,
+   "pct": -0.04674,
+   "prev_pct": 0.19999,
+   "vol_x": 0.8,
+   "why": [
+    "💰 Profit booking: it jumped +20.0% yesterday, so traders who bought are selling to lock in their gains. A fall after a big jump is common and does not always mean bad news.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "CHEMPLASTS",
+   "ticker": "CHEMPLASTS.NS",
+   "name": "Chemplast Sanmar Limited",
+   "group": "Chemicals",
+   "price": 334.95,
+   "pct": -0.04668,
+   "prev_pct": 0.13011,
+   "vol_x": 0.9,
+   "why": [
+    "💰 Profit booking: it jumped +13.0% yesterday, so traders who bought are selling to lock in their gains. A fall after a big jump is common and does not always mean bad news.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  },
+  {
+   "symbol": "NELCAST",
+   "ticker": "NELCAST.NS",
+   "name": "Nelcast Limited",
+   "group": "Metal Fabrication",
+   "price": 186.67,
+   "pct": -0.04648,
+   "prev_pct": 0.14118,
+   "vol_x": 0.7,
+   "why": [
+    "💰 Profit booking: it jumped +14.1% yesterday, so traders who bought are selling to lock in their gains. A fall after a big jump is common and does not always mean bad news.",
+    "🏭 Its whole sector is falling: Metal Fabrication stocks are -2.3% on average today, so this is a sector move, not only this company.",
+    "No company filing or news headline found yet."
+   ],
+   "news": [],
+   "filings": []
+  }
+ ],
+ "giveback": [
+  {
+   "symbol": "NIITLTD",
+   "ticker": "NIITLTD.NS",
+   "name": "NIIT Limited",
+   "prev_pct": 0.17516,
+   "pct": -0.06579
+  },
+  {
+   "symbol": "SPAL",
+   "ticker": "SPAL.NS",
+   "name": "S. P. Apparels Limited",
+   "prev_pct": 0.08765,
+   "pct": -0.06424
+  },
+  {
+   "symbol": "INDSWFTLAB",
+   "ticker": "INDSWFTLAB.NS",
+   "name": "Ind-Swift Laboratories Limited",
+   "prev_pct": 0.10617,
+   "pct": -0.05277
+  },
+  {
+   "symbol": "DSSL",
+   "ticker": "DSSL.NS",
+   "name": "Dynacons Systems & Solutions Limited",
+   "prev_pct": 0.11727,
+   "pct": -0.05196
+  },
+  {
+   "symbol": "SUDEEPPHRM",
+   "ticker": "SUDEEPPHRM.NS",
+   "name": "Sudeep Pharma Limited",
+   "prev_pct": 0.0666,
+   "pct": -0.04906
+  },
+  {
+   "symbol": "NIITMTS",
+   "ticker": "NIITMTS.NS",
+   "name": "NIIT Learning Systems Limited",
+   "prev_pct": 0.19999,
+   "pct": -0.04674
+  },
+  {
+   "symbol": "CHEMPLASTS",
+   "ticker": "CHEMPLASTS.NS",
+   "name": "Chemplast Sanmar Limited",
+   "prev_pct": 0.13011,
+   "pct": -0.04668
+  },
+  {
+   "symbol": "NELCAST",
+   "ticker": "NELCAST.NS",
+   "name": "Nelcast Limited",
+   "prev_pct": 0.14118,
+   "pct": -0.04648
+  }
+ ],
+ "company_news": [
+  {
+   "symbol": "PTCIL",
+   "company": "PTC Industries Limited",
+   "tone": "negative",
+   "what": "Promoter selling",
+   "headline": "Clarification on Promoter Group Share Sales on 08 December 2026 Actual Sale of 40,000 Shares, Not 80,000 Shares",
+   "verdict": "🔴 Promoter selling",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/PTCINDUSTRIES_11122026123719_PTC_Clarification_Promoter_Share_Sales_11_Dec_2026.pdf",
+   "time": "12:37",
+   "day": "today"
+  },
+  {
+   "symbol": "",
+   "company": "Sancode Technologies Ltd",
+   "tone": "positive",
+   "what": "Partnership / JV",
+   "headline": "Signing Of MOU Between Sancode Semi Private Limited, Subsidiary Of The Company And The Government Of Odisha",
+   "verdict": "🟢 Partnership / JV",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b027c95b-61be-4d23-a851-bd909bffe64b.pdf",
+   "time": "12:22",
+   "day": "today"
+  },
+  {
+   "symbol": "GRANULES",
+   "company": "Granules India Limited",
+   "tone": "positive",
+   "what": "Approval / licence",
+   "headline": "Granules Pharmaceuticals, Inc",
+   "verdict": "🟢 Approval / licence",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/GRANULES_11122026121758_NSEBSE.pdf",
+   "time": "12:18",
+   "day": "today"
+  },
+  {
+   "symbol": "VIKASLIFE",
+   "company": "Vikas Lifecare Limited",
+   "tone": "info",
+   "what": "Results out",
+   "headline": "Vikas Lifecare Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2026",
+   "verdict": "",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/VIKASLIFE_11122026115518_VLL_BMoutcome1012626sd.pdf",
+   "time": "11:58",
+   "day": "today"
+  },
+  {
+   "symbol": "KAYA",
+   "company": "Kaya Limited",
+   "tone": "positive",
+   "what": "Fund raise",
+   "headline": "The receipt of Listing Approval for equity shares alloted pursuant to the preferential issue",
+   "verdict": "🟢 Fund raise (big)",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/KAYA_11122026114907_Listing_approval_Intimation.pdf",
+   "time": "11:49",
+   "day": "today"
+  },
+  {
+   "symbol": "TOKYOPLAST",
+   "company": "Tokyo Plast International Ltd",
+   "tone": "positive",
+   "what": "Acquisition / merger",
+   "headline": "Disclosure Under Regulation 7(2) Of The Securities And Exchange Board Of India (Prohibition Of Insider Trading) Regulations, 2015 (''''SEBI PIT Regulations'''')",
+   "verdict": "🟢 Acquisition / merger",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/60d869de-af8e-48e9-9a2c-6c5ef95b8f61.pdf",
+   "time": "11:49",
+   "day": "today"
+  },
+  {
+   "symbol": "RAILTEL",
+   "company": "Railtel Corporation Of India Limited",
+   "tone": "positive",
+   "what": "Order win",
+   "headline": "Bagging/Receiving of orders/contracts",
+   "verdict": "🟢 Big order",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/RAILTEL_11122026110917_Railtel_Order_Book_Company_Rep_101226.pdf",
+   "time": "11:09",
+   "day": "today"
+  },
+  {
+   "symbol": "SHALPAINTS",
+   "company": "Shalimar Paints Limited",
+   "tone": "positive",
+   "what": "Order win",
+   "headline": "Ketan Construction, a subsidiary of Infra",
+   "verdict": "🟢 Very big order",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/SHALPAINTS_11122026104632_BSENSEReg30Ketan.pdf",
+   "time": "10:46",
+   "day": "today"
+  },
+  {
+   "symbol": "SHILPAMED",
+   "company": "Shilpa Medicare Limited",
+   "tone": "positive",
+   "what": "Partnership / JV",
+   "headline": "Shilpa Pharma Lifesciences Signs Strategic MOU with Fujifilm and ITOCHU to Explore Supply of Semiconductor Materials",
+   "verdict": "🟢 Partnership / JV",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/SHILPAMED_11122026103830_Intimation_PR.pdf",
+   "time": "10:38",
+   "day": "today"
+  },
+  {
+   "symbol": "EDELWEISS",
+   "company": "Edelweiss Financial Services Limited",
+   "tone": "positive",
+   "what": "Acquisition / merger",
+   "headline": "Acquisition of Shares by Mr. Rashesh Shah, Promoter of the Company",
+   "verdict": "🟢 Acquisition / merger",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/EDELWEISS_11122026094336_EFSL_-_Exchange_Intimation_RS_trade_v1.pdf",
+   "time": "09:44",
+   "day": "today"
+  },
+  {
+   "symbol": "PATELENG",
+   "company": "Patel Engineering Limited",
+   "tone": "positive",
+   "what": "Order win",
+   "headline": "Bagging/Receiving of orders/contracts",
+   "verdict": "🟢 Very big order",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/PATELENG_11122026092917_nsesigned.pdf",
+   "time": "09:29",
+   "day": "today"
+  },
+  {
+   "symbol": "DIGISPICE",
+   "company": "DiGiSPICE Technologies Limited",
+   "tone": "info",
+   "what": "Tax / regulatory order",
+   "headline": "Reservation of order for proposed Scheme by the Hon ble National Company Law Tribunal",
+   "verdict": "🔵 Tax / regulatory order",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/DIGISPICE_11122026090556_STX_Intimationoforderofreservation.pdf",
+   "time": "09:10",
+   "day": "today"
+  },
+  {
+   "symbol": "POWERGRID",
+   "company": "Power Grid Corporation of India Limited",
+   "tone": "positive",
+   "what": "Partnership / JV",
+   "headline": "Incorporation of Joint Venture Company India-Nepal Cross Border Transmission Company Limited",
+   "verdict": "🟢 Partnership / JV",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/POWERGRID1_10122026233712_JVIntimation10122026.pdf",
+   "time": "23:37",
+   "day": "last evening"
+  },
+  {
+   "symbol": "AUBANK",
+   "company": "AU Small Finance Bank Ltd",
+   "tone": "positive",
+   "what": "Fund raise",
+   "headline": "Allotment",
+   "verdict": "🟢 Fund raise (big)",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1e0d2072-d6af-48c7-8ae6-c6f72e6a5629.pdf",
+   "time": "23:29",
+   "day": "last evening"
+  },
+  {
+   "symbol": "ARIS",
+   "company": "Arisinfra Solutions Limited",
+   "tone": "positive",
+   "what": "Acquisition / merger",
+   "headline": "Acquisition of stake in Thalia Steels Private Limited, through its wholly owned subsidiary company, Lionheart Trading Private Limited",
+   "verdict": "🟢 Acquisition / merger",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/ARISINFRA2024_10122026220552_Reg_30_Acquisition_Final.pdf",
+   "time": "22:06",
+   "day": "last evening"
+  },
+  {
+   "symbol": "LUPIN",
+   "company": "Lupin Limited",
+   "tone": "info",
+   "what": "Legal case",
+   "headline": "Settlement of Litigation",
+   "verdict": "🔵 Legal case (small)",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/Lupin2_10122026215449_SE_Intimation_10122026.pdf",
+   "time": "21:58",
+   "day": "last evening"
+  },
+  {
+   "symbol": "",
+   "company": "Milestone Furniture Ltd",
+   "tone": "info",
+   "what": "Results out",
+   "headline": "Results-Delay in Financial Results",
+   "verdict": "",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4320e65f-07f3-463b-bcff-267844c52c85.pdf",
+   "time": "21:45",
+   "day": "last evening"
+  },
+  {
+   "symbol": "MTARTECH",
+   "company": "Mtar Technologies Limited",
+   "tone": "positive",
+   "what": "Partnership / JV",
+   "headline": "MOU with Government of Telangana",
+   "verdict": "🟢 Partnership / JV",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/MTARTECH_10122026211321_press.pdf",
+   "time": "21:13",
+   "day": "last evening"
+  },
+  {
+   "symbol": "CEINSYS",
+   "company": "Ceinsys Tech Limited",
+   "tone": "positive",
+   "what": "Order win",
+   "headline": "Bagging/Receiving of orders/contracts - Intimation for receipt of Order from T Second India Private Limited",
+   "verdict": "⚪ Small order",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/CEINSYSTECH_10122026210743_SEIntimationofReceiptofOrderfromTsecondsIndiapvtltd.pdf",
+   "time": "21:08",
+   "day": "last evening"
+  },
+  {
+   "symbol": "SMLMAH",
+   "company": "SML Mahindra Ltd",
+   "tone": "positive",
+   "what": "Fund raise",
+   "headline": "Allotment",
+   "verdict": "🟢 Fund raise",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/4bc626df-2af1-41dc-b3c4-e60f83ce7d49.pdf",
+   "time": "21:00",
+   "day": "last evening"
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "company": "Kotak Mahindra Bank Limited",
+   "tone": "positive",
+   "what": "Acquisition / merger",
+   "headline": "Update on acquisition by the Bank, of the non-treasury investments from Kotak Mahindra Investments Limited",
+   "verdict": "🟢 Acquisition / merger (small)",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/KMBLOMKAR_10122026205609_Final_SEIntimation09122026_vf.pdf",
+   "time": "20:56",
+   "day": "last evening"
+  },
+  {
+   "symbol": "",
+   "company": "Omega Ag-Seeds Punjab Ltd",
+   "tone": "positive",
+   "what": "Fund raise",
+   "headline": "Letter Of Offer For The Rights Issue Of Equity Shares Of The Company",
+   "verdict": "🟢 Fund raise",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0c957509-10e9-4e18-baf9-9b31f73b0482.pdf",
+   "time": "20:50",
+   "day": "last evening"
+  },
+  {
+   "symbol": "",
+   "company": "Everestims Technologies Ltd",
+   "tone": "positive",
+   "what": "Partnership / JV",
+   "headline": "Press Release / Media Release",
+   "verdict": "🟢 Partnership / JV",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8d3f33e8-ece5-4e39-bc76-1487a51031a8.pdf",
+   "time": "20:29",
+   "day": "last evening"
+  },
+  {
+   "symbol": "MOTHERSON",
+   "company": "Samvardhana Motherson International Ltd",
+   "tone": "positive",
+   "what": "Acquisition / merger",
+   "headline": "Acquisition",
+   "verdict": "🟢 Acquisition / merger",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1fda8e17-e039-4536-9343-b679be964d6f.pdf",
+   "time": "20:20",
+   "day": "last evening"
+  },
+  {
+   "symbol": "ROSSTECH",
+   "company": "Rossell Techsys Limited",
+   "tone": "positive",
+   "what": "Order win",
+   "headline": "Receipt of order from an overseas customer in the Semiconductor segment",
+   "verdict": "🟢 Big order",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/9886945009_10122026194443_Receipt_of_Order_SE_Intimation.pdf",
+   "time": "19:44",
+   "day": "last evening"
+  },
+  {
+   "symbol": "CARBORUNIV",
+   "company": "Carborundum Universal Limited",
+   "tone": "positive",
+   "what": "Partnership / JV",
+   "headline": "Strategic Partnership Agreement with M/s. Infineon Technologies AG for setting up a Silicon carbide substrate wafer manufacturing facility under the ISM 2.0 scheme",
+   "verdict": "🟢 Partnership / JV",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/CARBORUNIV_10122026193104_reg_30_sd.pdf",
+   "time": "19:33",
+   "day": "last evening"
+  },
+  {
+   "symbol": "TVSMOTOR",
+   "company": "TVS Motor Company Limited",
+   "tone": "positive",
+   "what": "Acquisition / merger",
+   "headline": "Acquisition",
+   "verdict": "🟢 Acquisition / merger",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/TVSMOTOR_10122026192817_NSEBSEAcquisitionreds_sd.pdf",
+   "time": "19:28",
+   "day": "last evening"
+  },
+  {
+   "symbol": "JYOTHYLAB",
+   "company": "Jyothy Labs Limited",
+   "tone": "positive",
+   "what": "Bonus / split / buyback",
+   "headline": "General Updates - Extinguishment of shares pursuant to buyback of equity shares",
+   "verdict": "🟢 Bonus / split / buyback",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/JYOTHYLAB_10122026192703_SE_Intimation_JLL_Extinguishment_Certificate.pdf",
+   "time": "19:28",
+   "day": "last evening"
+  },
+  {
+   "symbol": "EMIL",
+   "company": "Electronics Mart India Limited",
+   "tone": "positive",
+   "what": "New plant / capacity",
+   "headline": "Commencement of commercial production/operations",
+   "verdict": "🟢 New plant / capacity",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/EMILTD_10122026192306_Intimation.pdf",
+   "time": "19:23",
+   "day": "last evening"
+  },
+  {
+   "symbol": "",
+   "company": "GV Films Ltd",
+   "tone": "info",
+   "what": "Results out",
+   "headline": "Board Meeting Outcome for Outcome Of Board Meeting Held On Saturday, 14Th November, 2026",
+   "verdict": "",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/597cec00-1f31-4a2d-bb55-988807c04373.pdf",
+   "time": "19:21",
+   "day": "last evening"
+  },
+  {
+   "symbol": "PARIN",
+   "company": "Parin Enterprises Limited",
+   "tone": "positive",
+   "what": "Bonus / split / buyback",
+   "headline": "The Board of Directors at its meeting held on December 10, 2026, have considered and approved bonus at the ratio of 4 : 1, i.e 4 Equity Shares for every 1 Equity Shares held",
+   "verdict": "🟢 Bonus / split / buyback",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/PARIN_10122026191521_Out_Come_sd.pdf",
+   "time": "19:17",
+   "day": "last evening"
+  },
+  {
+   "symbol": "ENDURANCE",
+   "company": "Endurance Technologies Limited",
+   "tone": "positive",
+   "what": "New plant / capacity",
+   "headline": "Capacity addition",
+   "verdict": "🟢 New plant / capacity (small)",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/ENDURANCE_10122026190533_2026_12_10_-_Capacity_Addition__Kolar__signed.pdf",
+   "time": "19:06",
+   "day": "last evening"
+  },
+  {
+   "symbol": "PRAJIND",
+   "company": "Praj Industries Limited",
+   "tone": "positive",
+   "what": "Partnership / JV",
+   "headline": "Praj Industries and JK India eAgriTech Limited sign MOU to develop compressed biogasplants under joint venture",
+   "verdict": "🟢 Partnership / JV",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/PRAJIND_10122026190409_Praj_JK_MOU_signing.pdf",
+   "time": "19:04",
+   "day": "last evening"
+  },
+  {
+   "symbol": "",
+   "company": "Takyon Networks Ltd",
+   "tone": "positive",
+   "what": "Order win",
+   "headline": "Bagging/receiving of order(s) or contract(s)",
+   "verdict": "",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/dadcf2cb-0009-4689-991a-91c661d5eba9.pdf",
+   "time": "18:56",
+   "day": "last evening"
+  },
+  {
+   "symbol": "EMBDL",
+   "company": "Embassy Developments Limited",
+   "tone": "positive",
+   "what": "Acquisition / merger",
+   "headline": "Promoter's Acquisition of Equity Shares of the Company - Disclosure pursuant to Regulation7(2)(b) of SEBI (Prohibition of Insider Trading) Regulations, 2015",
+   "verdict": "🟢 Acquisition / merger",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/EMBDL_10122026184538_EDL_PIT_Covering_101226.pdf",
+   "time": "18:46",
+   "day": "last evening"
+  },
+  {
+   "symbol": "MILKYMIST",
+   "company": "Milky Mist Dairy Food Limited",
+   "tone": "positive",
+   "what": "New plant / capacity",
+   "headline": "Capacity addition",
+   "verdict": "🟢 New plant / capacity",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/MILKYMIST_10122026184516_intimationofcapacityaddition10122026.pdf",
+   "time": "18:45",
+   "day": "last evening"
+  },
+  {
+   "symbol": "MASFIN",
+   "company": "MAS Financial Services Limited",
+   "tone": "positive",
+   "what": "Rating upgrade",
+   "headline": "Intimation on the upgrading of ESG Rating Score",
+   "verdict": "🟢 Rating upgrade",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/MASFIN_10122026184053_Final.pdf",
+   "time": "18:42",
+   "day": "last evening"
+  },
+  {
+   "symbol": "OMKARCHEM",
+   "company": "Omkar Speciality Chemicals Limited",
+   "tone": "negative",
+   "what": "Default / insolvency",
+   "headline": "Compliance Certificate Pursuant To Regulation 7(3) Of SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015 for the period ended 31st March, 2024.The Company was under CIRP during the relevant period",
+   "verdict": "🔴 Default / insolvency",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/OMKARCHEM_10122026183550_2024_04.pdf",
+   "time": "18:36",
+   "day": "last evening"
+  },
+  {
+   "symbol": "GESHIP",
+   "company": "Great Eastern Shipping Company Ltd",
+   "tone": "positive",
+   "what": "Bonus / split / buyback",
+   "headline": "Daily Buy Back of equity shares",
+   "verdict": "🟢 Bonus / split / buyback",
+   "source": "BSE filing",
+   "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/60baafcd-2a2c-47ff-82ea-1826bb04c010.pdf",
+   "time": "18:34",
+   "day": "last evening"
+  },
+  {
+   "symbol": "HILINFRA",
+   "company": "Highway Infrastructure Limited",
+   "tone": "positive",
+   "what": "Order win",
+   "headline": "Bagging/Receiving of orders/contracts",
+   "verdict": "🟢 Big order",
+   "source": "NSE filing",
+   "link": "https://nsearchives.nseindia.in/corporate/HIGHWAY123_10122026183151_Cover_letter_reg30_Ahmedabad.pdf",
+   "time": "18:32",
+   "day": "last evening"
+  }
+ ],
+ "economy": [
+  {
+   "headline": "US sanctions two senior AQAP leaders, designates them global terrorists",
+   "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Refiners, Oil marketing (petrol pump) companies, Airlines",
+   "mood": "neg",
+   "time": "12:16",
+   "source": "DD India",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQZG5EbHJXYVdJRGFxY3hlM0JSVTJod0N4SDJ1Tzh6dzZzbWxXZ3RzTE1SRW14SHJjbGtUVTBsMkMzM0k0SERmLXVyV0VHVS1ZZm4wYnlzVENuQ2tGVHNxaktITnNIT2VJV0hOS2VSSWVuRW52N2cwcmNkeVpOSlZIWnpQSkZFWDBFZERKcDc1d0phLWVjcnAweXZVMmJwb202T3Nr?oc=5"
+  },
+  {
+   "headline": "Indian Rupee holds steady as falling oil prices counter US Dollar surge",
+   "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+   "mood": "neg",
+   "time": "11:42",
+   "source": "www.tmgm.com",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUHNKZ1UtZElkUkYxNW1Nb0NibnFVbUJxTEx6czZZMG02VjdNaW5FRHdza1lsem9KU0pGOERwN1RKWHRFLW44UTRJdVJWQTdfZHdROU5nMWFVU25yVEJTYnphNWgycGRZMG5ZXzlrWmlhQzBuUUFONG1PVThxM2VNa3VIUXRCNUxfSnV3VkJZU0JsVVp2aEpFdGFBWGdKZU5oMlNXYVAtempqWm0tcmoxSjM0bFJqVmo5TDhvZXh1aWpBUTItcmsyM2hRUlE0QQ?oc=5"
+  },
+  {
+   "headline": "Indian Rupee flattens as lower oil prices offset surging US Dollar",
+   "verdict": "🟢 Positive for the market. Good for: Oil marketing (petrol pump) companies, Paints, Airlines. Bad for: Oil & gas producers",
+   "mood": "pos",
+   "time": "11:34",
+   "source": "www.tmgm.com",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNOW5nVzMzUjhaZnlSLUI5WHVMcHg5b19XMk1nczM3eDJsaW9nTUhGSUlDclV6LWJjZElaeWRud2MyeWdpcHlOcHJJZWNubFpiRjhJeHlLUG5lY01jd2otMFZJOGlvWUhnQ1VjR3NfNVZjdWNOMEtxTTRvbUIxbUlkcHFwcHl2QWo0OEl4ekxVUEY5VHRvdmIxLUY4MDE3SUVLaEJoX0lkRTM2bDVYLUJ5S2R6Ymd4Y1VfTWg3N1ZuUjFzQS1JdzBBZVhmLVM?oc=5"
+  },
+  {
+   "headline": "US inflation concerns rattle Indian markets; Sensex falls 292 points, Nifty slips 129 points at open",
+   "verdict": "🟢 Positive for the market. Good for: Real estate, Autos, NBFCs / finance companies",
+   "mood": "pos",
+   "time": "09:43",
+   "source": "The Tribune",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQM3FrejcycXZJOFJFM1pSSTAzYlYyang5TEJuRkVuS1FtS2taNEJaZ0dLdVhBdER1cHA5SjVOMmZFdXY2b1lKMDhGZXo4ZjN3dkpPMWdXNXdCMktkUGJubFQ4QnZXYTZmN0lzLWVFRGRhd1Q2MHVsTldldVhxc0hfdWtOUHppMkgwdmV1UXVsanlvaUhZMVFRRUwwbVNubXdibnd2SWIxRWprUmtCSnl1c0VWUkwwdDBZNG9icWJJdGlnU05ZMXJBYzhTZUU5S2NnSTIxRXg2aWhKWnNRVGfSAd4BQVVfeXFMUDNxa3o3MnF2SThSRTNaUkkwM2JWMmp4OUxCbkZFbktRbUtrWjRCWmdHS3VYQXREdXBwOUo1TjJmRXV2Nm9ZSjA4RmV6OGYzd3ZKTzFnVzV3QjJLZFBibmxUOEJ2V2E2ZjdJcy1lRURkYXdUNjB1bE5XZXVYcXNIX3VrTlB6aTJIMHZldVF1bGp5b2lIWTFRUUVMMG1Tbm13Ym53dkliMUVqa1JrQkp5dXNFVlJMMHQwWTRvYnFiSXRpZ1NOWTFyQWM4U2VFOUtjZ0kyMUV4NmloSlpzUVRn?oc=5"
+  },
+  {
+   "headline": "Indian Stocks Edge Lower as Rupee Weakens Despite Sharp Oil Price Decline",
+   "verdict": "🟢 Positive for the market. Good for: Oil marketing (petrol pump) companies, Paints, Airlines. Bad for: Oil & gas producers",
+   "mood": "pos",
+   "time": "09:28",
+   "source": "Investing.com India",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPaV9hUGduOHN3b2hleVJxRExTNXU1Nk5XTmRVYUpmeFptWUF2TlZrUW9ndWNXZ0hpV0ZRVF9ENXFiT2tlbjBxX0hYSnBrbEVFcTI4WmRnZ2NCT1NKU2VhUi1hRklpamFPNDFqcS1uUWJROHUtam5BZjFSZWJEa0JVRE14TFcyNVpJTXZhXzNCNEdJUjEwNDhkdG11QXhYaHg0T0E2aU1TWHF0VzhLMHNhWEd5LWxRVmZPWjQ1ckl0YkREbWVHdktsbw?oc=5"
+  },
+  {
+   "headline": "India, U.K. ease Scotch whisky standoff with release of 50,000 litres, but tariff dispute persists",
+   "verdict": "🟢 Positive for the market. Good for: Liquor, Textiles & garments, Seafood (shrimp) exporters",
+   "mood": "pos",
+   "time": "08:37",
+   "source": "The Hindu",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQVzNUdDBvV0Fib3dubkFnZVRYd3Y4MjI3enVwRGZqUEFfeHBGT21TbEJrNHRVbkltajhUWnBmOUlRSGVBSVdMSnFEcW9pOFM5c1hjWVl1b3FVNlZ5UXc5cUd0VkxuTW9WbHZTQkVoU3FrVWxfRDA0MW9tcTUwZUlNaTJZQVhqcjlSZGdpLTl5N0N4UVRqbHU3LXluNUpGd3V5alViTVI0WDlsMG9QUjZaTl9lRTlfLTFxM0tqVmNmVFhmX0FtRlItN1NZZDVicG15TFVhWnF0Q1F0TTNucVJiUmVkRUE0OTjSAe4BQVVfeXFMTWtybXVrMGtZX2d6ck1PTl9NU3hkYTVJMXV3aV9RWTBNWFRxOGtnV1gxVWFMSWZlZW1SSWNmVmdMd20tMURJcGlDTi1FSUlBNHBicjlLRUt6NV9UdlpndVAyWGxRTUN5eG9KSGlfbTZWT3BrdEtLTEQzZzNnSFFZYnRfbnQ1WWp2eU9OSGx1cEE1VjN0OUpIOGxlenB5bUtrdzdzcUxHeUktZE5EbjIyNFM4c1JQM2xTNnI4dHhHSWZMZ0ZyX1Fma0ZIVTdlOUdscHNHVFdZZFRvRmVpVFkwaW9WLUVMcjlTQVR4ZmllZw?oc=5"
+  },
+  {
+   "headline": "Crude oil slides as US House moves to curb Iran war, Netanyahu loses power in Israel",
+   "verdict": "🟢 Positive for the market. Good for: Oil marketing (petrol pump) companies, Paints, Airlines. Bad for: Oil & gas producers",
+   "mood": "pos",
+   "time": "08:24",
+   "source": "The Times of India",
+   "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQLWgxR3FWS1M2NlZSbXJvSU9lNFZ1RGNUbW52ZDlpdTBvNEVlUEp5UEFxX3lpYU5jVGMwOXhRLVlYYnJFc2plTTcyQVFoZnhOelNpWXVRUUV4Rzk1QVdrZnBNLXNrVDlQZ1JDdzJ0WDBHOGN4V0hFMGVZbW01LUpSSkhYaEU2S2JaUk5GVHlkTEg2VEE0dURMWnJyejFIQzhhcnlzVTk4dnA3T1ZSMFVZU0dDYUVyMkgwVDZDYUlDaDc0bWNMV3ZfcWxHMkViMWg3cnZ5SkNGbE1ieEE4dUZMUlhjVmNaejRWVUh0N0hadHBtcjJHV0JaTl9VMDNESmxNVXhvY0JMbVLSAY4CQVVfeXFMUC1XZGN6MDF3Z21USGZPQUNfejNqQ2ZyS1JKa2ltNWEzU0xiU3BhMkhLUzBaMHdteGloODB0T195MTNpdUhxb1E4Nmp5TUVMR19JNXZldHliX2lXSnVLV1ZPYnpZeUhHWV9zdXo2ak40RXZqZTN4aG8zOEFfdnlwUEg0QjdLTHZZTG03ZkpBekREMmVTSGpsSGkwT0gyWERicWF0WTU5dWM4ZS1ObHdtT0VXNjNHaVdUcVR5bTdQaVRIcF9qVFF2My13aWliTUtSbmxjU3c2Slk5SUZLVWdxT1hINDNUVU5fSWpNWGppZmVpeUtvUF8tTFBIa3d2Wmc0NzZMOW92S2tDWENtbVJB?oc=5"
+  },
+  {
+   "headline": "India Proposes Tariff Relief for Canadian Auto Parts in Trade Negotiations",
+   "verdict": "🟢 Positive for the market. Good for: Auto-parts exporters, Autos, Textiles & garments",
+   "mood": "pos",
+   "time": "07:59",
+   "source": "marketscreener.com",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNcFpRd2dzbGZPZWx6djdIYVZCUkViLVBXSnAwQl90R1M1RW5KbHJTTTBXc2JFaEx0akRYaDc2N2I1dEdtd0Ntc1FNdHRtTlZ3dWJ6cmZuTW9Za0J6NGhqanIwQkRoS1BTVFFOTHFMaUNxT3VlWmU3QVhaN2ViNF9xMWpiZlQwRE90bnM0d3g3eVNZOVYwb3RYekRVS2pVUW5nbC15VkZzZjhUX2tqMW1IZmZpWkJ1UGN6OEVNNXBWWVJna3VTbUE?oc=5"
+  },
+  {
+   "headline": "India, UK move to resolve Scotch whisky tariff row, 50,000 litres to be released | India News",
+   "verdict": "🟢 Positive for the market. Good for: Liquor, Textiles & garments, Seafood (shrimp) exporters",
+   "mood": "pos",
+   "time": "07:21",
+   "source": "Hindustan Times",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPb3l1Z2g1V1NFUFYyc3ZZamJxaG4wN3dvendNanpZNzI5RVFtZndpWWk4SWkyZmVnUWl1SFkweFAxOE1aMVR5QVA1cFdjOEdoaUxtd1owc0NhT2hRU2o1ZjRuVkJZOFRPMXpPUndRdGl1NnktV0doaDdWUXF2clNVU0FWTlY3bWV1a2JoMklDWHlxMUdqVnhRQ3pzY2M2cWVieTBmNFlHX3hvZmxRUTFxSzJMNlVuRmlTb1p4cE9xRmdfMVp4Njk5Qm4ydnYxS1hLRkZOV1NXNzfSAd4BQVVfeXFMT3otUDlpUlB6ZW9EZjA3bjc4ZjYyZTRFNUhrdzF4cFV6SmNOSExGeEFSemh4emttckRHVXV3aHhzWjI1OFNsUmRyMnRuMl9IVEtUdmE5UEdYamtEaHRvSnpfaEcwckFXa2NpQlpjUGg0WDhhR2tlTkotUnJvbkJTdVlCLWdSUWctWVVoMno2dm9Db29pREVSUmJwS1lYQWg2S3BXb0ZoRGZvN1VRa1dhYkd3Z09aUUg1UThzY2VhVlAtUks1cXNpNktXZTB0bk1qeHpkOS1IbEgtU25zVFpn?oc=5"
+  },
+  {
+   "headline": "In Assam, alleged mafia payments, hiked land revenue rates hurt families already facing high inflation",
+   "verdict": "🔴 Negative for the market. Bad for: Real estate, Autos, NBFCs / finance companies",
+   "mood": "neg",
+   "time": "07:16",
+   "source": "The Hindu",
+   "link": "https://www.thehindu.com/news/national/assam/in-assam-alleged-mafia-payments-hiked-land-revenue-rates-hurt-families-already-facing-high-inflation/article71800437.ece"
+  },
+  {
+   "headline": "RBI repo rate hike will leave small firms exposed | Policy Circle",
+   "verdict": "🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
+   "mood": "neg",
+   "time": "07:00",
+   "source": "Policy Circle",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9OXzFMMlJMaFZFbVNGS3ZTeTl4aElUa0dpYUtrWGFoY0diZjdCeE1nbWlOckpnSFZXNUpSYThmZGp5R0J2djdIXzdpR05YSFVndHppUjg1SzkwQ1JCRUVZbVI4WjhtLVBMcWlWVkkzc2jSAXZBVV95cUxOcGdvVm13LWdhZndUN0IyaTJLeGloLTk5dkpKTmpPWmc1NFNYdGNWRmdsNGVudjJkS0VEcWZSV3VPQW0wNVVQNi1wd0o5amt0RzZKSUtIb2FiZVJYOGNzekc5alVmQUZXMUJsSWx5bEVWcnZ3dzN3?oc=5"
+  },
+  {
+   "headline": "Retail inflation likely hit 39-month high of 6.3% in November: Mint poll",
+   "verdict": "🔴 Negative for the market. Bad for: Real estate, Autos, NBFCs / finance companies",
+   "mood": "neg",
+   "time": "06:16",
+   "source": "Mint",
+   "link": "https://www.livemint.com/economy/retail-inflation-likely-hit-39-month-high-of-6-3-in-november-mint-poll-11796897153925.html"
+  }
+ ],
+ "timeline": [
+  {
+   "time": "12:45",
+   "nifty": 0.00404,
+   "adv": 394,
+   "dec": 863
+  }
+ ]
+}
