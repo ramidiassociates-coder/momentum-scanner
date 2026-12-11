@@ -427,7 +427,7 @@ def _prev_snapshot() -> dict:
         return {}
 
 
-def build() -> dict | None:
+def build(prev: dict | None = None) -> dict | None:
     t = now_ist()
     today = t.date()
     uni = universe()
@@ -496,7 +496,7 @@ def build() -> dict | None:
     cn = company_news_today(today)
     by_sym = {s: grp_.to_dict("records") for s, grp_ in cn.groupby("symbol")} if not cn.empty else {}
     evs = events_today(today)
-    prev = _prev_snapshot()
+    prev = prev if prev is not None else _prev_snapshot()
     cached = {}
     if prev.get("date") == today.isoformat():
         for m in prev.get("losers", []) + prev.get("gainers", []) + prev.get("reversals", []):

@@ -531,6 +531,82 @@ def sync_shared_results(_bust: int = 0) -> str:
         return f"shared scan not reachable ({e.__class__.__name__})"
 
 
+# ---------------------------------------------------------------- today's market, kept fresh by the app itself
+LIVE_DATA_URL = SHARED_URL.replace("/main/results/", "/live-data/")
+TODAY_EVERY_MIN = 15
+
+
+@st.cache_data(ttl=240, show_spinner=False)
+def _today_from_github(_bust: int = 0) -> dict:
+    """today.json published by the GitHub workflow (a backup: GitHub often starts scheduled runs late)."""
+    import requests
+    try:
+        r = requests.get(LIVE_DATA_URL + "today.json", timeout=10)
+        if r.ok:
+            return r.json()
+    except Exception:
+        pass
+    try:
+        return json.loads((scanner.RESULTS_DIR / "today.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+@st.cache_resource
+def _today_holder() -> dict:
+    """One shared copy for everyone using this app server: the newest picture and whether an update is running."""
+    return {"snap": {}, "running": False, "error": ""}
+
+
+def _market_hours(t_: dt.datetime) -> bool:
+    """Weekday, 9:20 AM to 3:50 PM IST (a little after the close, for the closing picture)."""
+    return t_.weekday() < 5 and (9, 20) <= (t_.hour, t_.minute) <= (15, 50)
+
+
+def load_today() -> dict:
+    """The newest of: the picture this app made itself, and the one GitHub published."""
+    a_, b_ = _today_holder()["snap"] or {}, _today_from_github() or {}
+    return max((a_, b_), key=lambda x_: x_.get("updated", ""))
+
+
+def refresh_today_in_background() -> None:
+    """While the market is open, rebuild today's picture every 15 minutes in a background thread, so nobody waits
+    and the tab no longer depends on GitHub starting its scheduled runs on time."""
+    import threading
+    h_ = _today_holder()
+    now_ = dt.datetime.now(IST)
+    if h_["running"] or not _market_hours(now_):
+        return
+    cur_ = load_today()
+    try:
+        age_ = (now_ - dt.datetime.strptime(cur_["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=IST)).total_seconds() / 60
+    except Exception:
+        age_ = 1e9
+    if age_ < TODAY_EVERY_MIN:
+        return
+    h_["running"] = True
+
+    def work_(prev_: dict) -> None:
+        try:
+            import intraday
+            s_ = intraday.build(prev=prev_)
+            if s_:
+                h_["snap"], h_["error"] = s_, ""
+        except Exception as e_:
+            h_["error"] = repr(e_)
+            print("[today refresh]", repr(e_))
+        finally:
+            h_["running"] = False
+
+    threading.Thread(target=work_, args=(cur_,), daemon=True).start()
+
+
+try:
+    refresh_today_in_background()
+except Exception as _e:
+    print("[today refresh start]", repr(_e))
+
+
 st.sidebar.title("Scanner settings")
 use_shared = st.sidebar.toggle("Use the shared daily scan", value=True,
                                help="Shows the same results as the online link (scanned on GitHub every weekday "
@@ -627,6 +703,17 @@ def _hero_chips() -> str:
         p200 = b["pct_above_200"]
         mood, cls = (("Healthy", "up") if p200 >= 0.6 else ("Weak", "down") if p200 < 0.4 else ("Mixed", "flat"))
         day = dt.date.fromisoformat(b["date"]).strftime("%d %b %Y")
+        td_ = load_today()
+        if td_.get("date") == dt.datetime.now(IST).date().isoformat() and td_.get("breadth"):
+            tb_ = td_["breadth"]
+            tm_, tc_ = {"up": ("Rising", "up"), "down": ("Falling", "down"), "mixed_up": ("Nifty up, most shares down", "flat"),
+                        "mixed_down": ("Nifty down, most shares up", "flat")}.get(td_.get("mood"), ("Flat", "flat"))
+            when_ = dt.datetime.strptime(td_["updated"], "%Y-%m-%d %H:%M").strftime("%I:%M %p").lstrip("0")
+            return (f"<span class='chip {tc_}'>Today · {tm_}</span>"
+                    f"<span class='chip up'>▲ {tb_['adv']:,} up today</span>"
+                    f"<span class='chip down'>▼ {tb_['dec']:,} down today</span>"
+                    f"<span class='chip'>🕒 Live update {when_}</span>"
+                    f"<span class='chip muted'>Picks from the scan of {day}</span>")
         return (f"<span class='chip {cls}'>Market mood · {mood}</span>"
                 f"<span class='chip up'>▲ {b['advancers']:,} rose</span>"
                 f"<span class='chip down'>▼ {b['decliners']:,} fell</span>"
@@ -1375,25 +1462,6 @@ with tab_macro:
             st.warning("Market news can't be shown right now. Please refresh in a minute.")
 
 # ---------------------------------------------------------------- 🕒 Today's market: updated every 15 minutes
-LIVE_DATA_URL = SHARED_URL.replace("/main/results/", "/live-data/")
-
-
-@st.cache_data(ttl=240, show_spinner=False)
-def load_today(_bust: int = 0) -> dict:
-    """Today's market picture (today.json), built every 15 minutes during market hours by intraday.py on GitHub."""
-    import requests
-    try:
-        r = requests.get(LIVE_DATA_URL + "today.json", timeout=10)
-        if r.ok:
-            return r.json()
-    except Exception:
-        pass
-    try:
-        return json.loads((scanner.RESULTS_DIR / "today.json").read_text(encoding="utf-8"))
-    except Exception:
-        return {}
-
-
 def _today_age(td_: dict) -> tuple[str, bool]:
     """('updated 10:45 AM', is_old) in plain words."""
     try:
@@ -1458,9 +1526,10 @@ with tab_today:
                 age_, old_ = _today_age(td_)
                 st.caption(f"🕒 {age_[:1].upper() + age_[1:]}. Refreshed every 15 minutes while the market is open. Prices can be "
                            "about 15 minutes behind NSE.")
+                if _today_holder()["running"]:
+                    st.caption("🔄 A fresh update is being made right now; refresh the page in a minute to see it.")
                 if old_ and "last trading day" not in age_:
-                    st.warning("This update is late. GitHub, which runs the update, is sometimes slow; the next one "
-                               "should arrive soon.")
+                    st.warning("This update is late. The next one should arrive within a few minutes.")
                 if "last trading day" in age_:
                     st.info("The market has not opened yet today (or it is a holiday), so this is the last trading "
                             "day's picture. Today's first update comes about 15 minutes after 9:15 AM.")
