@@ -175,7 +175,7 @@ def all_portfolios(url: str, skey: str) -> list[dict]:
 
 
 def display_name(name: str) -> str:
-    """First name + initial only, e.g. 'Santhosh R.'"""
+    """First name + initial only, e.g. 'Ravi K.'"""
     parts = [p for p in str(name).replace("@", " ").split() if p]
     if not parts:
         return "Trader"

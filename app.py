@@ -899,7 +899,7 @@ st.markdown(
       {theme_mod.sparkles_html()}
       <div class="inner">
         <div class="aasha-title">Aasha Signals</div>
-        <div class="aasha-sub">by Ramidi <span><i>· </i>{T("NSE momentum, swing setups, funds and derivatives")}</span></div>
+        <div class="aasha-sub">by Aasha Anna <span><i>· </i>{T("NSE momentum, swing setups, funds and derivatives")}</span></div>
         <div class="aasha-chips">{_hero_chips()}</div>
       </div>
     </div>
@@ -1007,7 +1007,7 @@ if PHONE:
                     "**Add to Home Screen** → **Add**.  \nIt then opens like an app from its own icon. If the app was "
                     "asleep it takes about 30 seconds to wake up the first time.")
 
-SHOW_ABOUT = True  # profile tab (text approved by the author)
+SHOW_ABOUT = True  # About tab: presents the app as by Aasha Anna
 _labels = (["📊 Market", "🕒 Today", "🚀 Picks", "🔁 Swing", "📰 News", "🌍 Economy", "🌳 Long-term", "🔍 Search", "📐 Technical", "⚡ F&O", "🪙 Commodities",
             "💰 Funds", "🆕 IPOs", "🔴 Live", "🏆 Track record", "📘 Guide", "🎯 Paper", "🧮 Tools", "🎓 Learn"]
            if PHONE else
@@ -2698,24 +2698,19 @@ rates shown are from a 2-year test on all liquid NSE stocks, after costs.
 
 ABOUT_TEXT = """
 <div style="padding:16px 18px;border-radius:14px;border:1px solid #475569;background:#0f172a;margin-bottom:12px">
-  <div style="font-size:1.5rem;font-weight:800;color:#facc15">CA Santhosh Ramidi</div>
-  <div style="font-size:1rem;color:#e2e8f0;font-weight:600;margin-top:2px">B.Com, FCA, DISA (ICAI), LLB</div>
-  <div style="font-size:0.95rem;color:#cbd5e1;margin-top:2px">Chartered Accountant since 2017</div>
-  <div style="font-size:0.95rem;color:#cbd5e1;margin-top:2px">Partner, Ramidi &amp; Associates, Chartered Accountants</div>
+  <div style="font-size:1.5rem;font-weight:800;color:#facc15">🧔🏽 Aasha Anna</div>
+  <div style="font-size:1rem;color:#e2e8f0;font-weight:600;margin-top:2px">Your friendly guide to the Indian stock market</div>
+  <div style="font-size:0.95rem;color:#cbd5e1;margin-top:2px">Explaining the market in simple, everyday words</div>
 </div>
 
-**Areas of practice**
-- Income tax: returns, tax audits and assessments
-- GST and TDS compliance
-- Company law and statutory audits under the Companies Act, 2013
-- Bank audits: concurrent and statutory audits of public sector and co-operative banks; stock and receivables audits
-- Internal and concurrent audits
-- Project reports for bank finance (CMA data, projections)
+**What Aasha Anna does here**
+- Explains what happened in the market today, and why, in plain language
+- Turns company news, results and big orders into simple "what this means" notes
+- Shows momentum and swing setups with the reasons behind them, so you learn how to read a chart
+- Walks you through IPOs, mutual funds and derivatives step by step
+- Every weekend, sums up the week in the 🎬 Weekend Market Masala video
 
-**Earlier experience**
-- Audit Manager, Chartered Accountants firm (2017–2019)
-- Finance & Accounts, steel manufacturing company (2016–2017)
-- Internal audit, infrastructure company (2016)
+**The idea:** not just stock picks. Aasha Anna wants you to *understand* what is happening, so you can make your own decisions with confidence.
 """
 
 with tab_ipo:
@@ -3186,8 +3181,8 @@ with tab_lt:
 if tab_about is not None:
     with tab_about:
         st.markdown(ABOUT_TEXT, unsafe_allow_html=True)
-        st.caption("Aasha Signals is a personal project of the author. It is not a service of Ramidi & Associates, "
-                   "involves no fee, and nothing in it is investment advice or a recommendation.")
+        st.caption("Aasha Signals is a free learning project. It involves no fee, and nothing in it is investment advice "
+                   "or a recommendation. Do your own research or talk to a SEBI-registered adviser before investing.")
 
 with tab_news:
     if _tab_open(tab_news):
