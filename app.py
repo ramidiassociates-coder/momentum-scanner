@@ -1743,8 +1743,16 @@ with tab_mkt:
     if _tab_open(tab_mkt):
         import market as market_mod
 
+        try:
+            import anna_video
+            anna_video.show(st, i18n.LANG, dt.datetime.now(IST))
+        except Exception as e:  # the video section must never stop the page
+            print("[anna video]", repr(e))
+
         with st.expander("🆕 What's new in Aasha Signals"):
             st.markdown(
+                "- 🎬 **Weekend Market Masala**: every weekend, Aasha Anna explains the week's market in a short, "
+                "funny talking video, in English, Telugu-English or Hindi-English\n"
                 "- 🕒 **Today's market** (new tab): updated every 15 minutes while the market is open, with which "
                 "sectors and stocks are falling or rising and the likely reason for each, plus today's headlines\n"
                 "- 🏋️ **Daily practice** (Learn tab): a 2-minute market story with reasons and numbers to quote, a "
