@@ -217,6 +217,7 @@ def reasons_from_headlines(heads: list[dict], mood: str) -> list[str]:
                 count[txt] = count.get(txt, 0) + 1
     out = sorted(count, key=lambda k: -count[k])
     # drop the reason that points the other way from today's move (e.g. "FIIs buying" on a falling day)
+    mood = {"mixed_up": "down", "mixed_down": "up"}.get(mood, mood)
     flip = {"down": ("buying", "cheaper", "Strong global"), "up": ("selling", "costlier", "Weak global", "weak against")}
     return [r for r in out if not any(w in r for w in flip.get(mood, ()))][:5]
 
@@ -341,6 +342,11 @@ def mood_of(nifty: float | None, adv: int, dec: int) -> str:
         if adv / tot >= 0.68:
             return "up"
         return "flat"
+    tot = max(1, adv + dec)
+    if nifty > 0 and dec / tot >= 0.6:
+        return "mixed_up"     # big companies holding the index up while most shares fall
+    if nifty < 0 and adv / tot >= 0.6:
+        return "mixed_down"   # index pulled down by a few big names while most shares rise
     return "up" if nifty > 0 else "down"
 
 
@@ -348,13 +354,18 @@ def summary_lines(mood: str, idx: dict, br: dict, groups_up: list, groups_down: 
     n = idx.get("Nifty 50")
     tot = max(1, br["adv"] + br["dec"])
     head = {"down": "📉 The market is falling today", "up": "📈 The market is rising today",
-            "flat": "😐 A quiet day so far: the market is mostly flat"}[mood]
+            "flat": "😐 A quiet day so far: the market is mostly flat",
+            "mixed_up": "⚠️ Nifty is up, but most shares are falling today",
+            "mixed_down": "⚠️ Nifty is down, but most shares are rising today"}[mood]
     lines = []
     if n is not None:
         lines.append(f"Nifty 50 is {n:+.2%}" + (f" and Sensex {idx['Sensex']:+.2%}" if "Sensex" in idx else "") + ".")
     lines.append(f"{br['dec']:,} of {tot:,} stocks are down and {br['adv']:,} are up"
                  + (f"; {br['down5']} have fallen 5% or more" if br["down5"] else "")
                  + (f" and {br['up5']} have risen 5% or more" if br["up5"] else "") + ".")
+    if mood.startswith("mixed"):
+        lines.append("A few very large companies are moving the index, while most other shares go the other way. "
+                     "So the Nifty number alone does not show how most portfolios are doing today.")
     sm, mid = idx.get("Smallcaps (ETF)"), idx.get("Nifty Midcap 50")
     if n is not None and sm is not None and abs(sm - n) >= 0.005:
         lines.append(f"Small companies are {'doing worse' if sm < n else 'doing better'} than big ones "
@@ -574,6 +585,8 @@ def _selftest() -> None:
     check("quiet day", mood_of(0.1, 900, 1000) == "flat")
     check("flat index but most stocks down", mood_of(-0.2, 400, 1500) == "down")
     check("falling day", mood_of(-1.2, 400, 1500) == "down")
+    check("index up but most shares down = mixed", mood_of(0.4, 394, 863) == "mixed_up")
+    check("index down but most shares up = mixed", mood_of(-0.5, 1200, 500) == "mixed_down")
     r = reasons_from_headlines([{"title": "Sensex crashes 900 pts as FIIs continue selling; rupee hits record low"},
                                 {"title": "Nifty ends lower on profit booking, weak global cues"}], "down")
     check("headline reasons found", any("FIIs" in x for x in r) and any("Profit booking" in x for x in r)
