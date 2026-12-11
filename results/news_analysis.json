@@ -1098,5 +1098,19 @@
 "POWERGRID|Partnership / JV|2026-12-10 23:37": {
 "verdict": "🟢 Partnership / JV",
 "analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"PATELENG|Order win|2026-12-11 09:29": {
+"order_cr": 4534.0,
+"order_pct_sales": 88.0,
+"verdict": "🟢 Very big order",
+"analysis": "Order worth about ₹4,534 Cr = 88% of a year's sales (about 10.6 months of sales): a very large win for this company: can change its growth for the year."
+},
+"DIGISPICE|Tax / regulatory order|2026-12-11 09:10": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"EDELWEISS|Acquisition / merger|2026-12-11 09:44": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
 }
 }
