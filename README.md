@@ -424,3 +424,22 @@ Ten minutes a day to learn to read the Indian market:
 a weekday "Market in 60 seconds" recap and a weekend lesson from the Learn corner. Education only, no stock calls.
 The **Instagram post** GitHub Action builds it after the daily scan and e-mails it to the `INSTAGRAM_TO` secret.
 Account setup, page name, bio, profile picture and posting rules: [docs/INSTAGRAM.md](docs/INSTAGRAM.md).
+
+## Today's market tab (updated every 15 minutes)
+
+The daily scan runs after the close, so the **🕒 Today's market** tab fills the gap during the day. While NSE is
+open (9:30 AM to 3:45 PM IST, weekdays) GitHub runs `intraday.py` every 15 minutes
+(`.github/workflows/intraday.yml`). It shows, in simple words:
+
+- whether the market is falling, rising or flat, with Nifty, Sensex, Bank Nifty, mid and small caps and India VIX
+- how many stocks are up and down, and which sectors are falling or rising most
+- the biggest fallers and risers, each with the likely reason: an NSE/BSE filing or news headline, the whole sector
+  moving, profit booking after a big jump yesterday, very heavy volume, results or ex-dividend. If no reason is
+  found, it says so instead of guessing
+- what today's news says is moving the market (FII selling, crude, rupee, Fed, tariffs...) and global cues
+- today's market headlines, company news and economy news
+
+The file is published to a separate branch, `live-data`, so the frequent updates don't fill the main branch or
+restart the app. To update right now: Actions tab > "Today's market" > Run workflow. Prices come from Yahoo
+Finance and can be about 15 minutes behind NSE. Picks are still made once a day after the close on purpose: a
+half-finished day's candle can show a breakout that is gone by 3:30 PM.
