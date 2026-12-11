@@ -13,7 +13,27 @@ concurrency:          # never run two scans at once (they would fight over the r
   cancel-in-progress: false
 
 jobs:
+  market-closed:
+    # GitHub sometimes starts scheduled runs many hours late. A scan while the market is open would use a
+    # half-finished day's prices (on 11 Dec a late run at 9:52 AM IST emptied the Swing trades list).
+    # So a scheduled run that starts on a weekday between 9:00 AM and 3:40 PM IST is skipped.
+    runs-on: ubuntu-latest
+    outputs:
+      ok: ${{ steps.t.outputs.ok }}
+    steps:
+      - id: t
+        run: |
+          now=$(TZ=Asia/Kolkata date +%H%M); dow=$(TZ=Asia/Kolkata date +%u)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$dow" -le 5 ] && [ "$now" -ge 0900 ] && [ "$now" -lt 1540 ]; then
+            echo "It is $now IST on a weekday and the market is open: skipping. The next evening run will scan."
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=yes" >> "$GITHUB_OUTPUT"
+          fi
+
   scan:
+    needs: market-closed
+    if: needs.market-closed.outputs.ok == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
