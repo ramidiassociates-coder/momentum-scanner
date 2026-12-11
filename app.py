@@ -1188,7 +1188,8 @@ def _active_swings(today_sw: pd.DataFrame) -> None:
     ev_["symbol"] = ev_.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
     ev_["setup"] = ev_.kind.str.replace("Swing: ", "", regex=False)
     ev_["now"] = [float(px_[t].Close.iloc[-1]) if t in px_ else np.nan for t in ev_.ticker]
-    ev_["pl"] = 100 * (ev_.now / ev_.entry - 1)
+    buy_ = pd.to_numeric(ev_["fill"], errors="coerce") if "fill" in ev_ else ev_.entry
+    ev_["pl"] = 100 * (ev_.now / buy_ - 1)   # blank while waiting for entry: nothing bought yet
     ev_["to_target"] = 100 * (ev_.target / ev_.now - 1)
     ev_["note"] = ev_.status.map({
         "Open": "Running",
@@ -2502,6 +2503,12 @@ rates shown are from a 2-year test on all liquid NSE stocks, after costs.
                    "were held one month, equal weight, after 0.5% costs on the part that changed. Today's stock list "
                    "has no delisted companies, which flatters stock portfolios a little. Past results don't "
                    "guarantee future returns.")
+        _top = mbt[mbt.portfolio == "Top 20 picks"]
+        if len(_top):
+            _t = _top.iloc[0]
+            st.caption(f"**Read this with care:** the test covers only {int(_t.months)} months, which is short. The "
+                       f"Top 20 picks beat the Nifty in {_t.pct_months_beat_nifty:.0f}% of months, so expect many "
+                       f"months of trailing the index, and a worst fall of {_t.max_drawdown:.0f}% along the way.")
     st.caption("A screening tool, not investment advice.")
 
     st.markdown("#### Today's update (copy & forward)")
@@ -3099,7 +3106,9 @@ with tab_swing:
         stats = pd.read_csv(stats_f) if stats_f.exists() else pd.DataFrame()
         st.caption(f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) and 'scan_date' in sw else '-'}. "
                    "Entry ₹ is a buy-stop for the next trading day: buy only if the price trades above it. "
-                   "Win rate = share of past signals (last 2 years) that ended in profit under the plan below.")
+                   "Win rate = share of past signals (last 2 years) that ended in profit under the plan below, "
+                   "after costs, counting a gap below the stop-loss as the bigger loss it really is. With only a few "
+                   "dozen past trades per setup these numbers can change a lot; treat them as a rough guide.")
         st.info(swing_mod.PLAN_TEXT)
         # ---------------- check any stock
         with st.container(border=True):
@@ -4044,21 +4053,36 @@ with tab_hist:
                 base = nifty[nifty.index.date <= dt.date.fromisoformat(r_["date"])].Close
                 return after.Close.iloc[min(n_, len(after)) - 1] / base.iloc[-1] - 1 if len(base) else None
             ev["nifty_ret"] = ev.apply(_nifty_ret, axis=1)
-            since = dt.date.fromisoformat(tlog.date.min()).strftime("%d %b %Y")
-            for title_, mask_ in (("Swing setups", ev.kind.str.startswith("Swing")),
-                                  ("Momentum picks", ev.kind == "Momentum pick")):
+            ev.loc[ev.ret.isna(), "nifty_ret"] = np.nan   # compare only trades that were actually bought
+            new_rules = (ev.get("entry_type", pd.Series("", index=ev.index)).astype(str) == "buy_stop")
+            swing_ = ev.kind.str.startswith("Swing")
+            groups_ = [("Swing setups, current rules (buy above the signal day's high)", swing_ & new_rules),
+                       ("Swing setups, old rules (before 9 Dec 2026, bought at the signal day's close)",
+                        swing_ & ~new_rules),
+                       ("Momentum picks", ev.kind == "Momentum pick")]
+            for title_, mask_ in groups_:
                 e_ = ev[mask_]
                 if e_.empty:
                     continue
-                closed = e_[e_.status.isin(track_mod.CLOSED)]
+                since = dt.date.fromisoformat(str(e_.date.min())).strftime("%d %b %Y")
+                skipped = int((e_.status == "Not triggered").sum())
+                bought = e_[e_.status != "Not triggered"]
+                closed = bought[bought.status.isin(track_mod.CLOSED)]
+                open_n = int(bought.status.isin(track_mod.OPEN).sum())
                 wins = closed[closed.ret > 0]
                 st.markdown(f"#### {title_} (since {since})")
                 k_ = st.columns(5)
-                k_[0].metric("Signals", len(e_))
-                k_[1].metric("Finished", len(closed), f"{len(e_) - len(closed)} still open", delta_color="off")
-                k_[2].metric("Win rate", f"{len(wins) / len(closed):.0%}" if len(closed) else "-")
-                k_[3].metric("Average result", f"{e_.ret.mean():+.1%}" if e_.ret.notna().any() else "-")
-                k_[4].metric("Nifty, same days", f"{e_.nifty_ret.mean():+.1%}" if e_.nifty_ret.notna().any() else "-")
+                k_[0].metric("Signals", len(e_), f"{skipped} never triggered" if skipped else None,
+                             delta_color="off")
+                k_[1].metric("Finished", len(closed), f"{open_n} still open", delta_color="off")
+                k_[2].metric("Win rate (finished)", f"{len(wins) / len(closed):.0%}" if len(closed) else "-")
+                k_[3].metric("Average result (finished)", f"{closed.ret.mean():+.1%}" if closed.ret.notna().any()
+                             else "-")
+                k_[4].metric("Nifty, same days", f"{closed.nifty_ret.mean():+.1%}"
+                             if closed.nifty_ret.notna().any() else "-")
+            st.caption("Win rate and average result count finished trades only; open trades change every day. "
+                       "Signals that never triggered (the price never crossed the buy level) were never bought, "
+                       "so they are not wins or losses.")
             show_ev = ev.sort_values(["date", "kind"], ascending=[False, True]).copy()
             show_ev["symbol"] = show_ev.ticker.str.replace(r"\.(NS|BO)$", "", regex=True)
             show_ev["ret"] = show_ev.ret * 100
@@ -4074,7 +4098,9 @@ with tab_hist:
                          "days": st.column_config.NumberColumn("Days"),
                          "ret": st.column_config.NumberColumn("Result %", format="%+.1f%%"),
                          "nifty_ret": st.column_config.NumberColumn("Nifty %", format="%+.1f%%")})
-            st.caption("Results ignore brokerage and taxes. Past results don't guarantee future returns.")
+            st.caption(f"Results are after about {track_mod.COST_PCT:.2%} round-trip costs (brokerage, STT, charges), "
+                       "use the real buy price when a stock opened above the buy level, and the opening price when "
+                       "a stock opened below its stop-loss. Past results don't guarantee future returns.")
 
     st.markdown("#### 📅 Consistency: stocks that keep qualifying")
     files = sorted(scanner.RESULTS_DIR.glob("scan_*.csv"))
