@@ -31,6 +31,8 @@ jobs:
         run: python nse_rss.py || true
       - name: Company news (NSE/BSE filings and headlines)
         run: python news.py || true
+      - name: Market news (RBI, Fed, wars, tariffs, tax, oil, rupee) with a simple verdict
+        run: python macro_news.py || true
       - name: Bonus / split / buyback notice
         if: github.event.schedule == '0 7 * * 1-5'
         run: python autonotices.py --actions
@@ -45,7 +47,7 @@ jobs:
         run: |
           git config user.name "daily-scan-bot"
           git config user.email "actions@users.noreply.github.com"
-          for f in results/auto_notices.json results/ipo.csv results/ipo_nse.csv results/corp_actions_nse.csv results/company_news.csv results/news_analysis.json; do
+          for f in results/auto_notices.json results/ipo.csv results/ipo_nse.csv results/corp_actions_nse.csv results/company_news.csv results/news_analysis.json results/market_news.csv; do
             [ -f "$f" ] && git add "$f"
           done
           git diff --cached --quiet && exit 0

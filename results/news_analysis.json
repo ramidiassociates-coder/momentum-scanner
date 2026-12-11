@@ -967,18 +967,6 @@
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
 },
-"AVG|Results out|2026-12-07 20:04": {
-"verdict": "🟢 Strong: sales and profit both up well",
-"tone_hint": "positive",
-"quarter": "Sep 2026",
-"sales_yoy": 6.0,
-"profit_yoy": 39.6,
-"sales_qoq": 14.4,
-"profit_qoq": 9.8,
-"margin": 13.83,
-"margin_prev_year": 16.97,
-"analysis": "Sep 2026 quarter vs a year ago: sales up 6%, net profit up 40%; operating margin 14% (was 17%): less profit on each ₹100 of sales; vs last quarter: sales up 14%, profit up 10%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
-},
 "PROZONER|Bonus / split / buyback|2026-12-07 17:04": {
 "verdict": "🟢 Bonus / split / buyback",
 "analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
@@ -1039,7 +1027,63 @@
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
 },
-"AKG|Results out|2026-12-07 11:28": {
+"JUBLFOOD|Top executive quit|2026-12-07 11:01": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"JSWENERGY|New plant / capacity|2026-12-07 08:51": {
+"verdict": "🟢 New plant / capacity",
+"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
+},
+"KAPSTON|Strong results|2026-12-09 17:28": {
+"verdict": "🟢 Strong: sales and profit both up well",
+"tone_hint": "positive",
+"quarter": "Sep 2026",
+"sales_yoy": 7.0,
+"profit_yoy": 19.1,
+"sales_qoq": 1.7,
+"profit_qoq": -0.9,
+"margin": 6.47,
+"margin_prev_year": 4.72,
+"analysis": "Sep 2026 quarter vs a year ago: sales up 7%, net profit up 19%; operating margin 6% (was 5%); vs last quarter: sales up 2%, profit down 1%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"GOODLUCK|Strong results|2026-12-08 17:02": {
+"verdict": "🟢 Strong: sales and profit both up well",
+"tone_hint": "positive",
+"quarter": "Sep 2026",
+"sales_yoy": 37.5,
+"profit_yoy": 18.6,
+"sales_qoq": 5.9,
+"profit_qoq": -23.9,
+"margin": 9.0,
+"margin_prev_year": 9.0,
+"analysis": "Sep 2026 quarter vs a year ago: sales up 38%, net profit up 19%; operating margin 9% (was 9%); vs last quarter: sales up 6%, profit down 24%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"ABAN|Strong results|2026-12-08 16:56": {
+"verdict": "🟢 Strong: back to profit",
+"tone_hint": "positive",
+"quarter": "Sep 2026",
+"sales_yoy": 18.1,
+"profit_yoy": 110.1,
+"sales_qoq": -24.8,
+"profit_qoq": -63.1,
+"margin": 58.0,
+"margin_prev_year": 17.0,
+"analysis": "Sep 2026 quarter: profit ₹31 Cr (a year ago loss ₹307 Cr), sales up 18%; operating margin 58% (was 17%): more profit on each ₹100 of sales; vs last quarter: sales down 25%, profit down 63%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"AVG|Strong results|2026-12-07 20:04": {
+"verdict": "🟢 Strong: sales and profit both up well",
+"tone_hint": "positive",
+"quarter": "Sep 2026",
+"sales_yoy": 6.0,
+"profit_yoy": 39.6,
+"sales_qoq": 14.4,
+"profit_qoq": 9.8,
+"margin": 13.83,
+"margin_prev_year": 16.97,
+"analysis": "Sep 2026 quarter vs a year ago: sales up 6%, net profit up 40%; operating margin 14% (was 17%): less profit on each ₹100 of sales; vs last quarter: sales up 14%, profit up 10%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"AKG|Weak results|2026-12-07 11:28": {
 "verdict": "🔴 Weak: slipped into a loss",
 "tone_hint": "negative",
 "quarter": "Sep 2026",
@@ -1051,12 +1095,8 @@
 "margin_prev_year": 1.68,
 "analysis": "Sep 2026 quarter: loss ₹1 lakh (a year ago profit ₹0.1 Cr), sales down 43%; operating margin 2% (was 2%); vs last quarter: sales down 36%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
 },
-"JUBLFOOD|Top executive quit|2026-12-07 11:01": {
-"verdict": "🔴 Top executive quit",
-"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
-},
-"JSWENERGY|New plant / capacity|2026-12-07 08:51": {
-"verdict": "🟢 New plant / capacity",
-"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
+"POWERGRID|Partnership / JV|2026-12-10 23:37": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
 }
 }
