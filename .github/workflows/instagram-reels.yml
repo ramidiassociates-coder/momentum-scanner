@@ -1,0 +1,53 @@
+name: Instagram reels
+
+# Posts the approved Anna's Class video that is due today (social/reels.json) as an Instagram Reel.
+# Needs the IG_ACCESS_TOKEN secret (see docs/INSTAGRAM.md, "Automatic posting"). Until it is added, runs skip.
+on:
+  schedule:
+    - cron: "30 13 * * *"   # 7:00 PM IST every day
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "check = test the connection; dry-run = show what would post; publish = post now"
+        default: check
+        type: choice
+        options: [check, dry-run, publish]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: instagram-reels
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pynacl
+      - name: Post
+        run: |
+          if [ -z "$IG_ACCESS_TOKEN" ]; then echo "IG_ACCESS_TOKEN not added yet: skipped"; exit 0; fi
+          MODE="${{ inputs.mode || 'publish' }}"
+          if [ "$MODE" = "check" ]; then python instagram_reels.py --check; exit 0; fi
+          if [ "$MODE" = "dry-run" ]; then python instagram_reels.py --publish --dry-run; exit 0; fi
+          # renew the 60-day token once a week (saved automatically only if GH_SECRETS_TOKEN is set)
+          if [ "$(date -u +%u)" = "1" ] && [ -n "$GH_SECRETS_TOKEN" ]; then python instagram_reels.py --refresh || true; fi
+          python instagram_reels.py --publish
+      - name: Record what was posted
+        run: |
+          git config user.name "daily-scan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add social/posted.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Instagram reel posted $(date -u +%F)"
+          git pull --rebase -X theirs origin main
+          git push
