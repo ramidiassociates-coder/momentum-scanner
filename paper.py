@@ -97,15 +97,18 @@ def sell(pf: dict, ticker: str, qty: int, price: float, reason: str = "") -> str
 
 
 def check_exits(pf: dict, prices: dict[str, float]) -> list[str]:
-    """Close positions whose stop-loss or target was reached (at the stop / target price)."""
+    """Close positions whose stop-loss or target was reached. A target sells at the target price; a stop-loss
+    sells at the stop, or at the current price if it has already fallen further (a real stop-loss order cannot
+    get a better price than the market after a gap down)."""
     done = []
     for tk, pos in list(pf["positions"].items()):
         px = prices.get(tk)
         if not px:
             continue
         if pos.get("stop") and px <= pos["stop"]:
-            sell(pf, tk, pos["qty"], pos["stop"], "Stop-loss hit")
-            done.append(f"{tk.split('.')[0]}: stop-loss hit at ₹{pos['stop']:,.2f}")
+            fill = min(px, pos["stop"])
+            sell(pf, tk, pos["qty"], fill, "Stop-loss hit")
+            done.append(f"{tk.split('.')[0]}: stop-loss hit, sold at ₹{fill:,.2f}")
         elif pos.get("target") and px >= pos["target"]:
             sell(pf, tk, pos["qty"], pos["target"], "Target hit")
             done.append(f"{tk.split('.')[0]}: target hit at ₹{pos['target']:,.2f}")

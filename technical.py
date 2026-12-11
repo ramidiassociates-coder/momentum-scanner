@@ -26,8 +26,8 @@ BUY_AT, SELL_AT = 6, -4
 STRETCH_EMA50, STRETCH_RSI = 0.20, 80
 DISCLAIMER = ("**Not investment advice.** The rating is an automatic reading of the price chart using fixed rules. "
               "It describes the current trend; it is not a forecast. In a backtest on liquid NSE stocks (2024-26) "
-              "BUY-rated stocks did not do better than average over the next 20 or 60 days, and SELL-rated ones did "
-              "not do worse. It does not know about news, results or your situation, and past patterns do not "
+              "BUY-rated stocks actually did slightly worse than average over the next 20 and 60 days, and "
+              "SELL-rated ones slightly better, so do not buy or sell on this rating alone. It does not know about news, results or your situation, and past patterns do not "
               "guarantee future prices. Always use a stop-loss and decide for yourself.")
 
 CHECKS = [  # key, max points, plain-language name

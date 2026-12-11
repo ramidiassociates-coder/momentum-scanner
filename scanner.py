@@ -309,6 +309,12 @@ def fix_demergers(prices: dict) -> int:
 
 
 # --------------------------------------------------------------------------- main
+def _bar_day(prices: dict) -> str:
+    """Date of the last daily price bar (the Nifty's), i.e. the trading day a scan's numbers belong to."""
+    bench = prices.get(BENCHMARK)
+    return (bench.index[-1].date() if bench is not None and len(bench) else dt.date.today()).isoformat()
+
+
 def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None = None,
              names: dict | None = None, save: bool = True, fund_top: int = 400,
              swing: bool = True) -> pd.DataFrame:
@@ -348,7 +354,10 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
         raise RuntimeError("No price data. Check your internet connection / Yahoo Finance access.")
 
     res = score(pd.DataFrame(rows), bench_ret, cfg)
-    res.insert(0, "scan_date", dt.date.today().isoformat())
+    # date the scan by the last price bar, not the clock: a scan that runs before the market opens (GitHub
+    # often starts the evening job hours late) uses yesterday's prices and must be dated yesterday
+    bar_day = _bar_day(prices)
+    res.insert(0, "scan_date", bar_day)
     res = add_ratings(res, prices)
 
     if fund_top:
@@ -367,11 +376,11 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
             elif "new_today" in p.columns:  # re-run same day: keep yesterday's baseline
                 prev_q = set(p.loc[p.qualified & ~p.new_today, "ticker"])
         res["new_today"] = res.qualified & ~res.ticker.isin(prev_q) if prev_q else False
-        res.to_csv(RESULTS_DIR / f"scan_{dt.date.today():%Y-%m-%d}.csv", index=False)
+        res.to_csv(RESULTS_DIR / f"scan_{bar_day}.csv", index=False)
         res.to_csv(prev, index=False)
         try:
             import track
-            track.log_momentum(res)
+            track.log_momentum(res, day=bar_day)
         except Exception as e:
             print(f"[track] momentum log skipped: {e}")
         for old in sorted(RESULTS_DIR.glob("scan_*.csv"))[:-30]:  # keep the last 30 daily files
@@ -438,8 +447,7 @@ def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
         RESULTS_DIR.mkdir(exist_ok=True)
         # date the setups by the last price bar they were found on: a scan that runs before the day's
         # prices are out must not re-log yesterday's setups under today's date
-        bench = prices.get(BENCHMARK)
-        bar_day = (bench.index[-1].date() if bench is not None and len(bench) else dt.date.today()).isoformat()
+        bar_day = _bar_day(prices)
         sw.insert(0, "scan_date", bar_day)
         sw.to_csv(RESULTS_DIR / "swing_latest.csv", index=False)
         stats.to_csv(RESULTS_DIR / "swing_stats.csv", index=False)

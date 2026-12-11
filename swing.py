@@ -219,7 +219,8 @@ def _outcome(x: pd.DataFrame, i: int, entry: float, stop: float, target: float,
     Entry: buy-stop at `entry` on the day after the signal (at the open if it opens above). On that first day
     only the close is known to come after the fill, so the stop is checked against the close only.
     Then the standard plan: half off at Target 1 (T1_R), stop on the rest moved to the buy price, rest off at
-    Target 2. When a day's range touches both the stop and a target, the stop is assumed first."""
+    Target 2. When a day's range touches both the stop and a target, the stop is assumed first. A day that
+    opens below the stop sells at that open (a gap down loses more than 1R), as it would in real trading."""
     n = len(x)
     j = i + 1
     if j >= n:
@@ -236,20 +237,24 @@ def _outcome(x: pd.DataFrame, i: int, entry: float, stop: float, target: float,
     t1 = fill + T1_R * risk
     banked, live_stop, got1 = 0.0, stop, False
     rest = 1 - BOOK_AT_T1
+    opens = x.o.values if "o" in x else x.c.shift().values
     for k in range(j, min(n, j + hold)):
         lo, hi, cl = x.l.iloc[k], x.h.iloc[k], x.c.iloc[k]
+        # a stop-loss is a trigger, not a guaranteed price: if the day opens below it (gap down after bad
+        # news), the sale happens around the open. The entry day's fill already came after the open.
+        px_stop = live_stop if k == j or not opens[k] < live_stop else float(opens[k])
         if k == j:
             lo, hi = min(cl, fill), cl
         if not got1:
             if lo <= live_stop:
-                return -1.0 - cost_r, k - i, "stop"
+                return (px_stop - fill) / risk - cost_r, k - i, "stop"
             if hi >= t2:  # both targets the same day: half at Target 1, the rest at Target 2
                 return BOOK_AT_T1 * T1_R + rest * T2_R - cost_r, k - i, "target"
             if hi >= t1:
                 banked, live_stop, got1 = BOOK_AT_T1 * T1_R, fill, True
             continue
         if lo <= live_stop:
-            return banked - cost_r, k - i, "target 1, rest at cost"
+            return banked + rest * (px_stop - fill) / risk - cost_r, k - i, "target 1, rest at cost"
         if hi >= t2:
             return banked + rest * T2_R - cost_r, k - i, "target"
     if j + hold > n:
