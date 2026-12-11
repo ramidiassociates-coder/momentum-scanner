@@ -2710,7 +2710,7 @@ ABOUT_TEXT = """
 - Walks you through IPOs, mutual funds and derivatives step by step
 - Every weekend, sums up the week in the 🎬 Weekend Market Masala video
 
-**The idea:** not just stock picks: Aasha Anna wants you to *understand* what is happening, so you can make your own decisions with confidence.
+**The idea:** not just stock picks. Aasha Anna wants you to *understand* what is happening, so you can make your own decisions with confidence.
 """
 
 with tab_ipo:
