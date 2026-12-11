@@ -1745,14 +1745,22 @@ with tab_mkt:
 
         try:
             import anna_video
-            anna_video.show(st, i18n.LANG, dt.datetime.now(IST))
+            _now = dt.datetime.now(IST)
+            if anna_video.is_weekend(_now):
+                anna_video.show(st, i18n.LANG, _now)
+                anna_video.show_class(st, i18n.LANG, _now)
+            else:
+                anna_video.show_class(st, i18n.LANG, _now)
+                anna_video.show(st, i18n.LANG, _now)
         except Exception as e:  # the video section must never stop the page
             print("[anna video]", repr(e))
 
         with st.expander("🆕 What's new in Aasha Signals"):
             st.markdown(
-                "- 🎬 **Weekend Market Masala**: every weekend, Aasha Anna explains the week's market in a short, "
-                "funny talking video, in English, Telugu-English or Hindi-English\n"
+                "- 📚 **Anna's Class**: Aasha Anna teaches little Aasha and her big brother Jai Veer the stock market "
+                "from scratch, one topic per episode\n"
+                "- 🎬 **Weekend Market Masala**: every weekend, Aasha Anna explains the week's market with Aasha and "
+                "Jai Veer's questions, in English, Telugu-English or Hindi-English\n"
                 "- 🕒 **Today's market** (new tab): updated every 15 minutes while the market is open, with which "
                 "sectors and stocks are falling or rising and the likely reason for each, plus today's headlines\n"
                 "- 🏋️ **Daily practice** (Learn tab): a 2-minute market story with reasons and numbers to quote, a "
