@@ -1,0 +1,181 @@
+"""Post approved Anna's Class videos to Instagram as Reels, automatically (Instagram's official API).
+
+How it works
+- Videos are the files the app already plays (videos/anna/...); Instagram fetches them from the public repository.
+- social/reels.json lists each post: date (IST), kind, language, video path, caption, and "approved".
+  Only entries with "approved": true are ever posted. Posted ones are recorded in social/posted.json.
+- The "Instagram reels" GitHub Action runs every evening and posts the approved video due that day.
+
+    python instagram_reels.py --check             # is the token working? which account? when does it expire?
+    python instagram_reels.py --publish           # post today's approved video (if any)
+    python instagram_reels.py --publish --dry-run # show what would be posted, post nothing
+    python instagram_reels.py --refresh           # renew the 60-day token (and save it, if GH_SECRETS_TOKEN is set)
+
+Settings (GitHub repository secrets)
+    IG_ACCESS_TOKEN    Instagram token from the Meta app dashboard ("Generate token"), valid 60 days
+    GH_SECRETS_TOKEN   optional: a fine-grained GitHub token with "Secrets: read and write" on this repository,
+                       so the renewed Instagram token is saved automatically and never expires
+Content rule: education only, never buy/sell calls; every caption ends with the "not investment advice" line.
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import datetime as dt
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import requests
+
+ROOT = Path(__file__).parent
+QUEUE = ROOT / "social" / "reels.json"
+POSTED = ROOT / "social" / "posted.json"
+REPO = os.environ.get("GITHUB_REPOSITORY", "ramidiassociates-coder/momentum-scanner")
+IG = "https://graph.instagram.com/" + os.environ.get("IG_API_VERSION", "v23.0")
+IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
+DISCLAIMER = "Learning only, not investment advice."
+
+
+def today_ist() -> dt.date:
+    return dt.datetime.now(IST).date()
+
+
+def token() -> str:
+    t = os.environ.get("IG_ACCESS_TOKEN", "").strip()
+    if not t:
+        sys.exit("IG_ACCESS_TOKEN is not set. Follow docs/INSTAGRAM.md, section 'Automatic posting'.")
+    return t
+
+
+def ig(method: str, path: str, **params) -> dict:
+    params["access_token"] = token()
+    r = requests.request(method, f"{IG}/{path}", params=params, timeout=120)
+    try:
+        js = r.json()
+    except ValueError:
+        js = {"error": {"message": r.text[:300]}}
+    if not r.ok or "error" in js:
+        msg = js.get("error", {}).get("message", r.text[:300])
+        raise RuntimeError(f"Instagram API {path}: {msg}")
+    return js
+
+
+def load(path: Path) -> list:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else []
+
+
+def save(path: Path, data: list):
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+# ------------------------------------------------------------------ token
+def check() -> dict:
+    me = ig("GET", "me", fields="user_id,username,account_type")
+    print(f"[reels] connected to @{me.get('username')} ({me.get('account_type')}), id {me.get('user_id')}")
+    return me
+
+
+def refresh() -> str:
+    r = requests.get("https://graph.instagram.com/refresh_access_token",
+                     params={"grant_type": "ig_refresh_token", "access_token": token()}, timeout=60)
+    js = r.json()
+    if "access_token" not in js:
+        raise RuntimeError(f"token refresh failed: {js.get('error', js)}")
+    days = int(js.get("expires_in", 0)) // 86400
+    print(f"[reels] token renewed, valid {days} more days")
+    gh = os.environ.get("GH_SECRETS_TOKEN", "").strip()
+    if gh:
+        save_secret("IG_ACCESS_TOKEN", js["access_token"], gh)
+        print("[reels] new token saved to the IG_ACCESS_TOKEN secret")
+    else:
+        print("[reels] GH_SECRETS_TOKEN not set: the renewal can't be saved, so the token in the secret still "
+              "expires 60 days after you made it. Make a new one in the Meta app before then.")
+    return js["access_token"]
+
+
+def save_secret(name: str, value: str, gh_token: str):
+    from nacl import encoding, public
+    h = {"Authorization": f"Bearer {gh_token}", "Accept": "application/vnd.github+json"}
+    key = requests.get(f"https://api.github.com/repos/{REPO}/actions/secrets/public-key", headers=h, timeout=30)
+    key.raise_for_status()
+    k = key.json()
+    box = public.SealedBox(public.PublicKey(k["key"].encode(), encoding.Base64Encoder()))
+    enc = base64.b64encode(box.encrypt(value.encode())).decode()
+    r = requests.put(f"https://api.github.com/repos/{REPO}/actions/secrets/{name}", headers=h, timeout=30,
+                     json={"encrypted_value": enc, "key_id": k["key_id"]})
+    r.raise_for_status()
+
+
+# ------------------------------------------------------------------ video hosting
+def video_url(path: str) -> str:
+    """Public direct link to a video committed to the repository (the same files the app plays)."""
+    url = f"https://raw.githubusercontent.com/{REPO}/main/{path}"
+    r = requests.head(url, timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"video {path} is not on the main branch yet ({r.status_code})")
+    return url
+
+
+# ------------------------------------------------------------------ publish
+def due(queue: list, posted: list, day: dt.date) -> dict | None:
+    done = {p["id"] for p in posted}
+    ready = [q for q in queue if q.get("approved") is True and q["id"] not in done
+             and day - dt.timedelta(days=2) <= dt.date.fromisoformat(q["date"]) <= day]
+    # today's post first; a post missed in the last 2 days (e.g. approved late) goes out after it
+    ready.sort(key=lambda q: (q["date"] != day.isoformat(), q["date"]))
+    return ready[0] if ready else None
+
+
+def publish(dry_run: bool = False) -> bool:
+    queue, posted = load(QUEUE), load(POSTED)
+    item = due(queue, posted, today_ist())
+    if not item:
+        print("[reels] nothing approved is due today")
+        return False
+    caption = item["caption"].rstrip()
+    if DISCLAIMER.lower() not in caption.lower():
+        caption += "\n\n" + DISCLAIMER
+    print(f"[reels] due: {item['id']} ({item['file']})")
+    if dry_run:
+        print(caption)
+        return False
+    me = check()
+    url = video_url(item["file"])
+    c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
+           share_to_feed="true")
+    cid = c["id"]
+    for _ in range(60):   # Instagram downloads and processes the video: usually 1-3 minutes
+        time.sleep(15)
+        st = ig("GET", cid, fields="status_code,status")
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"Instagram could not process the video: {st.get('status')}")
+    else:
+        raise RuntimeError("Instagram took more than 15 minutes to process the video")
+    pub = ig("POST", f"{me['user_id']}/media_publish", creation_id=cid)
+    link = ig("GET", pub["id"], fields="permalink").get("permalink", "")
+    posted.append({"id": item["id"], "media_id": pub["id"], "permalink": link,
+                   "posted_at": dt.datetime.now(IST).isoformat(timespec="minutes")})
+    save(POSTED, posted)
+    print(f"[reels] posted: {link}")
+    return True
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--publish", action="store_true")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+    if a.check:
+        check()
+    if a.refresh:
+        refresh()
+    if a.publish:
+        publish(a.dry_run)

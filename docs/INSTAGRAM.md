@@ -94,3 +94,35 @@ sentences, a "what it means" box, the disclaimer.
 - Reply to "which stock should I buy?" comments with: "We don't give stock tips. Here's how to research it yourself: …".
 
 The generator (`instagram.py`) follows these rules automatically. If you edit the text, keep to them.
+
+## 8. Automatic posting of Anna's Class videos (Reels)
+
+Once this is set up, the **Instagram reels** GitHub Action posts the approved video due that day, every evening
+at **7:00 PM IST**, using Instagram's official API. You never share your password with anyone.
+
+Schedule (from the series bible): Mon–Fri daily lesson, Saturday Weekend Market Masala, Sunday funny video.
+Only videos marked `"approved": true` in `social/reels.json` are posted. A posted video is logged, with its link,
+in `social/posted.json`.
+
+### One-time setup (about 20 minutes, best done on a computer)
+
+| Step | Where | Time |
+|---|---|---|
+| 1. Make the page a **professional** account: *Settings > Account type and tools > Switch to professional account > Creator* (or Business). No Facebook Page is needed. | Instagram app | 2 min |
+| 2. Go to **developers.facebook.com**, log in with Facebook (make an account if you have none) and tap **Get started** to register as a developer. | Browser | 5 min |
+| 3. **My Apps > Create app**. Name: `Aasha Signals Poster`. Use case: **Manage messaging & content on Instagram**. Type: **Business**. | Meta for Developers | 3 min |
+| 4. In the app: **Instagram > API setup with Instagram login**. Under *Generate access tokens* tap **Add account**, log in to the Instagram page and allow it. If Instagram asks, accept the tester invite under *Instagram > Settings > Website permissions > Apps and websites > Tester invites*. | Meta app dashboard | 4 min |
+| 5. Tap **Generate token** next to the account and copy it. (It is valid for 60 days.) | Meta app dashboard | 1 min |
+| 6. GitHub repository > **Settings > Secrets and variables > Actions > New repository secret**. Name `IG_ACCESS_TOKEN`, value: the token. | GitHub | 2 min |
+| 7. **Actions > Instagram reels > Run workflow**, mode **check**. The log shows "connected to @yourpage". | GitHub | 1 min |
+| 8. Optional, so the token renews itself forever: GitHub > your photo > *Settings > Developer settings > Fine-grained tokens > Generate*. Repository: `momentum-scanner`; permission **Secrets: Read and write**; expiry 1 year. Save it as a secret named `GH_SECRETS_TOKEN`. Without it, repeat step 5–6 every 50 days. | GitHub | 3 min |
+
+Keep the token secret: paste it only into GitHub's secret box, never into a chat or e-mail.
+
+### Approving a video
+
+Each new episode is added to the app (`videos/anna/`) and to `social/reels.json` with a caption and
+`"approved": false`. After you watch and approve one, it is switched to `true` (Claude does this when you say
+"approve", or edit the file on GitHub). To stop a post, set it back to `false` before 7 PM.
+
+To post right now instead of waiting: **Actions > Instagram reels > Run workflow**, mode **publish**.
