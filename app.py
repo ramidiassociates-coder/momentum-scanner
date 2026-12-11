@@ -379,13 +379,36 @@ def norm_ticker(t: str) -> str:
     return t if "." in t or t.startswith("^") else t + ".NS"
 
 
-@st.cache_data(ttl=240, show_spinner=False)  # short, so the 5-minute auto-refresh shows fresh prices
-def history(ticker: str, period: str) -> pd.DataFrame:
+def _yf_daily(ticker: str, period: str) -> pd.DataFrame:
     import yfinance as yf
     df = yf.download(ticker, period=period, interval="1d", auto_adjust=True, progress=False)
     if isinstance(df.columns, pd.MultiIndex):
         df.columns = df.columns.get_level_values(0)
-    df = df.dropna(subset=["Close"])
+    return df.dropna(subset=["Close"])
+
+
+@st.cache_data(ttl=240, show_spinner=False)  # short, so the 5-minute auto-refresh shows fresh prices
+def history(ticker: str, period: str) -> pd.DataFrame:
+    """Daily prices. Years of history come from a 6-hour cache; only the last 5 days are downloaded again
+    (a few rows instead of years), which keeps the 5-minute refresh fast."""
+    import market as market_mod
+    if period in ("5d", "1d"):   # short periods are small: always fresh
+        return _yf_daily(ticker, period)
+    try:
+        df = _history_long(ticker, period)
+    except ValueError:          # no data (Yahoo down or unknown ticker): not cached, so the next visit retries
+        return pd.DataFrame()
+    try:
+        return market_mod.merge_recent(df, _yf_daily(ticker, "5d"))
+    except Exception:
+        return df
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def _history_long(ticker: str, period: str) -> pd.DataFrame:
+    df = _yf_daily(ticker, period)
+    if df.empty:
+        raise ValueError(f"no prices for {ticker}")
     try:  # Yahoo does not adjust for demergers; confirm big gaps against NSE and back-adjust
         cache = scanner._load_demerger_cache()
         df = scanner.adjust_demergers(df, ticker, cache)
@@ -404,6 +427,13 @@ def info(ticker: str) -> dict:
         return {}
 
 
+@st.cache_data(ttl=3 * 3600, show_spinner=False)
+def _daily_1y(tickers: tuple[str, ...]) -> pd.DataFrame:
+    import yfinance as yf
+    return yf.download(list(tickers), period="1y", interval="1d", group_by="ticker",
+                       auto_adjust=True, progress=False, threads=True)
+
+
 @st.cache_data(ttl=55, show_spinner=False)
 def live_quotes(tickers: tuple[str, ...]) -> pd.DataFrame:
     """Latest intraday price (1-minute bars; Yahoo NSE data can lag a few minutes)."""
@@ -412,8 +442,7 @@ def live_quotes(tickers: tuple[str, ...]) -> pd.DataFrame:
         return pd.DataFrame()
     raw = yf.download(list(tickers), period="5d", interval="1m", group_by="ticker",
                       auto_adjust=True, progress=False, threads=True)
-    daily = yf.download(list(tickers), period="1y", interval="1d", group_by="ticker",
-                        auto_adjust=True, progress=False, threads=True)
+    daily = _daily_1y(tickers)  # previous close and 52-week high: from a 3-hour cache, not every minute
     rows = []
     for t in tickers:
         try:
@@ -499,9 +528,22 @@ def fmt_cr(x) -> str:
 # --------------------------------------------------------------------------- sidebar
 # --------------------------------------------------------------------------- shared daily scan
 SHARED_URL = "https://raw.githubusercontent.com/ramidiassociates-coder/momentum-scanner/main/results/"
-SHARED_FILES = ["ipo_nse.csv", "ipo.csv", "longterm.csv", "events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
+SHARED_FILES = ["signal_prices.csv", "ipo_nse.csv", "ipo.csv", "longterm.csv", "events.csv", "signal_log.csv", "latest.csv", "swing_latest.csv", "swing_stats.csv", "breadth.json", "mf_latest.csv",
                 "rating_backtest.csv", "sector_members.json", "mf_lowrisk.csv", "mf_best.csv",
                 "momentum_backtest.csv", "company_news.csv", "news_swing.csv"]
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def _daily_note(app_url: str) -> str:
+    import notify
+    return notify.daily_message(app_url or None)[1]
+
+
+def _safe(fn, *a):
+    try:
+        return fn(*a)
+    except Exception as e:
+        print("[shared]", a, e.__class__.__name__)
 
 
 @st.cache_data(ttl=900, show_spinner=False)
@@ -522,10 +564,23 @@ def sync_shared_results(_bust: int = 0) -> str:
         if remote_date < local_date:
             return f"kept this computer's newer scan ({local_date})"
         scanner.RESULTS_DIR.mkdir(exist_ok=True)
-        for name in SHARED_FILES:
-            rr = r if name == "latest.csv" else requests.get(SHARED_URL + name, timeout=30)
-            if rr.ok and rr.content:
+        if r.content:
+            LATEST.write_bytes(r.content)
+
+        def _get(name: str) -> None:
+            # files that did not change since the last copy come back as a tiny "304 Not modified"
+            tag_f = scanner.RESULTS_DIR / f".{name}.etag"
+            hdr = {"If-None-Match": tag_f.read_text()} if tag_f.exists() and (scanner.RESULTS_DIR / name).exists() \
+                else {}
+            rr = requests.get(SHARED_URL + name, timeout=30, headers=hdr)
+            if rr.status_code == 200 and rr.content:
                 (scanner.RESULTS_DIR / name).write_bytes(rr.content)
+                if rr.headers.get("ETag"):
+                    tag_f.write_text(rr.headers["ETag"])
+
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(8) as ex:   # all files at once instead of one after another
+            list(ex.map(lambda n_: _safe(_get, n_), [n for n in SHARED_FILES if n != "latest.csv"]))
         return f"shared daily scan of {remote_date}"
     except Exception as e:
         return f"shared scan not reachable ({e.__class__.__name__})"
@@ -638,14 +693,17 @@ if st.sidebar.button("Run scan now", type="primary", width="stretch"):
 import time as _time
 st.session_state["_last_full_run"] = _time.time()
 auto_refresh = st.sidebar.toggle("Auto-refresh every 5 minutes", value=True,
-                                 help="Reloads prices, indices and charts every 5 minutes (Yahoo prices are about "
-                                      "1-15 minutes delayed). The scan lists themselves change once a day, after "
-                                      "the 4:45 PM scan.")
+                                 help="Reloads prices, indices and charts every 5 minutes while the market is open "
+                                      "(9 AM to 4 PM IST, Monday to Friday; Yahoo prices are about 1-15 minutes "
+                                      "delayed). Outside market hours prices don't change, so the page is not "
+                                      "reloaded. The scan lists change once a day, after the 4:45 PM scan.")
+import market as _market_mod
+_refresh_now = auto_refresh and _market_mod.market_open_now()
 
 
-@st.fragment(run_every=300 if auto_refresh else None)
+@st.fragment(run_every=300 if _refresh_now else None)
 def _auto_refresh():
-    if auto_refresh and _time.time() - st.session_state.get("_last_full_run", 0) >= 290:
+    if _refresh_now and _time.time() - st.session_state.get("_last_full_run", 0) >= 290:
         st.rerun(scope="app")
 
 
@@ -1265,7 +1323,9 @@ def _active_swings(today_sw: pd.DataFrame) -> None:
         st.caption("None yet: setups from today's scan will appear here from tomorrow until they finish.")
         return
     try:
-        px_ = signal_prices(tuple(sorted(log_.ticker.unique())), log_.date.min())
+        recent_ = log_[log_.date >= (dt.date.today() - dt.timedelta(days=45)).isoformat()]  # can still be running
+        px_ = signal_prices(tuple(sorted(log_.ticker.unique())), str(log_.date.min()),
+                            live=tuple(sorted(recent_.ticker.unique())))
         ev_ = track_mod.evaluate(log_, px_)  # follows the plan: Target 1, stop to cost, planned holding days
         ev_["planned"] = ev_.max_hold
     except Exception as e:
@@ -1317,22 +1377,43 @@ def _active_swings(today_sw: pd.DataFrame) -> None:
                "target nor stop was touched: holding longer turns a swing trade into a hope trade.")
 
 
-@st.cache_data(ttl=1800, show_spinner="Checking earlier signals against prices...")
-def signal_prices(tickers: tuple[str, ...], start: str) -> dict:
-    """Daily prices since the first signal date, for following earlier signals until they finish."""
-    import yfinance as yf
+@st.cache_data(ttl=900, show_spinner="Checking earlier signals against prices...")
+def signal_prices(tickers: tuple[str, ...], start: str, live: tuple[str, ...] = ()) -> dict:
+    """Daily prices since the first signal date, for following earlier signals until they finish.
+
+    Fast path: the evening scan saves these prices (results/signal_prices.csv), so nothing is downloaded for
+    them. Only stocks missing from that file are downloaded, plus, while the market is open, the last 5 days
+    of the `live` stocks (the swing trades still running) so their status is up to date during the day."""
+    import market as market_mod
+    import track as track_mod
+    want = list(dict.fromkeys(list(tickers) + ["^NSEI"]))
+    saved = track_mod.load_prices()
+    out = {t: saved[t] for t in want if t in saved and not saved[t].empty}
     s0 = (dt.date.fromisoformat(start) - dt.timedelta(days=7)).isoformat()
-    raw = yf.download(list(tickers) + ["^NSEI"], start=s0, interval="1d", group_by="ticker",
-                      auto_adjust=True, progress=False, threads=True)
-    out = {}
-    for t in list(tickers) + ["^NSEI"]:
-        try:
-            d = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
-            if not d.empty:
-                out[t] = d
-        except Exception:
-            pass
+    first_saved = min((d.index[0] for d in out.values()), default=None)
+    if first_saved is not None and first_saved > pd.Timestamp(s0) + pd.Timedelta(days=10):
+        out = {}                    # saved file starts too late for these signals: download everything
+    missing = [t for t in want if t not in out]
+    fresh = [t for t in dict.fromkeys(list(live) + ["^NSEI"]) if t in out] if market_mod.market_open_now() else []
+    for group, kw in ((missing, {"start": s0}), (fresh, {"period": "5d"})):
+        if not group:
+            continue
+        raw = _yf_batch(tuple(group), **kw)
+        for t in group:
+            try:
+                d = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
+                if d.empty:
+                    continue
+                out[t] = market_mod.merge_recent(out[t], d) if t in out else d
+            except Exception:
+                pass
     return out
+
+
+def _yf_batch(tickers: tuple[str, ...], **kw) -> pd.DataFrame:
+    import yfinance as yf
+    return yf.download(list(tickers), interval="1d", group_by="ticker", auto_adjust=True, progress=False,
+                       threads=True, **kw)
 
 
 st.session_state["_search_label"] = _labels[7]
@@ -2600,7 +2681,7 @@ rates shown are from a 2-year test on all liquid NSE stocks, after costs.
                    "(or select all) to copy, then paste into WhatsApp.")
         try:
             import notify
-            _note = notify.daily_message(_secret("APP_URL") or None)[1]
+            _note = _daily_note(_secret("APP_URL") or "")
             st.text_area("Today's update", _note, height=260, key="daily_note", label_visibility="collapsed")
         except Exception as e:
             st.info("Today's note isn't ready yet. It appears after the evening scan."); print("[note]", e)
@@ -4104,22 +4185,6 @@ with tab_hist:
     if _tab_open(tab_hist):
         import track as track_mod
 
-        @st.cache_data(ttl=3600, show_spinner="Checking every signal against prices since it appeared...")
-        def track_prices(tickers: tuple[str, ...], start: str) -> dict:
-            import yfinance as yf
-            s0 = (dt.date.fromisoformat(start) - dt.timedelta(days=7)).isoformat()
-            raw = yf.download(list(tickers) + ["^NSEI"], start=s0, interval="1d", group_by="ticker",
-                              auto_adjust=True, progress=False, threads=True)
-            out = {}
-            for t in list(tickers) + ["^NSEI"]:
-                try:
-                    d = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
-                    if not d.empty:
-                        out[t] = d
-                except Exception:
-                    pass
-            return out
-
         st.subheader(T("🏆 Live track record: how our signals did afterwards"))
         st.caption("Every swing setup and every new momentum pick is written down the day it appears and then "
                    "followed with real prices: did it hit the target, the stop-loss, or is it still open? Nothing is "
@@ -4130,7 +4195,10 @@ with tab_hist:
             st.info("The track record starts with the next daily scan.")
         else:
             try:
-                closes_ = track_prices(tuple(sorted(tlog.ticker.unique())), tlog.date.min())
+                _sw_ = tlog[tlog.kind.astype(str).str.startswith("Swing")
+                            & (tlog.date >= (dt.date.today() - dt.timedelta(days=45)).isoformat())]
+                _sw_tks = tuple(sorted(_sw_.ticker.unique()))
+                closes_ = signal_prices(tuple(sorted(tlog.ticker.unique())), str(tlog.date.min()), live=_sw_tks)
                 ev = track_mod.evaluate(tlog, closes_)
             except Exception as e:
                 ev = pd.DataFrame()

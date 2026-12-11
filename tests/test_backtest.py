@@ -156,3 +156,33 @@ def test_rs_ratings_use_only_past_data():
 def test_scan_dated_by_last_price_bar():
     df = random_walk(300)
     assert scanner._bar_day({scanner.BENCHMARK: df}) == df.index[-1].date().isoformat()
+
+
+# ------------------------------------------------------------------ speed helpers
+def test_merge_recent_replaces_last_days():
+    import market
+    long = bars([(100, 101, 99, 100)] * 10)
+    recent = bars([(200, 201, 199, 200)] * 3, start=str(long.index[-2].date()))
+    m = market.merge_recent(long, recent)
+    assert len(m) == 11 and m.Close.iloc[-1] == 200 and m.Close.iloc[-4] == 100
+    assert list(m.columns) == list(long.columns)
+
+
+def test_signal_prices_file_round_trip(tmp_path, monkeypatch):
+    monkeypatch.setattr(track, "LOG", tmp_path / "log.csv")
+    monkeypatch.setattr(track, "PRICES", tmp_path / "px.csv")
+    log_row().to_csv(track.LOG, index=False)
+    p = bars([(100, 101, 99, 100), (101, 102, 100, 101)])
+    track.save_prices({"ABC.NS": p.assign(Volume=1), "^NSEI": p.assign(Volume=1), "XYZ.NS": p})
+    got = track.load_prices()
+    assert set(got) == {"ABC.NS", "^NSEI"}
+    assert got["ABC.NS"].Close.tolist() == [100, 101]
+
+
+def test_market_hours():
+    import datetime as dt
+    import market
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    assert market.market_open_now(dt.datetime(2026, 12, 11, 10, 0, tzinfo=ist))
+    assert not market.market_open_now(dt.datetime(2026, 12, 11, 17, 0, tzinfo=ist))
+    assert not market.market_open_now(dt.datetime(2026, 12, 12, 10, 0, tzinfo=ist))   # Saturday

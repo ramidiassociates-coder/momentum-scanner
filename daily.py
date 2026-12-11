@@ -266,15 +266,13 @@ def word_for(date: str) -> tuple:
 
 # ------------------------------------------------------------------ building diary rows
 def _download(period: str = "3mo") -> dict[str, pd.DataFrame]:
-    import yfinance as yf
-    from market import SECTORS
+    from market import SECTORS, download_fresh
     tick = list(dict.fromkeys(list(CORE.values()) + list(SECTORS.values())))
-    raw = yf.download(tick, period=period, interval="1d", auto_adjust=True, group_by="ticker",
-                      progress=False, threads=True)
+    raw = download_fresh(tick, period)   # years cached for 6 hours in the app; only recent days re-downloaded
     out = {}
     for t in tick:
         try:
-            df = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
+            df = raw[t].dropna(subset=["Close"])
             if len(df):
                 df = df.copy()
                 df.index = pd.to_datetime(df.index).tz_localize(None).normalize()

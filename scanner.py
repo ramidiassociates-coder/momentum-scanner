@@ -388,6 +388,12 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
 
     if swing:
         run_swing(prices, names, fund=bool(fund_top), save=save)
+    if save:
+        try:
+            import track
+            track.save_prices(prices, BENCHMARK)
+        except Exception as e:
+            print(f"[track] prices not saved: {e}")
     try:
         import json
         from market import breadth

@@ -5,3 +5,4 @@ results/scan_log.txt
 .streamlit/secrets.toml
 research/prices.pkl.gz
 instagram_out/
+results/.*.etag
