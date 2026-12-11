@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 LOG = Path(__file__).parent / "results" / "signal_log.csv"
+PRICES = Path(__file__).parent / "results" / "signal_prices.csv"   # daily OHLC of every logged stock (+ Nifty)
 COLS = ["date", "ticker", "kind", "entry", "stop", "target", "max_hold", "target1", "entry_type"]
 # entry_type "buy_stop": buy only if the day after the signal trades above `entry` (swing rules from Dec 2026);
 # empty: bought at `entry` (the signal day's close), as older rows were logged
@@ -137,6 +138,35 @@ def evaluate(log: pd.DataFrame, closes: dict[str, pd.DataFrame]) -> pd.DataFrame
             rec["ret"] = px / fill - 1 - COST_PCT
         out.append(rec)
     return pd.DataFrame(out).drop(columns=["Index"], errors="ignore")
+
+
+def save_prices(prices: dict[str, pd.DataFrame], bench: str = "^NSEI") -> None:
+    """Written by the daily scan: daily prices of every stock in the signal log since its first signal, so the
+    app can follow every signal without downloading hundreds of price histories on each visit."""
+    if not LOG.exists():
+        return
+    log = pd.read_csv(LOG)
+    if log.empty:
+        return
+    start = pd.Timestamp(dt.date.fromisoformat(str(log.date.min())) - dt.timedelta(days=7))
+    frames = []
+    for t in list(dict.fromkeys(list(log.ticker.astype(str)) + [bench])):
+        df = prices.get(t)
+        if df is None or df.empty:
+            continue
+        d = df.loc[df.index >= start, ["Open", "High", "Low", "Close"]].round(2)
+        frames.append(d.assign(ticker=t))
+    if frames:
+        out = pd.concat(frames).rename_axis("date").reset_index()
+        out["date"] = pd.to_datetime(out.date).dt.strftime("%Y-%m-%d")
+        out[["date", "ticker", "Open", "High", "Low", "Close"]].to_csv(PRICES, index=False)
+
+
+def load_prices() -> dict[str, pd.DataFrame]:
+    if not PRICES.exists():
+        return {}
+    d = pd.read_csv(PRICES, parse_dates=["date"])
+    return {t: g.drop(columns="ticker").set_index("date").sort_index() for t, g in d.groupby("ticker")}
 
 
 OPEN = ("Open", "Open · Target 1 booked", "Waiting for entry")

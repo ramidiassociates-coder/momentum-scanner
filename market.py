@@ -30,7 +30,7 @@ INDIAN_ETFS = {"Gold BeES (NSE)": "GOLDBEES.NS", "Silver BeES (NSE)": "SILVERBEE
 FX = "USDINR=X"
 
 
-def _download(tickers: list[str], period: str = "3y") -> dict[str, pd.DataFrame]:
+def _download(tickers: list[str], period: str = "3y", min_rows: int = 31) -> dict[str, pd.DataFrame]:
     import yfinance as yf
     raw = yf.download(tickers, period=period, interval="1d", auto_adjust=True, group_by="ticker",
                       progress=False, threads=True)
@@ -38,11 +38,51 @@ def _download(tickers: list[str], period: str = "3y") -> dict[str, pd.DataFrame]
     for t in tickers:
         try:
             df = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
-            if len(df) > 30:
+            if len(df) >= min_rows:
                 out[t] = df[["Open", "High", "Low", "Close", "Volume"]]
         except KeyError:
             pass
     return out
+
+
+_LONG: dict[tuple, tuple[float, dict]] = {}   # (tickers, period) -> (time fetched, data); shared by all visitors
+LONG_TTL = 6 * 3600
+
+
+def market_open_now(now=None) -> bool:
+    """True on weekdays between 9:00 AM and 4:00 PM IST, when daily prices can still change."""
+    import datetime as dt
+    now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
+    return now.weekday() < 5 and (9, 0) <= (now.hour, now.minute) < (16, 0)
+
+
+def merge_recent(long: pd.DataFrame, recent: pd.DataFrame | None) -> pd.DataFrame:
+    """Long daily history with the last few days replaced by a fresh download."""
+    if recent is None or recent.empty:
+        return long
+    recent = recent[[c for c in long.columns if c in recent.columns]]
+    return pd.concat([long[~long.index.isin(recent.index)], recent]).sort_index()
+
+
+def download_fresh(tickers: list[str], period: str = "3y") -> dict[str, pd.DataFrame]:
+    """Same as _download, but fast: years of history are downloaded at most every 6 hours (they don't
+    change); after that only the last 5 days are fetched again and merged in."""
+    import time
+    key = (tuple(tickers), period)
+    hit = _LONG.get(key)
+    if hit is None or time.time() - hit[0] > LONG_TTL:
+        data = _download(tickers, period)
+        if data:                # an empty answer (Yahoo down) is not kept, so the next call tries again
+            _LONG[key] = (time.time(), data)
+        return dict(data)
+    data = dict(hit[1])
+    try:
+        recent = _download(tickers, "5d", min_rows=1)
+    except Exception:
+        recent = {}
+    for t, df in data.items():
+        data[t] = merge_recent(df, recent.get(t))
+    return data
 
 
 def _rets(c: pd.Series) -> dict:
@@ -53,7 +93,7 @@ def _rets(c: pd.Series) -> dict:
 def overview() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, pd.DataFrame]]:
     """(indices table, sector table, raw data) with trend stage for each."""
     from stock_report import trend_stage
-    data = _download(list(dict.fromkeys(list(INDICES.values()) + list(SECTORS.values()))))
+    data = download_fresh(list(dict.fromkeys(list(INDICES.values()) + list(SECTORS.values()))))
     def table(d: dict) -> pd.DataFrame:
         rows = []
         for name, t in d.items():
