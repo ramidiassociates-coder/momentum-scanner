@@ -1,5 +1,16 @@
 [
   {
+    "ep": 2,
+    "date": "2026-12-12",
+    "title": "What is a share?",
+    "summary": "Can we own a company? Anna explains with a birthday cake: a share is one small piece of a company. Companies sell shares to raise money and grow, and if the company grows, the share price can go up.",
+    "files": {
+      "en": "videos/anna/class_ep02_en.mp4",
+      "te": "videos/anna/class_ep02_te.mp4",
+      "hi": "videos/anna/class_ep02_hi.mp4"
+    }
+  },
+  {
     "ep": 1,
     "date": "2026-12-11",
     "title": "What is Nifty 50?",
