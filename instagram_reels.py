@@ -12,7 +12,9 @@ How it works
     python instagram_reels.py --refresh           # renew the 60-day token (and save it, if GH_SECRETS_TOKEN is set)
 
 Settings (GitHub repository secrets)
-    IG_ACCESS_TOKEN    Instagram token from the Meta app dashboard ("Generate token"), valid 60 days
+    IG_ACCESS_TOKEN    the access token from the Meta app. Either a system-user token from "API setup with Unified
+                       login" (starts with EAA, never expires) or an Instagram-login token (starts with IG, 60 days)
+    IG_USER_ID         the Instagram account ID; needed with an EAA token if it can't be found automatically
     GH_SECRETS_TOKEN   optional: a fine-grained GitHub token with "Secrets: read and write" on this repository,
                        so the renewed Instagram token is saved automatically and never expires
 Content rule: education only, never buy/sell calls; every caption ends with the "not investment advice" line.
@@ -34,7 +36,7 @@ ROOT = Path(__file__).parent
 QUEUE = ROOT / "social" / "reels.json"
 POSTED = ROOT / "social" / "posted.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "ramidiassociates-coder/momentum-scanner")
-IG = "https://graph.instagram.com/" + os.environ.get("IG_API_VERSION", "v23.0")
+API_VERSION = os.environ.get("IG_API_VERSION", "v23.0")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 DISCLAIMER = "Learning only, not investment advice."
 
@@ -50,9 +52,19 @@ def token() -> str:
     return t
 
 
+def facebook_token() -> bool:
+    """Facebook-style tokens (system-user token from 'API setup with Unified login' or Facebook login) start
+    with EAA and use graph.facebook.com; Instagram-login tokens start with IG and use graph.instagram.com."""
+    return token().startswith("EAA")
+
+
+def host() -> str:
+    return f"https://graph.{'facebook' if facebook_token() else 'instagram'}.com/{API_VERSION}"
+
+
 def ig(method: str, path: str, **params) -> dict:
     params["access_token"] = token()
-    r = requests.request(method, f"{IG}/{path}", params=params, timeout=120)
+    r = requests.request(method, f"{host()}/{path}", params=params, timeout=120)
     try:
         js = r.json()
     except ValueError:
@@ -73,13 +85,39 @@ def save(path: Path, data: list):
 
 
 # ------------------------------------------------------------------ token
+def ig_user_id() -> str:
+    """The Instagram professional account's ID (Facebook-style tokens only)."""
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    if uid:
+        return uid
+    try:   # pages this token can see, with their linked Instagram account
+        pages = ig("GET", "me/accounts", fields="instagram_business_account{id,username}").get("data", [])
+        ids = [p["instagram_business_account"]["id"] for p in pages if p.get("instagram_business_account")]
+        if ids:
+            return ids[0]
+    except RuntimeError as e:
+        print(f"[reels] could not look up the Instagram account: {e}")
+    sys.exit("Add the IG_USER_ID secret: the Instagram account ID shown in the Meta app next to the account "
+             "(Instagram > API setup > Configure your app), or in Business Settings > Accounts > Instagram accounts.")
+
+
 def check() -> dict:
+    if facebook_token():
+        uid = ig_user_id()
+        me = ig("GET", uid, fields="id,username")
+        me["user_id"] = me["id"]
+        print(f"[reels] connected to @{me.get('username')} via the Facebook API (system-user token, no expiry), "
+              f"id {uid}")
+        return me
     me = ig("GET", "me", fields="user_id,username,account_type")
     print(f"[reels] connected to @{me.get('username')} ({me.get('account_type')}), id {me.get('user_id')}")
     return me
 
 
-def refresh() -> str:
+def refresh() -> str | None:
+    if facebook_token():
+        print("[reels] system-user / Facebook token: nothing to renew")
+        return None
     r = requests.get("https://graph.instagram.com/refresh_access_token",
                      params={"grant_type": "ig_refresh_token", "access_token": token()}, timeout=60)
     js = r.json()
