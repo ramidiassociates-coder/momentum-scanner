@@ -15,6 +15,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 DIR = ROOT / "videos" / "anna"
+INSTAGRAM_URL = "https://instagram.com/ramidiandassociates"
+INSTAGRAM_HANDLE = "@ramidiandassociates"
 LANG_NAMES = {"en": "English", "te": "Telugu-English", "hi": "Hindi-English"}
 
 
@@ -66,6 +68,7 @@ def show_class(st, lang: str, now: dt.datetime) -> None:
         _player(st, files, lang, "anna_class_lang")
         st.caption("Anna teaches Aasha and Jai Veer the stock market from scratch, one topic at a time. "
                    "For learning only. Not investment advice.")
+        follow_button(st, "insta_class")
 
 
 def latest() -> dict | None:
@@ -95,3 +98,40 @@ def show(st, lang: str, now: dt.datetime) -> None:
         _player(st, files, lang, "anna_lang")
         st.caption("Aasha and Jai Veer ask, Anna explains the week's market in simple words, with a few jokes. "
                    "For learning only. Not investment advice or a recommendation to buy or sell.")
+        follow_button(st, "insta_weekend")
+
+
+def follow_button(st, key: str) -> None:
+    """'Follow us on Instagram' link, so viewers get new episodes in their feed."""
+    st.link_button(f"📸 Follow {INSTAGRAM_HANDLE} on Instagram for a new video every day", INSTAGRAM_URL,
+                   width="stretch", key=key)
+
+
+def banner(st, now: dt.datetime, on_watch, phone: bool = False) -> None:
+    """Eye-catching strip above the tabs: the newest video, a Watch button (opens the Market tab, where the
+    videos are at the top) and a Follow-on-Instagram button. Never raises."""
+    try:
+        cls, wk = class_episodes(), latest()
+        if not cls and not wk:
+            return
+        if is_weekend(now) and wk:
+            tag, line = "🎬 WEEKEND SPECIAL", f"Weekend Market Masala: {wk.get('week', 'this week')}"
+        else:
+            e = cls[0]
+            tag, line = "📚 NEW LESSON", f"Anna's Class, Episode {e['ep']}: {e['title']}"
+        sub = "" if phone else ("<div style='font-size:15px;opacity:.9;margin-top:4px'>Aasha and Jai Veer ask, "
+                                "Aasha Anna explains the stock market in simple words. English, Telugu and Hindi.</div>")
+        st.markdown(
+            "<div style='background:linear-gradient(90deg,#4c1d95,#be185d,#f59e0b);border-radius:16px;"
+            "padding:14px 18px;color:#fff;margin:4px 0 8px 0'>"
+            "<span style='background:#facc15;color:#111827;font-weight:800;font-size:12px;padding:3px 10px;"
+            f"border-radius:999px'>{tag}</span>"
+            f"<div style='font-weight:800;font-size:{18 if phone else 22}px;margin-top:6px'>▶️ {line}</div>{sub}</div>",
+            unsafe_allow_html=True)
+        c1, c2 = st.columns(2)
+        with c1:
+            st.button("▶️ Watch the video", type="primary", width="stretch", key="banner_watch", on_click=on_watch)
+        with c2:
+            st.link_button(f"📸 Follow {INSTAGRAM_HANDLE}", INSTAGRAM_URL, width="stretch", key="banner_insta")
+    except Exception as e:
+        print("[anna banner]", repr(e))

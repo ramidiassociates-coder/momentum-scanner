@@ -712,6 +712,8 @@ _auto_refresh()
 st.sidebar.subheader("Trade sizing")
 capital = st.sidebar.number_input("Trading capital (₹)", 10000, 100_000_000, 500_000, 50_000)
 risk_pct = st.sidebar.slider("Risk per trade (% of capital)", 0.25, 5.0, 1.0, 0.25) / 100
+st.sidebar.link_button("📸 Follow us on Instagram: @ramidiandassociates", "https://instagram.com/ramidiandassociates",
+                       width="stretch")
 st.sidebar.caption("Data: Yahoo Finance, screener.in, NSE (free; prices may lag a few minutes). "
                    "A screening tool, not investment advice.")
 
@@ -1417,6 +1419,18 @@ def _yf_batch(tickers: tuple[str, ...], **kw) -> pd.DataFrame:
 
 
 st.session_state["_search_label"] = _labels[7]
+
+
+def _watch_videos() -> None:
+    """Banner 'Watch' button: open the Market tab, where Anna's videos sit at the top."""
+    st.session_state["main_tab"] = _labels[0]
+
+
+try:
+    import anna_video as _av
+    _av.banner(st, dt.datetime.now(IST), _watch_videos, PHONE)
+except Exception as e:
+    print("[anna banner]", repr(e))
 _tabs = st.tabs(_labels + ([T("👤 About")] if SHOW_ABOUT else []), key="main_tab", on_change="rerun")
 (tab_mkt, tab_today, tab_picks, tab_swing, tab_news, tab_macro, tab_lt, tab_detail, tab_ta, tab_fo, tab_comm, tab_mf,
  tab_ipo, tab_live, tab_hist, tab_how, tab_paper, tab_tools, tab_learn) = _tabs[:19]
@@ -1757,6 +1771,7 @@ with tab_mkt:
 
         with st.expander("🆕 What's new in Aasha Signals"):
             st.markdown(
+                "- 📸 **Follow us on Instagram** (@ramidiandassociates) to get every new video in your feed\n"
                 "- 📚 **Anna's Class**: Aasha Anna teaches little Aasha and her big brother Jai Veer the stock market "
                 "from scratch, one topic per episode\n"
                 "- 🎬 **Weekend Market Masala**: every weekend, Aasha Anna explains the week's market with Aasha and "
