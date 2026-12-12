@@ -110,12 +110,15 @@ in `social/posted.json`.
 |---|---|---|
 | 1. Make the page a **professional** account: *Settings > Account type and tools > Switch to professional account > Creator* (or Business). No Facebook Page is needed. | Instagram app | 2 min |
 | 2. Go to **developers.facebook.com**, log in with Facebook (make an account if you have none) and tap **Get started** to register as a developer. | Browser | 5 min |
-| 3. **My Apps > Create app**. Name: `Aasha Signals Poster`. Use case: **Manage messaging & content on Instagram**. Type: **Business**. | Meta for Developers | 3 min |
-| 4. In the app: **Instagram > API setup with Instagram login**. Under *Generate access tokens* tap **Add account**, log in to the Instagram page and allow it. If Instagram asks, accept the tester invite under *Instagram > Settings > Website permissions > Apps and websites > Tester invites*. | Meta app dashboard | 4 min |
-| 5. Tap **Generate token** next to the account and copy it. (It is valid for 60 days.) | Meta app dashboard | 1 min |
-| 6. GitHub repository > **Settings > Secrets and variables > Actions > New repository secret**. Name `IG_ACCESS_TOKEN`, value: the token. | GitHub | 2 min |
+| 3. **My Apps > Create app**. Name: `Aasha Signals Poster`. Use case: **Manage messaging & content on Instagram**. Connect the business portfolio Meta offers (it can stay unverified). | Meta for Developers | 3 min |
+| 4. In the app: **Instagram > API setup with Unified login > Create new configuration**. Token: **System-user access token** (never expires). Assets: tick your **Instagram account**. Permissions: keep **instagram_basic** and **instagram_content_publish**. Save. | Meta app dashboard | 4 min |
+| 5. Generate the token for that configuration and copy it (it starts with `EAA`). Also note the **Instagram account ID** shown next to the account (a long number). | Meta app dashboard | 2 min |
+| 6. GitHub repository > **Settings > Secrets and variables > Actions > New repository secret**. Add `IG_ACCESS_TOKEN` = the token, and `IG_USER_ID` = the Instagram account ID. | GitHub | 2 min |
 | 7. **Actions > Instagram reels > Run workflow**, mode **check**. The log shows "connected to @yourpage". | GitHub | 1 min |
-| 8. Optional, so the token renews itself forever: GitHub > your photo > *Settings > Developer settings > Fine-grained tokens > Generate*. Repository: `momentum-scanner`; permission **Secrets: Read and write**; expiry 1 year. Save it as a secret named `GH_SECRETS_TOKEN`. Without it, repeat step 5–6 every 50 days. | GitHub | 3 min |
+
+The system-user token never expires, so nothing needs renewing. (If you instead use *API setup with Instagram
+login*, its token starts with `IG` and lasts 60 days; then also add a `GH_SECRETS_TOKEN`, a fine-grained GitHub
+token with **Secrets: Read and write** on this repository, so it renews itself. `IG_USER_ID` isn't needed there.)
 
 Keep the token secret: paste it only into GitHub's secret box, never into a chat or e-mail.
 
