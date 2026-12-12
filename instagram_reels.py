@@ -15,6 +15,8 @@ Settings (GitHub repository secrets)
     IG_ACCESS_TOKEN    the access token from the Meta app. Either a system-user token from "API setup with Unified
                        login" (starts with EAA, never expires) or an Instagram-login token (starts with IG, 60 days)
     IG_USER_ID         the Instagram account ID; needed with an EAA token if it can't be found automatically
+    IG_COLLABORATORS   optional repository variable: up to 3 Instagram handles (comma-separated) invited as
+                       collaborators on every Reel; they accept once in their Instagram app
     GH_SECRETS_TOKEN   optional: a fine-grained GitHub token with "Secrets: read and write" on this repository,
                        so the renewed Instagram token is saved automatically and never expires
 Content rule: education only, never buy/sell calls; every caption ends with the "not investment advice" line.
@@ -225,8 +227,21 @@ def publish(dry_run: bool = False) -> bool:
         return False
     me = check()
     url = video_url(item["file"])
-    c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
-           share_to_feed="true")
+    extra = {}
+    collab = item.get("collaborators") or [h.strip().lstrip("@") for h in
+                                           os.environ.get("IG_COLLABORATORS", "").split(",") if h.strip()]
+    if collab:   # invites these accounts as collaborators: once they accept, the Reel shows on their profile too
+        extra["collaborators"] = json.dumps(collab[:3])
+        print(f"[reels] collaborator invite: {', '.join('@' + h for h in collab[:3])}")
+    try:
+        c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
+               share_to_feed="true", **extra)
+    except RuntimeError as e:
+        if not extra:
+            raise
+        print(f"[reels] collaborator invite refused ({e}); posting without it")
+        c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
+               share_to_feed="true")
     cid = c["id"]
     for _ in range(60):   # Instagram downloads and processes the video: usually 1-3 minutes
         time.sleep(15)

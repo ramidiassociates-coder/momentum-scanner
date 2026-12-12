@@ -129,3 +129,12 @@ Each new episode is added to the app (`videos/anna/`) and to `social/reels.json`
 "approve", or edit the file on GitHub). To stop a post, set it back to `false` before 7 PM.
 
 To post right now instead of waiting: **Actions > Instagram reels > Run workflow**, mode **publish**.
+
+### Collaborator posts (show every Reel on your personal profile too)
+
+Add a repository **variable** (not a secret) named `IG_COLLABORATORS` with your personal handle, for example
+`yourname` (up to 3, comma-separated). Every Reel then sends that account a collaboration invite. Accept it in the
+Instagram app (*notification > Review > Accept*); after that the Reel appears on both profiles and both sets of
+followers see it, with likes and comments shared. The personal account must be **public**. If Instagram refuses
+the invite, the Reel still posts without it.
+
