@@ -1460,5 +1460,21 @@
 "MEDIASSIST|Bonus / split / buyback|2026-12-11 22:52": {
 "verdict": "🟢 Bonus / split / buyback",
 "analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"ABCIND|Strong results|2026-12-11 15:38": {
+"verdict": "🟢 Strong: sales and profit both up well",
+"tone_hint": "positive",
+"quarter": "Sep 2026",
+"sales_yoy": 88.1,
+"profit_yoy": 56.4,
+"sales_qoq": -5.5,
+"profit_qoq": 10.8,
+"margin": 12.67,
+"margin_prev_year": 22.19,
+"analysis": "Sep 2026 quarter vs a year ago: sales up 88%, net profit up 56%; operating margin 13% (was 22%): less profit on each ₹100 of sales; vs last quarter: sales down 5%, profit up 11%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"CRYSTALCP|Partnership / JV|2026-12-12 01:02": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
 }
 }
