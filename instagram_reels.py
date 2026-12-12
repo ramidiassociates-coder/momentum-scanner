@@ -86,19 +86,32 @@ def save(path: Path, data: list):
 
 # ------------------------------------------------------------------ token
 def ig_user_id() -> str:
-    """The Instagram professional account's ID (Facebook-style tokens only)."""
-    uid = os.environ.get("IG_USER_ID", "").strip()
-    if uid:
-        return uid
-    try:   # pages this token can see, with their linked Instagram account
-        pages = ig("GET", "me/accounts", fields="instagram_business_account{id,username}").get("data", [])
-        ids = [p["instagram_business_account"]["id"] for p in pages if p.get("instagram_business_account")]
-        if ids:
-            return ids[0]
-    except RuntimeError as e:
-        print(f"[reels] could not look up the Instagram account: {e}")
-    sys.exit("Add the IG_USER_ID secret: the Instagram account ID shown in the Meta app next to the account "
-             "(Instagram > API setup > Configure your app), or in Business Settings > Accounts > Instagram accounts.")
+    """The Instagram professional account's ID (Facebook-style tokens only): the account assigned to the
+    system user, else one linked to a Page the token can see. IG_USER_ID picks one if there are several."""
+    found: list[tuple[str, str]] = []
+    try:   # system-user token from "API setup with Unified login"
+        for a in ig("GET", "me/assigned_instagram_accounts", fields="id,username").get("data", []):
+            found.append((a["id"], a.get("username", "")))
+    except RuntimeError:
+        pass
+    if not found:
+        try:   # user token: Pages with a linked Instagram account
+            for p in ig("GET", "me/accounts", fields="instagram_business_account{id,username}").get("data", []):
+                acc = p.get("instagram_business_account")
+                if acc:
+                    found.append((acc["id"], acc.get("username", "")))
+        except RuntimeError:
+            pass
+    want = os.environ.get("IG_USER_ID", "").strip()
+    if want and (want in {i for i, _ in found} or not found):
+        return want
+    if found:
+        if want:
+            print(f"[reels] IG_USER_ID doesn't match the account this token can post to; using @{found[0][1]} "
+                  f"(id {found[0][0]}). You can update or delete the IG_USER_ID secret.")
+        return found[0][0]
+    sys.exit("No Instagram account found for this token. In the Meta app, make sure the Instagram account is "
+             "added to the configuration's assets, then generate the token again.")
 
 
 def check() -> dict:
@@ -146,6 +159,35 @@ def save_secret(name: str, value: str, gh_token: str):
     r = requests.put(f"https://api.github.com/repos/{REPO}/actions/secrets/{name}", headers=h, timeout=30,
                      json={"encrypted_value": enc, "key_id": k["key_id"]})
     r.raise_for_status()
+
+
+def diagnose():
+    """Print what the token can see (IDs and names only, never the token) to find the right Instagram ID."""
+    def tryit(label, path, **kw):
+        try:
+            print(f"[diag] {label}: {json.dumps(ig('GET', path, **kw))[:600]}")
+        except Exception as e:
+            print(f"[diag] {label}: FAILED {str(e)[:300]}")
+    print(f"[diag] token type: {'Facebook/system-user (EAA)' if facebook_token() else 'Instagram login'}, "
+          f"length {len(token())}, IG_USER_ID set: {bool(os.environ.get('IG_USER_ID', '').strip())}, "
+          f"IG_USER_ID digits: {len(os.environ.get('IG_USER_ID', '').strip())}")
+    tryit("me", "me", fields="id,name")
+    tryit("assigned Instagram accounts", "me/assigned_instagram_accounts", fields="id,username")
+    tryit("permissions", "me/permissions")
+    tryit("pages", "me/accounts", fields="name,instagram_business_account{id,username}")
+    try:
+        biz = ig("GET", "me/businesses", fields="id,name").get("data", [])
+        print(f"[diag] businesses: {biz}")
+        for b in biz:
+            tryit(f"business {b['name']} instagram_business_accounts", f"{b['id']}/instagram_business_accounts",
+                  fields="id,username")
+            tryit(f"business {b['name']} owned_instagram_accounts", f"{b['id']}/owned_instagram_accounts",
+                  fields="id,username")
+    except Exception as e:
+        print(f"[diag] businesses: FAILED {str(e)[:300]}")
+    uid = os.environ.get("IG_USER_ID", "").strip()
+    if uid:
+        tryit("IG_USER_ID as Instagram business account", uid, fields="id,username")
 
 
 # ------------------------------------------------------------------ video hosting
@@ -210,9 +252,17 @@ if __name__ == "__main__":
     ap.add_argument("--refresh", action="store_true")
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--diagnose", action="store_true")
     a = ap.parse_args()
+    if a.diagnose:
+        diagnose()
     if a.check:
-        check()
+        try:
+            check()
+        except (RuntimeError, SystemExit) as e:
+            print(f"[reels] check failed: {e}")
+            diagnose()
+            raise SystemExit(1)
     if a.refresh:
         refresh()
     if a.publish:
