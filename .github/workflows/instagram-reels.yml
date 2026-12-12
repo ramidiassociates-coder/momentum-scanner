@@ -27,6 +27,7 @@ jobs:
     env:
       IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
       IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_COLLABORATORS: ${{ vars.IG_COLLABORATORS || 'ramidisanthosh_ca' }}   # personal account invited as collaborator
       GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
