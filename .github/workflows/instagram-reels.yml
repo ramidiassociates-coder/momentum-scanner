@@ -4,7 +4,12 @@ name: Instagram reels
 # Needs the IG_ACCESS_TOKEN secret (see docs/INSTAGRAM.md, "Automatic posting"). Until it is added, runs skip.
 on:
   schedule:
-    - cron: "13 13 * * *"   # 6:43 PM IST: GitHub often starts scheduled runs late, so the Reel lands around 7 PM
+    # GitHub can start scheduled runs very late (once 16 hours). Several tries in the evening; a scheduled run
+    # posts only between 6:30 PM and 11:59 PM IST, and never twice (social/posted.json).
+    - cron: "7 13 * * *"    # 6:37 PM IST
+    - cron: "37 13 * * *"   # 7:07 PM IST
+    - cron: "11 14 * * *"   # 7:41 PM IST
+    - cron: "47 14 * * *"   # 8:17 PM IST
   workflow_dispatch:
     inputs:
       mode:
@@ -43,6 +48,10 @@ jobs:
           if [ "$MODE" = "dry-run" ]; then python instagram_reels.py --publish --dry-run; exit 0; fi
           # renew the 60-day token once a week (saved automatically only if GH_SECRETS_TOKEN is set)
           if [ "$(date -u +%u)" = "1" ] && [ -n "$GH_SECRETS_TOKEN" ]; then python instagram_reels.py --refresh || true; fi
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            HM=$(TZ=Asia/Kolkata date +%H%M)
+            if [ "$HM" -lt 1830 ]; then echo "Scheduled run started late ($HM IST): waiting for this evening"; exit 0; fi
+          fi
           python instagram_reels.py --publish
       - name: Record what was posted
         run: |
