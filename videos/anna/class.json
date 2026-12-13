@@ -1,5 +1,16 @@
 [
   {
+    "ep": 3,
+    "date": "2026-12-13",
+    "title": "What are NSE and BSE?",
+    "summary": "Jai Veer is away on a 'top secret project', so Aasha learns alone: shares are bought and sold at stock exchanges, BSE (1875, one of Asia's oldest) and NSE (1990s, most trading today). Nifty is NSE's report card, Sensex is BSE's. Plus: only about 1 in 10 Indians invest, vs about 6 in 10 American adults.",
+    "files": {
+      "en": "videos/anna/class_ep03_en.mp4",
+      "te": "videos/anna/class_ep03_te.mp4",
+      "hi": "videos/anna/class_ep03_hi.mp4"
+    }
+  },
+  {
     "ep": 2,
     "date": "2026-12-12",
     "title": "What is a share?",
