@@ -202,6 +202,48 @@ def video_url(path: str) -> str:
     return url
 
 
+def cover_url(item: dict) -> str | None:
+    """Public link to the Reel's cover image (big episode title on a frame of the video).
+    Uses item["cover"] if given; otherwise makes social/covers/<id>.jpg, pushes it to main and returns its link.
+    Returns None (post without a cover) if anything goes wrong."""
+    import subprocess
+    try:
+        rel = item.get("cover") or f"social/covers/{item['id']}.jpg"
+        if not (ROOT / rel).exists():
+            import tempfile
+            import reel_cover
+            kicker, title = reel_cover.split_caption(item["caption"].strip().splitlines()[0])
+            kicker, title = item.get("cover_kicker", kicker), item.get("cover_title", title)
+            with tempfile.TemporaryDirectory() as td:
+                vid = Path(td) / "v.mp4"
+                src = ROOT / item["file"]
+                if src.exists():
+                    vid = src
+                else:
+                    vid.write_bytes(requests.get(video_url(item["file"]), timeout=300).content)
+                reel_cover.make(vid, ROOT / rel, kicker, title)
+            print(f"[reels] cover made: {kicker} / {title}")
+        url = f"https://raw.githubusercontent.com/{REPO}/main/{rel}"
+        if requests.head(url, timeout=30).status_code != 200:
+            git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, check=True, capture_output=True, text=True)
+            git("config", "user.name", "daily-scan-bot")
+            git("config", "user.email", "actions@users.noreply.github.com")
+            git("add", rel)
+            git("commit", "-m", f"Reel cover {item['id']}")
+            git("pull", "--rebase", "-X", "theirs", "origin", "main")
+            git("push", "origin", "HEAD:main")
+            for _ in range(24):   # the raw link can take a few seconds to appear
+                time.sleep(5)
+                if requests.head(url, timeout=30).status_code == 200:
+                    break
+            else:
+                raise RuntimeError("cover not reachable yet")
+        return url
+    except Exception as e:
+        print(f"[reels] posting without a cover: {e}")
+        return None
+
+
 # ------------------------------------------------------------------ publish
 def due(queue: list, posted: list, day: dt.date) -> dict | None:
     done = {p["id"] for p in posted}
@@ -229,7 +271,8 @@ def publish(dry_run: bool = False) -> bool:
         return False
     me = check()
     url = video_url(item["file"])
-    extra = {}
+    cover = cover_url(item)
+    extra = {"cover_url": cover} if cover else {}
     collab = item.get("collaborators") or [h.strip().lstrip("@") for h in
                                            os.environ.get("IG_COLLABORATORS", "").split(",") if h.strip()]
     if collab:   # invites these accounts as collaborators: once they accept, the Reel shows on their profile too
@@ -241,9 +284,14 @@ def publish(dry_run: bool = False) -> bool:
     except RuntimeError as e:
         if not extra:
             raise
-        print(f"[reels] collaborator invite refused ({e}); posting without it")
-        c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
-               share_to_feed="true")
+        print(f"[reels] refused with extras ({e}); trying without the collaborator invite")
+        extra.pop("collaborators", None)
+        try:
+            c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
+                   share_to_feed="true", **extra)
+        except RuntimeError:
+            c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
+                   share_to_feed="true")
     cid = c["id"]
     for _ in range(60):   # Instagram downloads and processes the video: usually 1-3 minutes
         time.sleep(15)

@@ -146,3 +146,10 @@ teaser download link and a caption that already contains the Reel link. On your 
 the caption, then WhatsApp > Updates > + (Status) > pick the video > paste > send. Each queue entry can carry
 `teaser` (repository path of the teaser video) and `wa_caption` (the status text, without a link).
 
+### Reel covers
+
+Every Reel gets a cover picture automatically (`reel_cover.py`): a frame with the kids and Anna, the Aasha Signals
+logo, a gold "EPISODE 3" badge and the episode title in big letters, so people know what they will learn before
+they tap. Covers are saved in `social/covers/`. To use your own picture, add `"cover": "path/to/image.jpg"` to the
+entry; `cover_kicker` / `cover_title` change the text.
+
