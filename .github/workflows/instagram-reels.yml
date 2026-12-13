@@ -4,7 +4,7 @@ name: Instagram reels
 # Needs the IG_ACCESS_TOKEN secret (see docs/INSTAGRAM.md, "Automatic posting"). Until it is added, runs skip.
 on:
   schedule:
-    - cron: "30 13 * * *"   # 7:00 PM IST every day
+    - cron: "13 13 * * *"   # 6:43 PM IST: GitHub often starts scheduled runs late, so the Reel lands around 7 PM
   workflow_dispatch:
     inputs:
       mode:

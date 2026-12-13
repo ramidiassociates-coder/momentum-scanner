@@ -205,7 +205,9 @@ def video_url(path: str) -> str:
 # ------------------------------------------------------------------ publish
 def due(queue: list, posted: list, day: dt.date) -> dict | None:
     done = {p["id"] for p in posted}
-    ready = [q for q in queue if q.get("approved") is True and q["id"] not in done
+    by_id = {q["id"]: q for q in queue}
+    done_files = {by_id[i]["file"] for i in done if i in by_id}   # never post the same video twice
+    ready = [q for q in queue if q.get("approved") is True and q["id"] not in done and q["file"] not in done_files
              and day - dt.timedelta(days=2) <= dt.date.fromisoformat(q["date"]) <= day]
     # today's post first; a post missed in the last 2 days (e.g. approved late) goes out after it
     ready.sort(key=lambda q: (q["date"] != day.isoformat(), q["date"]))
