@@ -140,7 +140,9 @@ the invite, the Reel still posts without it.
 
 ### WhatsApp status with each Reel
 
-WhatsApp has no way for any app to post a status automatically. Right after each Reel posts, the workflow opens a
+WhatsApp has no way for any app to post a status automatically. Every morning (about 7:40 AM IST) on a day
+with a Reel, a "🌅 WhatsApp status for this morning" issue brings the teaser with a caption linking to the
+Instagram profile and saying the episode posts at 7 PM. Right after each Reel posts, the workflow opens a
 GitHub issue titled "📱 WhatsApp status ready" (GitHub notifies you by e-mail and in the GitHub app) with the
 teaser download link and a caption that already contains the Reel link. On your phone: download the teaser, copy
 the caption, then WhatsApp > Updates > + (Status) > pick the video > paste > send. Each queue entry can carry
