@@ -315,7 +315,32 @@ def publish(dry_run: bool = False) -> bool:
     return True
 
 
-def whatsapp_kit(item: dict, link: str):
+PROFILE = "https://instagram.com/ramidiandassociates"
+
+
+def morning_teaser() -> bool:
+    """Morning WhatsApp status kit for tonight's Reel: teaser + caption with the profile link (the Reel's own
+    link only exists after it posts in the evening)."""
+    item = due(load(QUEUE), load(POSTED), today_ist())
+    if not item or item["date"] != today_ist().isoformat():
+        print("[reels] no Reel due tonight: no morning teaser")
+        return False
+    gh = os.environ.get("GITHUB_TOKEN", "").strip()
+    h = {"Authorization": f"Bearer {gh}", "Accept": "application/vnd.github+json"}
+    first = item["caption"].strip().splitlines()[0]
+    title = f"🌅 WhatsApp status for this morning: {first[:70]}"
+    existing = requests.get(f"https://api.github.com/repos/{REPO}/issues", headers=h, timeout=30,
+                            params={"state": "all", "per_page": 30}).json()
+    if any(i.get("title") == title for i in existing if isinstance(i, dict)):
+        print("[reels] morning teaser already sent")
+        return False
+    whatsapp_kit(item, PROFILE, title=title,
+                 intro=f"Tonight at 7 PM on Instagram: **{first}**. Post this teaser as your status this morning.",
+                 suffix="\n🕖 New episode tonight at 7 PM on Instagram")
+    return True
+
+
+def whatsapp_kit(item: dict, link: str, title: str | None = None, intro: str | None = None, suffix: str = ""):
     """Open a GitHub issue (GitHub e-mails and notifies the owner) with the teaser and a ready WhatsApp caption,
     so the status can be posted from the phone in a minute. WhatsApp has no way to post a status automatically."""
     gh = os.environ.get("GITHUB_TOKEN", "").strip()
@@ -324,12 +349,12 @@ def whatsapp_kit(item: dict, link: str):
     owner = REPO.split("/")[0]
     first = item["caption"].strip().splitlines()[0]
     wa = (item.get("wa_caption") or first).strip()
-    wa = wa.split("👉")[0].rstrip() + f" 👉 {link}\n\n{DISCLAIMER}"
+    wa = wa.split("👉")[0].rstrip() + f" 👉 {link}{suffix}\n\n{DISCLAIMER}"
     teaser = item.get("teaser")
     video = (f"https://raw.githubusercontent.com/{REPO}/main/{teaser}" if teaser
              else f"https://raw.githubusercontent.com/{REPO}/main/{item['file']}")
     body = "\n".join([
-        f"@{owner} today's Reel is live: {link}", "",
+        f"@{owner} " + (intro or f"today's Reel is live: {link}"), "",
         "### Post it as your WhatsApp status (1 minute, on your phone)",
         f"1. Download the {'teaser' if teaser else 'video'}: [tap here]({video}) (it saves to your phone).",
         "2. Copy the caption below.",
@@ -338,7 +363,7 @@ def whatsapp_kit(item: dict, link: str):
         "_Close this issue once it's posted (optional)._"])
     h = {"Authorization": f"Bearer {gh}", "Accept": "application/vnd.github+json"}
     r = requests.post(f"https://api.github.com/repos/{REPO}/issues", headers=h, timeout=30,
-                      json={"title": f"📱 WhatsApp status ready: {first[:80]}", "body": body})
+                      json={"title": title or f"📱 WhatsApp status ready: {first[:80]}", "body": body})
     r.raise_for_status()
     print(f"[reels] WhatsApp status kit: {r.json().get('html_url')}")
 
@@ -350,7 +375,10 @@ if __name__ == "__main__":
     ap.add_argument("--publish", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--diagnose", action="store_true")
+    ap.add_argument("--morning", action="store_true")
     a = ap.parse_args()
+    if a.morning:
+        morning_teaser()
     if a.diagnose:
         diagnose()
     if a.check:

@@ -10,6 +10,8 @@ on:
     - cron: "37 13 * * *"   # 7:07 PM IST
     - cron: "11 14 * * *"   # 7:41 PM IST
     - cron: "47 14 * * *"   # 8:17 PM IST
+    - cron: "7 2 * * *"     # 7:37 AM IST: morning WhatsApp teaser for tonight's Reel
+    - cron: "37 2 * * *"    # 8:07 AM IST (retry; sent only once)
   workflow_dispatch:
     inputs:
       mode:
@@ -53,6 +55,7 @@ jobs:
           if [ "$(date -u +%u)" = "1" ] && [ -n "$GH_SECRETS_TOKEN" ]; then python instagram_reels.py --refresh || true; fi
           if [ "${{ github.event_name }}" = "schedule" ]; then
             HM=$(TZ=Asia/Kolkata date +%H%M)
+            if [ "$HM" -lt 1200 ]; then python instagram_reels.py --morning; exit 0; fi
             if [ "$HM" -lt 1830 ]; then echo "Scheduled run started late ($HM IST): waiting for this evening"; exit 0; fi
           fi
           python instagram_reels.py --publish
