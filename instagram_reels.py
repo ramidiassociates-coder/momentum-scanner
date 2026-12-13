@@ -260,7 +260,39 @@ def publish(dry_run: bool = False) -> bool:
                    "posted_at": dt.datetime.now(IST).isoformat(timespec="minutes")})
     save(POSTED, posted)
     print(f"[reels] posted: {link}")
+    try:
+        whatsapp_kit(item, link)
+    except Exception as e:   # never fail the post because of this
+        print(f"[reels] WhatsApp status kit not created: {e}")
     return True
+
+
+def whatsapp_kit(item: dict, link: str):
+    """Open a GitHub issue (GitHub e-mails and notifies the owner) with the teaser and a ready WhatsApp caption,
+    so the status can be posted from the phone in a minute. WhatsApp has no way to post a status automatically."""
+    gh = os.environ.get("GITHUB_TOKEN", "").strip()
+    if not gh:
+        return
+    owner = REPO.split("/")[0]
+    first = item["caption"].strip().splitlines()[0]
+    wa = (item.get("wa_caption") or first).strip()
+    wa = wa.split("👉")[0].rstrip() + f" 👉 {link}\n\n{DISCLAIMER}"
+    teaser = item.get("teaser")
+    video = (f"https://raw.githubusercontent.com/{REPO}/main/{teaser}" if teaser
+             else f"https://raw.githubusercontent.com/{REPO}/main/{item['file']}")
+    body = "\n".join([
+        f"@{owner} today's Reel is live: {link}", "",
+        "### Post it as your WhatsApp status (1 minute, on your phone)",
+        f"1. Download the {'teaser' if teaser else 'video'}: [tap here]({video}) (it saves to your phone).",
+        "2. Copy the caption below.",
+        "3. WhatsApp > **Updates** > **+ (Status)** > pick the video > paste the caption > send.", "",
+        "**Caption to copy:**", "", "```", wa, "```", "",
+        "_Close this issue once it's posted (optional)._"])
+    h = {"Authorization": f"Bearer {gh}", "Accept": "application/vnd.github+json"}
+    r = requests.post(f"https://api.github.com/repos/{REPO}/issues", headers=h, timeout=30,
+                      json={"title": f"📱 WhatsApp status ready: {first[:80]}", "body": body})
+    r.raise_for_status()
+    print(f"[reels] WhatsApp status kit: {r.json().get('html_url')}")
 
 
 if __name__ == "__main__":
