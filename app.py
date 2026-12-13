@@ -662,12 +662,82 @@ except Exception as _e:
     print("[today refresh start]", repr(_e))
 
 
+# ---------------------------------------------------------------- weekends and holidays: market closed, news goes on
+@st.cache_data(ttl=240, show_spinner=False)
+def _closed_from_github(_bust: int = 0) -> dict:
+    """closed_day.json (built by closed_day.py on weekends and NSE holidays, published on the live-data branch)."""
+    import requests
+    try:
+        r = requests.get(LIVE_DATA_URL + "closed_day.json", timeout=10)
+        if r.ok:
+            return r.json()
+    except Exception:
+        pass
+    try:
+        return json.loads((scanner.RESULTS_DIR / "closed_day.json").read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def market_status() -> dict:
+    """Is the market open today? In plain words (market_calendar.py). Never raises."""
+    try:
+        import market_calendar
+        return market_calendar.status(dt.datetime.now(IST))
+    except Exception as e:
+        print("[market status]", repr(e))
+        return {}
+
+
+def load_closed_day() -> dict:
+    """Today's market-closed page, or {} on a trading day. An older file from the same closed stretch (e.g. Saturday's
+    on Sunday morning, before the first Sunday update) is still used; one from an earlier weekend is not."""
+    ms_ = market_status()
+    if ms_.get("state") != "closed_day":
+        return {}
+    cd_ = _closed_from_github() or {}
+    if cd_.get("date", "") > ms_.get("last_trading_day", "9999") and cd_.get("date", "") <= ms_["date"]:
+        return cd_
+    return {}
+
+
+@st.cache_data(ttl=600, show_spinner=False)
+def _live_csv(name: str) -> bytes:
+    """A news file from the live-data branch (refreshed every 15 minutes on trading days and a few times a day on
+    weekends and holidays), b'' if not reachable."""
+    import requests
+    try:
+        r = requests.get(LIVE_DATA_URL + name, timeout=15)
+        return r.content if r.ok else b""
+    except Exception:
+        return b""
+
+
+def use_newer_live_news() -> None:
+    """The daily files on the main branch are updated only on weekday evenings. On weekends and holidays (and during
+    the day) the live-data branch has newer company and market news: use it when it is newer."""
+    import io
+    for name_ in ("company_news.csv", "market_news.csv"):
+        try:
+            new_ = _live_csv(name_)
+            if not new_:
+                continue
+            newest_ = pd.read_csv(io.BytesIO(new_), usecols=["published"], dtype=str).published.max()
+            f_ = scanner.RESULTS_DIR / name_
+            old_ = pd.read_csv(f_, usecols=["published"], dtype=str).published.max() if f_.exists() else ""
+            if str(newest_) > str(old_ or ""):
+                f_.write_bytes(new_)
+        except Exception as e:
+            print("[live news]", name_, repr(e))
+
+
 st.sidebar.title("Scanner settings")
 use_shared = st.sidebar.toggle("Use the shared daily scan", value=True,
                                help="Shows the same results as the online link (scanned on GitHub every weekday "
                                     "at 4:45 PM). Turn off to use scans run on this computer.")
 if use_shared:
     st.sidebar.caption("Data: " + sync_shared_results())
+    use_newer_live_news()
 universe = st.sidebar.radio("Stocks to scan", ["Full NSE list", "Starter list (~300, faster)"])
 min_price = st.sidebar.number_input("Min price (₹)", 0.0, 10000.0, scanner.DEFAULTS["min_price"], 1.0)
 min_turn = st.sidebar.number_input("Min avg daily traded value (₹ Cr)", 0.0, 1000.0,
@@ -1426,6 +1496,36 @@ def _watch_videos() -> None:
     st.session_state["main_tab"] = _labels[0]
 
 
+def _open_today_tab() -> None:
+    st.session_state["main_tab"] = _labels[1]
+
+
+def market_closed_strip() -> None:
+    """At the very top: on Saturdays, Sundays and NSE holidays, say plainly that the market is closed today, which
+    other days around it are closed, and when it opens again. On the evening before (e.g. Friday), a one-line note."""
+    ms_ = market_status()
+    if ms_.get("state") == "closed_day":
+        sub_ = (f"{ms_['line']} {ms_.get('since', '')} Today's news, a simple summary and what to expect next are in "
+                f"the {_labels[1]} tab.")
+        st.markdown(
+            "<div style='background:linear-gradient(90deg,#0f766e,#0369a1);border-radius:16px;padding:14px 18px;"
+            "color:#fff;margin:4px 0 8px 0'>"
+            "<span style='background:#fde68a;color:#111827;font-weight:800;font-size:12px;padding:3px 10px;"
+            "border-radius:999px'>MARKET CLOSED TODAY</span>"
+            f"<div style='font-weight:800;font-size:{18 if PHONE else 22}px;margin-top:6px'>🏖️ {ms_['title']}</div>"
+            f"<div style='font-size:{14 if PHONE else 15}px;opacity:.95;margin-top:4px'>{sub_}</div></div>",
+            unsafe_allow_html=True)
+        st.button("📰 Today's news and holiday summary", key="closed_strip_btn", on_click=_open_today_tab,
+                  width="stretch")
+    elif ms_.get("coming_holidays"):
+        st.info(f"📅 {ms_['coming_holidays']}")
+
+
+try:
+    market_closed_strip()
+except Exception as e:
+    print("[closed strip]", repr(e))
+
 try:
     import anna_video as _av
     _av.banner(st, dt.datetime.now(IST), _watch_videos, PHONE)
@@ -1596,7 +1696,15 @@ def _today_mover(m_: dict, key_: str) -> None:
 
 
 def today_banner() -> None:
-    """Short 'today so far' box at the top of the Market tab."""
+    """Short 'today so far' box at the top of the Market tab (on weekends and holidays: the closed-day summary)."""
+    ms_ = market_status()
+    if ms_.get("state") == "closed_day":
+        cd_ = load_closed_day()
+        lines_ = cd_.get("summary", [])[1:3] if cd_ else []
+        st.info(f"🏖️ **{ms_['title']}.** {ms_['line']}" + ("  \n" + " ".join(lines_) if lines_ else "")
+                + f"  \nOpen the **{_labels[1]}** tab for today's news day by day and a look ahead to the next "
+                  "trading day.")
+        return
     td_ = load_today()
     if not td_:
         return
@@ -1609,148 +1717,287 @@ def today_banner() -> None:
          "and sectors are moving and why.")
 
 
+def _news_item_md(r_: dict, kind: str) -> str:
+    """One news line in simple words, with what it may mean and a link."""
+    link_ = f" · <a href='{r_['link']}' target='_blank'>Open ↗</a>" if r_.get("link") else ""
+    if kind == "company":
+        icon_ = {"positive": "🟢", "negative": "🔴"}.get(r_.get("tone"), "📰")
+        txt_ = f"- {icon_} **{_md_safe(r_.get('symbol') or r_.get('company', ''))}**: {_md_safe(r_['headline'])}"
+        why_ = r_.get("analysis") or r_.get("verdict") or ""
+        if why_:
+            txt_ += f"  \n  *{_md_safe(why_)}*"
+        return txt_ + f"  \n  <small>{r_.get('time', '')} · {r_.get('source', '')}{link_}</small>"
+    if kind == "headline":
+        return f"- {_md_safe(r_['title'])}  \n  <small>{r_.get('time', '')} · {r_.get('source', '')}{link_}</small>"
+    txt_ = f"- **{_md_safe(r_['headline'])}**"
+    if r_.get("simple"):
+        txt_ += f"  \n  {_md_safe(r_['simple'])}"
+    if r_.get("verdict"):
+        txt_ += f"  \n  {_md_safe(r_['verdict'])}"
+    return txt_ + f"  \n  <small>{r_.get('topic', '')} · {r_.get('time', '')} · {r_.get('source', '')}{link_}</small>"
+
+
+def render_news_day(dd_: dict, key_: str) -> None:
+    """One day's news in four groups: India economy and policy, world, companies, market headlines."""
+    mood_box_ = {"pos": st.success, "neg": st.error, "mixed": st.warning}.get(dd_.get("mood"), st.info)
+    n_ = sum(len(dd_.get(k_, [])) for k_ in ("india", "world", "company", "headlines"))
+    mood_box_(f"**{dd_.get('label', '')}**" + (f" · market closed ({dd_['reason']})" if dd_.get("reason") not in
+                                                ("", "trading day", None) else "")
+              + f" · {n_} news item{'s' if n_ != 1 else ''}. {dd_.get('mood_line', '')}")
+    groups_ = [("🇮🇳 India: economy and policy", "india", "economy"), ("🌍 World events", "world", "economy"),
+               ("🏢 Company news", "company", "company"), ("📈 Market headlines", "headlines", "headline")]
+    shown_ = [(t_, k_, kind_) for t_, k_, kind_ in groups_ if dd_.get(k_)]
+    if not shown_:
+        st.caption("No big news for the market on this day.")
+        return
+    tabs_ = st.tabs([f"{t_} ({len(dd_[k_])})" for t_, k_, _ in shown_])
+    for tb_, (t_, k_, kind_) in zip(tabs_, shown_):
+        with tb_:
+            st.markdown("\n".join(_news_item_md(r_, kind_) for r_ in dd_[k_]), unsafe_allow_html=True)
+
+
+def closed_day_view(cd_: dict, ms_: dict) -> None:
+    """Saturday, Sunday or a holiday: market closed note, simple summary, today's news day by day, look ahead."""
+    st.subheader(T("🏖️ Market closed today: what happened and what comes next"))
+    st.info(f"**{ms_.get('title', 'Market closed today')}.** {ms_.get('line', '')} {ms_.get('since', '')}")
+    if not cd_:
+        st.caption("Today's news summary is made a few times a day (7 AM, 10 AM, 1 PM, 4 PM, 7 PM and 10 PM). The "
+                   "first one for today will appear soon. Meanwhile, the news below is the newest we have.")
+        return
+    try:
+        up_ = dt.datetime.strptime(cd_["updated"], "%Y-%m-%d %H:%M")
+        when_ = ("today" if up_.date().isoformat() == ms_.get("date") else f"{up_:%A}") + \
+            f" at {up_:%I:%M %p}".replace(" 0", " ")
+    except Exception:
+        when_ = ""
+    st.markdown("#### 📝 The weekend in simple words" if ms_.get("reason") in ("Saturday", "Sunday") else
+                "#### 📝 The holiday in simple words")
+    st.markdown("\n".join(f"- {_md_safe(l_)}" for l_ in cd_.get("summary", [])[1:]))
+    if when_:
+        st.caption(f"Updated {when_} IST. Refreshed a few times a day while the market is closed.")
+    im_, wm_ = cd_.get("india_markets", []), cd_.get("world_markets", [])
+    if im_:
+        cs_ = st.columns(min(len(im_), 2 if PHONE else 4))
+        for i_, r_ in enumerate(im_):
+            wk_ = f" · week {r_['week']:+.1%}" if r_.get("week") is not None else ""
+            cs_[i_ % len(cs_)].metric(f"{r_['name']} (last close)", f"{r_['level']:,.0f}", f"{r_['day']:+.2%}",
+                                      help=f"Closing level on the last trading day{wk_}.")
+    if wm_:
+        st.caption("🌎 World markets at their last close: " +
+                   " · ".join(f"{r_['name']} {r_['day']:+.1%}" for r_ in wm_) +
+                   ". The US market closes after midnight India time, so its Friday close comes after ours.")
+    la_ = cd_.get("look_ahead", [])
+    if la_:
+        nxt_ = cd_.get("next_trading_day", "")
+        nxt_t_ = f" ({dt.date.fromisoformat(nxt_):%A, %d %b})" if nxt_ else ""
+        with st.container(border=True):
+            st.markdown(f"#### 🔭 Looking ahead to the next trading day{nxt_t_}")
+            st.markdown("\n".join(f"- {_md_safe(l_)}" for l_ in la_[:-1]))
+            st.caption(la_[-1])
+    ld_ = cd_.get("last_day") or {}
+    if ld_.get("summary"):
+        st.caption("Last trading day's closing picture: " + " ".join(ld_["summary"][:2]))
+
+
+def _news_day_from_files(day_: dt.date) -> dict:
+    """One day's news built from the company and market news files (any day in the last week)."""
+    import closed_day as cdm
+    import market_calendar as mcal
+    india_, world_ = cdm.economy_news(load_market_news(_mtime("market_news.csv")).drop(columns=["when"], errors="ignore"), day_)
+    comp_ = cdm.company_news(load_news(_mtime("company_news.csv")).drop(columns=["when"], errors="ignore"), day_)
+    mood_, line_ = cdm.news_mood(india_, world_, comp_)
+    return {"date": day_.isoformat(), "label": f"{day_:%A}, {day_.day} {day_:%b}",
+            "reason": mcal.closed_reason(day_) or "trading day", "mood": mood_, "mood_line": line_,
+            "india": india_, "world": world_, "company": comp_, "headlines": []}
+
+
+def _mtime(name_: str) -> float:
+    f_ = scanner.RESULTS_DIR / name_
+    return f_.stat().st_mtime if f_.exists() else 0
+
+
+def day_wise_news() -> None:
+    """Pick any of the last 7 days and read that day's news: economy, world, companies."""
+    st.markdown("#### 📅 News day by day")
+    st.caption("Pick a day to read what happened that day, in simple words. Days the market was closed are marked 🏖️.")
+    import market_calendar as mcal
+    today_ = dt.datetime.now(IST).date()
+    days_ = [today_ - dt.timedelta(days=k_) for k_ in range(7)]
+    lab_ = {d_: (("Today" if d_ == today_ else "Yesterday" if d_ == today_ - dt.timedelta(days=1) else f"{d_:%a} {d_.day} {d_:%b}")
+                 + (" 🏖️" if mcal.closed_reason(d_) else "")) for d_ in days_}
+    pick_ = st.segmented_control("Day", days_, format_func=lambda d_: lab_[d_], default=today_, key="news_day_pick",
+                                 label_visibility="collapsed") or today_
+    cd_ = load_closed_day()
+    from_json_ = next((x_ for x_ in cd_.get("days", []) if x_.get("date") == pick_.isoformat()), None)
+    render_news_day(from_json_ or _news_day_from_files(pick_), f"dw_{pick_}")
+    st.caption("Each story says, in simple words, what it may mean for shares. This explains the news; it is not a "
+               "buy or sell call. Educational only, not investment advice.")
+
+
+def _day_wise_news_safe() -> None:
+    try:
+        day_wise_news()
+    except Exception as e:
+        print("[day-wise news]", repr(e))
+
+
 with tab_today:
     if _tab_open(tab_today):
-        st.subheader(T("🕒 Today's market: what is moving and why"))
-        td_ = load_today()
-        if not td_:
-            st.info("Today's market picture is made every 15 minutes while the market is open (9:15 AM to 3:30 PM, "
-                    "Monday to Friday). The first one appears about 15 minutes after the market opens.")
-        else:
+        _ms_t = market_status()
+        _closed_t = _ms_t.get("state") == "closed_day"
+        if _closed_t:
             try:
-                age_, old_ = _today_age(td_)
-                st.caption(f"🕒 {age_[:1].upper() + age_[1:]}. Refreshed every 15 minutes while the market is open. Prices can be "
-                           "about 15 minutes behind NSE.")
-                if _today_holder()["running"]:
-                    st.caption("🔄 A fresh update is being made right now; refresh the page in a minute to see it.")
-                if old_ and "last trading day" not in age_:
-                    st.warning("This update is late. The next one should arrive within a few minutes.")
-                if "last trading day" in age_:
-                    st.info("The market has not opened yet today (or it is a holiday), so this is the last trading "
-                            "day's picture. Today's first update comes about 15 minutes after 9:15 AM.")
-                box_ = {"down": st.error, "up": st.success, "mixed_up": st.warning, "mixed_down": st.warning}.get(td_.get("mood"), st.info)
-                box_(f"### {td_.get('headline', '')}\n" + "\n".join(f"- {_md_safe(l_)}" for l_ in td_.get("summary", [])))
-
-                ix_ = td_.get("indices", [])
-                if ix_:
-                    cs_ = st.columns(min(len(ix_), 3 if PHONE else 6))
-                    for i_, r_ in enumerate(ix_):
-                        cs_[i_ % len(cs_)].metric(r_["name"], f"{r_['level']:,.2f}" if r_["name"] == "India VIX"
-                                                  else f"{r_['level']:,.0f}", f"{r_['pct']:+.2%}",
-                                                  delta_color="inverse" if r_["name"] == "India VIX" else "normal")
-                br_ = td_.get("breadth", {})
-                if br_.get("total"):
-                    tot_ = max(1, br_["adv"] + br_["dec"])
-                    st.markdown(f"**Stocks up vs down:** 🟢 {br_['adv']:,} up · 🔴 {br_['dec']:,} down"
-                                f" · out of {br_['total']:,} actively traded stocks")
-                    st.progress(br_["adv"] / tot_)
-
-                st.markdown("#### 🤔 Why is the market moving?")
-                rd_, rn_ = td_.get("reasons_data", []), td_.get("reasons_news", [])
-                if rd_:
-                    st.markdown("**What the numbers show**\n" + "\n".join(f"- {_md_safe(x_)}" for x_ in rd_))
-                if rn_:
-                    st.markdown("**What today's news reports say**\n" + "\n".join(f"- {_md_safe(x_)}" for x_ in rn_))
-                if not rd_ and not rn_:
-                    st.caption("No single big reason stands out yet. On many days the market simply drifts with "
-                               "normal buying and selling.")
-                gl_ = td_.get("global", [])
-                if gl_:
-                    st.caption("Global cues: " + " · ".join(f"{g_['name']} {g_['pct']:+.1%}" for g_ in gl_))
-
-                st.markdown("#### 🏭 Sectors today")
-                sd_, su_ = td_.get("groups_down", []), td_.get("groups_up", [])
-                c1_, c2_ = st.columns(2)
-                with c1_:
-                    st.markdown("**🔴 Falling most**")
-                    for g_ in sd_[:5]:
-                        st.markdown(f"- **{g_['group']}** {_pct_md(g_['pct'])}  \n  <small>{g_['leaders']}</small>",
-                                    unsafe_allow_html=True)
-                    if not sd_:
-                        st.caption("No sector is falling.")
-                with c2_:
-                    st.markdown("**🟢 Rising most**")
-                    for g_ in su_[:5]:
-                        st.markdown(f"- **{g_['group']}** {_pct_md(g_['pct'])}  \n  <small>{g_['leaders']}</small>",
-                                    unsafe_allow_html=True)
-                    if not su_:
-                        st.caption("No sector is rising.")
-                st.caption("A sector's move is the middle (median) move of its stocks, so one big mover can't distort it.")
-
-                st.markdown("#### 📊 Biggest moves today, and the likely reason")
-                mv1_, mv2_, mv3_ = st.tabs([f"🔴 Falling ({len(td_.get('losers', []))})",
-                                            f"🟢 Rising ({len(td_.get('gainers', []))})",
-                                            f"💰 Yesterday's winners giving back ({len(td_.get('giveback', []))})"])
-                with mv1_:
-                    for j_, m_ in enumerate(td_.get("losers", [])):
-                        _today_mover(m_, f"td_l_{j_}")
-                    if not td_.get("losers"):
-                        st.caption("No big fallers right now.")
-                with mv2_:
-                    for j_, m_ in enumerate(td_.get("gainers", [])):
-                        _today_mover(m_, f"td_g_{j_}")
-                    if not td_.get("gainers"):
-                        st.caption("No big risers right now.")
-                with mv3_:
-                    gb_ = td_.get("giveback", [])
-                    if gb_:
-                        st.markdown("These shares jumped 5% or more yesterday and are falling today. This is usually "
-                                    "**profit booking**: people who bought on the jump sell to lock in the gain. It "
-                                    "does not always mean the news was bad.")
-                        st.markdown("\n".join(f"- **{g_['symbol']}**: yesterday {g_['prev_pct']:+.1%}, today "
-                                              f"{_pct_md(g_['pct'])} · {g_['name']}" for g_ in gb_))
-                        for j_, m_ in enumerate(td_.get("reversals", [])):
-                            _today_mover(m_, f"td_r_{j_}")
-                    else:
-                        st.caption("None of yesterday's big winners is falling sharply today.")
-                st.caption("Only stocks that trade at least ₹5 Cr a day are listed. Reasons are found from NSE/BSE "
-                           "filings, news headlines, the stock's sector, yesterday's move and trading volume. When no "
-                           "reason is found we say so instead of guessing.")
-
-                st.markdown("#### 📰 Today's news")
-                n1_, n2_, n3_ = st.tabs([f"📈 Market headlines ({len(td_.get('market_headlines', []))})",
-                                         f"🏢 Company news ({len(td_.get('company_news', []))})",
-                                         f"🌍 Economy ({len(td_.get('economy', []))})"])
-                with n1_:
-                    for h_ in td_.get("market_headlines", []):
-                        st.markdown(f"- {_md_safe(h_['title'])}  \n  <small>{h_['time']} · {h_['source']} · "
-                                    f"<a href='{h_['link']}' target='_blank'>Open ↗</a></small>", unsafe_allow_html=True)
-                    if not td_.get("market_headlines"):
-                        st.caption("No market headlines yet today.")
-                with n2_:
-                    icon_ = {"positive": "🟢", "negative": "🔴"}
-                    for c_ in td_.get("company_news", []):
-                        st.markdown(f"- {icon_.get(c_['tone'], '📰')} **{c_['symbol'] or c_['company']}**: "
-                                    f"{_md_safe(c_['headline'])}" + (f"  \n  *{_md_safe(c_['verdict'])}*" if c_.get("verdict") else "")
-                                    + f"  \n  <small>{c_['day']} {c_['time']} · {c_['source']}"
-                                    + (f" · <a href='{c_['link']}' target='_blank'>Open ↗</a>" if c_.get("link") else "")
-                                    + "</small>", unsafe_allow_html=True)
-                    if not td_.get("company_news"):
-                        st.caption("No important company filings or headlines yet today.")
-                with n3_:
-                    for e_ in td_.get("economy", []):
-                        st.markdown(f"- **{_md_safe(e_['headline'])}**  \n  {e_['verdict']}  \n  <small>{e_['time']} · "
-                                    f"{e_['source']}" + (f" · <a href='{e_['link']}' target='_blank'>Open ↗</a>"
-                                                        if e_.get("link") else "") + "</small>", unsafe_allow_html=True)
-                    if not td_.get("economy"):
-                        st.caption(f"No big economy news yet today. See the {_labels[5]} tab for the last few days.")
-
-                tl_ = td_.get("timeline", [])
-                if len(tl_) >= 2:
-                    st.markdown("#### ⏱️ How the day has gone so far")
-                    tdf_ = pd.DataFrame(tl_).set_index("time")
-                    tdf_["Nifty 50 (%)"] = tdf_.nifty * 100
-                    tdf_["Stocks up (%)"] = 100 * tdf_.adv / (tdf_.adv + tdf_.dec).clip(lower=1)
-                    st.line_chart(tdf_[["Nifty 50 (%)"]], height=180)
-                    st.caption("Nifty's change from yesterday's close at each update. Stocks up now: "
-                               f"{tdf_['Stocks up (%)'].iloc[-1]:.0f}% (it was {tdf_['Stocks up (%)'].iloc[0]:.0f}% "
-                               f"at {tl_[0]['time']}).")
-                st.caption("Our stock picks (Momentum and Swing tabs) are still made once a day after the close: a "
-                           "half-finished day's candle can show a breakout that disappears by 3:30 PM. This tab is for "
-                           "understanding the day, not for buy or sell calls. Educational only, not investment advice.")
+                closed_day_view(load_closed_day(), _ms_t)
             except Exception as e:
-                print("[today tab]", repr(e))
-                st.warning("Today's market picture can't be shown right now. Please refresh in a minute.")
+                print("[closed day view]", repr(e))
+                st.warning("The holiday summary can't be shown right now. Please refresh in a minute.")
+            _day_wise_news_safe()
+        _lt_ = _ms_t.get("last_trading_day", "")
+        _holder_t = st.expander(f"📊 Last trading day's full market picture ({dt.date.fromisoformat(_lt_):%A, %d %b})"
+                                if _lt_ else "📊 Last trading day's full market picture") if _closed_t else st.container()
+        with _holder_t:
+            st.subheader(T("🕒 Today's market: what is moving and why"))
+            td_ = load_today()
+            if not td_:
+                st.info("Today's market picture is made every 15 minutes while the market is open (9:15 AM to 3:30 PM, "
+                        "Monday to Friday). The first one appears about 15 minutes after the market opens.")
+            else:
+                try:
+                    age_, old_ = _today_age(td_)
+                    st.caption(f"🕒 {age_[:1].upper() + age_[1:]}. Refreshed every 15 minutes while the market is open. Prices can be "
+                               "about 15 minutes behind NSE.")
+                    if _today_holder()["running"]:
+                        st.caption("🔄 A fresh update is being made right now; refresh the page in a minute to see it.")
+                    if old_ and "last trading day" not in age_:
+                        st.warning("This update is late. The next one should arrive within a few minutes.")
+                    if "last trading day" in age_:
+                        st.info("The market has not opened yet today (or it is a holiday), so this is the last trading "
+                                "day's picture. Today's first update comes about 15 minutes after 9:15 AM.")
+                    box_ = {"down": st.error, "up": st.success, "mixed_up": st.warning, "mixed_down": st.warning}.get(td_.get("mood"), st.info)
+                    box_(f"### {td_.get('headline', '')}\n" + "\n".join(f"- {_md_safe(l_)}" for l_ in td_.get("summary", [])))
+
+                    ix_ = td_.get("indices", [])
+                    if ix_:
+                        cs_ = st.columns(min(len(ix_), 3 if PHONE else 6))
+                        for i_, r_ in enumerate(ix_):
+                            cs_[i_ % len(cs_)].metric(r_["name"], f"{r_['level']:,.2f}" if r_["name"] == "India VIX"
+                                                      else f"{r_['level']:,.0f}", f"{r_['pct']:+.2%}",
+                                                      delta_color="inverse" if r_["name"] == "India VIX" else "normal")
+                    br_ = td_.get("breadth", {})
+                    if br_.get("total"):
+                        tot_ = max(1, br_["adv"] + br_["dec"])
+                        st.markdown(f"**Stocks up vs down:** 🟢 {br_['adv']:,} up · 🔴 {br_['dec']:,} down"
+                                    f" · out of {br_['total']:,} actively traded stocks")
+                        st.progress(br_["adv"] / tot_)
+
+                    st.markdown("#### 🤔 Why is the market moving?")
+                    rd_, rn_ = td_.get("reasons_data", []), td_.get("reasons_news", [])
+                    if rd_:
+                        st.markdown("**What the numbers show**\n" + "\n".join(f"- {_md_safe(x_)}" for x_ in rd_))
+                    if rn_:
+                        st.markdown("**What today's news reports say**\n" + "\n".join(f"- {_md_safe(x_)}" for x_ in rn_))
+                    if not rd_ and not rn_:
+                        st.caption("No single big reason stands out yet. On many days the market simply drifts with "
+                                   "normal buying and selling.")
+                    gl_ = td_.get("global", [])
+                    if gl_:
+                        st.caption("Global cues: " + " · ".join(f"{g_['name']} {g_['pct']:+.1%}" for g_ in gl_))
+
+                    st.markdown("#### 🏭 Sectors today")
+                    sd_, su_ = td_.get("groups_down", []), td_.get("groups_up", [])
+                    c1_, c2_ = st.columns(2)
+                    with c1_:
+                        st.markdown("**🔴 Falling most**")
+                        for g_ in sd_[:5]:
+                            st.markdown(f"- **{g_['group']}** {_pct_md(g_['pct'])}  \n  <small>{g_['leaders']}</small>",
+                                        unsafe_allow_html=True)
+                        if not sd_:
+                            st.caption("No sector is falling.")
+                    with c2_:
+                        st.markdown("**🟢 Rising most**")
+                        for g_ in su_[:5]:
+                            st.markdown(f"- **{g_['group']}** {_pct_md(g_['pct'])}  \n  <small>{g_['leaders']}</small>",
+                                        unsafe_allow_html=True)
+                        if not su_:
+                            st.caption("No sector is rising.")
+                    st.caption("A sector's move is the middle (median) move of its stocks, so one big mover can't distort it.")
+
+                    st.markdown("#### 📊 Biggest moves today, and the likely reason")
+                    mv1_, mv2_, mv3_ = st.tabs([f"🔴 Falling ({len(td_.get('losers', []))})",
+                                                f"🟢 Rising ({len(td_.get('gainers', []))})",
+                                                f"💰 Yesterday's winners giving back ({len(td_.get('giveback', []))})"])
+                    with mv1_:
+                        for j_, m_ in enumerate(td_.get("losers", [])):
+                            _today_mover(m_, f"td_l_{j_}")
+                        if not td_.get("losers"):
+                            st.caption("No big fallers right now.")
+                    with mv2_:
+                        for j_, m_ in enumerate(td_.get("gainers", [])):
+                            _today_mover(m_, f"td_g_{j_}")
+                        if not td_.get("gainers"):
+                            st.caption("No big risers right now.")
+                    with mv3_:
+                        gb_ = td_.get("giveback", [])
+                        if gb_:
+                            st.markdown("These shares jumped 5% or more yesterday and are falling today. This is usually "
+                                        "**profit booking**: people who bought on the jump sell to lock in the gain. It "
+                                        "does not always mean the news was bad.")
+                            st.markdown("\n".join(f"- **{g_['symbol']}**: yesterday {g_['prev_pct']:+.1%}, today "
+                                                  f"{_pct_md(g_['pct'])} · {g_['name']}" for g_ in gb_))
+                            for j_, m_ in enumerate(td_.get("reversals", [])):
+                                _today_mover(m_, f"td_r_{j_}")
+                        else:
+                            st.caption("None of yesterday's big winners is falling sharply today.")
+                    st.caption("Only stocks that trade at least ₹5 Cr a day are listed. Reasons are found from NSE/BSE "
+                               "filings, news headlines, the stock's sector, yesterday's move and trading volume. When no "
+                               "reason is found we say so instead of guessing.")
+
+                    st.markdown("#### 📰 Today's news")
+                    n1_, n2_, n3_ = st.tabs([f"📈 Market headlines ({len(td_.get('market_headlines', []))})",
+                                             f"🏢 Company news ({len(td_.get('company_news', []))})",
+                                             f"🌍 Economy ({len(td_.get('economy', []))})"])
+                    with n1_:
+                        for h_ in td_.get("market_headlines", []):
+                            st.markdown(f"- {_md_safe(h_['title'])}  \n  <small>{h_['time']} · {h_['source']} · "
+                                        f"<a href='{h_['link']}' target='_blank'>Open ↗</a></small>", unsafe_allow_html=True)
+                        if not td_.get("market_headlines"):
+                            st.caption("No market headlines yet today.")
+                    with n2_:
+                        icon_ = {"positive": "🟢", "negative": "🔴"}
+                        for c_ in td_.get("company_news", []):
+                            st.markdown(f"- {icon_.get(c_['tone'], '📰')} **{c_['symbol'] or c_['company']}**: "
+                                        f"{_md_safe(c_['headline'])}" + (f"  \n  *{_md_safe(c_['verdict'])}*" if c_.get("verdict") else "")
+                                        + f"  \n  <small>{c_['day']} {c_['time']} · {c_['source']}"
+                                        + (f" · <a href='{c_['link']}' target='_blank'>Open ↗</a>" if c_.get("link") else "")
+                                        + "</small>", unsafe_allow_html=True)
+                        if not td_.get("company_news"):
+                            st.caption("No important company filings or headlines yet today.")
+                    with n3_:
+                        for e_ in td_.get("economy", []):
+                            st.markdown(f"- **{_md_safe(e_['headline'])}**  \n  {e_['verdict']}  \n  <small>{e_['time']} · "
+                                        f"{e_['source']}" + (f" · <a href='{e_['link']}' target='_blank'>Open ↗</a>"
+                                                            if e_.get("link") else "") + "</small>", unsafe_allow_html=True)
+                        if not td_.get("economy"):
+                            st.caption(f"No big economy news yet today. See the {_labels[5]} tab for the last few days.")
+
+                    tl_ = td_.get("timeline", [])
+                    if len(tl_) >= 2:
+                        st.markdown("#### ⏱️ How the day has gone so far")
+                        tdf_ = pd.DataFrame(tl_).set_index("time")
+                        tdf_["Nifty 50 (%)"] = tdf_.nifty * 100
+                        tdf_["Stocks up (%)"] = 100 * tdf_.adv / (tdf_.adv + tdf_.dec).clip(lower=1)
+                        st.line_chart(tdf_[["Nifty 50 (%)"]], height=180)
+                        st.caption("Nifty's change from yesterday's close at each update. Stocks up now: "
+                                   f"{tdf_['Stocks up (%)'].iloc[-1]:.0f}% (it was {tdf_['Stocks up (%)'].iloc[0]:.0f}% "
+                                   f"at {tl_[0]['time']}).")
+                    st.caption("Our stock picks (Momentum and Swing tabs) are still made once a day after the close: a "
+                               "half-finished day's candle can show a breakout that disappears by 3:30 PM. This tab is for "
+                               "understanding the day, not for buy or sell calls. Educational only, not investment advice.")
+                except Exception as e:
+                    print("[today tab]", repr(e))
+                    st.warning("Today's market picture can't be shown right now. Please refresh in a minute.")
+        if not _closed_t:
+            _day_wise_news_safe()
 
 
 with tab_mkt:

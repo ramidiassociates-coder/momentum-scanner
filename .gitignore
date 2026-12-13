@@ -6,3 +6,5 @@ results/scan_log.txt
 research/prices.pkl.gz
 instagram_out/
 results/.*.etag
+results/today.json
+results/closed_day.json

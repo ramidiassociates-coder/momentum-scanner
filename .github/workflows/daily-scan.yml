@@ -2,7 +2,7 @@ name: Daily scan
 
 on:
   schedule:
-    - cron: "16 11 * * 1-5"   # 4:45 PM IST, Monday to Friday (after NSE close)
+    - cron: "16 11 * * 1-5"   # 4:45 PM IST, Monday to Friday (after NSE close); skipped on NSE holidays
   workflow_dispatch: {}        # lets you run it by hand from the Actions tab
 
 permissions:
@@ -21,11 +21,17 @@ jobs:
     outputs:
       ok: ${{ steps.t.outputs.ok }}
     steps:
+      - uses: actions/checkout@v4   # for market_calendar.py (NSE holidays) and the last scan's date
       - id: t
         run: |
           now=$(TZ=Asia/Kolkata date +%H%M); dow=$(TZ=Asia/Kolkata date +%u)
           if [ "${{ github.event_name }}" = "schedule" ] && [ "$dow" -le 5 ] && [ "$now" -ge 0900 ] && [ "$now" -lt 1540 ]; then
             echo "It is $now IST on a weekday and the market is open: skipping. The next evening run will scan."
+            echo "ok=no" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "schedule" ] && ! python3 market_calendar.py --need-scan; then
+            # an NSE holiday (or a weekend) and the last trading day is already scanned: a scan would only repeat
+            # the same prices and e-mail everyone the same list again. The "Market closed day" workflow
+            # updates the news and the holiday summary instead.
             echo "ok=no" >> "$GITHUB_OUTPUT"
           else
             echo "ok=yes" >> "$GITHUB_OUTPUT"
