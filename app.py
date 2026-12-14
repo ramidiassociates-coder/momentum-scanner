@@ -662,6 +662,77 @@ except Exception as _e:
     print("[today refresh start]", repr(_e))
 
 
+# ---------------------------------------------------------------- live picks: momentum + swing re-scanned every 15 min
+@st.cache_resource
+def _picks_holder() -> dict:
+    """Shared by everyone on this app server: 3-year price history (loaded once a day) and the newest live scan."""
+    return {"hist": None, "hist_day": "", "names": {}, "out": None, "running": False, "error": ""}
+
+
+def live_picks() -> dict | None:
+    """Today's live re-scan (momentum and swing lists on today's prices so far), or None."""
+    o_ = _picks_holder()["out"]
+    return o_ if o_ and o_.get("date") == dt.datetime.now(IST).date().isoformat() else None
+
+
+def refresh_picks_in_background() -> None:
+    """While the market is open, re-run the momentum and swing scans on today's prices every 15 minutes, in a
+    background thread (about 1 to 3 minutes each time; the first run of the day also loads 3 years of prices)."""
+    import threading
+    h_ = _picks_holder()
+    now_ = dt.datetime.now(IST)
+    if h_["running"] or not _market_hours(now_) or not LATEST.exists():
+        return
+    o_ = live_picks()
+    if o_:
+        age_ = (now_ - dt.datetime.strptime(o_["updated"], "%Y-%m-%d %H:%M").replace(tzinfo=IST)).total_seconds() / 60
+        if age_ < TODAY_EVERY_MIN:
+            return
+    h_["running"] = True
+
+    def work_() -> None:
+        try:
+            import live_scan
+            day_ = now_.date().isoformat()
+            if h_["hist"] is None or h_["hist_day"] != day_:
+                tick_, names_ = live_scan.universe()
+                h_["hist"], h_["names"], h_["hist_day"] = live_scan.history(tick_), names_, day_
+            out_ = live_scan.run(h_["hist"], h_["names"])
+            if out_:
+                h_["out"], h_["error"] = out_, ""
+        except Exception as e_:
+            h_["error"] = repr(e_)
+            print("[live picks]", repr(e_))
+        finally:
+            h_["running"] = False
+
+    threading.Thread(target=work_, daemon=True).start()
+
+
+try:
+    refresh_picks_in_background()
+except Exception as _e:
+    print("[live picks start]", repr(_e))
+
+
+def _hhmm(stamp_: str) -> str:
+    return dt.datetime.strptime(stamp_, "%Y-%m-%d %H:%M").strftime("%I:%M %p").lstrip("0")
+
+
+def picks_when_text() -> str:
+    """'updated 11:30 AM today (live)' or 'final list from the scan of 11 Dec, after the close'."""
+    lp_ = live_picks()
+    if lp_ and st.session_state.get("picks_view", "live") == "live":
+        return f"updated {_hhmm(lp_['updated'])} today (live)"
+    try:
+        with open(LATEST, encoding="utf-8") as f_:
+            f_.readline()
+            d_ = f_.readline().split(",", 1)[0]
+        return f"final list from the scan of {dt.date.fromisoformat(d_):%d %b}, after the close"
+    except Exception:
+        return ""
+
+
 # ---------------------------------------------------------------- weekends and holidays: market closed, news goes on
 @st.cache_data(ttl=240, show_spinner=False)
 def _closed_from_github(_bust: int = 0) -> dict:
@@ -843,12 +914,13 @@ def _hero_chips() -> str:
                     f"<span class='chip up'>▲ {tb_['adv']:,} up today</span>"
                     f"<span class='chip down'>▼ {tb_['dec']:,} down today</span>"
                     f"<span class='chip'>🕒 Live update {when_}</span>"
-                    f"<span class='chip muted'>Picks from the scan of {day}</span>")
+                    f"<span class='chip muted'>Picks {picks_when_text()}</span>")
         return (f"<span class='chip {cls}'>Market mood · {mood}</span>"
                 f"<span class='chip up'>▲ {b['advancers']:,} rose</span>"
                 f"<span class='chip down'>▼ {b['decliners']:,} fell</span>"
                 f"<span class='chip'>★ {b['new_highs']} new 52-week highs</span>"
-                f"<span class='chip muted'>Scan of {b['stocks']:,} NSE stocks · {day}</span>")
+                + (f"<span class='chip muted'>Picks {picks_when_text()}</span>" if live_picks() else
+                   f"<span class='chip muted'>Scan of {b['stocks']:,} NSE stocks · {day}, after the close</span>"))
     except Exception:
         return "<span class='chip muted'>Momentum · Swing trades · Mutual funds · Derivatives</span>"
 
@@ -3528,7 +3600,31 @@ if not LATEST.exists():
                     "10 minutes the first time (company data is then cached for 3 days).")
     st.stop()
 
-res = pd.read_csv(LATEST)
+def _set_picks_view(key_: str) -> None:
+    st.session_state["picks_view"] = "live" if str(st.session_state.get(key_, "")).startswith("🔄") else "final"
+
+
+def picks_status(where_: str) -> None:
+    """Says in plain words which list is on screen and when it was made, with a switch between the two."""
+    lp_ = live_picks()
+    if lp_:
+        opts_ = [f"🔄 Live, {_hhmm(lp_['updated'])} today", "✅ Last evening's final list"]
+        cur_ = 0 if st.session_state.get("picks_view", "live") == "live" else 1
+        st.radio("Which list", opts_, index=cur_, horizontal=True, key=f"pv_{where_}", label_visibility="collapsed",
+                 on_change=_set_picks_view, args=(f"pv_{where_}",))
+        if cur_ == 0:
+            st.info(f"🔄 **Live list, updated at {_hhmm(lp_['updated'])} today** using prices so far. It is re-made "
+                    "every 15 minutes while the market is open. The day isn't finished, so a stock can join or leave "
+                    "the list by 3:30 PM. Today's volume is estimated for the full day. The final list comes from "
+                    "the evening scan (about 4:45 PM).")
+            return
+    elif _picks_holder()["running"]:
+        st.caption("🔄 The live list for today is being made (1 to 3 minutes). Refresh the page soon to see it.")
+    st.caption(f"✅ Showing the {picks_when_text()}.")
+
+
+_LIVE_ON = live_picks() is not None and st.session_state.get("picks_view", "live") == "live"
+res = live_picks()["momentum"].copy() if _LIVE_ON else pd.read_csv(LATEST)
 res["qualified"] = ((res.price >= min_price) & (res.turnover_cr >= min_turn)
                     & (res.rs_rating >= min_rs) & (res.trend_points >= min_tp))
 if "new_today" not in res.columns:
@@ -3544,11 +3640,16 @@ with tab_swing:
             st.info("No swing scan yet. Click **Run scan now** in the sidebar.")
         else:
             import swing as swing_mod
-            sw = swing_std_targets(pd.read_csv(SW))
+            _sw_live = _LIVE_ON and len(live_picks()["swing"]) > 0
+            sw = swing_std_targets(live_picks()["swing"].copy() if _sw_live else pd.read_csv(SW))
+            picks_status("swing")
             stats_f = scanner.RESULTS_DIR / "swing_stats.csv"
             stats = pd.read_csv(stats_f) if stats_f.exists() else pd.DataFrame()
-            st.caption(f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) and 'scan_date' in sw else '-'}. "
-                       "Entry ₹ is a buy-stop for the next trading day: buy only if the price trades above it. "
+            if _LIVE_ON and not _sw_live:
+                st.caption("No swing setup has formed on today's prices so far, so last evening's setups are shown.")
+            st.caption((f"Live setups at {_hhmm(live_picks()['updated'])} today. " if _sw_live else
+                        f"Setups found at the close on {sw.scan_date.iloc[0] if len(sw) and 'scan_date' in sw else '-'}. ")
+                       + "Entry ₹ is a buy-stop for the next trading day: buy only if the price trades above it. "
                        "Win rate = share of past signals (last 2 years) that ended in profit under the plan below, "
                        "after costs, counting a gap below the stop-loss as the bigger loss it really is. With only a few "
                        "dozen past trades per setup these numbers can change a lot; treat them as a rough guide.")
@@ -3853,8 +3954,9 @@ with tab_swing:
 
 with tab_picks:
     if _tab_open(tab_picks):
+        picks_status("picks")
         c1, c2, c3, c4, c5 = st.columns(5)
-        c1.metric("Scan date", res.scan_date.iloc[0])
+        c1.metric("Updated", f"{_hhmm(live_picks()['updated'])} today" if _LIVE_ON else res.scan_date.iloc[0])
         c2.metric("Stocks scanned", f"{len(res):,}")
         c3.metric("Qualify", len(picks))
         c4.metric("New today", int(picks.new_today.sum()))

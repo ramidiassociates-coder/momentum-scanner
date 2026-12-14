@@ -386,7 +386,7 @@ def market_regime(bench: pd.DataFrame | None) -> pd.Series | None:
 
 def scan_swing(prices: dict[str, pd.DataFrame], names: dict | None = None,
                min_turnover_cr: float = MIN_TURNOVER_CR, min_price: float = 10.0,
-               bench_ticker: str = "^NSEI") -> tuple[pd.DataFrame, pd.DataFrame]:
+               bench_ticker: str = "^NSEI", backtest_days: int = 500) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Today's setups across all stocks + per-setup backtest stats (liquid stocks, after costs).
 
     The setups table has a 'filtered' column: empty = passes every filter (a trade setup);
@@ -401,7 +401,8 @@ def scan_swing(prices: dict[str, pd.DataFrame], names: dict | None = None,
             continue
         try:
             rs = rs_all[t] if t in rs_all else None
-            today, trades = analyze(df, rs=rs, regime=regime, min_turnover=min_turnover_cr, breadth=breadth)
+            today, trades = analyze(df, backtest_days=backtest_days, rs=rs, regime=regime,
+                                    min_turnover=min_turnover_cr, breadth=breadth)
         except Exception:
             continue
         for tr in trades:

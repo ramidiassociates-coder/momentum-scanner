@@ -475,3 +475,11 @@ explains the week's market in simple words with a few jokes, plus what to watch 
 Telugu-English and Hindi-English (the app language is picked by default). On weekdays the latest episode stays
 in a folded section at the top of the Market tab. Videos are in `videos/anna/` (listed in `episodes.json`); the
 generator is in `tools/anna_video/`.
+
+## Live picks (re-scanned every 15 minutes)
+
+While the market is open the app re-runs the momentum and swing scans on today's prices so far, every 15 minutes
+(`live_scan.py`, in a background thread of the app; about 1 to 3 minutes each time). The Momentum picks and Swing
+trades tabs show the live list by default, with the time it was made, and a switch to see last evening's final
+list. The evening scan stays the official list: it adds company data, logs signals for the Track record and is
+the one e-mailed. Live picks are a preview, because a stock can join or leave the list before 3:30 PM.
