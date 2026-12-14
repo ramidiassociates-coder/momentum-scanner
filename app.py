@@ -489,6 +489,30 @@ RATING_STYLE = {"BUY": (st.success, "🟢"), "HOLD": (st.warning, "🟡"), "SELL
                 "N/A": (st.info, "⚪")}
 
 
+def company_simple_card(sym: str, name: str, f: dict, inf: dict, ex: dict, compact: bool = False) -> None:
+    """'What this company does, in simple words' + the brands people know (Fundamentals tab and stock header)."""
+    import company_profile as cp_mod
+    brief_ = f.get("brief") or inf.get("longBusinessSummary") or ex.get("about") or ""
+    c_ = cp_mod.explain(sym, name, f.get("sector") or inf.get("sector"), f.get("industry") or inf.get("industry"),
+                        brief_, ex.get("key_points"))
+    if not c_:
+        return
+    esc_ = lambda x_: str(x_).replace("$", "\\$")
+    if compact:
+        st.markdown(f"🏷️ **In simple words:** {esc_(c_['what'])}"
+                    + (f"  \n**Brands you may know:** {esc_(c_['brands'])}" if c_.get("brands") else ""))
+        return
+    lines_ = ["#### 🏷️ What this company does, in simple words", f"**{esc_(c_['what'])}**"]
+    if c_.get("brands"):
+        lines_.append(f"**Brands / products you may know:** {esc_(c_['brands'])}")
+    if c_.get("note"):
+        lines_.append(("ℹ️ " if c_["source"] == "known" else "**From the company's own description:** ") + esc_(c_["note"]))
+    st.info("\n\n".join(lines_))
+    if c_["source"] != "known":
+        st.caption("Built from the company's industry and its own description. Brand names are shown when the "
+                   "company lists them.")
+
+
 def rating_card(df: pd.DataFrame, sym: str, title: str = "Technical rating", show_reasons: bool = True,
                 expanded: bool = False) -> dict:
     """Big BUY/HOLD/SELL box with the scorecard behind it."""
@@ -4232,6 +4256,7 @@ with tab_detail:
             if hdr[4].button("Add to live watchlist", width="stretch"):
                 save_watchlist(load_watchlist() + [tk])
                 st.toast(f"Added {tk}")
+            company_simple_card(sym, inf.get("longName") or sym, f, inf, ex, compact=True)
             ev_f = scanner.RESULTS_DIR / "events.csv"
             if ev_f.exists():
                 try:
@@ -4345,6 +4370,7 @@ with tab_detail:
                                             "churn": st.column_config.CheckboxColumn("Same-day churn")})
 
             with sec_bus:
+                company_simple_card(sym, inf.get("longName") or sym, f, inf, ex)
                 if f.get("brief"):
                     st.markdown(f"**What it does:** {f['brief']}")
                 if inf.get("longBusinessSummary"):
@@ -4375,6 +4401,7 @@ with tab_detail:
                 st.caption("Sources: company filings via NSE, Yahoo Finance and screener.in, compiled by Aasha Signals.")
 
             with sec_fund:
+                company_simple_card(sym, inf.get("longName") or sym, f, inf, ex)
                 if f.get("verdict"):
                     box = {"Strong": st.success, "Average": st.warning}.get(f["verdict"], st.error)
                     box(f"**Fundamentals: {f['verdict']}** ({f.get('fund_pass')}/{f.get('fund_checked')} strict checks). "
