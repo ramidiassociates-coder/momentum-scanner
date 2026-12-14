@@ -204,7 +204,7 @@ def screener_extras(symbol: str) -> dict:
 
     s = requests.Session()
     out: dict = {"peers": pd.DataFrame(), "quarters": pd.DataFrame(), "documents": [], "url": None,
-                 "about": "", "pros": [], "cons": [], "ratios": {}}
+                 "about": "", "key_points": [], "pros": [], "cons": [], "ratios": {}}
     html = None
     for path in (f"{symbol}/consolidated/", f"{symbol}/"):
         try:
@@ -243,6 +243,14 @@ def screener_extras(symbol: str) -> dict:
         ab = soup.select_one(".company-profile .about") or soup.select_one(".about")
         if ab:
             out["about"] = re.sub(r"\s+", " ", ab.get_text(" ", strip=True)).strip()
+        # "Key Points" box (often lists the brand portfolio and revenue split)
+        kp = soup.select_one(".company-profile .commentary")
+        if kp is None:
+            t_ = soup.find(lambda tag: tag.name in ("div", "h3", "p", "span") and tag.get_text(strip=True) == "Key Points")
+            kp = t_.find_next_sibling("div") if t_ else None
+        if kp:
+            pts = [re.sub(r"\s+", " ", p_.get_text(" ", strip=True)) for p_ in kp.find_all(["p", "li"])]
+            out["key_points"] = [x for x in pts if x] or [re.sub(r"\s+", " ", kp.get_text(" ", strip=True))]
         for li in soup.select("#top-ratios li"):
             k = li.select_one(".name")
             v = li.select_one(".value")
