@@ -1,0 +1,87 @@
+name: Market closed day (weekends and holidays)
+
+# On Saturdays, Sundays and NSE holidays the market is shut, but news keeps coming: RBI, the government, wars, oil,
+# the US market, company announcements. This builds results/closed_day.json a few times a day: a clear "market
+# closed today" note, the day's news day by day in simple words, a short weekend or holiday summary and a look
+# ahead to the next trading day. Fresh company and market news files go with it.
+# Everything is published on the "live-data" branch (like the 15-minute "Today's market" file), so the app gets it
+# without a restart. On trading days the job stops at the first step.
+on:
+  schedule:
+    - cron: "30 1 * * *"     # 7:00 AM IST
+    - cron: "30 4 * * *"     # 10:00 AM IST
+    - cron: "30 7 * * *"     # 1:00 PM IST
+    - cron: "30 10 * * *"    # 4:00 PM IST
+    - cron: "30 13 * * *"    # 7:00 PM IST
+    - cron: "30 16 * * *"    # 10:00 PM IST
+  workflow_dispatch: {}      # Actions tab > this workflow > Run workflow, to update right now
+  pull_request:              # test run on pull requests that change it (builds the file, publishes nothing)
+    paths: ["closed_day.py", "market_calendar.py", ".github/workflows/closed-day.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intraday            # same group as "Today's market": both publish to the live-data branch
+  cancel-in-progress: false
+
+jobs:
+  closed-day:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is the market closed today?
+        id: day
+        run: |
+          if python3 market_calendar.py --closed || [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "run=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=no" >> "$GITHUB_OUTPUT"
+          fi
+          python3 market_calendar.py
+      - uses: actions/setup-python@v5
+        if: steps.day.outputs.run == 'yes'
+        with:
+          python-version: "3.12"
+          cache: pip
+      - if: steps.day.outputs.run == 'yes'
+        run: pip install -r requirements.txt
+      - name: Check the closed-day logic
+        if: steps.day.outputs.run == 'yes'
+        run: python closed_day.py --test
+      - name: Company news (NSE/BSE filings and headlines)
+        if: steps.day.outputs.run == 'yes'
+        run: timeout 300 python news.py || echo "Company news failed, using the last saved file"
+      - name: Market news (RBI, Fed, wars, tariffs, tax, oil, rupee) with a simple verdict
+        if: steps.day.outputs.run == 'yes'
+        run: timeout 240 python macro_news.py || echo "Market news failed, using the last saved file"
+      - name: Build the market-closed page
+        if: steps.day.outputs.run == 'yes'
+        run: python closed_day.py $([ "${{ github.event_name }}" != "schedule" ] && echo --force)
+      - name: Publish to the live-data branch (keeps the last trading day's today.json)
+        if: steps.day.outputs.run == 'yes' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -f results/closed_day.json ] || { echo "Nothing built"; exit 0; }
+          REPO="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          mkdir -p /tmp/live
+          git clone -q --depth 1 --branch live-data "$REPO" /tmp/live 2>/dev/null || (cd /tmp/live && git init -q -b live-data)
+          cp results/closed_day.json /tmp/live/
+          cp results/company_news.csv results/market_news.csv /tmp/live/ 2>/dev/null || true
+          cd /tmp/live
+          git config user.name "daily-scan-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet && { echo "No change"; exit 0; }
+          git commit -q -m "Market closed day $(TZ=Asia/Kolkata date '+%F %H:%M') IST"
+          git push -q --force "$REPO" HEAD:live-data
+      - name: Keep the test file
+        if: steps.day.outputs.run == 'yes' && github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: closed-day-json
+          path: results/closed_day.json
+          if-no-files-found: warn
+          retention-days: 3
