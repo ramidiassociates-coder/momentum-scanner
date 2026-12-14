@@ -10,6 +10,9 @@ on:
     - cron: "37 13 * * *"   # 7:07 PM IST
     - cron: "11 14 * * *"   # 7:41 PM IST
     - cron: "47 14 * * *"   # 8:17 PM IST
+    - cron: "23 15 * * *"   # 8:53 PM IST (more tries: GitHub sometimes drops scheduled runs)
+    - cron: "53 15 * * *"   # 9:23 PM IST
+    - cron: "29 16 * * *"   # 9:59 PM IST
     - cron: "7 2 * * *"     # 7:37 AM IST: morning WhatsApp teaser for tonight's Reel
     - cron: "37 2 * * *"    # 8:07 AM IST (retry; sent only once)
   workflow_dispatch:
