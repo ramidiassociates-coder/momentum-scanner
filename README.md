@@ -444,6 +444,30 @@ restart the app. To update right now: Actions tab > "Today's market" > Run workf
 Finance and can be about 15 minutes behind NSE. Picks are still made once a day after the close on purpose: a
 half-finished day's candle can show a breakout that is gone by 3:30 PM.
 
+## Weekends and holidays: market closed, news goes on
+
+On Saturdays, Sundays and NSE holidays the app no longer looks stuck on the last trading day:
+
+- **A "Market closed today" strip at the very top** says it plainly ("Market holiday today: it is Sunday. Saturday
+  was also a holiday. Trading starts again Monday at 9:15 AM"). On the evening before a closure (e.g. Friday after
+  3:30 PM) a one-line note says which days are coming up closed.
+- **The 🕒 Today's market tab turns into a holiday page**: the weekend or holiday in simple words (how the last trading
+  day and the week went, how the world markets closed), a look ahead to the next trading day (results and
+  ex-dividend dates due, global cues, why prices can gap up or down at the open, the big news to watch), and the
+  last trading day's full picture folded below.
+- **📅 News day by day** (in the same tab, every day): pick any of the last 7 days and read that day's India economy
+  and policy news, world events, company announcements and market headlines, each with what it may mean for shares.
+  Closed days are marked 🏖️.
+
+How it is kept fresh: `.github/workflows/closed-day.yml` runs at 7 AM, 10 AM, 1 PM, 4 PM, 7 PM and 10 PM IST. On a
+closed day it refreshes company news (`news.py`) and market news (`macro_news.py`), builds `results/closed_day.json`
+(`closed_day.py`) and publishes them on the `live-data` branch, so the app updates without a restart. On trading days
+it stops at the first step. The daily scan skips NSE holidays once the last trading day is already scanned (a scan
+would only repeat the same prices and e-mail the same list again).
+
+NSE holidays are listed in `market_calendar.py` (2026, from NSE's circular). **Add next year's list there when NSE
+publishes it** (usually mid-December); until then only weekends are treated as closed.
+
 ## Weekend Market Masala (Aasha Anna)
 
 Every weekend the Market tab opens with a short talking video: Aasha Anna, the app's market-uncle mascot,
