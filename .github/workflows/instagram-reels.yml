@@ -64,13 +64,26 @@ on:
     - cron: "45 13 * * 0"     # Sun 7:15 PM IST
     - cron: "20 14 * * 0"     # Sun 7:50 PM IST
     - cron: "0 15 * * 0"      # Sun 8:30 PM IST
+    # Short Hindi/Telugu Reel (SHORT_TIME): 1 PM IST Sun-Fri, 6 PM IST Saturday
+    - cron: "20 6 * * 0-5"    # 11:50 AM IST
+    - cron: "50 6 * * 0-5"    # 12:20 PM IST
+    - cron: "15 7 * * 0-5"    # 12:45 PM IST
+    - cron: "40 7 * * 0-5"    # 1:10 PM IST
+    - cron: "10 8 * * 0-5"    # 1:40 PM IST
+    - cron: "45 8 * * 0-5"    # 2:15 PM IST
+    - cron: "20 11 * * 6"     # Sat 4:50 PM IST
+    - cron: "50 11 * * 6"     # Sat 5:20 PM IST
+    - cron: "15 12 * * 6"     # Sat 5:45 PM IST
+    - cron: "40 12 * * 6"     # Sat 6:10 PM IST
+    - cron: "10 13 * * 6"     # Sat 6:40 PM IST
+    - cron: "45 13 * * 6"     # Sat 7:15 PM IST
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = test the connection; dry-run = show what would post; publish = post now"
+        description: "check = test the connection; dry-run = show what would post; publish = post the episode now; publish-short = post today's short Reel now"
         default: check
         type: choice
-        options: [check, dry-run, publish]
+        options: [check, dry-run, publish, publish-short]
 
 permissions:
   contents: write
@@ -102,7 +115,8 @@ jobs:
           if [ -z "$IG_ACCESS_TOKEN" ]; then echo "IG_ACCESS_TOKEN not added yet: skipped"; exit 0; fi
           MODE="${{ inputs.mode || 'publish' }}"
           if [ "$MODE" = "check" ]; then python instagram_reels.py --check; exit 0; fi
-          if [ "$MODE" = "dry-run" ]; then python instagram_reels.py --publish --dry-run; exit 0; fi
+          if [ "$MODE" = "dry-run" ]; then python instagram_reels.py --publish --dry-run; python instagram_reels.py --publish --dry-run --slot short; exit 0; fi
+          if [ "$MODE" = "publish-short" ]; then python instagram_reels.py --publish --slot short; exit 0; fi
           # renew the 60-day token once a week (saved automatically only if GH_SECRETS_TOKEN is set)
           if [ "$(date -u +%u)" = "1" ] && [ -n "$GH_SECRETS_TOKEN" ]; then python instagram_reels.py --refresh || true; fi
           # scheduled: wait for the best posting time and post (see POST_TIME); the WhatsApp kit follows the post
