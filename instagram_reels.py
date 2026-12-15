@@ -349,7 +349,9 @@ def scheduled():
     now = dt.datetime.now(IST)
     target = post_time(now.date())
     if now < target - dt.timedelta(minutes=EARLY_START_MIN):
-        morning_teaser()
+        # No morning teaser any more: the WhatsApp kit (teaser + Reel link) is sent only after the Reel is live,
+        # so a status never promises a Reel that isn't up yet. (--morning still works by hand.)
+        print("[reels] too early for today's Reel")
         return
     today = now.date().isoformat()
     if any(str(p.get("posted_at", "")).startswith(today) for p in load(POSTED)):

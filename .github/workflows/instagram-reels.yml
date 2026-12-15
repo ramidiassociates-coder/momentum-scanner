@@ -64,10 +64,6 @@ on:
     - cron: "45 13 * * 0"     # Sun 7:15 PM IST
     - cron: "20 14 * * 0"     # Sun 7:50 PM IST
     - cron: "0 15 * * 0"      # Sun 8:30 PM IST
-    # Morning WhatsApp teaser for tonight's Reel (sent once; a late run still sends it before the evening)
-    - cron: "23 0 * * *"      # 5:53 AM IST
-    - cron: "0 2 * * *"       # 7:30 AM IST
-    - cron: "30 2 * * *"      # 8:00 AM IST
   workflow_dispatch:
     inputs:
       mode:
@@ -109,7 +105,7 @@ jobs:
           if [ "$MODE" = "dry-run" ]; then python instagram_reels.py --publish --dry-run; exit 0; fi
           # renew the 60-day token once a week (saved automatically only if GH_SECRETS_TOKEN is set)
           if [ "$(date -u +%u)" = "1" ] && [ -n "$GH_SECRETS_TOKEN" ]; then python instagram_reels.py --refresh || true; fi
-          # scheduled: morning teaser, or wait for the best posting time and post (see POST_TIME)
+          # scheduled: wait for the best posting time and post (see POST_TIME); the WhatsApp kit follows the post
           if [ "${{ github.event_name }}" = "schedule" ]; then python instagram_reels.py --scheduled; exit 0; fi
           python instagram_reels.py --publish
       - name: Record what was posted
