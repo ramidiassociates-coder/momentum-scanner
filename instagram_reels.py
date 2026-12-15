@@ -385,7 +385,7 @@ def morning_teaser() -> bool:
     when = "tonight" if post_time(today_ist()).hour >= 17 else "today"
     whatsapp_kit(item, PROFILE, title=title,
                  intro=f"{when.capitalize()} at {at} on Instagram: **{first}**. Post this teaser as your status this morning.",
-                 suffix=f"\n🕖 New episode {when} at {at} on Instagram")
+                 suffix=f"\n🕖 New episode {when} on Instagram")   # no exact time: GitHub can start runs late
     return True
 
 
