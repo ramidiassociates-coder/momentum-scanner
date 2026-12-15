@@ -4,25 +4,66 @@ name: Instagram reels
 # Needs the IG_ACCESS_TOKEN secret (see docs/INSTAGRAM.md, "Automatic posting"). Until it is added, runs skip.
 on:
   schedule:
-    # Best time to post (IST): weekdays 7:30 PM, weekends 6 PM (POST_TIME in instagram_reels.py).
-    # GitHub often starts scheduled runs late or drops them, so there are many tries. A run that starts up to
-    # 75 min early waits for the posting time; a late one posts at once; social/posted.json stops a second post.
-    - cron: "50 12 * * 1-5"   # Mon-Fri 6:20 PM IST
-    - cron: "20 13 * * 1-5"   # 6:50 PM
-    - cron: "45 13 * * 1-5"   # 7:15 PM
-    - cron: "10 14 * * 1-5"   # 7:40 PM
-    - cron: "40 14 * * 1-5"   # 8:10 PM
-    - cron: "15 15 * * 1-5"   # 8:45 PM
-    - cron: "50 15 * * 1-5"   # 9:20 PM
-    - cron: "30 16 * * 1-5"   # 10:00 PM
-    - cron: "20 11 * * 0,6"   # Sat-Sun 4:50 PM IST
-    - cron: "50 11 * * 0,6"   # 5:20 PM
-    - cron: "15 12 * * 0,6"   # 5:45 PM
-    - cron: "40 12 * * 0,6"   # 6:10 PM
-    - cron: "15 13 * * 0,6"   # 6:45 PM
-    - cron: "50 13 * * 0,6"   # 7:20 PM
-    - cron: "30 14 * * 0,6"   # 8:00 PM
-    - cron: "15 15 * * 0,6"   # 8:45 PM
+    # Best time to post (IST) for each day: POST_TIME in instagram_reels.py (Mon 8 PM, Tue 7 PM, Wed 7:30 PM,
+    # Thu 8 PM, Fri 8:30 PM, Sat 12 noon, Sun 6 PM). GitHub often starts scheduled runs late or drops them, so
+    # there are many tries: a run up to 75 min early waits for the time, a late one posts at once,
+    # and social/posted.json stops a second post the same day.
+    - cron: "20 13 * * 1"     # Mon 6:50 PM IST
+    - cron: "50 13 * * 1"     # Mon 7:20 PM IST
+    - cron: "15 14 * * 1"     # Mon 7:45 PM IST
+    - cron: "40 14 * * 1"     # Mon 8:10 PM IST
+    - cron: "10 15 * * 1"     # Mon 8:40 PM IST
+    - cron: "45 15 * * 1"     # Mon 9:15 PM IST
+    - cron: "20 16 * * 1"     # Mon 9:50 PM IST
+    - cron: "0 17 * * 1"      # Mon 10:30 PM IST
+    - cron: "20 12 * * 2"     # Tue 5:50 PM IST
+    - cron: "50 12 * * 2"     # Tue 6:20 PM IST
+    - cron: "15 13 * * 2"     # Tue 6:45 PM IST
+    - cron: "40 13 * * 2"     # Tue 7:10 PM IST
+    - cron: "10 14 * * 2"     # Tue 7:40 PM IST
+    - cron: "45 14 * * 2"     # Tue 8:15 PM IST
+    - cron: "20 15 * * 2"     # Tue 8:50 PM IST
+    - cron: "0 16 * * 2"      # Tue 9:30 PM IST
+    - cron: "50 12 * * 3"     # Wed 6:20 PM IST
+    - cron: "20 13 * * 3"     # Wed 6:50 PM IST
+    - cron: "45 13 * * 3"     # Wed 7:15 PM IST
+    - cron: "10 14 * * 3"     # Wed 7:40 PM IST
+    - cron: "40 14 * * 3"     # Wed 8:10 PM IST
+    - cron: "15 15 * * 3"     # Wed 8:45 PM IST
+    - cron: "50 15 * * 3"     # Wed 9:20 PM IST
+    - cron: "30 16 * * 3"     # Wed 10:00 PM IST
+    - cron: "20 13 * * 4"     # Thu 6:50 PM IST
+    - cron: "50 13 * * 4"     # Thu 7:20 PM IST
+    - cron: "15 14 * * 4"     # Thu 7:45 PM IST
+    - cron: "40 14 * * 4"     # Thu 8:10 PM IST
+    - cron: "10 15 * * 4"     # Thu 8:40 PM IST
+    - cron: "45 15 * * 4"     # Thu 9:15 PM IST
+    - cron: "20 16 * * 4"     # Thu 9:50 PM IST
+    - cron: "0 17 * * 4"      # Thu 10:30 PM IST
+    - cron: "50 13 * * 5"     # Fri 7:20 PM IST
+    - cron: "20 14 * * 5"     # Fri 7:50 PM IST
+    - cron: "45 14 * * 5"     # Fri 8:15 PM IST
+    - cron: "10 15 * * 5"     # Fri 8:40 PM IST
+    - cron: "40 15 * * 5"     # Fri 9:10 PM IST
+    - cron: "15 16 * * 5"     # Fri 9:45 PM IST
+    - cron: "50 16 * * 5"     # Fri 10:20 PM IST
+    - cron: "30 17 * * 5"     # Fri 11:00 PM IST
+    - cron: "20 5 * * 6"      # Sat 10:50 AM IST
+    - cron: "50 5 * * 6"      # Sat 11:20 AM IST
+    - cron: "15 6 * * 6"      # Sat 11:45 AM IST
+    - cron: "40 6 * * 6"      # Sat 12:10 PM IST
+    - cron: "10 7 * * 6"      # Sat 12:40 PM IST
+    - cron: "45 7 * * 6"      # Sat 1:15 PM IST
+    - cron: "20 8 * * 6"      # Sat 1:50 PM IST
+    - cron: "0 9 * * 6"       # Sat 2:30 PM IST
+    - cron: "20 11 * * 0"     # Sun 4:50 PM IST
+    - cron: "50 11 * * 0"     # Sun 5:20 PM IST
+    - cron: "15 12 * * 0"     # Sun 5:45 PM IST
+    - cron: "40 12 * * 0"     # Sun 6:10 PM IST
+    - cron: "10 13 * * 0"     # Sun 6:40 PM IST
+    - cron: "45 13 * * 0"     # Sun 7:15 PM IST
+    - cron: "20 14 * * 0"     # Sun 7:50 PM IST
+    - cron: "0 15 * * 0"      # Sun 8:30 PM IST
     # Morning WhatsApp teaser for tonight's Reel (sent once; a late run still sends it before the evening)
     - cron: "23 0 * * *"      # 5:53 AM IST
     - cron: "0 2 * * *"       # 7:30 AM IST
