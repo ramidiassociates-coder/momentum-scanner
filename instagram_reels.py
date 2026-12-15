@@ -4,11 +4,13 @@ How it works
 - Videos are the files the app already plays (videos/anna/...); Instagram fetches them from the public repository.
 - social/reels.json lists each post: date (IST), kind, language, video path, caption, and "approved".
   Only entries with "approved": true are ever posted. Posted ones are recorded in social/posted.json.
-- The "Instagram reels" GitHub Action runs every evening and posts the approved video due that day.
+- The "Instagram reels" GitHub Action posts the approved videos due that day: the full episode in the evening
+  (slot "main") and, from entries with "slot": "short", a Hindi/Telugu cut under 1 minute at lunchtime.
 
     python instagram_reels.py --check             # is the token working? which account? when does it expire?
     python instagram_reels.py --publish           # post today's approved video (if any)
     python instagram_reels.py --publish --dry-run # show what would be posted, post nothing
+    python instagram_reels.py --publish --slot short  # post today's short Reel now
     python instagram_reels.py --refresh           # renew the 60-day token (and save it, if GH_SECRETS_TOKEN is set)
 
 Settings (GitHub repository secrets)
@@ -245,22 +247,28 @@ def cover_url(item: dict) -> str | None:
 
 
 # ------------------------------------------------------------------ publish
-def due(queue: list, posted: list, day: dt.date) -> dict | None:
+def slot_of(item: dict) -> str:
+    """'main' = the full episode in the evening; 'short' = the under-1-minute Hindi/Telugu Reel at lunchtime."""
+    return item.get("slot", "main")
+
+
+def due(queue: list, posted: list, day: dt.date, slot: str = "main") -> dict | None:
     done = {p["id"] for p in posted}
     by_id = {q["id"]: q for q in queue}
     done_files = {by_id[i]["file"] for i in done if i in by_id}   # never post the same video twice
     ready = [q for q in queue if q.get("approved") is True and q["id"] not in done and q["file"] not in done_files
+             and slot_of(q) == slot
              and day - dt.timedelta(days=2) <= dt.date.fromisoformat(q["date"]) <= day]
     # today's post first; a post missed in the last 2 days (e.g. approved late) goes out after it
     ready.sort(key=lambda q: (q["date"] != day.isoformat(), q["date"]))
     return ready[0] if ready else None
 
 
-def publish(dry_run: bool = False) -> bool:
+def publish(dry_run: bool = False, slot: str = "main") -> bool:
     queue, posted = load(QUEUE), load(POSTED)
-    item = due(queue, posted, today_ist())
+    item = due(queue, posted, today_ist(), slot)
     if not item:
-        print("[reels] nothing approved is due today")
+        print(f"[reels] nothing approved is due today ({slot} slot)")
         return False
     caption = item["caption"].rstrip()
     if DISCLAIMER.lower() not in caption.lower():
@@ -308,6 +316,8 @@ def publish(dry_run: bool = False) -> bool:
                    "posted_at": dt.datetime.now(IST).isoformat(timespec="minutes")})
     save(POSTED, posted)
     print(f"[reels] posted: {link}")
+    if slot != "main":   # the WhatsApp kit is for the evening episode only
+        return True
     try:
         whatsapp_kit(item, link)
     except Exception as e:   # never fail the post because of this
@@ -327,44 +337,64 @@ POST_TIME = {0: (20, 0),    # Monday 8 PM
              4: (20, 30),   # Friday 8:30 PM
              5: (12, 0),    # Saturday 12 noon
              6: (18, 0)}    # Sunday 6 PM
+# Second, shorter Reel each day (slot "short"): a Hindi or Telugu cut under 1 minute, at lunchtime when people
+# scroll on breaks. Short Reels are watched to the end more often, which is what gets them shown to new people.
+SHORT_TIME = {0: (13, 0), 1: (13, 0), 2: (13, 0), 3: (13, 0), 4: (13, 0),
+              5: (18, 0),   # Saturday 6 PM (the episode posts at 12 noon)
+              6: (13, 0)}
 EARLY_START_MIN = 75   # a scheduled run that starts up to this many minutes early waits for the posting time
 
 
-def post_time(day: dt.date) -> dt.datetime:
-    h, m = POST_TIME[day.weekday()]
+def post_time(day: dt.date, slot: str = "main") -> dt.datetime:
+    h, m = (SHORT_TIME if slot == "short" else POST_TIME)[day.weekday()]
     return dt.datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
 
 
-def post_time_label(day: dt.date) -> str:
-    t = post_time(day)
+def post_time_label(day: dt.date, slot: str = "main") -> str:
+    t = post_time(day, slot)
     if (t.hour, t.minute) == (12, 0):
         return "12 noon"
     return t.strftime("%I:%M %p").lstrip("0").replace(":00", "")
 
 
+def posted_today(slot: str) -> bool:
+    today = today_ist().isoformat()
+    slots = {q["id"]: slot_of(q) for q in load(QUEUE)}
+    return any(str(p.get("posted_at", "")).startswith(today) and slots.get(p["id"], "main") == slot
+               for p in load(POSTED))
+
+
 def scheduled():
-    """What a scheduled run does: before the evening, today's WhatsApp teaser (sent once); near the posting time,
-    wait for it and post the Reel; after it (GitHub often starts runs late), post at once."""
+    """What a scheduled run does: find the slot (short at lunchtime, main episode in the evening) whose time is
+    near, wait for it and post; after it (GitHub often starts runs late), post at once. One Reel per slot a day,
+    and a late run never posts a slot once the next slot's window has opened."""
     import time
     now = dt.datetime.now(IST)
-    target = post_time(now.date())
-    if now < target - dt.timedelta(minutes=EARLY_START_MIN):
-        # No morning teaser any more: the WhatsApp kit (teaser + Reel link) is sent only after the Reel is live,
-        # so a status never promises a Reel that isn't up yet. (--morning still works by hand.)
-        print("[reels] too early for today's Reel")
+    early = dt.timedelta(minutes=EARLY_START_MIN)
+    slots = sorted(("short", "main"), key=lambda sl: post_time(now.date(), sl))
+    for i, slot in enumerate(slots):
+        target = post_time(now.date(), slot)
+        if now < target - early:
+            continue
+        if i + 1 < len(slots) and now >= post_time(now.date(), slots[i + 1]) - early:
+            continue   # too late for this slot: the next one's turn
+        if posted_today(slot):
+            print(f"[reels] the {slot} Reel was already posted today")
+            continue
+        if not due(load(QUEUE), load(POSTED), now.date(), slot):
+            print(f"[reels] nothing approved is due for the {slot} slot")
+            continue
+        if now < target:
+            wait = (target - now).total_seconds()
+            print(f"[reels] waiting {int(wait // 60)} min for the {slot} posting time "
+                  f"({post_time_label(now.date(), slot)} IST)")
+            time.sleep(wait)
+            if posted_today(slot):
+                print(f"[reels] the {slot} Reel was posted while waiting")
+                return
+        publish(False, slot)
         return
-    today = now.date().isoformat()
-    if any(str(p.get("posted_at", "")).startswith(today) for p in load(POSTED)):
-        print("[reels] a Reel was already posted today: only one a day")
-        return
-    if now < target:
-        wait = (target - now).total_seconds()
-        print(f"[reels] waiting {int(wait // 60)} min for the best posting time ({post_time_label(now.date())} IST)")
-        time.sleep(wait)
-        if any(str(p.get("posted_at", "")).startswith(today) for p in load(POSTED)):
-            print("[reels] a Reel was posted while waiting: only one a day")
-            return
-    publish(False)
+    print("[reels] no slot is due now")
 
 
 def morning_teaser() -> bool:
@@ -428,6 +458,7 @@ if __name__ == "__main__":
     ap.add_argument("--diagnose", action="store_true")
     ap.add_argument("--morning", action="store_true")
     ap.add_argument("--scheduled", action="store_true")
+    ap.add_argument("--slot", choices=["main", "short"], default="main")
     a = ap.parse_args()
     if a.scheduled:
         scheduled()
@@ -445,4 +476,4 @@ if __name__ == "__main__":
     if a.refresh:
         refresh()
     if a.publish:
-        publish(a.dry_run)
+        publish(a.dry_run, a.slot)

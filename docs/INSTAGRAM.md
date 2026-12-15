@@ -128,7 +128,8 @@ Each new episode is added to the app (`videos/anna/`) and to `social/reels.json`
 `"approved": false`. After you watch and approve one, it is switched to `true` (Claude does this when you say
 "approve", or edit the file on GitHub). To stop a post, set it back to `false` before the posting time (Mon 8 PM, Tue 7 PM, Wed 7:30 PM, Thu 8 PM, Fri 8:30 PM, Sat 12 noon, Sun 6 PM IST).
 
-To post right now instead of waiting: **Actions > Instagram reels > Run workflow**, mode **publish**.
+To post right now instead of waiting: **Actions > Instagram reels > Run workflow**, mode **publish**
+(or **publish-short** for today's short Hindi/Telugu Reel).
 
 ### Collaborator posts (show every Reel on your personal profile too)
 
@@ -155,3 +156,38 @@ logo, a gold "EPISODE 3" badge and the episode title in big letters, so people k
 they tap. Covers are saved in `social/covers/`. To use your own picture, add `"cover": "path/to/image.jpg"` to the
 entry; `cover_kicker` / `cover_title` change the text.
 
+
+## 9. Getting more views (what Instagram rewards in 2026)
+
+A new page's Reel is first shown to a small group of people who don't follow it. If they **watch to the end,
+send it to a friend, save it or comment**, Instagram shows it to more people. Sends (shares in DMs) count the
+most. A public profile alone doesn't bring views; the first 3 seconds and the share rate do.
+
+What the automation now does:
+
+| Change | Why |
+|---|---|
+| **Second Reel every day at 1 PM IST** (Saturday 6 PM): a Hindi or Telugu cut of an episode, under 1 minute (`videos/anna/shorts/`, `"slot": "short"` in `social/reels.json`) | Short Reels are watched to the end far more often than 2-3 minute ones, and Hindi and Telugu reach people the English episodes never reach. Lunchtime is the second scrolling peak in India after the evening |
+| The short opens on a question card ("Share kya hota hai?") and ends with "full episode in Hindi/Telugu in the free app, link in bio" plus a Follow banner | Hook in the first second; sends people to the app (the goal), not to an English episode |
+| Captions start with the question people search for ("Nifty 50 kya hai? Simple Hindi mein"), then ask for a **send** ("send this to a friend who...") and a **comment** ("what is your next question?") | Instagram search reads captions; sends and comments push reach |
+| At most 5 hashtags, including a language tag (#ShareMarketHindi, #StockMarketTelugu) | Instagram allows only 5 hashtags per post since Dec 2025 |
+
+To add shorts for a new episode: cut the WhatsApp teaser before its last 5 s "tap the link below" card, add the
+Instagram end card (`anna-video/kids/source_v2/ig_short.sh` and `ig_card.py` in the project files), save as
+`videos/anna/shorts/<ep>_<lang>.mp4` and add an entry with `"slot": "short"`.
+
+What only you can do (5-10 minutes a day, in the Instagram app):
+
+1. **Reply to every comment in the first hour** after a Reel goes up (1 PM and evening). Replies count as
+   comments and keep the Reel in front of new people.
+2. **Share each new Reel to your Story** (paper plane > Add to story) from both profiles, with a poll or question
+   sticker ("Did you know what Nifty is? Yes / No").
+3. **Send each Reel to 5-10 WhatsApp groups** (family, clients, school groups) with the Instagram link. Early sends
+   in the first 30 minutes matter most.
+4. **Accept the collaborator invite** on @ramidisanthosh_ca every time (notification > Review > Accept); otherwise
+   the Reel does not show to that profile's followers.
+5. **Pin the 3 best Reels** to the top of the profile (Reel > ... > Pin to your profile), so visitors follow.
+6. **Comment on 5 bigger Indian finance / education pages each day** from the page (useful comments, no links).
+   Their viewers tap through to your profile.
+7. Once a week, check **Insights > Reels**: which Reel had the most *shares* and *watch time*. Make more like it.
+8. After **1,000 followers**, turn on *Trial reels* for new ideas: Instagram tests them on non-followers first.
