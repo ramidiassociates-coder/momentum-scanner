@@ -342,10 +342,17 @@ def scheduled():
     if now < target - dt.timedelta(minutes=EARLY_START_MIN):
         morning_teaser()
         return
+    today = now.date().isoformat()
+    if any(str(p.get("posted_at", "")).startswith(today) for p in load(POSTED)):
+        print("[reels] a Reel was already posted today: only one a day")
+        return
     if now < target:
         wait = (target - now).total_seconds()
         print(f"[reels] waiting {int(wait // 60)} min for the best posting time ({post_time_label(now.date())} IST)")
         time.sleep(wait)
+        if any(str(p.get("posted_at", "")).startswith(today) for p in load(POSTED)):
+            print("[reels] a Reel was posted while waiting: only one a day")
+            return
     publish(False)
 
 
