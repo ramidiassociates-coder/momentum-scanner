@@ -1,5 +1,16 @@
 [
   {
+    "ep": 5,
+    "date": "2026-12-15",
+    "title": "What is profit?",
+    "summary": "Jai Veer counts his toffee money: ₹200 sales minus ₹120 costs is ₹80 profit, until Aasha points out he ate 20 toffees! Anna explains quarterly results, and why a share price can fall even when profit grows, if it is less than people expected.",
+    "files": {
+      "en": "videos/anna/class_ep05_en.mp4",
+      "te": "videos/anna/class_ep05_te.mp4",
+      "hi": "videos/anna/class_ep05_hi.mp4"
+    }
+  },
+  {
     "ep": 4,
     "date": "2026-12-14",
     "title": "Why do share prices go up and down?",
