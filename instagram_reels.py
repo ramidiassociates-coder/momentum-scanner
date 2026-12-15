@@ -317,9 +317,16 @@ def publish(dry_run: bool = False) -> bool:
 
 PROFILE = "https://instagram.com/ramidiandassociates"
 
-# Best time to post (IST), for the most reach in India: Reels are watched most in the evening, 6 to 9 PM,
-# after work and classes. Weekdays 7:30 PM (market closed, people home); weekends a little earlier, 6 PM.
-POST_TIME = {0: (19, 30), 1: (19, 30), 2: (19, 30), 3: (19, 30), 4: (19, 30), 5: (18, 0), 6: (18, 0)}
+# Best time to post (IST) for each day, for the most reach with the Indian audience. Reels get the most views
+# in the evening after work and classes (7-9 PM, best Tue-Thu); Friday evenings start later; on Saturday people
+# scroll around lunch (11 AM-1 PM), on Sunday in the early evening (5-7 PM). Change here and in the workflow crons.
+POST_TIME = {0: (20, 0),    # Monday 8 PM
+             1: (19, 0),    # Tuesday 7 PM
+             2: (19, 30),   # Wednesday 7:30 PM
+             3: (20, 0),    # Thursday 8 PM
+             4: (20, 30),   # Friday 8:30 PM
+             5: (12, 0),    # Saturday 12 noon
+             6: (18, 0)}    # Sunday 6 PM
 EARLY_START_MIN = 75   # a scheduled run that starts up to this many minutes early waits for the posting time
 
 
@@ -330,6 +337,8 @@ def post_time(day: dt.date) -> dt.datetime:
 
 def post_time_label(day: dt.date) -> str:
     t = post_time(day)
+    if (t.hour, t.minute) == (12, 0):
+        return "12 noon"
     return t.strftime("%I:%M %p").lstrip("0").replace(":00", "")
 
 
@@ -373,9 +382,10 @@ def morning_teaser() -> bool:
         print("[reels] morning teaser already sent")
         return False
     at = post_time_label(today_ist())
+    when = "tonight" if post_time(today_ist()).hour >= 17 else "today"
     whatsapp_kit(item, PROFILE, title=title,
-                 intro=f"Tonight at {at} on Instagram: **{first}**. Post this teaser as your status this morning.",
-                 suffix=f"\n🕖 New episode tonight at {at} on Instagram")
+                 intro=f"{when.capitalize()} at {at} on Instagram: **{first}**. Post this teaser as your status this morning.",
+                 suffix=f"\n🕖 New episode {when} at {at} on Instagram")
     return True
 
 
