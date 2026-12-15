@@ -126,7 +126,7 @@ Keep the token secret: paste it only into GitHub's secret box, never into a chat
 
 Each new episode is added to the app (`videos/anna/`) and to `social/reels.json` with a caption and
 `"approved": false`. After you watch and approve one, it is switched to `true` (Claude does this when you say
-"approve", or edit the file on GitHub). To stop a post, set it back to `false` before 7 PM.
+"approve", or edit the file on GitHub). To stop a post, set it back to `false` before the posting time (weekdays 7:30 PM, weekends 6 PM IST).
 
 To post right now instead of waiting: **Actions > Instagram reels > Run workflow**, mode **publish**.
 
@@ -142,7 +142,7 @@ the invite, the Reel still posts without it.
 
 WhatsApp has no way for any app to post a status automatically. Every morning (about 7:40 AM IST) on a day
 with a Reel, a "🌅 WhatsApp status for this morning" issue brings the teaser with a caption linking to the
-Instagram profile and saying the episode posts at 7 PM. Right after each Reel posts, the workflow opens a
+Instagram profile and saying when the episode posts (weekdays 7:30 PM, weekends 6 PM IST, the best times for Reels reach in India). Right after each Reel posts, the workflow opens a
 GitHub issue titled "📱 WhatsApp status ready" (GitHub notifies you by e-mail and in the GitHub app) with the
 teaser download link and a caption that already contains the Reel link. On your phone: download the teaser, copy
 the caption, then WhatsApp > Updates > + (Status) > pick the video > paste > send. Each queue entry can carry

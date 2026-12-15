@@ -317,6 +317,37 @@ def publish(dry_run: bool = False) -> bool:
 
 PROFILE = "https://instagram.com/ramidiandassociates"
 
+# Best time to post (IST), for the most reach in India: Reels are watched most in the evening, 6 to 9 PM,
+# after work and classes. Weekdays 7:30 PM (market closed, people home); weekends a little earlier, 6 PM.
+POST_TIME = {0: (19, 30), 1: (19, 30), 2: (19, 30), 3: (19, 30), 4: (19, 30), 5: (18, 0), 6: (18, 0)}
+EARLY_START_MIN = 75   # a scheduled run that starts up to this many minutes early waits for the posting time
+
+
+def post_time(day: dt.date) -> dt.datetime:
+    h, m = POST_TIME[day.weekday()]
+    return dt.datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
+
+
+def post_time_label(day: dt.date) -> str:
+    t = post_time(day)
+    return t.strftime("%I:%M %p").lstrip("0").replace(":00", "")
+
+
+def scheduled():
+    """What a scheduled run does: before the evening, today's WhatsApp teaser (sent once); near the posting time,
+    wait for it and post the Reel; after it (GitHub often starts runs late), post at once."""
+    import time
+    now = dt.datetime.now(IST)
+    target = post_time(now.date())
+    if now < target - dt.timedelta(minutes=EARLY_START_MIN):
+        morning_teaser()
+        return
+    if now < target:
+        wait = (target - now).total_seconds()
+        print(f"[reels] waiting {int(wait // 60)} min for the best posting time ({post_time_label(now.date())} IST)")
+        time.sleep(wait)
+    publish(False)
+
 
 def morning_teaser() -> bool:
     """Morning WhatsApp status kit for tonight's Reel: teaser + caption with the profile link (the Reel's own
@@ -334,9 +365,10 @@ def morning_teaser() -> bool:
     if any(i.get("title") == title for i in existing if isinstance(i, dict)):
         print("[reels] morning teaser already sent")
         return False
+    at = post_time_label(today_ist())
     whatsapp_kit(item, PROFILE, title=title,
-                 intro=f"Tonight at 7 PM on Instagram: **{first}**. Post this teaser as your status this morning.",
-                 suffix="\n🕖 New episode tonight at 7 PM on Instagram")
+                 intro=f"Tonight at {at} on Instagram: **{first}**. Post this teaser as your status this morning.",
+                 suffix=f"\n🕖 New episode tonight at {at} on Instagram")
     return True
 
 
@@ -376,7 +408,10 @@ if __name__ == "__main__":
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--diagnose", action="store_true")
     ap.add_argument("--morning", action="store_true")
+    ap.add_argument("--scheduled", action="store_true")
     a = ap.parse_args()
+    if a.scheduled:
+        scheduled()
     if a.morning:
         morning_teaser()
     if a.diagnose:
