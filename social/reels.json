@@ -55,25 +55,14 @@
     "lang": "en",
     "file": "videos/anna/class_ep05_en.mp4",
     "caption": "Anna's Class, Episode 5: What is profit? 💰\n\nJai Veer made ₹80 profit from his toffee stall... then ate some of it! 🍬😂\n✅ Profit = sales minus costs\n✅ Listed companies share results every 3 months (quarterly results)\n✅ Better than expected: the price often rises\n✅ Worse than expected: it can fall, even if profit grew\n\n📤 Send this to a friend who always asks \"why did the share fall after good results?\"\n💬 Comment: what should Anna explain next?\n\nNext: what is a dividend? Follow so you don't miss it!\n\nLearning only, not investment advice.\n\n#StockMarketIndia #QuarterlyResults #LearnInvesting #FinancialLiteracy #Profit",
-    "approved": true,
+    "approved": false,
     "teaser": "videos/anna/teasers/ep05_en.mp4",
-    "wa_caption": "Jai Veer made ₹80 profit... then ate it! 🍬😂 What is profit, and why does everyone wait for results? Watch the full episode 👉"
+    "wa_caption": "Jai Veer made ₹80 profit... then ate it! 🍬😂 What is profit, and why does everyone wait for results? Watch the full episode 👉",
+    "note": "Not posted: from 16 Dec the evening episode is in Hindi"
   },
   {
-    "id": "2026-12-16-short-ep01-hi",
+    "id": "2026-12-16-short-ep01-te",
     "date": "2026-12-16",
-    "kind": "short",
-    "slot": "short",
-    "lang": "hi",
-    "file": "videos/anna/shorts/ep01_hi.mp4",
-    "caption": "Nifty 50 kya hai? Simple Hindi mein | Anna's Class\n\nKya Nifty ek chocolate hai? 🍫 Aasha aur Jai Veer ne Aasha Anna se poocha!\nShare market ko asaan Hindi mein seekhiye, 1 minute mein.\n\n📲 Poora episode Hindi mein: free Aasha Signals app (link bio mein)\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: aapka agla sawaal kya hai? Anna jawab denge!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #Nifty50 #FinancialLiteracy #AashaSignals",
-    "approved": true,
-    "cover_kicker": "ANNA'S CLASS · HINDI",
-    "cover_title": "Nifty 50 kya hai?"
-  },
-  {
-    "id": "2026-12-17-short-ep01-te",
-    "date": "2026-12-17",
     "kind": "short",
     "slot": "short",
     "lang": "te",
@@ -84,20 +73,8 @@
     "cover_title": "Nifty 50 ante enti?"
   },
   {
-    "id": "2026-12-18-short-ep02-hi",
-    "date": "2026-12-18",
-    "kind": "short",
-    "slot": "short",
-    "lang": "hi",
-    "file": "videos/anna/shorts/ep02_hi.mp4",
-    "caption": "Share kya hota hai? Simple Hindi mein | Anna's Class\n\nShare matlab cake ka tukda? 🍰 Aasha Anna cake se samjhate hain!\nShare market ko asaan Hindi mein seekhiye, 1 minute mein.\n\n📲 Poora episode Hindi mein: free Aasha Signals app (link bio mein)\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: aapka agla sawaal kya hai? Anna jawab denge!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #WhatIsAShare #FinancialLiteracy #AashaSignals",
-    "approved": true,
-    "cover_kicker": "ANNA'S CLASS · HINDI",
-    "cover_title": "Share kya hota hai?"
-  },
-  {
-    "id": "2026-12-19-short-ep02-te",
-    "date": "2026-12-19",
+    "id": "2026-12-17-short-ep02-te",
+    "date": "2026-12-17",
     "kind": "short",
     "slot": "short",
     "lang": "te",
@@ -108,20 +85,8 @@
     "cover_title": "Share ante enti?"
   },
   {
-    "id": "2026-12-20-short-ep03-hi",
-    "date": "2026-12-20",
-    "kind": "short",
-    "slot": "short",
-    "lang": "hi",
-    "file": "videos/anna/shorts/ep03_hi.mp4",
-    "caption": "NSE aur BSE kya hain? Simple Hindi mein | Anna's Class\n\nJai Veer kahan hai? 🤔 Aasha akele pata karti hai: share kahan khareedte hain?\nShare market ko asaan Hindi mein seekhiye, 1 minute mein.\n\n📲 Poora episode Hindi mein: free Aasha Signals app (link bio mein)\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: aapka agla sawaal kya hai? Anna jawab denge!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #NSE #FinancialLiteracy #AashaSignals",
-    "approved": true,
-    "cover_kicker": "ANNA'S CLASS · HINDI",
-    "cover_title": "NSE aur BSE kya hain?"
-  },
-  {
-    "id": "2026-12-21-short-ep03-te",
-    "date": "2026-12-21",
+    "id": "2026-12-18-short-ep03-te",
+    "date": "2026-12-18",
     "kind": "short",
     "slot": "short",
     "lang": "te",
@@ -132,20 +97,8 @@
     "cover_title": "NSE, BSE ante enti?"
   },
   {
-    "id": "2026-12-22-short-ep04-hi",
-    "date": "2026-12-22",
-    "kind": "short",
-    "slot": "short",
-    "lang": "hi",
-    "file": "videos/anna/shorts/ep04_hi.mp4",
-    "caption": "Share ka price upar-neeche kyun hota hai? Simple Hindi mein | Anna's Class\n\nJai Veer ka secret toffee business! 🍬 Isse share price ka raaz samjhiye.\nShare market ko asaan Hindi mein seekhiye, 1 minute mein.\n\n📲 Poora episode Hindi mein: free Aasha Signals app (link bio mein)\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: aapka agla sawaal kya hai? Anna jawab denge!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #SharePrice #FinancialLiteracy #AashaSignals",
-    "approved": true,
-    "cover_kicker": "ANNA'S CLASS · HINDI",
-    "cover_title": "Share ka price upar-neeche kyun hota hai?"
-  },
-  {
-    "id": "2026-12-23-short-ep04-te",
-    "date": "2026-12-23",
+    "id": "2026-12-19-short-ep04-te",
+    "date": "2026-12-19",
     "kind": "short",
     "slot": "short",
     "lang": "te",
@@ -156,20 +109,8 @@
     "cover_title": "Share price enduku perugutundi, taggutundi?"
   },
   {
-    "id": "2026-12-24-short-ep05-hi",
-    "date": "2026-12-24",
-    "kind": "short",
-    "slot": "short",
-    "lang": "hi",
-    "file": "videos/anna/shorts/ep05_hi.mp4",
-    "caption": "Profit kya hai? Results kyun zaroori hain? Simple Hindi mein | Anna's Class\n\nJai Veer ne ₹80 profit kamaya... phir kha gaya! 🍬😂\nShare market ko asaan Hindi mein seekhiye, 1 minute mein.\n\n📲 Poora episode Hindi mein: free Aasha Signals app (link bio mein)\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: aapka agla sawaal kya hai? Anna jawab denge!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #QuarterlyResults #FinancialLiteracy #AashaSignals",
-    "approved": true,
-    "cover_kicker": "ANNA'S CLASS · HINDI",
-    "cover_title": "Profit kya hai? Results kyun zaroori hain?"
-  },
-  {
-    "id": "2026-12-25-short-ep05-te",
-    "date": "2026-12-25",
+    "id": "2026-12-20-short-ep05-te",
+    "date": "2026-12-20",
     "kind": "short",
     "slot": "short",
     "lang": "te",
@@ -178,5 +119,70 @@
     "approved": true,
     "cover_kicker": "ANNA'S CLASS · TELUGU",
     "cover_title": "Profit ante enti? Results enduku mukhyam?"
+  },
+  {
+    "id": "2026-12-16-daily-ep01-hi",
+    "date": "2026-12-16",
+    "kind": "daily",
+    "lang": "hi",
+    "file": "videos/anna/class_ep01_hi.mp4",
+    "caption": "Anna's Class, Episode 1: Nifty 50 kya hai? 📚 | Hindi\n\nKya Nifty ek naya chocolate hai? 🍫 Aasha aur Jai Veer Aasha Anna se seekhte hain:\n✅ Nifty 50 ek school class jaisa hai, jismein India ki 50 sabse badi companies hain\n✅ Inke daam milkar ek number banate hain\n✅ Hara matlab daam badhe, laal matlab gire\n✅ Ek bura din matlab bura hafta nahi, ghabraiye mat\n\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: Anna agla kya samjhayein?\n\nRoz shaam ek naya lesson, Hindi mein. Agla: \"Share kya hota hai?\" Follow karein!\nTelugu mein dekhna hai? Free Aasha Signals app, link bio mein.\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #Nifty50 #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep01_hi.mp4",
+    "wa_caption": "Nifty chocolate hai kya? 🍫 Aasha aur Jai Veer ne Anna se poocha! Poora episode 👉",
+    "cover_kicker": "EPISODE 1 · HINDI",
+    "cover_title": "Nifty 50 kya hai?"
+  },
+  {
+    "id": "2026-12-17-daily-ep02-hi",
+    "date": "2026-12-17",
+    "kind": "daily",
+    "lang": "hi",
+    "file": "videos/anna/class_ep02_hi.mp4",
+    "caption": "Anna's Class, Episode 2: Share kya hota hai? 🍰 | Hindi\n\nAasha Anna cake se samjhate hain:\n✅ Company ek bada cake hai\n✅ Share uska ek chhota tukda hai\n✅ Share liya matlab company ka chhota sa hissa aapka\n✅ Companies share bechkar paisa jutati hain aur badhti hain\n✅ Company badhe to share ka daam badh sakta hai\n\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: Anna agla kya samjhayein?\n\nRoz shaam ek naya lesson, Hindi mein. Agla: \"NSE aur BSE kya hain?\" Follow karein!\nTelugu mein dekhna hai? Free Aasha Signals app, link bio mein.\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #WhatIsAShare #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep02_hi.mp4",
+    "wa_caption": "Share matlab cake ka tukda? 🍰 Anna samjhate hain! Poora episode 👉",
+    "cover_kicker": "EPISODE 2 · HINDI",
+    "cover_title": "Share kya hota hai?"
+  },
+  {
+    "id": "2026-12-18-daily-ep03-hi",
+    "date": "2026-12-18",
+    "kind": "daily",
+    "lang": "hi",
+    "file": "videos/anna/class_ep03_hi.mp4",
+    "caption": "Anna's Class, Episode 3: NSE aur BSE kya hain? 🏛️ | Hindi\n\nJai Veer kahan hai? 🤔 Aaj Aasha akele seekhti hai:\n✅ Share stock exchange par khareede-beche jaate hain, shares ki ek badi sabzi mandi jaisa\n✅ BSE 1875 mein shuru hua, Asia ke sabse purane exchanges mein se ek. NSE 1990s mein aaya\n✅ Nifty 50 NSE ka report card hai. Sensex (30 companies) BSE ka\n✅ India mein lagbhag 10 mein se 1 log hi invest karte hain. America mein 10 mein se 6\n\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: Anna agla kya samjhayein?\n\nRoz shaam ek naya lesson, Hindi mein. Agla: \"Share ka price kyun badalta hai?\" Follow karein!\nTelugu mein dekhna hai? Free Aasha Signals app, link bio mein.\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #NSE #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep03_hi.mp4",
+    "wa_caption": "Jai Veer kahan hai? 🤔 Share kahan khareedte hain? Aasha akele pata karti hai! Poora episode 👉",
+    "cover_kicker": "EPISODE 3 · HINDI",
+    "cover_title": "NSE aur BSE kya hain?"
+  },
+  {
+    "id": "2026-12-19-daily-ep04-hi",
+    "date": "2026-12-19",
+    "kind": "daily",
+    "lang": "hi",
+    "file": "videos/anna/class_ep04_hi.mp4",
+    "caption": "Anna's Class, Episode 4: Share ka price upar-neeche kyun hota hai? 🍬 | Hindi\n\nJai Veer wapas aa gaya, aur uska top secret project tha mango toffee stall!\n✅ Khareedne wale zyada, bechne wale kam: daam badhta hai\n✅ Bechne wale zyada, khareedne wale kam: daam girta hai\n✅ Khabar mood badalti hai: munafa, bade order, nuksaan\n✅ Roz daam uchhalte hain. Saalon mein business zyada maayne rakhta hai\n\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: Anna agla kya samjhayein?\n\nRoz shaam ek naya lesson, Hindi mein. Agla: \"Profit kya hota hai?\" Follow karein!\nTelugu mein dekhna hai? Free Aasha Signals app, link bio mein.\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #SharePrice #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep04_hi.mp4",
+    "wa_caption": "Jai Veer toffee business ke saath wapas! 🍬 Share price ke baare mein kya sikhata hai? Poora episode 👉",
+    "cover_kicker": "EPISODE 4 · HINDI",
+    "cover_title": "Share ka price upar-neeche kyun hota hai?"
+  },
+  {
+    "id": "2026-12-20-daily-ep05-hi",
+    "date": "2026-12-20",
+    "kind": "daily",
+    "lang": "hi",
+    "file": "videos/anna/class_ep05_hi.mp4",
+    "caption": "Anna's Class, Episode 5: Profit kya hota hai? 💰 | Hindi\n\nJai Veer ne toffee stall se ₹80 profit kamaya... phir thoda kha gaya! 🍬😂\n✅ Profit = bikri minus kharcha\n✅ Listed companies har 3 mahine results batati hain (quarterly results)\n✅ Umeed se behtar: daam aksar badhta hai\n✅ Umeed se kharab: daam gir sakta hai, chahe profit badha ho\n\n📤 Yeh video us dost ko bhejiye jo share market seekhna chahta hai\n💬 Comment karein: Anna agla kya samjhayein?\n\nRoz shaam ek naya lesson, Hindi mein. Agla: \"Dividend kya hota hai?\" Follow karein!\nTelugu mein dekhna hai? Free Aasha Signals app, link bio mein.\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#ShareMarketHindi #StockMarketIndia #QuarterlyResults #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep05_hi.mp4",
+    "wa_caption": "Jai Veer ne ₹80 profit kamaya... phir kha gaya! 🍬😂 Profit kya hai? Poora episode 👉",
+    "cover_kicker": "EPISODE 5 · HINDI",
+    "cover_title": "Profit kya hota hai?"
   }
 ]
