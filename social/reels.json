@@ -61,20 +61,21 @@
     "note": "Not posted: from 16 Dec the evening episode is in Hindi"
   },
   {
-    "id": "2026-12-16-short-ep01-te",
+    "id": "hold-short-ep01-te",
     "date": "2026-12-16",
     "kind": "short",
     "slot": "short",
     "lang": "te",
     "file": "videos/anna/shorts/ep01_te.mp4",
     "caption": "Nifty 50 ante enti? Simple Telugu lo | Anna's Class\n\nNifty ante chocolate aa? 🍫 Aasha & Jai Veer Aasha Anna ni adigaru!\nShare market ni simple Telugu lo nerchukondi, 1 minute lo.\n\n📲 Full episode Telugu lo: free Aasha Signals app (link bio lo)\n📤 Share market nerchukovali anukune friend ki ee video pampandi\n💬 Comment cheyyandi: mee next question enti? Anna chepthadu!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #ShareMarketTelugu #Nifty50 #FinancialLiteracy #AashaSignals",
-    "approved": true,
+    "approved": false,
     "cover_kicker": "ANNA'S CLASS · TELUGU",
-    "cover_title": "Nifty 50 ante enti?"
+    "cover_title": "Nifty 50 ante enti?",
+    "note": "Not posted: the Telugu Nifty 50 Reel is already on Instagram"
   },
   {
-    "id": "2026-12-17-short-ep02-te",
-    "date": "2026-12-17",
+    "id": "2026-12-16-short-ep02-te",
+    "date": "2026-12-16",
     "kind": "short",
     "slot": "short",
     "lang": "te",
@@ -85,8 +86,8 @@
     "cover_title": "Share ante enti?"
   },
   {
-    "id": "2026-12-18-short-ep03-te",
-    "date": "2026-12-18",
+    "id": "2026-12-17-short-ep03-te",
+    "date": "2026-12-17",
     "kind": "short",
     "slot": "short",
     "lang": "te",
@@ -97,8 +98,8 @@
     "cover_title": "NSE, BSE ante enti?"
   },
   {
-    "id": "2026-12-19-short-ep04-te",
-    "date": "2026-12-19",
+    "id": "2026-12-18-short-ep04-te",
+    "date": "2026-12-18",
     "kind": "short",
     "slot": "short",
     "lang": "te",
@@ -109,8 +110,8 @@
     "cover_title": "Share price enduku perugutundi, taggutundi?"
   },
   {
-    "id": "2026-12-20-short-ep05-te",
-    "date": "2026-12-20",
+    "id": "2026-12-19-short-ep05-te",
+    "date": "2026-12-19",
     "kind": "short",
     "slot": "short",
     "lang": "te",
