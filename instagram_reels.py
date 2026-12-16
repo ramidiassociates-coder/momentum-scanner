@@ -4,13 +4,16 @@ How it works
 - Videos are the files the app already plays (videos/anna/...); Instagram fetches them from the public repository.
 - social/reels.json lists each post: date (IST), kind, language, video path, caption, and "approved".
   Only entries with "approved": true are ever posted. Posted ones are recorded in social/posted.json.
-- The "Instagram reels" GitHub Action posts the approved videos due that day: the full episode in the evening
-  (slot "main") and, from entries with "slot": "short", a Hindi/Telugu cut under 1 minute at lunchtime.
+- The "Instagram reels" GitHub Action posts two full episodes a day: Hindi in the evening (slot "main") and
+  Telugu at midday (slot "midday"). Each slot's entries form a series: every day the next unposted one goes out.
+- Before every post it reads the page's own Reels from Instagram and skips any episode already there in that
+  language, even one posted by hand, so the page never shows the same episode twice.
 
     python instagram_reels.py --check             # is the token working? which account? when does it expire?
     python instagram_reels.py --publish           # post today's approved video (if any)
     python instagram_reels.py --publish --dry-run # show what would be posted, post nothing
-    python instagram_reels.py --publish --slot short  # post today's short Reel now
+    python instagram_reels.py --publish --slot midday # post today's Telugu episode now
+    python instagram_reels.py --audit             # list what is on Instagram and what will post next
     python instagram_reels.py --refresh           # renew the 60-day token (and save it, if GH_SECRETS_TOKEN is set)
 
 Settings (GitHub repository secrets)
@@ -248,28 +251,126 @@ def cover_url(item: dict) -> str | None:
 
 # ------------------------------------------------------------------ publish
 def slot_of(item: dict) -> str:
-    """'main' = the full episode in the evening; 'short' = the under-1-minute Hindi/Telugu Reel at lunchtime."""
-    return item.get("slot", "main")
+    """'main' = Hindi episode in the evening; 'midday' = Telugu episode at lunchtime ('short' is an old name)."""
+    sl = item.get("slot", "main")
+    return "midday" if sl == "short" else sl
 
 
-def due(queue: list, posted: list, day: dt.date, slot: str = "main") -> dict | None:
+def due(queue: list, posted: list, day: dt.date, slot: str = "main", any_date: bool = True) -> dict | None:
+    """The next approved, unposted entry of this slot's series. Each slot posts one a day, in date order, so a
+    skipped or missed day never leaves a gap: dates set the order (and, with any_date=False, "not before")."""
     done = {p["id"] for p in posted}
     by_id = {q["id"]: q for q in queue}
     done_files = {by_id[i]["file"] for i in done if i in by_id}   # never post the same video twice
-    ready = [q for q in queue if q.get("approved") is True and q["id"] not in done and q["file"] not in done_files
-             and slot_of(q) == slot
-             and day - dt.timedelta(days=2) <= dt.date.fromisoformat(q["date"]) <= day]
-    # today's post first; a post missed in the last 2 days (e.g. approved late) goes out after it
-    ready.sort(key=lambda q: (q["date"] != day.isoformat(), q["date"]))
-    return ready[0] if ready else None
+    ready = [(i, q) for i, q in enumerate(queue) if q.get("approved") is True and q["id"] not in done
+             and q["file"] not in done_files and slot_of(q) == slot
+             and day - dt.timedelta(days=30) <= dt.date.fromisoformat(q["date"])
+             and (any_date or dt.date.fromisoformat(q["date"]) <= day)]
+    ready.sort(key=lambda iq: (iq[1]["date"], iq[0]))
+    return ready[0][1] if ready else None
+
+
+# ------------------------------------------------------------------ what is already on Instagram
+
+import re as _re
+
+TOPIC_WORDS = {   # caption words that name an episode (for Reels posted by hand, matched with the language)
+    "ep01": ["nifty", "నిఫ్టీ", "निफ्टी"],
+    "ep02": ["what is a share", "share ante", "share kya", "షేర్ అంటే", "शेयर क्या"],
+    "ep03": ["nse", "bse", "ఎన్ఎస్ఈ", "బీఎస్ఈ", "एनएसई"],
+    "ep04": ["prices go up", "price enduku", "price kyun", "upar-neeche", "ధర ఎందుకు", "दाम क्यों"],
+    "ep05": ["what is profit", "profit ante", "profit kya", "లాభం అంటే", "मुनाफा क्या", "प्रॉफिट"],
+}
+
+
+def key_of_file(path: str) -> tuple[str, str] | None:
+    """('ep01', 'te') for videos/anna/class_ep01_te.mp4, teasers/ep01_te.mp4, shorts/ep01_te.mp4;
+    ('weekend-2026-12-11', 'hi') for videos/anna/2026-12-11_hi.mp4."""
+    name = Path(path).stem
+    m = _re.search(r"(ep\d+)_(en|hi|te)$", name)
+    if m:
+        return m.group(1), m.group(2)
+    m = _re.match(r"(\d{4}-\d{2}-\d{2})_(en|hi|te)$", name)
+    return (f"weekend-{m.group(1)}", m.group(2)) if m else None
+
+
+def duration(src: str) -> float | None:
+    import subprocess
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src],
+                             capture_output=True, text=True, timeout=90).stdout.strip()
+        return float(out) if out else None
+    except Exception:
+        return None
+
+
+def known_durations() -> list[tuple[float, tuple[str, str], str]]:
+    """Length of every video we have (full episodes, teasers, short cuts) -> its (episode, language)."""
+    out = []
+    for f in sorted((ROOT / "videos" / "anna").rglob("*.mp4")):
+        k, d = key_of_file(str(f)), duration(str(f))
+        if k and d:
+            out.append((d, k, str(f.relative_to(ROOT))))
+    return out
+
+
+def caption_key(caption: str) -> tuple[str, str] | None:
+    """(episode, language) from a caption, for a Reel whose video we can't match: needs both clues."""
+    c = _re.sub(r"#\S+", " ", caption or "").lower()
+    lang = ("te" if _re.search(r"[\u0c00-\u0c7f]", c) or "telugu" in c else
+            "hi" if _re.search(r"[\u0900-\u097f]", c) or "hindi" in c else None)
+    m = _re.search(r"(?:episode|ఎపిసోడ్|एपिसोड)\s*(\d+)", c)
+    ep = f"ep{int(m.group(1)):02d}" if m else next((e for e, ws in TOPIC_WORDS.items() if any(w in c for w in ws)), None)
+    if "masala" in c or "మసాలా" in c or "मसाला" in c:
+        ep = None   # weekend story: matched by video length only
+    return (ep, lang) if ep and lang else None
+
+
+def instagram_posts(me: dict | None = None) -> list[dict]:
+    """The page's recent videos, each with the (episode, language) it shows, found from the video's exact length
+    (Instagram keeps it to a fraction of a second) or, failing that, from its caption."""
+    me = me or check()
+    js = ig("GET", f"{me['user_id']}/media", limit="60",
+            fields="id,caption,media_type,media_product_type,media_url,permalink,timestamp")
+    known = known_durations()
+    posts = []
+    for m in js.get("data", []):
+        if m.get("media_type") != "VIDEO":
+            continue
+        d = duration(m["media_url"]) if m.get("media_url") else None
+        near = sorted((abs(kd - d), k, f) for kd, k, f in known) if d else []
+        key, how = None, ""
+        if near and near[0][0] <= 0.12 and (len(near) == 1 or near[1][0] > 0.12 or near[1][1] == near[0][1]):
+            key, how = near[0][1], f"video length {d:.2f}s = {near[0][2]}"
+        else:
+            key = caption_key(m.get("caption", ""))
+            how = "caption" if key else f"unknown (length {d:.2f}s)" if d else "unknown"
+        posts.append({**m, "key": key, "how": how, "length": d})
+    return posts
+
+
+def on_instagram(item: dict, posts: list[dict]) -> dict | None:
+    k = key_of_file(item["file"])
+    return next((p for p in posts if k and p["key"] == k), None)
 
 
 def publish(dry_run: bool = False, slot: str = "main") -> bool:
     queue, posted = load(QUEUE), load(POSTED)
-    item = due(queue, posted, today_ist(), slot)
-    if not item:
-        print(f"[reels] nothing approved is due today ({slot} slot)")
-        return False
+    posts = instagram_posts() if (dry_run is False or os.environ.get("IG_ACCESS_TOKEN")) else []
+    while True:
+        item = due(queue, posted, today_ist(), slot)
+        if not item:
+            print(f"[reels] nothing approved is due today ({slot} slot)")
+            return False
+        there = on_instagram(item, posts)
+        if not there:
+            break
+        print(f"[reels] {item['id']} is already on Instagram ({there.get('permalink')}, {there['how']}): skipped")
+        if dry_run:
+            return False
+        posted.append({"id": item["id"], "skipped": "already on Instagram", "permalink": there.get("permalink", ""),
+                       "checked_at": dt.datetime.now(IST).isoformat(timespec="minutes")})
+        save(POSTED, posted)
     caption = item["caption"].rstrip()
     if DISCLAIMER.lower() not in caption.lower():
         caption += "\n\n" + DISCLAIMER
@@ -316,8 +417,6 @@ def publish(dry_run: bool = False, slot: str = "main") -> bool:
                    "posted_at": dt.datetime.now(IST).isoformat(timespec="minutes")})
     save(POSTED, posted)
     print(f"[reels] posted: {link}")
-    if slot != "main":   # the WhatsApp kit is for the evening episode only
-        return True
     try:
         whatsapp_kit(item, link)
     except Exception as e:   # never fail the post because of this
@@ -337,16 +436,15 @@ POST_TIME = {0: (20, 0),    # Monday 8 PM
              4: (20, 30),   # Friday 8:30 PM
              5: (12, 0),    # Saturday 12 noon
              6: (18, 0)}    # Sunday 6 PM
-# Second, shorter Reel each day (slot "short"): a Hindi or Telugu cut under 1 minute, at lunchtime when people
-# scroll on breaks. Short Reels are watched to the end more often, which is what gets them shown to new people.
-SHORT_TIME = {0: (13, 0), 1: (13, 0), 2: (13, 0), 3: (13, 0), 4: (13, 0),
+# Second episode each day (slot "midday", Telugu), at lunchtime: India's second scrolling peak after the evening.
+MIDDAY_TIME = {0: (13, 0), 1: (13, 0), 2: (13, 0), 3: (13, 0), 4: (13, 0),
               5: (18, 0),   # Saturday 6 PM (the episode posts at 12 noon)
               6: (13, 0)}
 EARLY_START_MIN = 75   # a scheduled run that starts up to this many minutes early waits for the posting time
 
 
 def post_time(day: dt.date, slot: str = "main") -> dt.datetime:
-    h, m = (SHORT_TIME if slot == "short" else POST_TIME)[day.weekday()]
+    h, m = (MIDDAY_TIME if slot in ("midday", "short") else POST_TIME)[day.weekday()]
     return dt.datetime(day.year, day.month, day.day, h, m, tzinfo=IST)
 
 
@@ -364,19 +462,15 @@ def posted_today(slot: str) -> bool:
                for p in load(POSTED))
 
 
-def scheduled():
-    """What a scheduled run does: find the slot (short at lunchtime, main episode in the evening) whose time is
-    near, wait for it and post; after it (GitHub often starts runs late), post at once. One Reel per slot a day,
-    and a late run never posts a slot once the next slot's window has opened."""
-    import time
-    now = dt.datetime.now(IST)
-    early = dt.timedelta(minutes=EARLY_START_MIN)
-    slots = sorted(("short", "main"), key=lambda sl: post_time(now.date(), sl))
+def slot_now(now: dt.datetime, early_min: int = EARLY_START_MIN) -> str | None:
+    """The slot to post now, if any: its time is less than early_min minutes away or has passed (GitHub often
+    starts runs late), the next slot's window hasn't opened, it hasn't posted today and something is queued."""
+    early = dt.timedelta(minutes=early_min)
+    slots = sorted(("midday", "main"), key=lambda sl: post_time(now.date(), sl))
     for i, slot in enumerate(slots):
-        target = post_time(now.date(), slot)
-        if now < target - early:
+        if now < post_time(now.date(), slot) - early:
             continue
-        if i + 1 < len(slots) and now >= post_time(now.date(), slots[i + 1]) - early:
+        if i + 1 < len(slots) and now >= post_time(now.date(), slots[i + 1]) - dt.timedelta(minutes=EARLY_START_MIN):
             continue   # too late for this slot: the next one's turn
         if posted_today(slot):
             print(f"[reels] the {slot} Reel was already posted today")
@@ -384,17 +478,42 @@ def scheduled():
         if not due(load(QUEUE), load(POSTED), now.date(), slot):
             print(f"[reels] nothing approved is due for the {slot} slot")
             continue
-        if now < target:
-            wait = (target - now).total_seconds()
-            print(f"[reels] waiting {int(wait // 60)} min for the {slot} posting time "
-                  f"({post_time_label(now.date(), slot)} IST)")
-            time.sleep(wait)
-            if posted_today(slot):
-                print(f"[reels] the {slot} Reel was posted while waiting")
-                return
-        publish(False, slot)
+        return slot
+    return None
+
+
+def gate() -> bool:
+    """Cheap check for the 15-minute schedule: is a Reel due within the next 15 minutes or overdue?
+    Writes go=true/false to GITHUB_OUTPUT so the workflow skips the slow steps otherwise."""
+    slot = slot_now(dt.datetime.now(IST), early_min=15)
+    print(f"[reels] gate: {'post the ' + slot + ' Reel' if slot else 'nothing to post now'}")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write(f"go={'true' if slot else 'false'}\n")
+    return bool(slot)
+
+
+def scheduled():
+    """What a scheduled run does: find the slot (Telugu at midday, Hindi in the evening) whose time is
+    near, wait for it and post; after it, post at once. One Reel per slot a day, and a late run never posts a
+    slot once the next slot's window has opened."""
+    import time
+    now = dt.datetime.now(IST)
+    slot = slot_now(now)
+    if not slot:
+        print("[reels] no slot is due now")
         return
-    print("[reels] no slot is due now")
+    target = post_time(now.date(), slot)
+    if now < target:
+        wait = (target - now).total_seconds()
+        print(f"[reels] waiting {int(wait // 60)} min for the {slot} posting time "
+              f"({post_time_label(now.date(), slot)} IST)")
+        time.sleep(wait)
+        if posted_today(slot):
+            print(f"[reels] the {slot} Reel was posted while waiting")
+            return
+    publish(False, slot)
 
 
 def morning_teaser() -> bool:
@@ -449,6 +568,36 @@ def whatsapp_kit(item: dict, link: str, title: str | None = None, intro: str | N
     print(f"[reels] WhatsApp status kit: {r.json().get('html_url')}")
 
 
+def audit():
+    """Read-only report: every video on the page with the episode and language it shows, any episode that is
+    there twice, and what each slot will post next (skipping what is already there)."""
+    posts = instagram_posts()
+    print(f"[audit] {len(posts)} videos on the page (newest first):")
+    for p in posts:
+        first = (p.get("caption") or "").strip().splitlines()[:1]
+        k = f"{p['key'][0]} {p['key'][1]}" if p["key"] else "?"
+        print(f"  {p['timestamp'][:16]}  {k:22s} {p.get('permalink', '')}  [{p['how']}]  {first[0][:70] if first else ''}")
+    seen = {}
+    for p in posts:
+        if p["key"]:
+            seen.setdefault(p["key"], []).append(p.get("permalink", ""))
+    dups = {k: v for k, v in seen.items() if len(v) > 1}
+    print("[audit] episodes on the page more than once: " + (", ".join(f"{k[0]} {k[1]} x{len(v)}" for k, v in dups.items()) or "none"))
+    queue, posted = load(QUEUE), load(POSTED)
+    for slot in ("midday", "main"):
+        plan, ps, day = [], list(posted), today_ist()
+        for _ in range(8):
+            item = due(queue, ps, day, slot, any_date=True)
+            if not item:
+                break
+            there = on_instagram(item, posts)
+            plan.append(f"{item['id']}" + (f" -> SKIP, already on Instagram {there.get('permalink')}" if there else ""))
+            ps.append({"id": item["id"]})
+        print(f"[audit] next in the {slot} slot ({post_time_label(day, slot)} IST today):")
+        for line in plan or ["(nothing queued)"]:
+            print("  " + line)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -458,7 +607,9 @@ if __name__ == "__main__":
     ap.add_argument("--diagnose", action="store_true")
     ap.add_argument("--morning", action="store_true")
     ap.add_argument("--scheduled", action="store_true")
-    ap.add_argument("--slot", choices=["main", "short"], default="main")
+    ap.add_argument("--slot", choices=["main", "midday"], default="main")
+    ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--gate", action="store_true")
     a = ap.parse_args()
     if a.scheduled:
         scheduled()
@@ -475,5 +626,9 @@ if __name__ == "__main__":
             raise SystemExit(1)
     if a.refresh:
         refresh()
+    if a.gate:
+        gate()
+    if a.audit:
+        audit()
     if a.publish:
         publish(a.dry_run, a.slot)

@@ -129,7 +129,7 @@ Each new episode is added to the app (`videos/anna/`) and to `social/reels.json`
 "approve", or edit the file on GitHub). To stop a post, set it back to `false` before the posting time (Mon 8 PM, Tue 7 PM, Wed 7:30 PM, Thu 8 PM, Fri 8:30 PM, Sat 12 noon, Sun 6 PM IST).
 
 To post right now instead of waiting: **Actions > Instagram reels > Run workflow**, mode **publish**
-(or **publish-short** for today's short Hindi/Telugu Reel).
+(or **publish-midday** for today's Telugu episode).
 
 ### Collaborator posts (show every Reel on your personal profile too)
 
@@ -167,15 +167,13 @@ What the automation now does:
 
 | Change | Why |
 |---|---|
-| **Evening episode in Hindi** from 16 Dec (Episodes 1-5 again, from the start, then new ones). English episodes stay in the app | Hindi reaches the most people in India; a new page grows faster in one main language |
-| **Second Reel every day at 1 PM IST** (Saturday 6 PM): a Telugu cut of an episode, under 1 minute (`videos/anna/shorts/`, `"slot": "short"` in `social/reels.json`) | Short Reels are watched to the end far more often than 2-3 minute ones, and Hindi and Telugu reach people the English episodes never reach. Lunchtime is the second scrolling peak in India after the evening |
-| The short opens on a question card ("Share kya hota hai?") and ends with "full episode in Hindi/Telugu in the free app, link in bio" plus a Follow banner | Hook in the first second; sends people to the app (the goal), not to an English episode |
+| **Two full episodes a day, no English**: Telugu at 1 PM IST (Saturday 6 PM, `"slot": "midday"`) and Hindi in the evening (per-day best time, slot `main`). Each slot is a series: every day the next unposted episode goes out | Hindi and Telugu reach people the English episodes never reached; lunchtime and evening are India's two scrolling peaks |
+| **No duplicates, ever**: before each post the poster reads the page's Reels from Instagram, works out which episode and language each one is (from the video's exact length, or the caption for hand posts) and skips an episode already there, then posts the next one. Skips are logged in `social/posted.json` | A page with repeats looks careless to new visitors |
 | Captions start with the question people search for ("Nifty 50 kya hai? Simple Hindi mein"), then ask for a **send** ("send this to a friend who...") and a **comment** ("what is your next question?") | Instagram search reads captions; sends and comments push reach |
 | At most 5 hashtags, including a language tag (#ShareMarketHindi, #StockMarketTelugu) | Instagram allows only 5 hashtags per post since Dec 2025 |
 
-To add shorts for a new episode: cut the WhatsApp teaser before its last 5 s "tap the link below" card, add the
-Instagram end card (`anna-video/kids/source_v2/ig_short.sh` and `ig_card.py` in the project files), save as
-`videos/anna/shorts/<ep>_<lang>.mp4` and add an entry with `"slot": "short"`.
+To check the page at any time: **Actions > Instagram reels > Run workflow**, mode **audit**. It lists every video on the
+page with its episode and language, any episode that is there twice, and what each slot posts next. It posts nothing.
 
 What only you can do (5-10 minutes a day, in the Instagram app):
 
