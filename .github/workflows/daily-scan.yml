@@ -2,11 +2,24 @@ name: Daily scan
 
 on:
   schedule:
-    - cron: "16 11 * * 1-5"   # 4:45 PM IST, Monday to Friday (after NSE close); skipped on NSE holidays
+    # GitHub often starts scheduled runs many hours late, or drops them (the 14 and 15 Dec scans never ran and the
+    # app stayed on 11 Dec). So there are several tries each weekday evening and early the next morning. A try
+    # scans only if the last finished trading day is not scanned yet (market_calendar.py --need-scan), never while
+    # the market is open, and e-mails/Instagram go out only once per new scan.
+    - cron: "16 11 * * 1-5"   # 4:46 PM IST, Monday to Friday
+    - cron: "5 12 * * 1-5"    # 5:35 PM IST
+    - cron: "10 13 * * 1-5"   # 6:40 PM IST
+    - cron: "25 14 * * 1-5"   # 7:55 PM IST
+    - cron: "40 15 * * 1-5"   # 9:10 PM IST
+    - cron: "10 17 * * 1-5"   # 10:40 PM IST
+    - cron: "35 19 * * 1-5"   # 1:05 AM IST (next day)
+    - cron: "20 0 * * 2-6"    # 5:50 AM IST next morning: catch-up for the previous trading day
+    - cron: "5 2 * * 2-6"     # 7:35 AM IST next morning: last catch-up before the market opens
   workflow_dispatch: {}        # lets you run it by hand from the Actions tab
 
 permissions:
   contents: write
+  actions: write      # to start the Instagram recap once a new scan is saved
 
 concurrency:          # never run two scans at once (they would fight over the results files)
   group: daily-scan
@@ -14,9 +27,10 @@ concurrency:          # never run two scans at once (they would fight over the r
 
 jobs:
   market-closed:
-    # GitHub sometimes starts scheduled runs many hours late. A scan while the market is open would use a
-    # half-finished day's prices (on 11 Dec a late run at 9:52 AM IST emptied the Swing trades list).
-    # So a scheduled run that starts on a weekday between 9:00 AM and 3:40 PM IST is skipped.
+    # A scheduled run that starts while the market is open (weekday 9:00 AM to 3:40 PM IST) would use a
+    # half-finished day's prices (on 11 Dec a late run at 9:52 AM IST emptied the Swing trades list), so it is
+    # skipped. A run on a weekend or holiday, or after the last trading day is already scanned, is skipped too:
+    # it would only repeat the same prices and e-mail everyone the same list again.
     runs-on: ubuntu-latest
     outputs:
       ok: ${{ steps.t.outputs.ok }}
@@ -24,14 +38,7 @@ jobs:
       - uses: actions/checkout@v4   # for market_calendar.py (NSE holidays) and the last scan's date
       - id: t
         run: |
-          now=$(TZ=Asia/Kolkata date +%H%M); dow=$(TZ=Asia/Kolkata date +%u)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$dow" -le 5 ] && [ "$now" -ge 0900 ] && [ "$now" -lt 1540 ]; then
-            echo "It is $now IST on a weekday and the market is open: skipping. The next evening run will scan."
-            echo "ok=no" >> "$GITHUB_OUTPUT"
-          elif [ "${{ github.event_name }}" = "schedule" ] && ! python3 market_calendar.py --need-scan; then
-            # an NSE holiday (or a weekend) and the last trading day is already scanned: a scan would only repeat
-            # the same prices and e-mail everyone the same list again. The "Market closed day" workflow
-            # updates the news and the holiday summary instead.
+          if [ "${{ github.event_name }}" = "schedule" ] && ! python3 market_calendar.py --need-scan; then
             echo "ok=no" >> "$GITHUB_OUTPUT"
           else
             echo "ok=yes" >> "$GITHUB_OUTPUT"
@@ -49,6 +56,8 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Note the last scan's date
+        run: echo "BEFORE=$(python market_calendar.py --last-scan)" >> "$GITHUB_ENV"
       - name: Run full NSE scan
         run: python scanner.py --top 10
       - name: Build mutual fund screener
@@ -72,10 +81,14 @@ jobs:
           git config user.name "daily-scan-bot"
           git config user.email "actions@users.noreply.github.com"
           git add results/*.csv results/*.json nse_equity_list.csv || true
-          git diff --cached --quiet || git commit -m "Daily scan $(date -u +%F)"
+          AFTER=$(python market_calendar.py --last-scan)
+          echo "AFTER=$AFTER" >> "$GITHUB_ENV"
+          echo "Scan date before: $BEFORE, after: $AFTER"
+          git diff --cached --quiet || git commit -m "Daily scan $AFTER (closing prices)"
           git pull --rebase -X theirs origin main   # keep this scan's results if files changed meanwhile
           git push
       - name: E-mail the daily update to subscribers (skipped until the e-mail secrets are added)
+        if: env.AFTER != env.BEFORE || github.event_name == 'workflow_dispatch'
         env:
           SUBSCRIBERS_URL: ${{ secrets.SUBSCRIBERS_URL }}
           SUBSCRIBERS_KEY: ${{ secrets.SUBSCRIBERS_KEY }}
@@ -84,3 +97,8 @@ jobs:
           APP_URL: ${{ secrets.APP_URL }}
           UNSUB_SECRET: ${{ secrets.UNSUB_SECRET }}
         run: python notify.py --send || echo "E-mail step failed"
+      - name: Instagram recap (once per new scan)
+        if: env.AFTER != env.BEFORE || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run instagram.yml --repo "${{ github.repository }}" --ref main -f kind=recap || echo "Could not start the Instagram recap"

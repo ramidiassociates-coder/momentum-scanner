@@ -1,12 +1,9 @@
 name: Instagram post
 
 # Builds a ready-to-post Instagram carousel (images + caption) and e-mails it to INSTAGRAM_TO.
-# Weekdays: market recap, right after the daily scan finishes. Weekends: a lesson from the Learn corner.
+# Weekdays: market recap, started by the Daily scan workflow once a new scan is saved (not by its skipped tries). Weekends: a lesson from the Learn corner.
 # Download the images any time from the run's "instagram-post" artifact (Actions tab > this workflow > a run).
 on:
-  workflow_run:
-    workflows: ["Daily scan"]
-    types: [completed]
   schedule:
     - cron: "30 3 * * 0,6"   # 9:00 AM IST, Saturday and Sunday: weekend lesson
   workflow_dispatch:
@@ -19,7 +16,6 @@ on:
 
 jobs:
   post:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
