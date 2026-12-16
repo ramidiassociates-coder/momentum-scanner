@@ -256,9 +256,9 @@ def slot_of(item: dict) -> str:
     return "midday" if sl == "short" else sl
 
 
-def due(queue: list, posted: list, day: dt.date, slot: str = "main", any_date: bool = False) -> dict | None:
-    """The next approved, unposted entry of this slot's series whose date has come (dates mean "not before").
-    any_date=True also takes a later one: used when today's entry was skipped as already on Instagram."""
+def due(queue: list, posted: list, day: dt.date, slot: str = "main", any_date: bool = True) -> dict | None:
+    """The next approved, unposted entry of this slot's series. Each slot posts one a day, in date order, so a
+    skipped or missed day never leaves a gap: dates set the order (and, with any_date=False, "not before")."""
     done = {p["id"] for p in posted}
     by_id = {q["id"]: q for q in queue}
     done_files = {by_id[i]["file"] for i in done if i in by_id}   # never post the same video twice
@@ -357,9 +357,8 @@ def on_instagram(item: dict, posts: list[dict]) -> dict | None:
 def publish(dry_run: bool = False, slot: str = "main") -> bool:
     queue, posted = load(QUEUE), load(POSTED)
     posts = instagram_posts() if (dry_run is False or os.environ.get("IG_ACCESS_TOKEN")) else []
-    skipped = False
     while True:
-        item = due(queue, posted, today_ist(), slot, any_date=skipped)
+        item = due(queue, posted, today_ist(), slot)
         if not item:
             print(f"[reels] nothing approved is due today ({slot} slot)")
             return False
@@ -372,7 +371,6 @@ def publish(dry_run: bool = False, slot: str = "main") -> bool:
         posted.append({"id": item["id"], "skipped": "already on Instagram", "permalink": there.get("permalink", ""),
                        "checked_at": dt.datetime.now(IST).isoformat(timespec="minutes")})
         save(POSTED, posted)
-        skipped = True
     caption = item["caption"].rstrip()
     if DISCLAIMER.lower() not in caption.lower():
         caption += "\n\n" + DISCLAIMER
