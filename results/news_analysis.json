@@ -2176,5 +2176,17 @@
 "RENUKA|Tax / regulatory order|2026-12-15 23:56": {
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"XTRANET|Strong results|2026-12-15 19:06": {
+"verdict": "🟢 Strong: sales and profit both up well",
+"tone_hint": "positive",
+"quarter": "Sep 2026",
+"sales_yoy": 139.1,
+"profit_yoy": 366.7,
+"sales_qoq": 120.0,
+"profit_qoq": 133.3,
+"margin": 20.0,
+"margin_prev_year": 12.0,
+"analysis": "Sep 2026 quarter vs a year ago: sales up 139%, net profit up 367%; operating margin 20% (was 12%): more profit on each ₹100 of sales; vs last quarter: sales up 120%, profit up 133%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
 }
 }
