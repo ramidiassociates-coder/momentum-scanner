@@ -8,8 +8,10 @@ Holidays come from NSE's circular for the year (equity / F&O segment). NSE publi
 mid-December: add it to NSE_HOLIDAYS below when it comes out. Until then the year is treated as weekends only.
 
 Run: python market_calendar.py              (today's status)
-     python market_calendar.py --need-scan  (exit 0 if the evening scan should run, 1 if it would only repeat
-                                             the last trading day's scan; used by the daily-scan workflow)
+     python market_calendar.py --need-scan  (exit 0 if a scheduled scan should run now, 1 if the market is open
+                                             or the last finished trading day is already scanned; used by the
+                                             daily-scan workflow)
+     python market_calendar.py --last-scan  (prints the scan_date of results/latest.csv)
      python market_calendar.py --closed     (exit 0 if the market is closed all day today, else 1)
 """
 from __future__ import annotations
@@ -175,22 +177,38 @@ def _latest_scan_date() -> str:
         return ""
 
 
-def need_scan(now: dt.datetime | None = None) -> bool:
-    """Should the evening scan run? Not if the last trading day is already scanned and today is closed: a scan on
-    a holiday only repeats the last trading day's prices (and would e-mail everyone the same list again)."""
+SCAN_AFTER = dt.time(15, 40)   # the day's closing prices are in by then
+
+
+def scan_target(now: dt.datetime | None = None) -> dt.date:
+    """The trading day whose closing prices the scan should have now: today after the close on a trading day,
+    otherwise the last trading day before today."""
     now = now or now_ist()
     today = now.date()
-    if is_trading_day(today):
-        return True
-    return _latest_scan_date() < prev_trading_day(today).isoformat()
+    if is_trading_day(today) and now.time() >= SCAN_AFTER:
+        return today
+    return prev_trading_day(today)
+
+
+def need_scan(now: dt.datetime | None = None) -> bool:
+    """Should a scheduled scan run now? GitHub often starts scheduled runs hours late or drops them, so the
+    workflow tries several times each evening and early morning. A try scans only if the last finished trading
+    day is not scanned yet, and never while the market is open (prices would be half a day's)."""
+    now = now or now_ist()
+    if is_trading_day(now.date()) and dt.time(9, 0) <= now.time() < SCAN_AFTER:
+        return False
+    return _latest_scan_date() < scan_target(now).isoformat()
 
 
 if __name__ == "__main__":
     t = now_ist()
+    if "--last-scan" in sys.argv:
+        print(_latest_scan_date())
+        sys.exit(0)
     if "--need-scan" in sys.argv:
         ok = need_scan(t)
         print(f"[calendar] {t:%a %d %b %H:%M} IST, last scan {_latest_scan_date() or 'none'}: "
-              f"{'scan needed' if ok else 'market closed and the last trading day is already scanned'}")
+              f"{'scan needed for ' + scan_target(t).isoformat() if ok else 'nothing to do (market open, or ' + scan_target(t).isoformat() + ' is already scanned)'}")
         sys.exit(0 if ok else 1)
     if "--closed" in sys.argv:
         r = closed_reason(t.date())
