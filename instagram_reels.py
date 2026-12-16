@@ -4,7 +4,7 @@ How it works
 - Videos are the files the app already plays (videos/anna/...); Instagram fetches them from the public repository.
 - social/reels.json lists each post: date (IST), kind, language, video path, caption, and "approved".
   Only entries with "approved": true are ever posted. Posted ones are recorded in social/posted.json.
-- The "Instagram reels" GitHub Action posts two full episodes a day: Hindi in the evening (slot "main") and
+- The "Instagram posts" GitHub Action (instagram-posts.yml) posts two full episodes a day: Hindi in the evening (slot "main") and
   Telugu at midday (slot "midday"). Each slot's entries form a series: every day the next unposted one goes out.
 - Before every post it reads the page's own Reels from Instagram and skips any episode already there in that
   language, even one posted by hand, so the page never shows the same episode twice.
@@ -387,30 +387,38 @@ def publish(dry_run: bool = False, slot: str = "main") -> bool:
     if collab:   # invites these accounts as collaborators: once they accept, the Reel shows on their profile too
         extra["collaborators"] = json.dumps(collab[:3])
         print(f"[reels] collaborator invite: {', '.join('@' + h for h in collab[:3])}")
-    try:
-        c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
-               share_to_feed="true", **extra)
-    except RuntimeError as e:
-        if not extra:
-            raise
-        print(f"[reels] refused with extras ({e}); trying without the collaborator invite")
-        extra.pop("collaborators", None)
+    st = {}
+    for attempt in (1, 2):   # Instagram sometimes fails to fetch the video (error 2207052): one more try
         try:
             c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
                    share_to_feed="true", **extra)
-        except RuntimeError:
-            c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
-                   share_to_feed="true")
-    cid = c["id"]
-    for _ in range(60):   # Instagram downloads and processes the video: usually 1-3 minutes
-        time.sleep(15)
-        st = ig("GET", cid, fields="status_code,status")
+        except RuntimeError as e:
+            if not extra:
+                raise
+            print(f"[reels] refused with extras ({e}); trying without the collaborator invite")
+            extra.pop("collaborators", None)
+            try:
+                c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
+                       share_to_feed="true", **extra)
+            except RuntimeError:
+                c = ig("POST", f"{me['user_id']}/media", media_type="REELS", video_url=url, caption=caption,
+                       share_to_feed="true")
+        cid = c["id"]
+        for _ in range(60):   # Instagram downloads and processes the video: usually 1-3 minutes
+            time.sleep(15)
+            st = ig("GET", cid, fields="status_code,status")
+            if st.get("status_code") == "FINISHED":
+                break
+            if st.get("status_code") in ("ERROR", "EXPIRED"):
+                if attempt == 1:
+                    print(f"[reels] Instagram could not process the video ({st.get('status')}): trying once more")
+                    time.sleep(60)
+                    break
+                raise RuntimeError(f"Instagram could not process the video: {st.get('status')}")
+        else:
+            raise RuntimeError("Instagram took more than 15 minutes to process the video")
         if st.get("status_code") == "FINISHED":
             break
-        if st.get("status_code") in ("ERROR", "EXPIRED"):
-            raise RuntimeError(f"Instagram could not process the video: {st.get('status')}")
-    else:
-        raise RuntimeError("Instagram took more than 15 minutes to process the video")
     pub = ig("POST", f"{me['user_id']}/media_publish", creation_id=cid)
     link = ig("GET", pub["id"], fields="permalink").get("permalink", "")
     posted.append({"id": item["id"], "media_id": pub["id"], "permalink": link,

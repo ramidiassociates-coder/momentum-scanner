@@ -97,7 +97,7 @@ The generator (`instagram.py`) follows these rules automatically. If you edit th
 
 ## 8. Automatic posting of Anna's Class videos (Reels)
 
-Once this is set up, the **Instagram reels** GitHub Action posts the approved video due that day, every evening
+Once this is set up, the **Instagram posts** GitHub Action posts the approved video due that day, every evening
 at **7:00 PM IST**, using Instagram's official API. You never share your password with anyone.
 
 Schedule (from the series bible): Mon–Fri daily lesson, Saturday Weekend Market Masala, Sunday funny video.
@@ -114,7 +114,7 @@ in `social/posted.json`.
 | 4. In the app: **Instagram > API setup with Unified login > Create new configuration**. Token: **System-user access token** (never expires). Assets: tick your **Instagram account**. Permissions: keep **instagram_basic** and **instagram_content_publish**. Save. | Meta app dashboard | 4 min |
 | 5. Generate the token for that configuration and copy it (it starts with `EAA`). Also note the **Instagram account ID** shown next to the account (a long number). | Meta app dashboard | 2 min |
 | 6. GitHub repository > **Settings > Secrets and variables > Actions > New repository secret**. Add `IG_ACCESS_TOKEN` = the token, and `IG_USER_ID` = the Instagram account ID. | GitHub | 2 min |
-| 7. **Actions > Instagram reels > Run workflow**, mode **check**. The log shows "connected to @yourpage". | GitHub | 1 min |
+| 7. **Actions > Instagram posts > Run workflow**, mode **check**. The log shows "connected to @yourpage". | GitHub | 1 min |
 
 The system-user token never expires, so nothing needs renewing. (If you instead use *API setup with Instagram
 login*, its token starts with `IG` and lasts 60 days; then also add a `GH_SECRETS_TOKEN`, a fine-grained GitHub
@@ -128,7 +128,7 @@ Each new episode is added to the app (`videos/anna/`) and to `social/reels.json`
 `"approved": false`. After you watch and approve one, it is switched to `true` (Claude does this when you say
 "approve", or edit the file on GitHub). To stop a post, set it back to `false` before the posting time (Mon 8 PM, Tue 7 PM, Wed 7:30 PM, Thu 8 PM, Fri 8:30 PM, Sat 12 noon, Sun 6 PM IST).
 
-To post right now instead of waiting: **Actions > Instagram reels > Run workflow**, mode **publish**
+To post right now instead of waiting: **Actions > Instagram posts > Run workflow**, mode **publish**
 (or **publish-midday** for today's Telugu episode).
 
 ### Collaborator posts (show every Reel on your personal profile too)
@@ -172,7 +172,7 @@ What the automation now does:
 | Captions start with the question people search for ("Nifty 50 kya hai? Simple Hindi mein"), then ask for a **send** ("send this to a friend who...") and a **comment** ("what is your next question?") | Instagram search reads captions; sends and comments push reach |
 | At most 5 hashtags, including a language tag (#ShareMarketHindi, #StockMarketTelugu) | Instagram allows only 5 hashtags per post since Dec 2025 |
 
-To check the page at any time: **Actions > Instagram reels > Run workflow**, mode **audit**. It lists every video on the
+To check the page at any time: **Actions > Instagram posts > Run workflow**, mode **audit**. It lists every video on the
 page with its episode and language, any episode that is there twice, and what each slot posts next. It posts nothing.
 
 What only you can do (5-10 minutes a day, in the Instagram app):
