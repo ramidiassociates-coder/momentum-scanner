@@ -167,7 +167,8 @@ What the automation now does:
 
 | Change | Why |
 |---|---|
-| **Second Reel every day at 1 PM IST** (Saturday 6 PM): a Hindi or Telugu cut of an episode, under 1 minute (`videos/anna/shorts/`, `"slot": "short"` in `social/reels.json`) | Short Reels are watched to the end far more often than 2-3 minute ones, and Hindi and Telugu reach people the English episodes never reach. Lunchtime is the second scrolling peak in India after the evening |
+| **Evening episode in Hindi** from 16 Dec (Episodes 1-5 again, from the start, then new ones). English episodes stay in the app | Hindi reaches the most people in India; a new page grows faster in one main language |
+| **Second Reel every day at 1 PM IST** (Saturday 6 PM): a Telugu cut of an episode, under 1 minute (`videos/anna/shorts/`, `"slot": "short"` in `social/reels.json`) | Short Reels are watched to the end far more often than 2-3 minute ones, and Hindi and Telugu reach people the English episodes never reach. Lunchtime is the second scrolling peak in India after the evening |
 | The short opens on a question card ("Share kya hota hai?") and ends with "full episode in Hindi/Telugu in the free app, link in bio" plus a Follow banner | Hook in the first second; sends people to the app (the goal), not to an English episode |
 | Captions start with the question people search for ("Nifty 50 kya hai? Simple Hindi mein"), then ask for a **send** ("send this to a friend who...") and a **comment** ("what is your next question?") | Instagram search reads captions; sends and comments push reach |
 | At most 5 hashtags, including a language tag (#ShareMarketHindi, #StockMarketTelugu) | Instagram allows only 5 hashtags per post since Dec 2025 |
