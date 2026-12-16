@@ -462,19 +462,15 @@ def posted_today(slot: str) -> bool:
                for p in load(POSTED))
 
 
-def scheduled():
-    """What a scheduled run does: find the slot (Telugu at midday, Hindi in the evening) whose time is
-    near, wait for it and post; after it (GitHub often starts runs late), post at once. One Reel per slot a day,
-    and a late run never posts a slot once the next slot's window has opened."""
-    import time
-    now = dt.datetime.now(IST)
-    early = dt.timedelta(minutes=EARLY_START_MIN)
+def slot_now(now: dt.datetime, early_min: int = EARLY_START_MIN) -> str | None:
+    """The slot to post now, if any: its time is less than early_min minutes away or has passed (GitHub often
+    starts runs late), the next slot's window hasn't opened, it hasn't posted today and something is queued."""
+    early = dt.timedelta(minutes=early_min)
     slots = sorted(("midday", "main"), key=lambda sl: post_time(now.date(), sl))
     for i, slot in enumerate(slots):
-        target = post_time(now.date(), slot)
-        if now < target - early:
+        if now < post_time(now.date(), slot) - early:
             continue
-        if i + 1 < len(slots) and now >= post_time(now.date(), slots[i + 1]) - early:
+        if i + 1 < len(slots) and now >= post_time(now.date(), slots[i + 1]) - dt.timedelta(minutes=EARLY_START_MIN):
             continue   # too late for this slot: the next one's turn
         if posted_today(slot):
             print(f"[reels] the {slot} Reel was already posted today")
@@ -482,17 +478,42 @@ def scheduled():
         if not due(load(QUEUE), load(POSTED), now.date(), slot):
             print(f"[reels] nothing approved is due for the {slot} slot")
             continue
-        if now < target:
-            wait = (target - now).total_seconds()
-            print(f"[reels] waiting {int(wait // 60)} min for the {slot} posting time "
-                  f"({post_time_label(now.date(), slot)} IST)")
-            time.sleep(wait)
-            if posted_today(slot):
-                print(f"[reels] the {slot} Reel was posted while waiting")
-                return
-        publish(False, slot)
+        return slot
+    return None
+
+
+def gate() -> bool:
+    """Cheap check for the 15-minute schedule: is a Reel due within the next 15 minutes or overdue?
+    Writes go=true/false to GITHUB_OUTPUT so the workflow skips the slow steps otherwise."""
+    slot = slot_now(dt.datetime.now(IST), early_min=15)
+    print(f"[reels] gate: {'post the ' + slot + ' Reel' if slot else 'nothing to post now'}")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if out:
+        with open(out, "a") as f:
+            f.write(f"go={'true' if slot else 'false'}\n")
+    return bool(slot)
+
+
+def scheduled():
+    """What a scheduled run does: find the slot (Telugu at midday, Hindi in the evening) whose time is
+    near, wait for it and post; after it, post at once. One Reel per slot a day, and a late run never posts a
+    slot once the next slot's window has opened."""
+    import time
+    now = dt.datetime.now(IST)
+    slot = slot_now(now)
+    if not slot:
+        print("[reels] no slot is due now")
         return
-    print("[reels] no slot is due now")
+    target = post_time(now.date(), slot)
+    if now < target:
+        wait = (target - now).total_seconds()
+        print(f"[reels] waiting {int(wait // 60)} min for the {slot} posting time "
+              f"({post_time_label(now.date(), slot)} IST)")
+        time.sleep(wait)
+        if posted_today(slot):
+            print(f"[reels] the {slot} Reel was posted while waiting")
+            return
+    publish(False, slot)
 
 
 def morning_teaser() -> bool:
@@ -588,6 +609,7 @@ if __name__ == "__main__":
     ap.add_argument("--scheduled", action="store_true")
     ap.add_argument("--slot", choices=["main", "midday"], default="main")
     ap.add_argument("--audit", action="store_true")
+    ap.add_argument("--gate", action="store_true")
     a = ap.parse_args()
     if a.scheduled:
         scheduled()
@@ -604,6 +626,8 @@ if __name__ == "__main__":
             raise SystemExit(1)
     if a.refresh:
         refresh()
+    if a.gate:
+        gate()
     if a.audit:
         audit()
     if a.publish:
