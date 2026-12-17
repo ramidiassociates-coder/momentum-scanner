@@ -1,4 +1,4 @@
-name: Instagram reels
+name: Instagram posts
 
 # Posts the approved Anna's Class video that is due today (social/reels.json) as an Instagram Reel.
 # Needs the IG_ACCESS_TOKEN secret (see docs/INSTAGRAM.md, "Automatic posting"). Until it is added, runs skip.
@@ -6,7 +6,7 @@ on:
   schedule:
     # Every 15 minutes; the "Due now?" step (instagram_reels.py --gate) lets a run go ahead only when a slot's
     # posting time (MIDDAY_TIME for Telugu, POST_TIME for Hindi) is under 15 minutes away or has passed and
-    # nothing has posted in that slot today. (A long list of one-off times stopped being run by GitHub on 15 Dec.)
+    # nothing has posted in that slot today. (GitHub stopped starting the old instagram-reels.yml schedule on 15 Dec; a renamed file gets a fresh schedule.)
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
