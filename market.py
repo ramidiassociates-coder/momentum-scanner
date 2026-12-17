@@ -42,7 +42,8 @@ def _download(tickers: list[str], period: str = "3y", min_rows: int = 31) -> dic
                 out[t] = df[["Open", "High", "Low", "Close", "Volume"]]
         except KeyError:
             pass
-    return out
+    from market_calendar import drop_unfinished_day
+    return drop_unfinished_day(out)
 
 
 _LONG: dict[tuple, tuple[float, dict]] = {}   # (tickers, period) -> (time fetched, data); shared by all visitors

@@ -2,20 +2,14 @@ name: Daily scan
 
 on:
   schedule:
-    # GitHub often starts scheduled runs many hours late, or drops them (the 14 and 15 Dec scans never ran and the
-    # app stayed on 11 Dec). So there are several tries each weekday evening and early the next morning. A try
-    # scans only if the last finished trading day is not scanned yet (market_calendar.py --need-scan), never while
-    # the market is open, and e-mails/Instagram go out only once per new scan.
-    - cron: "16 11 * * 1-5"   # 4:46 PM IST, Monday to Friday
-    - cron: "5 12 * * 1-5"    # 5:35 PM IST
-    - cron: "10 13 * * 1-5"   # 6:40 PM IST
-    - cron: "25 14 * * 1-5"   # 7:55 PM IST
-    - cron: "40 15 * * 1-5"   # 9:10 PM IST
-    - cron: "10 17 * * 1-5"   # 10:40 PM IST
-    - cron: "35 19 * * 1-5"   # 1:05 AM IST (next day)
-    - cron: "20 0 * * 2-6"    # 5:50 AM IST next morning: catch-up for the previous trading day
-    - cron: "5 2 * * 2-6"     # 7:35 AM IST next morning: last catch-up before the market opens
-  workflow_dispatch: {}        # lets you run it by hand from the Actions tab
+    # GitHub often starts scheduled runs many hours late, or drops them (the 14, 15 and 16 Dec scans came late or
+    # not at all). So the scan is tried every hour, plus once right after the close. A try scans only if the last
+    # finished trading day is not scanned yet (market_calendar.py --need-scan); otherwise it stops in seconds.
+    # A try during market hours is safe: CLOSED_BARS_ONLY=1 drops today's unfinished price bar, so it scans the
+    # last full day's closing prices. E-mails and the Instagram recap go out only once per new scan.
+    - cron: "16 11 * * 1-5"   # 4:46 PM IST, Monday to Friday, after the close
+    - cron: "20 * * * *"      # every hour at :50 IST, every day (catch-up)
+  workflow_dispatch: {}        # run by hand from the Actions tab: safe at any time of day
 
 permissions:
   contents: write
@@ -27,10 +21,8 @@ concurrency:          # never run two scans at once (they would fight over the r
 
 jobs:
   market-closed:
-    # A scheduled run that starts while the market is open (weekday 9:00 AM to 3:40 PM IST) would use a
-    # half-finished day's prices (on 11 Dec a late run at 9:52 AM IST emptied the Swing trades list), so it is
-    # skipped. A run on a weekend or holiday, or after the last trading day is already scanned, is skipped too:
-    # it would only repeat the same prices and e-mail everyone the same list again.
+    # A scheduled run scans only if the last finished trading day is not scanned yet; otherwise it would only
+    # repeat the same prices and e-mail everyone the same list again.
     runs-on: ubuntu-latest
     outputs:
       ok: ${{ steps.t.outputs.ok }}
@@ -49,6 +41,8 @@ jobs:
     if: needs.market-closed.outputs.ok == 'yes'
     runs-on: ubuntu-latest
     timeout-minutes: 120
+    env:
+      CLOSED_BARS_ONLY: "1"   # during market hours, leave out today's unfinished price bar (11 Dec lesson)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -74,8 +68,9 @@ jobs:
         run: python longterm.py || echo "Long-term build failed, keeping yesterday's file"
       - name: Market diary for Daily practice (story, quiz, weekly recap)
         run: python daily.py || echo "Diary build failed, keeping the old file"
-      - name: Evening pop-up (only on unusual market days)
-        run: python autonotices.py --evening || true
+      - name: Evening pop-up (only on unusual market days; only when the scan is of today's close)
+        run: |
+          [ "$(python market_calendar.py --last-scan)" = "$(TZ=Asia/Kolkata date +%F)" ] && python autonotices.py --evening || true
       - name: Save results to the repository
         run: |
           git config user.name "daily-scan-bot"
