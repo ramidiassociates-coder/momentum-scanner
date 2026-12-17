@@ -235,7 +235,7 @@ def cover_url(item: dict) -> str | None:
             git("config", "user.email", "actions@users.noreply.github.com")
             git("add", rel)
             git("commit", "-m", f"Reel cover {item['id']}")
-            git("pull", "--rebase", "-X", "theirs", "origin", "main")
+            git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", "main")   # other files may be changed (e.g. the audit)
             git("push", "origin", "HEAD:main")
             for _ in range(24):   # the raw link can take a few seconds to appear
                 time.sleep(5)
