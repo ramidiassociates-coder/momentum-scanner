@@ -159,6 +159,8 @@ def build(prices: dict[str, pd.DataFrame] | None = None, today: dt.date | None =
                 prices[t] = (raw[t] if isinstance(raw.columns, pd.MultiIndex) else raw).dropna(subset=["Close"])
             except Exception:
                 pass
+        from market_calendar import drop_unfinished_day
+        prices = drop_unfinished_day(prices)
     nifty = prices.get("^NSEI")
     market_ok = None
     if nifty is not None and len(nifty) > 60:

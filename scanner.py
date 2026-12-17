@@ -42,12 +42,13 @@ def download_prices(tickers: list[str], period: str = "3y", chunk: int = 150,
                     use_cache: bool = True) -> dict[str, pd.DataFrame]:
     """Download daily OHLCV from Yahoo Finance. Cached once per day."""
     import yfinance as yf
+    from market_calendar import drop_unfinished_day
 
     DATA_DIR.mkdir(exist_ok=True)
     cache = DATA_DIR / f"prices_{dt.date.today():%Y-%m-%d}_{len(tickers)}.pkl"
     if use_cache and cache.exists():
         with open(cache, "rb") as f:
-            return pickle.load(f)
+            return drop_unfinished_day(pickle.load(f))
 
     out: dict[str, pd.DataFrame] = {}
     for i in range(0, len(tickers), chunk):
@@ -73,7 +74,7 @@ def download_prices(tickers: list[str], period: str = "3y", chunk: int = 150,
     for old in DATA_DIR.glob("prices_*.pkl"):
         if old != cache:
             old.unlink(missing_ok=True)
-    return out
+    return drop_unfinished_day(out)
 
 
 # --------------------------------------------------------------------------- indicators

@@ -192,12 +192,30 @@ def scan_target(now: dt.datetime | None = None) -> dt.date:
 
 def need_scan(now: dt.datetime | None = None) -> bool:
     """Should a scheduled scan run now? GitHub often starts scheduled runs hours late or drops them, so the
-    workflow tries several times each evening and early morning. A try scans only if the last finished trading
-    day is not scanned yet, and never while the market is open (prices would be half a day's)."""
-    now = now or now_ist()
-    if is_trading_day(now.date()) and dt.time(9, 0) <= now.time() < SCAN_AFTER:
-        return False
+    workflow tries every hour. A try scans only if the last finished trading day is not scanned yet. A try during
+    market hours is fine: with CLOSED_BARS_ONLY=1 the scan drops today's unfinished price bar (see
+    drop_unfinished_day), so it uses the last full day's closing prices."""
     return _latest_scan_date() < scan_target(now).isoformat()
+
+
+def drop_unfinished_day(df, now: dt.datetime | None = None):
+    """Remove today's daily price bar while today's trading is not finished (before 3:40 PM IST on a trading
+    day), so a scan that runs during market hours uses only full days' closing prices. Only when the
+    CLOSED_BARS_ONLY environment variable is 1 (set by the daily-scan workflow); the app's live views keep
+    today's moving bar. Works on one price table or a dict of them."""
+    import os
+    if os.environ.get("CLOSED_BARS_ONLY") != "1":
+        return df
+    now = now or now_ist()
+    if not is_trading_day(now.date()) or now.time() >= SCAN_AFTER:
+        return df
+    if isinstance(df, dict):
+        return {k: drop_unfinished_day(v, now) for k, v in df.items()}
+    if df is None or not len(df):
+        return df
+    days = [getattr(i, "date", lambda: i)() for i in df.index]
+    keep = [d != now.date() for d in days]
+    return df[keep]
 
 
 if __name__ == "__main__":
