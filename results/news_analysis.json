@@ -2568,5 +2568,123 @@
 "verdict": "🔵 Legal case (small)",
 "analysis": "Amount about ₹6 Cr = 0.0% of the company's market value: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
 "amount_cr": 5.91
+},
+"KRYSTAL|Order win|2026-12-17 14:19": {
+"order_cr": 34.19,
+"order_pct_sales": 2.4,
+"verdict": "⚪ Small order",
+"analysis": "Order worth about ₹34 Cr = 2% of a year's sales (about 9 days of sales): small compared with the company's size: unlikely to move the stock by itself."
+},
+"ALPHAGEO|Order win|2026-12-17 13:15": {
+"order_cr": 0.43,
+"order_pct_sales": 0.2,
+"verdict": "⚪ Small order",
+"analysis": "Order worth about ₹43 lakh = 0% of a year's sales (about less than 3 days of sales): small compared with the company's size: unlikely to move the stock by itself."
+},
+"MGEL|Order win|2026-12-17 12:57": {
+"verdict": "🟢 Order win",
+"analysis": "Order value not stated in the filing."
+},
+"OMPOWER|Order win|2026-12-17 11:36": {
+"order_cr": 229.74,
+"order_pct_sales": 43.4,
+"verdict": "🟢 Very big order",
+"analysis": "Order worth about ₹230 Cr = 43% of a year's sales (about 5.2 months of sales): a very large win for this company: can change its growth for the year."
+},
+"WELCORP|Order win|2026-12-17 08:38": {
+"order_cr": 2200.0,
+"order_pct_sales": 12.5,
+"verdict": "🟢 Big order",
+"analysis": "Order worth about ₹2,200 Cr = 13% of a year's sales (about 1.5 months of sales): a meaningful win: can lift sales and profit noticeably."
+},
+"MUKKA|Fund raise|2026-12-17 10:17": {
+"verdict": "🟢 Fund raise (small)",
+"analysis": "Amount about ₹9 Cr = 0.4% of the company's yearly sales: small for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+"amount_cr": 8.99
+},
+"RELIANCE|Partnership / JV|2026-12-17 08:20": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"SHRIRAMFIN|Tax / regulatory order|2026-12-17 11:48": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹10 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 9.81
+},
+"DEEDEV|Partnership / JV|2026-12-17 11:43": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"JD Cables Ltd|Regulator action|2026-12-17 11:40": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"GEE Ltd|New plant / capacity|2026-12-17 11:31": {
+"verdict": "🟢 New plant / capacity",
+"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
+},
+"ZYDUSLIFE|Approval / licence|2026-12-17 10:56": {
+"verdict": "🟢 Approval / licence",
+"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
+},
+"CRYSTALCP|Acquisition / merger|2026-12-17 10:36": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"Maruti Global Industries Ltd|Fund raise|2026-12-17 13:16": {
+"verdict": "🟢 Fund raise",
+"analysis": "Amount about ₹12 Cr. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+"amount_cr": 12.0
+},
+"SHAILY|Partnership / JV|2026-12-17 12:56": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"TOKYOPLAST|Acquisition / merger|2026-12-17 12:12": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"BIGBLOC|New plant / capacity|2026-12-17 12:09": {
+"verdict": "🟢 New plant / capacity (small)",
+"analysis": "Amount about ₹2 Cr = 0.5% of the company's yearly sales: small for its size. More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully.",
+"amount_cr": 1.5
+},
+"JMFINANCIL|Acquisition / merger|2026-12-17 11:50": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"ACEVECTOR|Results out|2026-12-17 13:18": {
+"verdict": "🔴 Weak: loss got bigger",
+"tone_hint": "negative",
+"quarter": "Sep 2026",
+"sales_yoy": 31.3,
+"profit_yoy": -38.5,
+"sales_qoq": 12.7,
+"profit_qoq": 28.0,
+"margin": -8.0,
+"margin_prev_year": -10.0,
+"analysis": "Sep 2026 quarter: loss ₹18 Cr (a year ago loss ₹13 Cr), sales up 31%; operating margin -8% (was -10%): more profit on each ₹100 of sales; vs last quarter: sales up 13%, profit up 28%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"JENBURPH|Bonus / split / buyback|2026-12-17 14:18": {
+"verdict": "🟢 Bonus / split / buyback (big)",
+"analysis": "Amount about ₹20 Cr = 11.6% of the company's yearly sales: big for its size. A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers.",
+"amount_cr": 20.0
+},
+"CUMMINSIND|Tax / regulatory order|2026-12-17 14:24": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹19 Cr = 0.1% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 18.88
+},
+"OSIAHYPER|Default / insolvency|2026-12-17 14:32": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"SYMBIOTEC|Partnership / JV|2026-12-17 14:38": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"GENCON|Partnership / JV|2026-12-17 15:08": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
 }
 }
