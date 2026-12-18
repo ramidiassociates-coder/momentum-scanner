@@ -2913,5 +2913,200 @@
 "BOSCHLTD|Bonus / split / buyback|2026-12-18 14:45": {
 "verdict": "🟢 Bonus / split / buyback",
 "analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"DIACABS|Order win|2026-12-18 16:57": {
+"order_cr": 570.55,
+"order_pct_sales": 19.7,
+"verdict": "🟢 Big order",
+"order_pct_mcap": 2.29,
+"analysis": "Order worth about ₹571 Cr = 20% of a year's sales (about 2.4 months of sales): a meaningful win: can lift sales and profit noticeably. It is 2.3% of the company's market value."
+},
+"AVANTEL|Order win|2026-12-18 15:41": {
+"order_cr": 2.18,
+"order_pct_sales": 0.8,
+"verdict": "⚪ Small order",
+"analysis": "Order worth about ₹2 Cr = 1% of a year's sales (about 3 days of sales): small compared with the company's size: unlikely to move the stock by itself."
+},
+"ABINFRA|Order win|2026-12-18 18:20": {
+"order_cr": 52.7,
+"order_pct_sales": 17.1,
+"verdict": "🟢 Big order",
+"analysis": "Order worth about ₹53 Cr = 17% of a year's sales (about 2.0 months of sales): a meaningful win: can lift sales and profit noticeably."
+},
+"VMSTMT|New plant / capacity|2026-12-18 17:54": {
+"verdict": "🟢 New plant / capacity",
+"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
+},
+"UNIDT|Top executive quit|2026-12-18 17:56": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"Exhicon Events Media Solutions Ltd|Fund raise|2026-12-18 18:13": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"ACC|Acquisition / merger|2026-12-18 18:22": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"PANAMAPET|Bonus / split / buyback|2026-12-18 18:26": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"AMBUJACEM|Acquisition / merger|2026-12-18 18:27": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"KOLTEPATIL|Acquisition / merger|2026-12-18 18:34": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹59 Cr = 1.4% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 59.39
+},
+"Hannah Joseph Hospital Ltd|Acquisition / merger|2026-12-18 18:41": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"PANORAMA|Partnership / JV|2026-12-18 18:43": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"Rajasthan Securities Ltd|Acquisition / merger|2026-12-18 18:43": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"KPIL|Tax / regulatory order|2026-12-18 15:03": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"GANGOTRI|Default / insolvency|2026-12-18 15:30": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"WEL|Acquisition / merger|2026-12-18 15:40": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹1 Cr = 0.1% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 1.11
+},
+"DCMSHRIRAM|Legal case|2026-12-18 15:42": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹36 Cr = 0.2% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 35.83
+},
+"KESORAMIND|Acquisition / merger|2026-12-18 15:47": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"Cosmo Ferrites Ltd-$|Regulator action|2026-12-18 15:48": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"BLBLIMITED|Promoter pledge|2026-12-18 15:53": {
+"verdict": "🔴 Promoter pledge",
+"analysis": "Promoters borrowed against their shares. If the price falls, lenders may sell them, which pushes the price down further."
+},
+"INDHOTEL|Legal case|2026-12-18 15:56": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹217 Cr = 0.2% of the company's market value: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 217.44
+},
+"ATUL|Bonus / split / buyback|2026-12-18 16:08": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"CROMPTON|Tax / regulatory order|2026-12-18 16:15": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹2 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 1.55
+},
+"Veerhealth Care Ltd|Fund raise|2026-12-18 16:16": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"INTERARCH|Regulator action|2026-12-18 16:16": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"Prime Industries Ltd|Fund raise|2026-12-18 16:26": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"PROZONER|Bonus / split / buyback|2026-12-18 16:27": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"RENUKA|Tax / regulatory order|2026-12-18 16:27": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"Classic Filaments Ltd|Acquisition / merger|2026-12-18 16:35": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"BPCL|Regulator action|2026-12-18 16:37": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"Trescon Ltd|Acquisition / merger|2026-12-18 16:42": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"AONESTEELS|Acquisition / merger|2026-12-18 16:43": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"MINALIND|Acquisition / merger|2026-12-18 16:47": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"BELRISE|Acquisition / merger|2026-12-18 16:51": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹9 Cr = 0.0% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 9.08
+},
+"SUPRIYA|Bonus / split / buyback|2026-12-18 16:54": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"JSWHL|Acquisition / merger|2026-12-18 16:57": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"INA|Fund raise|2026-12-18 16:57": {
+"verdict": "🟢 Fund raise (meaningful)",
+"analysis": "Amount about ₹116 Cr = 3.9% of the company's yearly sales: meaningful for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+"amount_cr": 116.2
+},
+"Aayush Art And Bullion Ltd|Acquisition / merger|2026-12-18 16:59": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"APLLTD|Approval / licence|2026-12-18 17:06": {
+"verdict": "🟢 Approval / licence",
+"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
+},
+"DALBHARAT|Bonus / split / buyback|2026-12-18 17:12": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"TIRUMALCHM|Tax / regulatory order|2026-12-18 17:19": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹13 lakh = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 0.13
+},
+"Shivom Investment & Consultancy Ltd|New plant / capacity|2026-12-18 17:33": {
+"verdict": "🟢 New plant / capacity",
+"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
+},
+"DCW|Bonus / split / buyback|2026-12-18 17:41": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"LEAPIND|Acquisition / merger|2026-12-18 17:45": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"UGROCAP|Acquisition / merger|2026-12-18 18:57": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
 }
 }
