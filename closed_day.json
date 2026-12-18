@@ -1,0 +1,168 @@
+{
+ "date": "2026-12-19",
+ "updated": "2026-12-19 02:12",
+ "reason": "Saturday",
+ "title": "Market holiday today: it is Saturday",
+ "line": "NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 21 Dec at 9:15 AM.",
+ "last_trading_day": "2026-12-18",
+ "next_trading_day": "2026-12-21",
+ "stretch": [
+  [
+   "2026-12-19",
+   "Saturday"
+  ],
+  [
+   "2026-12-20",
+   "Sunday"
+  ]
+ ],
+ "summary": [
+  "🏖️ NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 21 Dec at 9:15 AM.",
+  "📊 Last trading day (Friday, 18 Dec): a quiet day, the market was mostly flat.",
+  "📈 Nifty 50 closed at 25,660 on Friday (-0.03% that day). Over the week it lost 1.0%, while small companies did better (+0.0%).",
+  "🌎 US markets at their last close: S&P 500 +1.5%, Nasdaq +1.7%.",
+  "📰 3 news items so far today. Most of the news looks worrying for the market."
+ ],
+ "india_markets": [
+  {
+   "name": "Nifty 50",
+   "level": 25660.25,
+   "day": -0.00025126794431318267,
+   "week": -0.010089992723005037,
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Sensex",
+   "level": 83586.546875,
+   "day": 0.0005892762937074192,
+   "week": -0.012039931062146736,
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Bank Nifty",
+   "level": 63579.75,
+   "day": 0.0051983533102857304,
+   "week": -0.015075209030965486,
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Smallcaps (ETF)",
+   "level": 181.91000366210938,
+   "day": 0.00837034266470904,
+   "week": 0.00010998005678186651,
+   "date": "2026-12-17"
+  }
+ ],
+ "world_markets": [
+  {
+   "name": "US: S&P 500",
+   "level": 7302.89990234375,
+   "day": 0.01477083667913126,
+   "week": 0.03350188052170888,
+   "date": "2026-12-18"
+  },
+  {
+   "name": "US: Nasdaq",
+   "level": 24833.515625,
+   "day": 0.016925999021685234,
+   "week": 0.05280467823396395,
+   "date": "2026-12-18"
+  },
+  {
+   "name": "Japan (Nikkei)",
+   "level": 59765.9609375,
+   "day": 0.02985970562601792,
+   "week": 0.03824140537738163,
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Hong Kong (Hang Seng)",
+   "level": 21872.669921875,
+   "day": -0.0038320968712814985,
+   "week": -0.015959584669618,
+   "date": "2026-12-17"
+  },
+  {
+   "name": "Brent crude",
+   "level": 88.05000305175781,
+   "day": -0.01795673148106236,
+   "week": 0.03869301095412614,
+   "date": "2026-12-18"
+  },
+  {
+   "name": "Gold",
+   "level": 3670.89990234375,
+   "day": -0.017056764753066056,
+   "week": -0.019446015914105663,
+   "date": "2026-12-18"
+  },
+  {
+   "name": "US dollar in ₹",
+   "level": 92.29499816894531,
+   "day": 0.0021694788098054474,
+   "week": -0.0048627867254165125,
+   "date": "2026-12-18"
+  }
+ ],
+ "last_day": {
+  "headline": "😐 A quiet day so far: the market is mostly flat",
+  "summary": [
+   "Nifty 50 is +0.27% and Sensex +0.39%.",
+   "640 of 1,260 stocks are down and 620 are up; 11 have fallen 5% or more and 37 have risen 5% or more.",
+   "Falling most: Software - Application -1.8%, Drug Manufacturers - General -1.3%, Realty -1.1%.",
+   "Rising most: Packaged Foods +2.4%, Drug Manufacturers - Specialty & Generic +1.9%, Specialty Chemicals +1.6%."
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-19",
+   "label": "Saturday, 19 Dec",
+   "reason": "Saturday",
+   "mood": "neg",
+   "mood_line": "Most of the news looks worrying for the market.",
+   "india": [
+    {
+     "headline": "Direct tax mopup rises to 19 lakh crore till December 17",
+     "topic": "🧾 Tax & GST",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Bad for: Retail & consumption, Autos, Consumer durables",
+     "simple": "Income tax for people is going up. People keep less of their salary, which can slow spending on non-essential things.",
+     "time": "00:39",
+     "source": "Economic Times",
+     "link": "https://economictimes.indiatimes.com/news/economy/policy/direct-tax-mopup-rises-to-19-lakh-crore-till-december-17/articleshow/136862269.cms"
+    }
+   ],
+   "world": [],
+   "company": [
+    {
+     "symbol": "",
+     "company": "Desi Farms India Ltd",
+     "tone": "info",
+     "what": "Results out",
+     "headline": "Unaudited Financial Results (Standalone And Consolidated) For The Quater And Half Year Ended 30Th September 2026.",
+     "verdict": "",
+     "analysis": "",
+     "time": "02:11",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0eb8fbd4-21be-4082-8386-fe1a297a14f9.pdf"
+    }
+   ],
+   "headlines": [
+    {
+     "title": "CAS chaos: Sensex gyrates nearly 1,300 pts in minutes",
+     "source": "The Times of India",
+     "time": "01:04",
+     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOYloyaGdqbXhpUDI1OWNxSVVLREpZY3J0YTdZa2VlRWY5Ym44U0NMU2kzSFY4Si1Sb19IX3hOQVphSXZyX2Z6VGpzSVkzX3RFdThVaGxyUXR6MENLT3c3alFob3VKOTRLWEdvTVpKME02ekg4Sk9KU1BuYXpNRUlvODlUMUh0QzM3dmF4dkduX1B5dWFVS3htN3k0ZHkzeVNLZ210bExiakVGSFgtT0I5anFzYjVlOGJ5RXh4ZG5Gb1hlQWd1a2NkRDV5UGpCRTVucUsw0gHYAUFVX3lxTE5JU3FZSEtFUXFqOXowWjZxdXp0SlV0SGhPUHpqWm5HZUgxS3ZwSXA5MzVycWZBX21pdi0taG5RSC1nb0dqMUV5Q2RoVUtIYjZIbThGNVp0RlEzTm8yR1A1WklCM1lrT3lHOUNGNjFWTTA2Zy1ZTDZ0VkRXVGUzejJJX3lha2ttWnRwaGJndlJpWkNsSVJpUk9YMk1sLWNOdW15N2VCT24ybmNxUHdndEltM1JrREJYVmp0cHM4a29xQlZXN3o0Q2UxNi1EUnRkTVJKSjZtdmxYcw?oc=5"
+    }
+   ]
+  }
+ ],
+ "look_ahead": [
+  "📅 The market opens Monday, 21 Dec at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
+  "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
+  "🇺🇸 The US market (S&P 500) rose 1.5% at its last close. Indian shares often take a positive cue from that, but it is a hint, not a rule.",
+  "🛢️ Crude oil rose 4% this week. Costlier oil is bad for India (we import most of our oil): watch paint, airline and tyre shares.",
+  "👀 Watch: 🧾 Tax & GST: Direct tax mopup rises to 19 lakh crore till December 17. 🔴 Negative for the market. Bad for: Retail & consumption, Autos, Consumer durables",
+  "Educational only, not investment advice."
+ ]
+}
