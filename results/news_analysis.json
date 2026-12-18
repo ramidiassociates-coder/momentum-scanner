@@ -3105,8 +3105,21 @@
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
 },
-"UGROCAP|Acquisition / merger|2026-12-18 18:57": {
+"MARICO|Acquisition / merger|2026-12-18 19:01": {
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"VALECHAENG|Tax / regulatory order|2026-12-18 19:01": {
+"verdict": "🔴 Tax / regulatory order (large: 2453% of yearly sales)",
+"analysis": "Amount about ₹613 Cr = 2453.5% of the company's yearly sales: big for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 613.37
+},
+"UGROCAP|Acquisition / merger|2026-12-18 19:04": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"FREDUN|Rating upgrade|2026-12-18 19:10": {
+"verdict": "🟢 Rating upgrade",
+"analysis": "A better credit rating means lenders see less risk: borrowing gets cheaper."
 }
 }
