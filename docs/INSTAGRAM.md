@@ -167,7 +167,7 @@ What the automation now does:
 
 | Change | Why |
 |---|---|
-| **Two full episodes a day, no English**: Telugu at 1 PM IST (Saturday 6 PM, `"slot": "midday"`) and Hindi in the evening (per-day best time, slot `main`). Each slot is a series: every day the next unposted episode goes out | Hindi and Telugu reach people the English episodes never reached; lunchtime and evening are India's two scrolling peaks |
+| **One new episode a day, no English** (from Episode 6, alternating Telugu and Hindi) at the per-day best time (`POST_TIME`, slot `main`). At most one Reel a day, counting ones posted by hand | Hindi and Telugu reach people the English episodes never reached; one post a day keeps the page tidy |
 | **No duplicates, ever**: before each post the poster reads the page's Reels from Instagram, works out which episode and language each one is (from the video's exact length, or the caption for hand posts) and skips an episode already there, then posts the next one. Skips are logged in `social/posted.json` | A page with repeats looks careless to new visitors |
 | Captions start with the question people search for ("Nifty 50 kya hai? Simple Hindi mein"), then ask for a **send** ("send this to a friend who...") and a **comment** ("what is your next question?") | Instagram search reads captions; sends and comments push reach |
 | At most 5 hashtags, including a language tag (#ShareMarketHindi, #StockMarketTelugu) | Instagram allows only 5 hashtags per post since Dec 2025 |
