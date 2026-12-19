@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "updated": "2026-12-19 12:13",
+ "updated": "2026-12-19 15:47",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 21 Dec at 9:15 AM.",
@@ -21,7 +21,7 @@
   "📊 Last trading day (Friday, 18 Dec): a quiet day, the market was mostly flat.",
   "📈 Nifty 50 closed at 25,729 on Friday (+0.27% that day). Over the week it lost 0.7%.",
   "🌎 US markets at their last close: S&P 500 +1.5%, Nasdaq +1.9%.",
-  "📰 32 news items so far today. Most of the news looks worrying for the market."
+  "📰 48 news items so far today. Most of the news looks worrying for the market."
  ],
  "india_markets": [
   {
@@ -122,6 +122,56 @@
    "mood_line": "Most of the news looks worrying for the market.",
    "india": [
     {
+     "headline": "Falling energy prices, reversal in global rate hikes could limit further RBI rate hikes: ICICI Bank",
+     "topic": "🏦 RBI & interest rates",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Real estate, Autos, NBFCs / finance companies",
+     "simple": "The RBI cut the repo rate: the rate at which banks borrow from the RBI. Loans get cheaper over the next few months, so EMIs can come down and people and companies borrow and spend more. Fixed-deposit rates usually fall too. Sectors that sell on loans (homes, cars) usually gain the most.",
+     "time": "15:32",
+     "source": "ANI News",
+     "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOSW80bjlid0hFWjk5QkZWcXpWZTd4S3hYUHJuQ1d1LVY1aTUxdEFISzV6YkNTRlBlZktmUjNneXhPM24yY1NKeEd2aWlQdWx4cGExaTRJYi1tWFhkcTFndWtCZFFCOVhxNkQtbXdlY3BmTGRnSm5OSkdUa0VLbTBwNTgwUHNNeFhud0stRnpvM25OanE4MDBlWTYwRDR4UXYycGNTLWNMS1piSFpZeEVaTWlnVWNJX3RVZjl1T2pTdi1FUW42S0lRdmMzVHA0aG15b2dGWXU0THZsSExrSkJKNGx0aw?oc=5"
+    },
+    {
+     "headline": "Latest FD rates after RBI rate hike: Earn up to 8.25% interest | Public, private banks, SFB fixed deposit rates compared",
+     "topic": "🏦 RBI & interest rates",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
+     "simple": "The RBI raised the repo rate: the rate at which banks borrow from the RBI. Home, car and business loans get costlier over the next few months, so EMIs can go up, and new fixed deposits pay a little more. The RBI does this to control rising prices (inflation). Costlier loans usually slow down spending, so shares of companies that depend on borrowing often fall on this news.",
+     "time": "15:31",
+     "source": "Livemint",
+     "link": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNRlVEUXRpSElOejFzOW43WTZoX09LME1tZ3pISVhZam9qS1kyM0syWktlSUJKWTNEbW43QUN4NmVZWVQwT0ttNGFNOW1LeUR3QUR6c09qcTZZOGlpZmhxOXpWVGxtRzRfWnBnM3FQaWowdFVOY0ZEX2dXcEtjSnBUemtYWTZibV9sSkgtQW55Ry1ZaTltYVlfOGJ5SnltQ2RtR3FEcDV0MjZBVldJZkJ4U05GdjFBZC04WXZpUV9fcUgzT3l4Z3lfM3RtUDc4QkE4MHplYzhGSm5XeWhsUEEwM1Z1OEFubDBxTkFLNlROLWE1YU90TTBmeFpVTTIxT1h1YmhoTmJNb0VyX2tYd2w40gGUAkFVX3lxTE5HNk9QWkRnakNOV200RVl4b0pzaW9ueWxGMDQtdHFkbFRDN3NyUkdsSDBsZTZtejE3aVR3ZXRGWVdmeDRnQ05QeUQwVS1GQ0g3QVNmZFk1STd5dHhZdE80U2d1S3pKdE1xV2MzcVRYeG5VczhNdjREcGFrSW5sdzBLTUo3WmZvUlg0Z1NEQzJ2MWpaQ1dXZEhqcGRQT2VLZG1uOEJISFVpcVpMaGZBSFBQT1B2QmlTUDF6SWxJMFlZSTMycEdZUWVieHNBREFhWE42WFRQUUl5TEs3UWRWemc3Q3BPSzh4SmotVnZaR19tQXd3OHVJckQxZVZVVG82dkJCcnhVYWJyb2xUTnAxZU1XbmEyag?oc=5"
+    },
+    {
+     "headline": "RBI Governor calls for ‘firm and forceful’ response to inflation; MPC minutes reveal 5-1 Vote for 50-bps Hike",
+     "topic": "🏦 RBI & interest rates",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
+     "simple": "The RBI raised the repo rate: the rate at which banks borrow from the RBI. Home, car and business loans get costlier over the next few months, so EMIs can go up, and new fixed deposits pay a little more. The RBI does this to control rising prices (inflation). Costlier loans usually slow down spending, so shares of companies that depend on borrowing often fall on this news.",
+     "time": "15:20",
+     "source": "The Hindu",
+     "link": "https://www.thehindu.com/business/Economy/rbi-governor-calls-for-firm-and-forceful-response-to-inflation-mpc-minutes-reveal-5-1-vote-for-50-bps-hike/article71834470.ece"
+    },
+    {
+     "headline": "RBI likely to hold rates steady until Union Budget, shift stance to neutral: SBI Research",
+     "topic": "📒 Budget & government spending",
+     "mood": "mixed",
+     "verdict": "🟡 Watch: the effect depends on the details. Sectors to watch: Infrastructure & capital goods, Railways, Defence",
+     "simple": "The Union Budget decides how much the government will spend (roads, railways, defence, housing, farmers) and which taxes go up or down. Sectors that get more money usually gain, and those that face new taxes usually fall. The fiscal deficit is how much more the government spends than it earns: a smaller deficit is usually welcomed by the market.",
+     "time": "12:56",
+     "source": "Economic Times",
+     "link": "https://economictimes.indiatimes.com/news/economy/finance/rbi-likely-to-hold-rates-steady-until-union-budget-shift-stance-to-neutral-sbi-research/articleshow/136871424.cms"
+    },
+    {
+     "headline": "RBI Raises Repo Rate to 6% in December 2026 MPC Meeting",
+     "topic": "🏦 RBI & interest rates",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
+     "simple": "The RBI raised the repo rate: the rate at which banks borrow from the RBI. Home, car and business loans get costlier over the next few months, so EMIs can go up, and new fixed deposits pay a little more. The RBI does this to control rising prices (inflation). Costlier loans usually slow down spending, so shares of companies that depend on borrowing often fall on this news.",
+     "time": "12:56",
+     "source": "TaxGuru",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOM3lXZTZuek1NN1BMZzJ2SmNpTXpSbWotWXU5MEx0MnlKQkNReVZCdzVHN2w1a3NrV3VhYkI3ZXZUQ013QlVJejA4anphd0JLTTg4Sk1qSS00YnRZdGtWVkNLb282eERvS1k1VWhVRFB0XzhYTklVck9GM04wWlluY0ZpYnZNdlYwTlByTQ?oc=5"
+    },
+    {
      "headline": "Direct tax mopup rises to 19 lakh crore till December 17",
      "topic": "🧾 Tax & GST",
      "mood": "neg",
@@ -176,6 +226,42 @@
    ],
    "company": [
     {
+     "symbol": "",
+     "company": "Gita Renewable Energy Ltd",
+     "tone": "negative",
+     "what": "Promoter selling",
+     "headline": "Intimation About Disclosures Provided By Promoters Under Reg-7 Of SEBI (PIT) Regulations, 2015 And And Regulation 29(2) Of SEBI (SAST) Regulations",
+     "verdict": "🔴 Promoter selling",
+     "analysis": "Owners reducing their stake: the market often reads it as a lack of confidence.",
+     "time": "15:13",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9a5d3866-9f62-4336-b6ea-ab84f9c3622e.pdf"
+    },
+    {
+     "symbol": "ASTRON",
+     "company": "Astron Paper & Board Mill Limited",
+     "tone": "negative",
+     "what": "Default / insolvency",
+     "headline": "Intimation regarding replacement of RP and appointment of new RP in the matter of Astron Paper & Board Mills Limited- Under Corporate Insolvency Resolution Process ( Corporate Debtor )",
+     "verdict": "🔴 Default / insolvency",
+     "analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency.",
+     "time": "14:55",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/ASTRON_19122026145518_Intimation_of_Change_of_RP_to_NSE_BSE.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "Astron Paper & Board Mill Ltd",
+     "tone": "negative",
+     "what": "Default / insolvency",
+     "headline": "Corporate Insolvency Resolution Process (CIRP)-Updates - Corporate Insolvency Resolution Process  (CIRP)",
+     "verdict": "🔴 Default / insolvency",
+     "analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency.",
+     "time": "14:51",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/abd4112a-c11a-4365-b974-48791b08f012.pdf"
+    },
+    {
      "symbol": "TECHNOCRAF",
      "company": "Technocraft Ventures Limited",
      "tone": "negative",
@@ -210,6 +296,66 @@
      "time": "08:34",
      "source": "BSE filing",
      "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b363fa41-4a7c-4dde-867f-1dfbf2165546.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "Dhvija Finance Ltd",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Disclosure Pursuant To Regulation 7(2) Read With Regulation 6(2) Of SEBI (Prohibition Of Insider Trading) Regulation, 2015",
+     "verdict": "🟢 Acquisition / merger",
+     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "14:48",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b7ee31b9-ab08-4179-96a5-a0c31694bb62.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "Emrock Corporation Ltd",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Award_of_Order_Receipt_of_Order",
+     "verdict": "",
+     "analysis": "",
+     "time": "13:46",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/f25fbeff-03a4-4492-9b00-f1ad8344a863.pdf"
+    },
+    {
+     "symbol": "ZENTEC",
+     "company": "Zen Technologies Limited",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Acquisition",
+     "verdict": "🟢 Acquisition / merger (small)",
+     "analysis": "Amount about ₹56 Cr = 0.3% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "13:15",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/ZENTEC_19122026131552_Draft_Outcome_of_Board_Meeting_19-12-2026_F.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "Monarch Surveyors and Engineering Consultants Ltd",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Award_of_Order_Receipt_of_Order",
+     "verdict": "",
+     "analysis": "",
+     "time": "12:49",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/d7d6dd32-afe0-4472-9d71-ec92dd03df0a.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "NIS Management Ltd",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/receiving of order(s) or contract(s)",
+     "verdict": "",
+     "analysis": "",
+     "time": "12:43",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1e2770b2-d100-4399-b432-3fedfda72921.pdf"
     },
     {
      "symbol": "TECHNOCRAF",
@@ -284,6 +430,42 @@
      "link": "https://nsearchives.nseindia.in/corporate/GLAND_19122026075017_USFDA_Dundigal_EIR_19122026.pdf"
     },
     {
+     "symbol": "CCAVENUE",
+     "company": "AvenuesAI Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "First motion order passed by Hon'ble NCLT, Ahmedabad Bench in relation to the Scheme of Amalgamation",
+     "verdict": "🔵 Tax / regulatory order",
+     "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "15:08",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/INFIBEAM_19122026150716_IntimationFirstMotionOrder.pdf"
+    },
+    {
+     "symbol": "EBGNG",
+     "company": "GNG Electronics Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Action(s) initiated or orders passed",
+     "verdict": "🔵 Tax / regulatory order",
+     "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "14:17",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/GNGNSE_19122026141013_Reg_30_Intimation_-_Conclusion.pdf"
+    },
+    {
+     "symbol": "RCF",
+     "company": "Rashtriya Chemicals and Fertilizers Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Action(s) taken or orders passed",
+     "verdict": "🔵 Tax / regulatory order (small)",
+     "analysis": "Amount about ₹38 lakh = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "12:31",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/RCF_19122026123107_SE.pdf"
+    },
+    {
      "symbol": "AGARWALEYE",
      "company": "Dr. Agarwal's Health Care Limited",
      "tone": "info",
@@ -322,16 +504,76 @@
    ],
    "headlines": [
     {
-     "title": "Weekly Winners! These 12 Nifty 500 stocks delivered double-digit returns of up to 22%",
+     "title": "Nifty stuck in 25,000-26,100 range; consolidation may likely continue",
+     "source": "Economic Times",
+     "time": "15:17",
+     "link": "https://economictimes.indiatimes.com/markets/stocks/news/nifty-stuck-in-25000-26100-range-consolidation-may-likely-continue/articleshow/136873341.cms"
+    },
+    {
+     "title": "Chartist Talk: Nifty 50 breakout likely next week? Sudeep Shah shares outlook on Groww, Sun Pharma,...",
+     "source": "Moneycontrol.com",
+     "time": "14:04",
+     "link": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNb1d3VG5YdHpzMF9kY1ZUVmhqVEtNQ1RLT0hBN0lIRGZFUXNIcUlJbUZtMFlmUDZaMWJMclFFMER1N1laUG16N3FBdHF1bld6d3I0SWpJckhXT1pCbTQ4azZJUXV3MnBIUFQ0bzZxRVVxa1Vsa0VJOXFsajFXaDZDWDdUVHcxcDhRc1FSRHFvRkpDUGpVZDBVRFJRaVI4QlFQcEdGMWhFdVdaRWg0T01NWkpuNlo4TTJxNU9sSXdlR01ILTcxTU5TSFgzeVd2Qk9wdWxDcEp5eUJFZVBqeFZXNnpMeHVaT2lxeTRMN2VCM2l5UjI2Q2tyUmNLdnBPajYzTndoUlNMQnBPaFBXclcyU0lVaTdEVnYzNWEw0gGgAkFVX3lxTE83cWUzVUhjZkRURmlVZURocks2M3Y2QXVCOEx2c2liNmk4cGYtVEcyNUhfNnhlTWVwT2dOU2VwNkQ3a3hzSnNTeDJYNl9pTjROSllkeVN4V19xUFNpOEdtVVJ2dkctbkctcFdLOXo5U2JmTzhTeWpVTk5OTkJ1a0RtNGxmWGl4S3NRQlFLcWY4eG5ZbVNYeGlNRmswNnRCQXFXei1oYVBnY3l1dTB5ZTZkN1RDaEx1dUxhXzBlS0xEdXZHeXVtdWl0bTdkREFsa3pDdlZyUVVyOGM2M0hxa3Vjd2h4aXZUTTFDcXY0WXpwM1pNb08zTFBjMVVjR0tOQ0VnQV9uVjYwb0pJTFU0blE2SVVoZW9nNUpmTC1KNTZNZQ?oc=5"
+    },
+    {
+     "title": "FIIs pump Rs 13,941 crore into equities: Will Christmas cheer keep the buying momentum alive?",
      "source": "The Economic Times",
-     "time": "12:05",
-     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPYUFHV0hrMVBJTFM0UG10WUR3ZjNldTNEdUkyRWw0NkxFRkdlTHdOd2VCc09MaHd1VEd4ankwM1plcFRIdDhBam9FNzdwLXRvMmRlNFJCMWFyWm51cW8zWl8tX2JpM1hrSWg4TGdFM19nMENfbWJGSUJxVTc3djd3a1VwZGswOTZGcjJEYkJkV2ZVZC1lM0VGSWpRM0g1cEhNYmVFMzNiOUdpcUlXQ3NNS2ZoZjVfQ3hFZFJtYm44V3B1dGtqUDh6OGxaSmxqMk9EbUdwT2hXTWM5elpueUQ1VWgwWm1xamNjYk4w?oc=5"
+     "time": "13:57",
+     "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxOWHpBeGtQbUs2UTREYVZiSms4WXNXaGNydWFLQlF4c3NYZHJIdkwzQjQ4Z01QSWU1eXpkTTFlY21PUmtLcjJxS1JNTjBxVkNHVUx0SmJoQmo3NDQzSzlvRlJQMjM3eDJEYlM0aFhNRzlKd3Y5d3owZmFURzFCZEFuNEdOdFNSak1PcGI1UkowWDl2NnpfSEJ2Z09wOGhfeVNXQ1YzT1BfTWRyR2RaZTRCR0xkTnAzMF9Lc191RlhEUjJ6YlpmTDhkUm9OX2s3Qmd4LVN5NkNRZ2E2S0hkZXg5VFcxRUZoUmpJWmEzVVFaeTFpWW1iMXgw0gH8AUFVX3lxTE5CN3p1bTQzc2hsam1wb0wwc0ZNN3VzdGs4T0Y0WFVqMjBpdEF6OE1CYjVRZHh0RHlZSE9zUl93TFY3enFSYWFEQ2NEb1dlV1lsMGJ6akVEdFlkTjI2Vl82MkhmN0ZGSnM1akhhMVhuc0ZGYklwX0Y5SzBkQnlYOG1YNjV2cmJFMlRCWk5tLWlycWVkb1dQUEdfTXVRSXhRTVRRX0podDlraXNvVU9UTGRFZ2xhZDN4a3hneVpsSmd2TEE3NkhEX1VJYlFzNE8yYkxQOGxlSWxrUnM5NkZOQ0hmYmdwNGF3azhCUXhDQkZkQkVGRWtUQmRpSlN2Rw?oc=5"
+    },
+    {
+     "title": "Stock Market Weekly: Nifty Falls 0.75%, Pharma Soars",
+     "source": "HDFC Sky",
+     "time": "13:43",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbHphc0ZYbUlXTmkyNDByaDJtQjhreVdXN1hOMl9uWnN0bl9jYUpyOUZvWHd0b3k0S1pfZ0xYSDlQUnVwSEVYOXRkUkVqc0lWSmVfbTJMMkJrYVcxLUZIeENJaHRhTElRRXJZYUhVU2c1RFlGWENad29FS3Y5VEhXZ1QtWDI4YnRIT0hkNUd2V250ZWNxSWRIbVRMQzMzSnU0eHZBMEduRGE0clFCd3dzajB1NA?oc=5"
+    },
+    {
+     "title": "Global Markets Today, Dec 19: Nasdaq Surges 5.51% This Week, Oil Near $90; What It Means for Nifty",
+     "source": "NiftyTrader",
+     "time": "13:08",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPNGJNZzFocVB0cHpkLXRSRzN3VUl0bmkzLUE3dG1wbEdqajY1S2xTcXlndmZuTHRsd1pJUXM5alM5d3BBS0t1VFBFZGN6OEw2VVBLTXpJdUl5NTJ2MWt5X09wWlIydVRHRFJmUWdpQ0hfZ3M1VXpWZ1FEZ1FXcjJuREVB?oc=5"
+    },
+    {
+     "title": "Sensex's Journey From 60,000 To 70,000: Stocks That Led The Path",
+     "source": "NDTV Profit",
+     "time": "12:39",
+     "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPSjhOajdaMkFjLVZZQkxMSlBQTzJkUU5Qc1RNcUpoU3phLW5zOHh3MDVwMVB1ZnctU2wwS0ZESEZqLUNjc1ZlcDBzbTBTNTRuaWwwYndHNmNYMlI2QnFoSnhUcXJHWkJvSFVWSldKVkd5al9tUTNSRkcwLWZQSVh0QTBRVTAxWlVLeUg5TmpIWGU5SW1TU1BmZVZqZXF2RWpMTFVQLTh5aXVlbUF6UEk2Mk5CeEdManNnTmh1ekRwYWZQblJ6Qmtac1pWdU1NaG9EdTZFbnIxNHUyNmVIYnEzdkdYZ0s0czE3X1FEMDkyQTFRSnlaMHQya2R2MNIBrwFBVV95cUxNNU9SdzVCOWszclVOeTNQZHVUbmlwWURiVW1mUXJldDVkdVY2aWl1SWluZWRhck1Tb3plRGxadkllU3BoMW8wd3Zvb2l6S051RUhjVVA4UWVqc2VUeHYwZ0FLaUpUYWRDTklFZzJVYTFObFBQMS1iRzhfZkZYSmxCanVjd09TeGpJYXMycTlnWXRodnpBQTgxTXk2bUxMSl8zb1JzS1U3dTY4UVZhWUh3?oc=5"
+    },
+    {
+     "title": "Best smallcap stocks of 2026! HFCL, Honasa Consumer, and 8 others make the list. Own any?",
+     "source": "Economic Times",
+     "time": "12:35",
+     "link": "https://economictimes.indiatimes.com/markets/stocks/news/best-smallcap-stocks-of-2026-hfcl-honasa-consumer-and-8-others-make-the-list-own-any/slideshow/136871344.cms"
+    },
+    {
+     "title": "Stock Market LIVE Today: Nifty, Sensex Updates & Business News",
+     "source": "NDTV Profit",
+     "time": "11:50",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE4tNm5pUjkzYi15SHdrYW5vd3J1OGF1ZmVUdmtDd3J5am1FVk42UGY2R1B6WjcwcGpHMzBrVnh2b3BTSmRvMlViLThB?oc=5"
+    },
+    {
+     "title": "Weekly Winners! These 12 Nifty 500 stocks delivered double-digit returns of up to 22%",
+     "source": "Economic Times",
+     "time": "11:46",
+     "link": "https://economictimes.indiatimes.com/markets/stocks/news/weekly-winners-these-12-nifty-500-stocks-delivered-double-digit-returns-of-up-to-22/slideshow/136870640.cms"
     },
     {
      "title": "Why Nifty rally fades on expiry day? Shubham Agarwal on the hidden magnet called Max Pain",
      "source": "Moneycontrol.com",
      "time": "11:22",
      "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQdERsRjhyQkdrVUpkRTAweVFmSmt2bXVrSFpLMHFCNVVLMS01WWc1MTViWkIzN1BvOFdhVi15VVVhMHJzVUxLTzdqLURzU1ZrcWNhQWtza3lPQU5mdllUUzFqYl9tbDJZQ25yY1Y0bGdwYldBTHB6V281VTU0aWJkRHBTTlpEVFgwaVk2WEx1Q3R1bHFFclROVGlkVWw5Szl1YkpjVl9hYUQ1ZXpCR1JMbFpMRXVuUmlDMFp6bTliOS1vMmN3VDc5NjhWQ3dzT01RREZxc3VIMWpoeHdiS1BxclAzd1huVWg3bDM2RXRQVdIB9AFBVV95cUxOOUo4OHduemotSTViNlhaaVFSNHg3REN3a2wyWm9UNTZfN1BCYkp1S2VpUG12NU9CNEFtRDA5aDFTZUdwN1ZPUVd4cTAxLVkzTnpCbnhIS3pRMkcxU0JrZlFLRzhxd21XeTBqdlhaQVZjelVKRFFJVGN1blFGb1p1cnBkVmVtS1duWE9BaFJwZzNFRmQycXRNSy1WbHVZb0pEY3dsanRCakZ5TzR2NGNZV0I4bTRvMlZxMTRJVWJqNnliYU5HWWplSl84MUdCUGkyTzNNYVRhaDJLQXg1MUN0R09mc2VkY0hVTElNZFYxUm1HeUxm?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty Pre-Market Cues: All You Need To Know Going Into Trade On Feb. 10",
+     "source": "NDTV Profit",
+     "time": "10:55",
+     "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQX29INk8ybWVoVFdZMVU2Y3B6U1I4RkpJaGx6UVpkZzJuZzlaMkNuY3NNRTRzRnRYMVpHWU11c2hKRTlueXc0R18wOFNNYnlpYVpkRlh3c0hSNDhRR1Q0aV9Bd094REhPNHI3Q0lOYXpnakgtcHFIODhtQTZlRlRlQlE2V3RaU3hCS0JzdDI5U0JtMTNLRlE?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty Fall in Early Trade as Rupee Weakens",
+     "source": "INDToday",
+     "time": "10:45",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE81SnBlRjdSdkRBTnhRZEVwa1lBdXVaZkdON2pDckV6R25JbVVTT1RLa0lmQlZQS085UzFxcHRPUlEtZ0F1T2lVXzMwc092MW5oYkg2UUo2QVF4b0FsV3NDNkkwSE9nQnNiRnBNcWRuQjJlaVVKWTVhblJXdw?oc=5"
     },
     {
      "title": "Is Santa rally a myth or reality? What Sensex data over past 10 years indicate",
@@ -350,66 +592,6 @@
      "source": "Awaz The Voice",
      "time": "10:18",
      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVG8tbl82TUFqcWYzYXBqZ1hjQ0hJTlA1dmx0RW0zTUpwbEl3MmNLX1pxS1c3dGs2Z3JGV2laTU00UVhqUUFNRFVtOWtmX3Y3V0NhLXhnOEdjeVBwbXBfMFFEeVVIamp4OVU5TTNzU1NqV053NS1xRWJPSHdlNmlubzZBWlZBakc1MllwYmJXYU5rNzRBdEMxTWJJdDdVYk5Qb2FBUklzZTZsTlY2M3JocHoxT1c3dw?oc=5"
-    },
-    {
-     "title": "Stock Market LIVE Today: Nifty, Sensex Updates & Business News",
-     "source": "NDTV Profit",
-     "time": "10:00",
-     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE4tNm5pUjkzYi15SHdrYW5vd3J1OGF1ZmVUdmtDd3J5am1FVk42UGY2R1B6WjcwcGpHMzBrVnh2b3BTSmRvMlViLThB?oc=5"
-    },
-    {
-     "title": "Nifty and Sensex End Week Lower Despite Friday Rebound",
-     "source": "Goa Chronicle",
-     "time": "09:59",
-     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZTMzZWYybHNVU2dTZ1FkcXBvLU5OZUhEaXFXanBVVF9Mdm5tMS1rWVNRcUczS1BnckxkZ2JCblB5cHBXSU5YdGhYc0JVSWZ2VFVEUjl1UEFZeHp0NzdFQzlyUjRfSHVibWNTV19ucHBoRjhVc2pxeWF1aEc2dUFTRU9jTlpsSTQ?oc=5"
-    },
-    {
-     "title": "Indices break losing run, but Dalal Street is wary of crude swings",
-     "source": "The Economic Times",
-     "time": "09:23",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPRjY0Y2lOWUF1QTZOeTg5MVZUQ3VCYkxGalh1SGtRWFJ3a3lEc3IwX2U3aXFZejR3QURYSEplb05Tb1hvNWE0NUswT3pFcmtnS0ZsS1lqWnZrN29oM0ZBSVF0OWVFcm83T25hY3E3aDZvWGc2OWRYVmFtank0cGx2VTVxT2FZZUczaV9JMXoyT1l6M1g4MzJ0T2t0eWczdkN6d3lfbVFWR1R4MXg5bmtuLVE0TnkxVm02Wmhac1JBMFl2YVdIZkljYVpVbUY2b3U3Y0lJWGlB0gHbAUFVX3lxTE1KUUNNWlZldHJDZHhXR21uVjRJTTVhQUFhYlFMWEJTUzVyZWhCRzVEeTlKWnU4c2JZZWUyTnd1QXd5MVF1a3BDejY4d0Rjc0Y3NldFekpNemdidDh0YmVjSFRUTG45WkxfWTBjSVFiS1pYbmV6T2hvVzVsb1BxMUZTOU1wb1pjUHRiZzVoWERUWVJCV2VRdWxJN2liaE9pZFlIcG94S09Pc0tRYmt5TU1xT3ZXLVU5dFRHLVI1TmU4YkJaZkZQTWRUWE1WRm1hZmpiNlJiWTExTkdPTQ?oc=5"
-    },
-    {
-     "title": "Sensex Stocks to Watch in 2027: SBI, ICICI Bank and L&T Lead Broker Picks as Morgan Stanley Eyes 95,000",
-     "source": "International Business Times Australia",
-     "time": "09:02",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQODRiaEItQmFfVUVQZkNTaEFYYk9XWVNmUVJjT2p4NkhHNmdyelFSSENQLXh1OXBXbWZvSlE1dHAwaEtVZkxqUFpXRGRfNXhBNEN2d3dkOVFsV3NIRkdmcTFrQjZQdjcwRTN6elViSkJMbjJUWHBVeGxoQ0NBU0NVSA?oc=5"
-    },
-    {
-     "title": "Stock Market Prediction for Monday: Rebound Holds, 21 Dec 2026",
-     "source": "Univest",
-     "time": "08:47",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBZZTdUQmRkZXZUeDhWQURUY1BDTHI3ZGtCOGdKQ3FwbXAyR19uZ21JYk9OOGRjREs3ZlpxVGJNX0lJQ2w1Y0J6aHg0OFhXVThJLTYtRm9lMEdZOGdlZ052cjgwd3hETDlPSDFaMHhleG5fTmdW?oc=5"
-    },
-    {
-     "title": "Sensex, Nifty end marginally higher; PSU bank, pharma stocks lead sectoral gains | The Daily Guardian - newspaper",
-     "source": "Magzter",
-     "time": "08:25",
-     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPX2RIOEo1aXE1eVdJOE5CU3B5aFhMdlRxbHJ2RkJGQnBraC1zRzJteEg2MmJMZG1WTGxuSzZRc2ZwbHY5YTVISmRXa2tnTUlLQ3lmRG5Jb1cwQXdXdm1CN0ZyRWtyZzF3SmFOcFZMNm10cnRRTEw3eUNuaGNFR1FzcmxKSkxTak4tQnQtekx2NmpSZVE3Rm9GeGJoeV9JSUlZLWJVNjBxUVotNG9lT2t0akxFM3ZwWnBtU3BUSE5vR3Q2NExpSFNWb1B4dFlGbGRHSUUtZw?oc=5"
-    },
-    {
-     "title": "Sensex Today | Stock Market Live: Nifty around 25,750, Sensex rises 100 pts; BSE, Sun Pharma, Hindal",
-     "source": "IndiaIPO",
-     "time": "07:14",
-     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQ2lCanRxMVBmTG8yRVdLdE1mU2k1c1UxTUVUVzBkRk04U2tFWHc5MXRRZW5GckUxUGgtVE9TQV9nVFktMEZ1VV9YV3dSTHpMa0twMURLeXRJcnpqWHh0VkNMVUt0RWk4YlZNOWJYUk9KNEZOYVZiOEw1UGhUNDZlbDQzbWx0NG9yX09Ub2F0OElLdTFYd21wQlhKRzR1ZEhLRjFvMkZCUWFxQUtUbnMxZGk1Nk1DcTBuZGh0emxDd0RJUGNfM29N?oc=5"
-    },
-    {
-     "title": "Stock Market Holiday Next Week – NSE, BSE to Remain Closed on December 25 for Christmas; Check MCX and US Market Schedule",
-     "source": "Kotak Neo",
-     "time": "05:20",
-     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPS1h1eW8xOGI5ZEt6dmF3U0N2SnFTYmh0YzZZS0pheXlIVWRZZ1ZBT0hjTEhNbzZCY19GOEd1bl9oQ0Q5MlJ4bGpub2d0ODV2ZG9xUGgwUGJNamFXTXNpNkRMdmtwSHpFRTJFMHY2Q3gwaE9hQmI3SGVvV0liUnR5Q1NmNW44OEF4MmQ1NERkczRPWjRwWndKTzliSlNuVlBPY0hPNFhNaDAtREVMMF9ySWMwTV91SS1KbVZBYzdWeEtac0Y1a3dfWnVDYlBXaWJfWHNLcg?oc=5"
-    },
-    {
-     "title": "BSE SENSEX Today: Sensex Inches Up 68 Points to 83,654.40 as Sun Pharma and PSU Banks Rally but Weekly Loss Persists",
-     "source": "BBN Times",
-     "time": "04:41",
-     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPdDB5MThhaHJCUnZTVDBNU1pVWERLWTBJWXdpY3pFckZRV2E4dGRJMUN0SExWWkotUno0S1BKYjZtUkhmVmRCUUM2UE82OGxjY3AxVVFISzU4bUZfWU9iWXNBUFV6V25DdU9rcS1wLXJtWHRtM0U2NmJsMUF5cGFETmJBX0RTcGRMUVU0eXhMMldoejJ5WDJJSWJiQm16dXhTZ3ZublZ6RVZkMzdSZTZ1SjRHYm9BeXlNZDlvUzJfNWViRFI4TFpxdzZaeEEtUjMxMGlCd2RaZ1BUODdSUXFEMWdNZXNPNGdfbWxv?oc=5"
-    },
-    {
-     "title": "Sensex, Nifty Snap Losing Streak As Pharma, IT, Banking Stocks Lead Recovery",
-     "source": "BW Businessworld",
-     "time": "04:13",
-     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZ3JiY1pLd09MX1R6dWszUUJvajBtZkxpOTNnMHIxV1FBOEw0OFpkbDJLblB0by1naHlsQUFQVHMzcWpwQVk3RXNydW9yZkpsaDItTUdVWVpkMDdXNTBqN0pJMTlBMjUxY3dERGgxSXRsNGZYNnlJTG4yVG9yM3hxZ1dZdFJFb0VFNy0xYXZ6bmxOQ3hodGdQMTVrSEFTMWJnT0lyQWdvZUhRRC1zczkyZVE1WlFzVjYy?oc=5"
     }
    ]
   }
@@ -419,9 +601,9 @@
   "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
   "🇺🇸 The US market (S&P 500) rose 1.5% at its last close. Indian shares often take a positive cue from that, but it is a hint, not a rule.",
   "🛢️ Crude oil rose 6% this week. Costlier oil is bad for India (we import most of our oil): watch paint, airline and tyre shares.",
-  "👀 Watch: 🧾 Tax & GST: Direct tax mopup rises to 19 lakh crore till December 17. 🔴 Negative for the market. Bad for: Retail & consumption, Autos, Consumer durables",
-  "👀 Watch: 🚢 Trade, tariffs & sanctions: India to always retain lower US tariff than competitors; full BTA talks to resume soon. 🟢 Positive for the market. Good for: Textiles & garments, Seafood (shrimp) exporters, Jewellers",
-  "👀 Watch: 🚢 Trade, tariffs & sanctions: US sanctions firms in India, China, UAE and Pakistan over Iranian oil trade. 🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Refiners, Oil marketing (petrol pump) companies, Airlines",
+  "👀 Watch: 🏦 RBI & interest rates: Falling energy prices, reversal in global rate hikes could limit further RBI rate hikes: ICICI Bank. 🟢 Positive for the market. Good for: Real estate, Autos, NBFCs / finance companies",
+  "👀 Watch: 🏦 RBI & interest rates: Latest FD rates after RBI rate hike: Earn up to 8.25% interest | Public, private banks, SFB fixed deposit rates compared. 🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
+  "👀 Watch: 🏦 RBI & interest rates: RBI Governor calls for ‘firm and forceful’ response to inflation; MPC minutes reveal 5-1 Vote for 50-bps Hike. 🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
   "Educational only, not investment advice."
  ]
 }
