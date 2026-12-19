@@ -448,6 +448,7 @@ POST_TIME = {0: (20, 0),    # Monday 8 PM
 MIDDAY_TIME = {0: (13, 0), 1: (13, 0), 2: (13, 0), 3: (13, 0), 4: (13, 0),
               5: (18, 0),   # Saturday 6 PM (the episode posts at 12 noon)
               6: (13, 0)}
+SCHEDULED_SLOTS = ("main",)
 EARLY_START_MIN = 75   # a scheduled run that starts up to this many minutes early waits for the posting time
 
 
@@ -474,7 +475,13 @@ def slot_now(now: dt.datetime, early_min: int = EARLY_START_MIN) -> str | None:
     """The slot to post now, if any: its time is less than early_min minutes away or has passed (GitHub often
     starts runs late), the next slot's window hasn't opened, it hasn't posted today and something is queued."""
     early = dt.timedelta(minutes=early_min)
-    slots = sorted(("midday", "main"), key=lambda sl: post_time(now.date(), sl))
+    today = now.date().isoformat()
+    if any(str(p.get("posted_at", "")).startswith(today) for p in load(POSTED)):
+        print("[reels] a Reel was already posted today: one a day")   # also counts posts started by hand
+        return None
+    # One new episode a day (from Episode 6, alternating Telugu and Hindi), in the "main" slot at POST_TIME.
+    # The "midday" slot is retired from the schedule; publish --slot midday still works by hand.
+    slots = SCHEDULED_SLOTS
     for i, slot in enumerate(slots):
         if now < post_time(now.date(), slot) - early:
             continue
