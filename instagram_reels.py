@@ -235,8 +235,15 @@ def cover_url(item: dict) -> str | None:
             git("config", "user.email", "actions@users.noreply.github.com")
             git("add", rel)
             git("commit", "-m", f"Reel cover {item['id']}")
-            git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", "main")   # other files may be changed (e.g. the audit)
-            git("push", "origin", "HEAD:main")
+            for attempt in range(4):   # other workflows push to main too: pull again and retry if the push is refused
+                git("pull", "--rebase", "--autostash", "-X", "theirs", "origin", "main")   # other files may be changed
+                try:
+                    git("push", "origin", "HEAD:main")
+                    break
+                except subprocess.CalledProcessError:
+                    if attempt == 3:
+                        raise
+                    time.sleep(5 * (attempt + 1))
             for _ in range(24):   # the raw link can take a few seconds to appear
                 time.sleep(5)
                 if requests.head(url, timeout=30).status_code == 200:
