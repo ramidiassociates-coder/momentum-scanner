@@ -1,6 +1,6 @@
 {
  "date": "2026-12-19",
- "updated": "2026-12-19 02:12",
+ "updated": "2026-12-19 12:13",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 21 Dec at 9:15 AM.",
@@ -19,31 +19,31 @@
  "summary": [
   "🏖️ NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 21 Dec at 9:15 AM.",
   "📊 Last trading day (Friday, 18 Dec): a quiet day, the market was mostly flat.",
-  "📈 Nifty 50 closed at 25,660 on Friday (-0.03% that day). Over the week it lost 1.0%, while small companies did better (+0.0%).",
-  "🌎 US markets at their last close: S&P 500 +1.5%, Nasdaq +1.7%.",
-  "📰 3 news items so far today. Most of the news looks worrying for the market."
+  "📈 Nifty 50 closed at 25,729 on Friday (+0.27% that day). Over the week it lost 0.7%.",
+  "🌎 US markets at their last close: S&P 500 +1.5%, Nasdaq +1.9%.",
+  "📰 32 news items so far today. Most of the news looks worrying for the market."
  ],
  "india_markets": [
   {
    "name": "Nifty 50",
-   "level": 25660.25,
-   "day": -0.00025126794431318267,
-   "week": -0.010089992723005037,
-   "date": "2026-12-17"
+   "level": 25728.55078125,
+   "day": 0.002661734833058871,
+   "week": -0.0074551147750423485,
+   "date": "2026-12-18"
   },
   {
    "name": "Sensex",
-   "level": 83586.546875,
-   "day": 0.0005892762937074192,
-   "week": -0.012039931062146736,
-   "date": "2026-12-17"
+   "level": 83654.3984375,
+   "day": 0.0008117521902355485,
+   "week": -0.011237952312321275,
+   "date": "2026-12-18"
   },
   {
    "name": "Bank Nifty",
-   "level": 63579.75,
-   "day": 0.0051983533102857304,
-   "week": -0.015075209030965486,
-   "date": "2026-12-17"
+   "level": 63909.6015625,
+   "day": 0.0051879971610457876,
+   "week": -0.009965422011574576,
+   "date": "2026-12-18"
   },
   {
    "name": "Smallcaps (ETF)",
@@ -56,52 +56,52 @@
  "world_markets": [
   {
    "name": "US: S&P 500",
-   "level": 7302.89990234375,
-   "day": 0.01477083667913126,
-   "week": 0.03350188052170888,
+   "level": 7301.330078125,
+   "day": 0.014552702532805384,
+   "week": 0.03327971996852308,
    "date": "2026-12-18"
   },
   {
    "name": "US: Nasdaq",
-   "level": 24833.515625,
-   "day": 0.016925999021685234,
-   "week": 0.05280467823396395,
+   "level": 24888.1796875,
+   "day": 0.01916447814835509,
+   "week": 0.05512213427201851,
    "date": "2026-12-18"
   },
   {
    "name": "Japan (Nikkei)",
-   "level": 59765.9609375,
-   "day": 0.02985970562601792,
-   "week": 0.03824140537738163,
-   "date": "2026-12-17"
+   "level": 60482.3515625,
+   "day": 0.011986599291010425,
+   "week": 0.05068638907097589,
+   "date": "2026-12-18"
   },
   {
    "name": "Hong Kong (Hang Seng)",
-   "level": 21872.669921875,
-   "day": -0.0038320968712814985,
-   "week": -0.015959584669618,
-   "date": "2026-12-17"
+   "level": 22006.640625,
+   "day": 0.006125027424796148,
+   "week": -0.009932310138611622,
+   "date": "2026-12-18"
   },
   {
    "name": "Brent crude",
-   "level": 88.05000305175781,
-   "day": -0.01795673148106236,
-   "week": 0.03869301095412614,
+   "level": 90.0199966430664,
+   "day": 0.004015089964904517,
+   "week": 0.06193228981836252,
    "date": "2026-12-18"
   },
   {
    "name": "Gold",
-   "level": 3670.89990234375,
-   "day": -0.017056764753066056,
-   "week": -0.019446015914105663,
+   "level": 3677.89990234375,
+   "day": -0.015182400747026148,
+   "week": -0.01757620794570569,
    "date": "2026-12-18"
   },
   {
    "name": "US dollar in ₹",
-   "level": 92.29499816894531,
-   "day": 0.0021694788098054474,
-   "week": -0.0048627867254165125,
-   "date": "2026-12-18"
+   "level": 92.30999755859375,
+   "day": 0.00016144094266290487,
+   "week": -0.004701061267789353,
+   "date": "2026-12-19"
   }
  ],
  "last_day": {
@@ -130,10 +130,183 @@
      "time": "00:39",
      "source": "Economic Times",
      "link": "https://economictimes.indiatimes.com/news/economy/policy/direct-tax-mopup-rises-to-19-lakh-crore-till-december-17/articleshow/136862269.cms"
+    },
+    {
+     "headline": "Rupee Falls to 92.38 Against US Dollar Amid Global Pressures",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "mixed",
+     "verdict": "🟡 Mixed. Good for: IT services, Pharma, Textiles & garments. Bad for: Oil marketing (petrol pump) companies, Electronics manufacturing, Airlines",
+     "simple": "The rupee got weaker against the US dollar: one dollar now buys more rupees. Companies that earn in dollars (IT services, pharma exporters, textile exporters) earn more rupees. Companies that pay in dollars for imports (oil, electronics parts, aircraft leases) pay more. A fast fall also makes foreign investors nervous.",
+     "time": "00:02",
+     "source": "Rediff Money",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPS2xNYWd4TVNldjdMWWlkT1BRV2drWlNza0pZMFJPYkVuS1drTjJOY3k2cVdXUmUtVTFlbl9jNFR3NHhUXzlNdHhDcHVOdE9sN2taS3c3MGVYaGVvS19KcUljUFdGSFZqZ0tpSVU5d3RKQ2dvUG04b3pkOVhBZFJqNnN0SF9MejduWHVvcmJNWTFCaGgyYUJkMGVFOFY5dXfSAaQBQVVfeXFMTmxGSFVwSzNIb0NvNmdTQ3p6d19rQkFGTEpDUlN2WV9sVV9RY2ZvRk1jVnYzRVAtVHc4N0EwU25ldjV3QTNNdUphMzVfVW53ZTVBOWdidF9WVVBNdFhGZUg2X0NJRXZhUjVIM2dtdGQ1SjVwbjBGbEhiSmxOLTV4OWlWU3ZieUNHUkNuQ21lUGZTVnBpTnZROFVGQnZLajJzeEdfX3g?oc=5"
     }
    ],
-   "world": [],
+   "world": [
+    {
+     "headline": "India to always retain lower US tariff than competitors; full BTA talks to resume soon",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Textiles & garments, Seafood (shrimp) exporters, Jewellers",
+     "simple": "Countries agreed to cut tariffs (the tax on imported goods) or are close to a trade deal. Indian goods become cheaper for foreign buyers, so exporters can win more orders. Some Indian makers may also face more competition from imports covered by the deal. (The headline does not name the product, so open the link to see which sector it is.)",
+     "time": "10:18",
+     "source": "BusinessLine",
+     "link": "https://www.thehindubusinessline.com/economy/india-to-always-retain-lower-us-tariff-than-competitors-full-bta-talks-to-resume-soon/article71834026.ece"
+    },
+    {
+     "headline": "US sanctions firms in India, China, UAE and Pakistan over Iranian oil trade",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Refiners, Oil marketing (petrol pump) companies, Airlines",
+     "simple": "Sanctions are penalties that stop others from trading with a country or company. If the target sells oil (like Russia or Iran), India may lose access to cheaper oil, which raises costs for refiners and petrol-pump companies and can push oil prices up. Sanctions also add to world tension, which makes markets nervous.",
+     "time": "07:40",
+     "source": "Business Standard",
+     "link": "https://www.business-standard.com/economy/news/us-sanctions-firms-in-india-china-uae-and-pakistan-over-iranian-oil-trade-126121900066_1.html"
+    },
+    {
+     "headline": "US imposes Iran-linked sanctions on two Indian companies, their three officials",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Refiners, Oil marketing (petrol pump) companies, Airlines",
+     "simple": "Sanctions are penalties that stop others from trading with a country or company. If the target sells oil (like Russia or Iran), India may lose access to cheaper oil, which raises costs for refiners and petrol-pump companies and can push oil prices up. Sanctions also add to world tension, which makes markets nervous.",
+     "time": "06:59",
+     "source": "Economic Times",
+     "link": "https://economictimes.indiatimes.com/news/economy/foreign-trade/us-imposes-iran-linked-sanctions-on-two-indian-companies-their-three-officials/articleshow/136866610.cms"
+    }
+   ],
    "company": [
+    {
+     "symbol": "TECHNOCRAF",
+     "company": "Technocraft Ventures Limited",
+     "tone": "negative",
+     "what": "Tax / regulatory order",
+     "headline": "Receipt of Lowest Bidder (L-1) status from Jabalpur Municipal Corporation for Construction of Sewerage in Left-Over area of zone-01 (Package B) of Jabalpur Under AMRUT 2.0. The estimated order value (excluding GST) is ap",
+     "verdict": "🔴 Tax / regulatory order (large: 54% of yearly sales)",
+     "analysis": "Amount about ₹210 Cr = 53.6% of the company's yearly sales: big for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "12:08",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/TECHNOCRAFT_19122026120658_Receipt_of_L1_status.pdf"
+    },
+    {
+     "symbol": "INTERARCH",
+     "company": "Interarch Building Solutions Limited",
+     "tone": "negative",
+     "what": "Regulator action",
+     "headline": "Announcement Under Regulation 30 Of SEBI(Listing Obligations And Disclosure Requirements) Regulations, 2015 - Receipt Of Show Cause Notice In Connection With Block Assessment Proceedings Under The Income-Tax Act, 1961 Fo",
+     "verdict": "🔴 Regulator action",
+     "analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions.",
+     "time": "11:05",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/INTERARCH1983_19122026110544_IncomeTaxSCN19122026.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "JD Cables Ltd",
+     "tone": "negative",
+     "what": "Regulator action",
+     "headline": "Award_of_Order_Receipt_of_Order",
+     "verdict": "🔴 Regulator action",
+     "analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions.",
+     "time": "08:34",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b363fa41-4a7c-4dde-867f-1dfbf2165546.pdf"
+    },
+    {
+     "symbol": "TECHNOCRAF",
+     "company": "Technocraft Ventures Ltd",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Intimation Of Receipt Of Lowest Bidder (L-1) Status From Jabalpur Municipal Corporation",
+     "verdict": "🟢 Very big order",
+     "analysis": "Order worth about ₹210 Cr = 54% of a year's sales (about 6.4 months of sales): a very large win for this company: can change its growth for the year.",
+     "time": "12:00",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/6711b0b8-36db-400d-9c4e-ec9152d1576e.pdf"
+    },
+    {
+     "symbol": "WEBELSOLAR",
+     "company": "Websol Energy System Limited",
+     "tone": "positive",
+     "what": "Rating upgrade",
+     "headline": "Upgradation of Credit Rating",
+     "verdict": "🟢 Rating upgrade",
+     "analysis": "A better credit rating means lenders see less risk: borrowing gets cheaper.",
+     "time": "11:49",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/WEBELSOLAR_19122026114904_Reg_30_Credit_Rating.pdf"
+    },
+    {
+     "symbol": "REFEX",
+     "company": "Refex Industries Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Refex Industries Limited has received a contract for \"Improvement of Pond Ash Utilisation by reclamation of low-lying areas",
+     "verdict": "⚪ Small order",
+     "analysis": "Order worth about ₹23 Cr = 1% of a year's sales (about less than 3 days of sales): small compared with the company's size: unlikely to move the stock by itself.",
+     "time": "11:37",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/REFEX2002_19122026113706_RIL_order_Pond_Ash_19122026.pdf"
+    },
+    {
+     "symbol": "AUROPHARMA",
+     "company": "Aurobindo Pharma Limited",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Vespyr Brands, LLC, a wholly owned subsidiary of Aurobindo Pharma USA Inc. (a 100% subsidiary of the Company), entered into a definitive agreement on December 18, 2026 for acquisition of 70% of membership interest in Lig",
+     "verdict": "🟢 Acquisition / merger",
+     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "09:15",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/AUROPHARMA_19122026091425_LtrToSEsUSAcquisiiton19122026.pdf"
+    },
+    {
+     "symbol": "TECHM",
+     "company": "Tech Mahindra Limited",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Acquisition",
+     "verdict": "🟢 Acquisition / merger (small)",
+     "analysis": "Amount about ₹948 Cr = 0.5% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "08:45",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/TECHM_19122026084445_Pininfarina__SE_Intimation_TenderCompletion_S.pdf"
+    },
+    {
+     "symbol": "GLAND",
+     "company": "Gland Pharma Limited",
+     "tone": "positive",
+     "what": "Approval / licence",
+     "headline": "Receipt of EIR for Company's Dundigal Formulation Facility",
+     "verdict": "🟢 Approval / licence",
+     "analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US).",
+     "time": "07:56",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/GLAND_19122026075017_USFDA_Dundigal_EIR_19122026.pdf"
+    },
+    {
+     "symbol": "AGARWALEYE",
+     "company": "Dr. Agarwal's Health Care Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Material Update Receipt of Demand Order for FY 2023-24 from the GST Authorities",
+     "verdict": "🔵 Tax / regulatory order (small)",
+     "analysis": "Amount about ₹20 Cr = 0.1% of the company's market value: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "11:54",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/DRAGARWALS_19122026115359_C063_Receipt_Demand_cum_Penalty_sd.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "Dr. Agarwals Health Care Ltd",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Material Update - Receipt Of Demand Order For FY 2023-24 From The GST Authorities",
+     "verdict": "🔵 Tax / regulatory order",
+     "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "11:54",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0e5dff61-f4a7-49d7-841b-f54fc0f138ed.pdf"
+    },
     {
      "symbol": "",
      "company": "Desi Farms India Ltd",
@@ -149,10 +322,94 @@
    ],
    "headlines": [
     {
-     "title": "CAS chaos: Sensex gyrates nearly 1,300 pts in minutes",
-     "source": "The Times of India",
-     "time": "01:04",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOYloyaGdqbXhpUDI1OWNxSVVLREpZY3J0YTdZa2VlRWY5Ym44U0NMU2kzSFY4Si1Sb19IX3hOQVphSXZyX2Z6VGpzSVkzX3RFdThVaGxyUXR6MENLT3c3alFob3VKOTRLWEdvTVpKME02ekg4Sk9KU1BuYXpNRUlvODlUMUh0QzM3dmF4dkduX1B5dWFVS3htN3k0ZHkzeVNLZ210bExiakVGSFgtT0I5anFzYjVlOGJ5RXh4ZG5Gb1hlQWd1a2NkRDV5UGpCRTVucUsw0gHYAUFVX3lxTE5JU3FZSEtFUXFqOXowWjZxdXp0SlV0SGhPUHpqWm5HZUgxS3ZwSXA5MzVycWZBX21pdi0taG5RSC1nb0dqMUV5Q2RoVUtIYjZIbThGNVp0RlEzTm8yR1A1WklCM1lrT3lHOUNGNjFWTTA2Zy1ZTDZ0VkRXVGUzejJJX3lha2ttWnRwaGJndlJpWkNsSVJpUk9YMk1sLWNOdW15N2VCT24ybmNxUHdndEltM1JrREJYVmp0cHM4a29xQlZXN3o0Q2UxNi1EUnRkTVJKSjZtdmxYcw?oc=5"
+     "title": "Weekly Winners! These 12 Nifty 500 stocks delivered double-digit returns of up to 22%",
+     "source": "The Economic Times",
+     "time": "12:05",
+     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPYUFHV0hrMVBJTFM0UG10WUR3ZjNldTNEdUkyRWw0NkxFRkdlTHdOd2VCc09MaHd1VEd4ankwM1plcFRIdDhBam9FNzdwLXRvMmRlNFJCMWFyWm51cW8zWl8tX2JpM1hrSWg4TGdFM19nMENfbWJGSUJxVTc3djd3a1VwZGswOTZGcjJEYkJkV2ZVZC1lM0VGSWpRM0g1cEhNYmVFMzNiOUdpcUlXQ3NNS2ZoZjVfQ3hFZFJtYm44V3B1dGtqUDh6OGxaSmxqMk9EbUdwT2hXTWM5elpueUQ1VWgwWm1xamNjYk4w?oc=5"
+    },
+    {
+     "title": "Why Nifty rally fades on expiry day? Shubham Agarwal on the hidden magnet called Max Pain",
+     "source": "Moneycontrol.com",
+     "time": "11:22",
+     "link": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQdERsRjhyQkdrVUpkRTAweVFmSmt2bXVrSFpLMHFCNVVLMS01WWc1MTViWkIzN1BvOFdhVi15VVVhMHJzVUxLTzdqLURzU1ZrcWNhQWtza3lPQU5mdllUUzFqYl9tbDJZQ25yY1Y0bGdwYldBTHB6V281VTU0aWJkRHBTTlpEVFgwaVk2WEx1Q3R1bHFFclROVGlkVWw5Szl1YkpjVl9hYUQ1ZXpCR1JMbFpMRXVuUmlDMFp6bTliOS1vMmN3VDc5NjhWQ3dzT01RREZxc3VIMWpoeHdiS1BxclAzd1huVWg3bDM2RXRQVdIB9AFBVV95cUxOOUo4OHduemotSTViNlhaaVFSNHg3REN3a2wyWm9UNTZfN1BCYkp1S2VpUG12NU9CNEFtRDA5aDFTZUdwN1ZPUVd4cTAxLVkzTnpCbnhIS3pRMkcxU0JrZlFLRzhxd21XeTBqdlhaQVZjelVKRFFJVGN1blFGb1p1cnBkVmVtS1duWE9BaFJwZzNFRmQycXRNSy1WbHVZb0pEY3dsanRCakZ5TzR2NGNZV0I4bTRvMlZxMTRJVWJqNnliYU5HWWplSl84MUdCUGkyTzNNYVRhaDJLQXg1MUN0R09mc2VkY0hVTElNZFYxUm1HeUxm?oc=5"
+    },
+    {
+     "title": "Is Santa rally a myth or reality? What Sensex data over past 10 years indicate",
+     "source": "The Economic Times",
+     "time": "10:36",
+     "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQZzZXdXluVEZON1F3U2N0ZGh0bVBNdUNZZ1dEQ1ZhTWtzVjl6bXFVck1rWFBhbEE5SGFPd3EzLXpNaXB0cEg5dk1GZ01MVmU2a3Nuc3N0QkxNTkdvYWEyQ1JqeVdpelIzbGZVcnNEdmFod3ptMHI2NDZMUmxZX0YyVG4tLVUyRGlsSU9YMlVBbTU0WXRSWW5YSEljX0dUOF9kTEd5VjdvVklBQTdzTzhzazFsWU9TQTdKNUQ1bnNOYVhsd2x4VXV1MmZzYXZEQUN3MEZNVWI5TGt3T25MZVlIOWM0a2xsZ9IB6wFBVV95cUxQdkY2TTF0Skk1R25FTHhKRUdSalJFNUNLVlpHNUhuUXo1bGpGWVVWQVFXaUxaZDdGTXhMdGczMm9YS0Nob2YtSE1KeG9vS1FubVNnc2M5WDl3Q09HRk93WDZrN0t5T01ubUdLMC1COHJ4N2hQZV93Qi1UVGNWd2tMMHZaNExtQ00xZjkxOGlINUtybWstSld1czFNcFBmU2JlX2FRSzAxZlVGb1kzZEdyQ2ZJQXFPck92ZUNMX0hZZXo3cFV1Tjd1QWx3d2Jyel8zR3o3bjBrb1pwWVV2UEtMM2NZY1o0ZTNDY0tB?oc=5"
+    },
+    {
+     "title": "Stock Market 2026: 6 Events That Shaped Sensex, Nifty",
+     "source": "HDFC Sky",
+     "time": "10:22",
+     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQR2w4SWh3clpBMTJxNlN3V05QWnJLTDQ3VnlnUV9tWm5oYi1JbzNOaUZZTFUxZkxmLW9leVdpQzZvRDJsN1psaGlXT21FR0ZvMnlOcHNkbXI0RzUzR2NPUnlkdUZGMTV2YlVCNjRxczIyZms2aHlxNUVDQktKQzNtUS1TUE00aGduN2FMRlE1SnVnSS00UXM3ZHpB?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty open lower as dollar strength weighs on sentiment",
+     "source": "Awaz The Voice",
+     "time": "10:18",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQVG8tbl82TUFqcWYzYXBqZ1hjQ0hJTlA1dmx0RW0zTUpwbEl3MmNLX1pxS1c3dGs2Z3JGV2laTU00UVhqUUFNRFVtOWtmX3Y3V0NhLXhnOEdjeVBwbXBfMFFEeVVIamp4OVU5TTNzU1NqV053NS1xRWJPSHdlNmlubzZBWlZBakc1MllwYmJXYU5rNzRBdEMxTWJJdDdVYk5Qb2FBUklzZTZsTlY2M3JocHoxT1c3dw?oc=5"
+    },
+    {
+     "title": "Stock Market LIVE Today: Nifty, Sensex Updates & Business News",
+     "source": "NDTV Profit",
+     "time": "10:00",
+     "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE4tNm5pUjkzYi15SHdrYW5vd3J1OGF1ZmVUdmtDd3J5am1FVk42UGY2R1B6WjcwcGpHMzBrVnh2b3BTSmRvMlViLThB?oc=5"
+    },
+    {
+     "title": "Nifty and Sensex End Week Lower Despite Friday Rebound",
+     "source": "Goa Chronicle",
+     "time": "09:59",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOZTMzZWYybHNVU2dTZ1FkcXBvLU5OZUhEaXFXanBVVF9Mdm5tMS1rWVNRcUczS1BnckxkZ2JCblB5cHBXSU5YdGhYc0JVSWZ2VFVEUjl1UEFZeHp0NzdFQzlyUjRfSHVibWNTV19ucHBoRjhVc2pxeWF1aEc2dUFTRU9jTlpsSTQ?oc=5"
+    },
+    {
+     "title": "Indices break losing run, but Dalal Street is wary of crude swings",
+     "source": "The Economic Times",
+     "time": "09:23",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPRjY0Y2lOWUF1QTZOeTg5MVZUQ3VCYkxGalh1SGtRWFJ3a3lEc3IwX2U3aXFZejR3QURYSEplb05Tb1hvNWE0NUswT3pFcmtnS0ZsS1lqWnZrN29oM0ZBSVF0OWVFcm83T25hY3E3aDZvWGc2OWRYVmFtank0cGx2VTVxT2FZZUczaV9JMXoyT1l6M1g4MzJ0T2t0eWczdkN6d3lfbVFWR1R4MXg5bmtuLVE0TnkxVm02Wmhac1JBMFl2YVdIZkljYVpVbUY2b3U3Y0lJWGlB0gHbAUFVX3lxTE1KUUNNWlZldHJDZHhXR21uVjRJTTVhQUFhYlFMWEJTUzVyZWhCRzVEeTlKWnU4c2JZZWUyTnd1QXd5MVF1a3BDejY4d0Rjc0Y3NldFekpNemdidDh0YmVjSFRUTG45WkxfWTBjSVFiS1pYbmV6T2hvVzVsb1BxMUZTOU1wb1pjUHRiZzVoWERUWVJCV2VRdWxJN2liaE9pZFlIcG94S09Pc0tRYmt5TU1xT3ZXLVU5dFRHLVI1TmU4YkJaZkZQTWRUWE1WRm1hZmpiNlJiWTExTkdPTQ?oc=5"
+    },
+    {
+     "title": "Sensex Stocks to Watch in 2027: SBI, ICICI Bank and L&T Lead Broker Picks as Morgan Stanley Eyes 95,000",
+     "source": "International Business Times Australia",
+     "time": "09:02",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQODRiaEItQmFfVUVQZkNTaEFYYk9XWVNmUVJjT2p4NkhHNmdyelFSSENQLXh1OXBXbWZvSlE1dHAwaEtVZkxqUFpXRGRfNXhBNEN2d3dkOVFsV3NIRkdmcTFrQjZQdjcwRTN6elViSkJMbjJUWHBVeGxoQ0NBU0NVSA?oc=5"
+    },
+    {
+     "title": "Stock Market Prediction for Monday: Rebound Holds, 21 Dec 2026",
+     "source": "Univest",
+     "time": "08:47",
+     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBZZTdUQmRkZXZUeDhWQURUY1BDTHI3ZGtCOGdKQ3FwbXAyR19uZ21JYk9OOGRjREs3ZlpxVGJNX0lJQ2w1Y0J6aHg0OFhXVThJLTYtRm9lMEdZOGdlZ052cjgwd3hETDlPSDFaMHhleG5fTmdW?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty end marginally higher; PSU bank, pharma stocks lead sectoral gains | The Daily Guardian - newspaper",
+     "source": "Magzter",
+     "time": "08:25",
+     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPX2RIOEo1aXE1eVdJOE5CU3B5aFhMdlRxbHJ2RkJGQnBraC1zRzJteEg2MmJMZG1WTGxuSzZRc2ZwbHY5YTVISmRXa2tnTUlLQ3lmRG5Jb1cwQXdXdm1CN0ZyRWtyZzF3SmFOcFZMNm10cnRRTEw3eUNuaGNFR1FzcmxKSkxTak4tQnQtekx2NmpSZVE3Rm9GeGJoeV9JSUlZLWJVNjBxUVotNG9lT2t0akxFM3ZwWnBtU3BUSE5vR3Q2NExpSFNWb1B4dFlGbGRHSUUtZw?oc=5"
+    },
+    {
+     "title": "Sensex Today | Stock Market Live: Nifty around 25,750, Sensex rises 100 pts; BSE, Sun Pharma, Hindal",
+     "source": "IndiaIPO",
+     "time": "07:14",
+     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQ2lCanRxMVBmTG8yRVdLdE1mU2k1c1UxTUVUVzBkRk04U2tFWHc5MXRRZW5GckUxUGgtVE9TQV9nVFktMEZ1VV9YV3dSTHpMa0twMURLeXRJcnpqWHh0VkNMVUt0RWk4YlZNOWJYUk9KNEZOYVZiOEw1UGhUNDZlbDQzbWx0NG9yX09Ub2F0OElLdTFYd21wQlhKRzR1ZEhLRjFvMkZCUWFxQUtUbnMxZGk1Nk1DcTBuZGh0emxDd0RJUGNfM29N?oc=5"
+    },
+    {
+     "title": "Stock Market Holiday Next Week – NSE, BSE to Remain Closed on December 25 for Christmas; Check MCX and US Market Schedule",
+     "source": "Kotak Neo",
+     "time": "05:20",
+     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPS1h1eW8xOGI5ZEt6dmF3U0N2SnFTYmh0YzZZS0pheXlIVWRZZ1ZBT0hjTEhNbzZCY19GOEd1bl9oQ0Q5MlJ4bGpub2d0ODV2ZG9xUGgwUGJNamFXTXNpNkRMdmtwSHpFRTJFMHY2Q3gwaE9hQmI3SGVvV0liUnR5Q1NmNW44OEF4MmQ1NERkczRPWjRwWndKTzliSlNuVlBPY0hPNFhNaDAtREVMMF9ySWMwTV91SS1KbVZBYzdWeEtac0Y1a3dfWnVDYlBXaWJfWHNLcg?oc=5"
+    },
+    {
+     "title": "BSE SENSEX Today: Sensex Inches Up 68 Points to 83,654.40 as Sun Pharma and PSU Banks Rally but Weekly Loss Persists",
+     "source": "BBN Times",
+     "time": "04:41",
+     "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPdDB5MThhaHJCUnZTVDBNU1pVWERLWTBJWXdpY3pFckZRV2E4dGRJMUN0SExWWkotUno0S1BKYjZtUkhmVmRCUUM2UE82OGxjY3AxVVFISzU4bUZfWU9iWXNBUFV6V25DdU9rcS1wLXJtWHRtM0U2NmJsMUF5cGFETmJBX0RTcGRMUVU0eXhMMldoejJ5WDJJSWJiQm16dXhTZ3ZublZ6RVZkMzdSZTZ1SjRHYm9BeXlNZDlvUzJfNWViRFI4TFpxdzZaeEEtUjMxMGlCd2RaZ1BUODdSUXFEMWdNZXNPNGdfbWxv?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty Snap Losing Streak As Pharma, IT, Banking Stocks Lead Recovery",
+     "source": "BW Businessworld",
+     "time": "04:13",
+     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNZ3JiY1pLd09MX1R6dWszUUJvajBtZkxpOTNnMHIxV1FBOEw0OFpkbDJLblB0by1naHlsQUFQVHMzcWpwQVk3RXNydW9yZkpsaDItTUdVWVpkMDdXNTBqN0pJMTlBMjUxY3dERGgxSXRsNGZYNnlJTG4yVG9yM3hxZ1dZdFJFb0VFNy0xYXZ6bmxOQ3hodGdQMTVrSEFTMWJnT0lyQWdvZUhRRC1zczkyZVE1WlFzVjYy?oc=5"
     }
    ]
   }
@@ -161,8 +418,10 @@
   "📅 The market opens Monday, 21 Dec at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
   "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
   "🇺🇸 The US market (S&P 500) rose 1.5% at its last close. Indian shares often take a positive cue from that, but it is a hint, not a rule.",
-  "🛢️ Crude oil rose 4% this week. Costlier oil is bad for India (we import most of our oil): watch paint, airline and tyre shares.",
+  "🛢️ Crude oil rose 6% this week. Costlier oil is bad for India (we import most of our oil): watch paint, airline and tyre shares.",
   "👀 Watch: 🧾 Tax & GST: Direct tax mopup rises to 19 lakh crore till December 17. 🔴 Negative for the market. Bad for: Retail & consumption, Autos, Consumer durables",
+  "👀 Watch: 🚢 Trade, tariffs & sanctions: India to always retain lower US tariff than competitors; full BTA talks to resume soon. 🟢 Positive for the market. Good for: Textiles & garments, Seafood (shrimp) exporters, Jewellers",
+  "👀 Watch: 🚢 Trade, tariffs & sanctions: US sanctions firms in India, China, UAE and Pakistan over Iranian oil trade. 🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Refiners, Oil marketing (petrol pump) companies, Airlines",
   "Educational only, not investment advice."
  ]
 }
