@@ -1452,7 +1452,8 @@ if _notice:
                 width:100%; max-height:86vh; display:flex; flex-direction:column; box-shadow:0 20px 60px #000;
                 font-family:'Source Sans Pro',system-ui,sans-serif; color:#e2e8f0}}
       .nt-body {{overflow-y:auto; padding:20px 22px 6px 22px; -webkit-overflow-scrolling:touch}}
-      .nt-body h3 {{margin:0 0 4px 0; font-size:1.25rem; color:#facc15; line-height:1.3}}
+      .nt-body h3 {{margin:0 0 4px 0; font-size:1.25rem; color:#facc15; line-height:1.3;
+                    background:none !important; -webkit-text-fill-color:#facc15 !important}}
       .nt-body small {{color:#94a3b8}}
       .nt-body p, .nt-body li {{font-size:0.98rem; line-height:1.55}}
       .nt-ok {{display:block; margin:10px 22px calc(18px + env(safe-area-inset-bottom)) 22px; padding:12px;
