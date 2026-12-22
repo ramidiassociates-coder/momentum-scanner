@@ -2436,5 +2436,161 @@
 "LEAPIND|Tax / regulatory order|2026-12-21 23:11": {
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"SOFTTECH|Order win|2026-12-22 14:51": {
+"order_cr": 16.69,
+"order_pct_sales": 11.6,
+"verdict": "🟢 Big order",
+"analysis": "Order worth about ₹17 Cr = 12% of a year's sales (about 1.4 months of sales): a meaningful win: can lift sales and profit noticeably."
+},
+"ATLANTAELE|Order win|2026-12-22 13:32": {
+"order_cr": 296.54,
+"order_pct_sales": 14.3,
+"verdict": "🟢 Big order",
+"analysis": "Order worth about ₹297 Cr = 14% of a year's sales (about 1.7 months of sales): a meaningful win: can lift sales and profit noticeably."
+},
+"RAILTEL|Order win|2026-12-22 12:21": {
+"order_cr": 47.85,
+"order_pct_sales": 2.2,
+"verdict": "⚪ Small order",
+"analysis": "Order worth about ₹48 Cr = 2% of a year's sales (about 8 days of sales): small compared with the company's size: unlikely to move the stock by itself."
+},
+"ARIS|Order win|2026-12-22 10:24": {
+"order_cr": 1157.77,
+"order_pct_sales": 95.4,
+"verdict": "🟢 Very big order",
+"order_pct_mcap": 67.82,
+"analysis": "Order worth about ₹1,158 Cr = 95% of a year's sales (about 11.5 months of sales): a very large win for this company: can change its growth for the year. It is 67.8% of the company's market value."
+},
+"DEEDEV|Order win|2026-12-22 10:13": {
+"order_cr": 50.0,
+"order_pct_sales": 4.0,
+"verdict": "🟢 Medium order",
+"analysis": "Order worth about ₹50 Cr = 4% of a year's sales (about 15 days of sales): a useful win: adds to the order book but won't change the picture alone."
+},
+"REFEX|Order win|2026-12-22 09:53": {
+"order_cr": 194.49,
+"order_pct_sales": 6.1,
+"verdict": "🟢 Medium order",
+"analysis": "Order worth about ₹194 Cr = 6% of a year's sales (about 22 days of sales): a useful win: adds to the order book but won't change the picture alone."
+},
+"JUBLINGREA|Partnership / JV|2026-12-22 09:46": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"PARKHOSPS|Fund raise|2026-12-22 09:17": {
+"verdict": "🟢 Fund raise (big)",
+"analysis": "Amount about ₹1,500 Cr = 80.8% of the company's yearly sales: big for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+"amount_cr": 1500.0
+},
+"TRAVELPLUS|Results out|2026-12-22 07:07": {
+"verdict": "⚪ Not enough history to compare",
+"tone_hint": "info",
+"quarter": "Sep 2026\n            \n            (S)",
+"sales_yoy": null,
+"profit_yoy": null,
+"sales_qoq": 18.8,
+"profit_qoq": 93.6,
+"margin": 2.84,
+"margin_prev_year": null,
+"analysis": "Sep 2026\n            \n            (S) quarter: sales up 19% and profit up 94% vs last quarter; vs last quarter: sales up 19%, profit up 94%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"SHRIRAMFIN|Tax / regulatory order|2026-12-22 11:44": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹1 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 1.26
+},
+"GPIL|Approval / licence|2026-12-22 11:35": {
+"verdict": "🟢 Approval / licence",
+"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
+},
+"Starlineps Enterprises Ltd|Acquisition / merger|2026-12-22 11:35": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"BHARTIARTL|New launch|2026-12-22 11:33": {
+"verdict": "🟢 New launch",
+"analysis": "New products can add sales; the effect is usually gradual."
+},
+"GOPAL|New launch|2026-12-22 11:19": {
+"verdict": "🟢 New launch",
+"analysis": "New products can add sales; the effect is usually gradual."
+},
+"ENDURANCE|Acquisition / merger|2026-12-22 11:13": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"BAJAJCON|Regulator action|2026-12-22 10:50": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"M&M|Acquisition / merger|2026-12-22 12:33": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"DPSCLTD|Default / insolvency|2026-12-22 12:27": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"VISL|Tax / regulatory order|2026-12-22 12:12": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"Baroda Rayon Corporation Ltd|Acquisition / merger|2026-12-22 12:11": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"KRYSTAL|Fund raise|2026-12-22 12:04": {
+"verdict": "🟢 Fund raise (big)",
+"analysis": "Amount about ₹300 Cr = 20.7% of the company's yearly sales: big for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+"amount_cr": 300.0
+},
+"TATAELXSI|Partnership / JV|2026-12-22 12:00": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"SUDARCOLOR|Tax / regulatory order|2026-12-22 14:40": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"NEUEON|Partnership / JV|2026-12-22 13:54": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"INDIGO|Tax / regulatory order|2026-12-22 13:48": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"MIDHANI|Partnership / JV|2026-12-22 12:55": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"Omnipotent Industries Ltd|Default / insolvency|2026-12-22 12:43": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"BELRISE|Results out|2026-12-19 16:59": {
+"verdict": "🟢 Strong: sales and profit both up well",
+"tone_hint": "positive",
+"quarter": "Sep 2026",
+"sales_yoy": 16.7,
+"profit_yoy": 25.6,
+"sales_qoq": 7.9,
+"profit_qoq": 36.9,
+"margin": 12.0,
+"margin_prev_year": 13.0,
+"analysis": "Sep 2026 quarter vs a year ago: sales up 17%, net profit up 26%; operating margin 12% (was 13%); vs last quarter: sales up 8%, profit up 37%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"SEPC|Regulator action|2026-12-22 14:43": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"Zodiac-JRD-MKJ Ltd|Licence withdrawn|2026-12-22 14:45": {
+"verdict": "🔴 Licence withdrawn",
+"analysis": "A licence or approval was withdrawn: the business that depends on it may stop."
+},
+"SHADOWFAX|Legal case|2026-12-22 14:47": {
+"verdict": "🔵 Legal case",
+"analysis": "A court case or dispute: it matters only if the amount or the business at stake is large."
 }
 }
