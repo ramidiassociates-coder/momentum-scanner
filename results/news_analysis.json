@@ -2510,10 +2510,6 @@
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
 },
-"DPSCLTD|Default / insolvency|2026-12-22 12:27": {
-"verdict": "🔴 Default / insolvency",
-"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
-},
 "VISL|Tax / regulatory order|2026-12-22 12:12": {
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
@@ -2719,10 +2715,6 @@
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
 },
-"Ramgopal Polytex Ltd|Top executive quit|2026-12-22 19:34": {
-"verdict": "🔴 Top executive quit",
-"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
-},
 "THERMAX|Acquisition / merger|2026-12-22 19:33": {
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
@@ -2819,5 +2811,34 @@
 "Ramgopal Polytex Ltd|Auditor quit|2026-12-22 19:55": {
 "verdict": "🔴 Auditor quit",
 "analysis": "A red flag: auditors rarely resign without a reason. Read the resignation letter."
+},
+"WENDT|Tax / regulatory order|2026-12-22 20:34": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹4 Cr = 1.6% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 4.45
+},
+"DPSCLTD|Default / insolvency|2026-12-22 20:41": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"Ramgopal Polytex Ltd|Top executive quit|2026-12-22 20:46": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"Craftroot Retail Ltd|Fund raise|2026-12-22 21:15": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"Humming Bird Education Ltd|Top executive quit|2026-12-22 21:44": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"WINDMACHIN|Fund raise|2026-12-22 22:03": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"Vaxfab Enterprises Ltd|Top executive quit|2026-12-22 22:21": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
 }
 }
