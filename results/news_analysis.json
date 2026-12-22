@@ -2437,12 +2437,6 @@
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
 },
-"SOFTTECH|Order win|2026-12-22 14:51": {
-"order_cr": 16.69,
-"order_pct_sales": 11.6,
-"verdict": "🟢 Big order",
-"analysis": "Order worth about ₹17 Cr = 12% of a year's sales (about 1.4 months of sales): a meaningful win: can lift sales and profit noticeably."
-},
 "ATLANTAELE|Order win|2026-12-22 13:32": {
 "order_cr": 296.54,
 "order_pct_sales": 14.3,
@@ -2592,5 +2586,15 @@
 "SHADOWFAX|Legal case|2026-12-22 14:47": {
 "verdict": "🔵 Legal case",
 "analysis": "A court case or dispute: it matters only if the amount or the business at stake is large."
+},
+"SOFTTECH|Order win|2026-12-22 15:08": {
+"order_cr": 16.7,
+"order_pct_sales": 11.6,
+"verdict": "🟢 Big order",
+"analysis": "Order worth about ₹17 Cr = 12% of a year's sales (about 1.4 months of sales): a meaningful win: can lift sales and profit noticeably."
+},
+"AQYLON|Auditor quit|2026-12-22 15:08": {
+"verdict": "🔴 Auditor quit",
+"analysis": "A red flag: auditors rarely resign without a reason. Read the resignation letter."
 }
 }
