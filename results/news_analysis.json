@@ -2945,5 +2945,36 @@
 "HITECHGEAR|Tax / regulatory order|2026-12-23 15:23": {
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"BEL|Order win|2026-12-23 15:34": {
+"order_cr": 1035.0,
+"order_pct_sales": 3.4,
+"verdict": "🟢 Medium order",
+"analysis": "Order worth about ₹1,035 Cr = 3% of a year's sales (about 12 days of sales): a useful win: adds to the order book but won't change the picture alone."
+},
+"ATUL|Bonus / split / buyback|2026-12-23 15:54": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"PROZONER|Bonus / split / buyback|2026-12-23 15:58": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"Galaxy Bearings Ltd|Acquisition / merger|2026-12-23 15:59": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"GREENPANEL|Tax / regulatory order|2026-12-23 16:05": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"SUDARSCHEM|Tax / regulatory order|2026-12-23 16:11": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹11 lakh = 0.0% of the company's market value: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 0.11
+},
+"RUSTOMJEE|Acquisition / merger|2026-12-23 16:14": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
 }
 }
