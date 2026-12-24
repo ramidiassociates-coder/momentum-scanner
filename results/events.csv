@@ -1,6 +1,5 @@
 ticker,name,event,date
 GAIL.NS,GAIL (India) Limited,Ex-dividend (buy before this to get it),2026-12-22
-HCLTECH.NS,HCL Technologies Limited,Quarterly results,2027-01-11
 DLF.NS,DLF Limited,Quarterly results,2027-01-14
 HDFCAMC.NS,HDFC Asset Management Company Limited,Quarterly results,2027-01-14
 ICICIBANK.NS,ICICI Bank Limited,Quarterly results,2027-01-14
@@ -8,12 +7,14 @@ TECHM.NS,Tech Mahindra Limited,Quarterly results,2027-01-14
 FEDERALBNK.NS,The Federal Bank  Limited,Quarterly results,2027-01-14
 INDHOTEL.NS,The Indian Hotels Company Limited,Quarterly results,2027-01-14
 UNIONBANK.NS,Union Bank of India,Quarterly results,2027-01-14
+YESBANK.NS,Yes Bank Limited,Quarterly results,2027-01-16
 BHEL.NS,Bharat Heavy Electricals Limited,Quarterly results,2027-01-19
 PERSISTENT.NS,Persistent Systems Limited,Quarterly results,2027-01-19
 PNB.NS,Punjab National Bank,Quarterly results,2027-01-19
 CIPLA.NS,Cipla Limited,Quarterly results,2027-01-21
 COFORGE.NS,Coforge Limited,Quarterly results,2027-01-21
 ETERNAL.NS,ETERNAL LIMITED,Quarterly results,2027-01-21
+INDUSINDBK.NS,IndusInd Bank Limited,Quarterly results,2027-01-21
 INDIGO.NS,InterGlobe Aviation Limited,Quarterly results,2027-01-21
 MCX.NS,Multi Commodity Exchange of India Limited,Quarterly results,2027-01-21
 JSWSTEEL.NS,JSW Steel Limited,Quarterly results,2027-01-22
@@ -26,6 +27,7 @@ PPLPHARMA.NS,Piramal Pharma Limited,Quarterly results,2027-01-27
 ADANIPORTS.NS,Adani Ports and Special Economic Zone Limited,Quarterly results,2027-01-28
 CYIENT.NS,Cyient Limited,Quarterly results,2027-01-28
 GAIL.NS,GAIL (India) Limited,Quarterly results,2027-01-28
+LICHSGFIN.NS,LIC Housing Finance Limited,Quarterly results,2027-01-28
 LT.NS,Larsen & Toubro Limited,Quarterly results,2027-01-28
 LODHA.NS,Lodha Developers Limited,Quarterly results,2027-01-28
 MAXHEALTH.NS,Max Healthcare Institute Limited,Quarterly results,2027-01-28
@@ -37,7 +39,6 @@ BANKBARODA.NS,Bank of Baroda,Quarterly results,2027-01-29
 GLENMARK.NS,Glenmark Pharmaceuticals Limited,Quarterly results,2027-01-29
 MARICO.NS,Marico Limited,Quarterly results,2027-01-29
 ABCAPITAL.NS,Aditya Birla Capital Limited,Quarterly results,2027-02-03
-METROPOLIS.NS,Metropolis Healthcare Limited,Quarterly results,2027-02-03
 PIDILITIND.NS,Pidilite Industries Limited,Quarterly results,2027-02-03
 SIEMENS.NS,Siemens Limited,Quarterly results,2027-02-03
 SOLARINDS.NS,Solar Industries India Limited,Quarterly results,2027-02-03
