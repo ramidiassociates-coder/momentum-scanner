@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-25 01:09",
+ "updated": "2026-12-25 02:54",
  "reason": "Christmas",
  "title": "Market holiday today: Christmas",
  "line": "NSE and BSE are closed today. Saturday and Sunday are also holidays. Trading starts again Monday, 28 Dec at 9:15 AM.",
@@ -25,7 +25,7 @@
   "📊 Last trading day (Thursday, 24 Dec): the market fell.",
   "📈 Nifty 50 closed at 25,526 on Thursday (+0.24% that day). Over the week it lost 0.8%.",
   "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
-  "📰 1 news item so far today. Most of the news looks good for the market."
+  "📰 4 news items so far today. Most of the news looks good for the market."
  ],
  "india_markets": [
   {
@@ -137,8 +137,40 @@
     }
    ],
    "world": [],
-   "company": [],
-   "headlines": []
+   "company": [
+    {
+     "symbol": "HEALTHX",
+     "company": "Health X Platform Limited",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Disclosure under Regulation 30 read with Schedule III of SEBI LODR Regulations Intimation regarding receipt of Observation Letters from BSE Limited and National Stock Exchange of India Limited (in relation to the Composi",
+     "verdict": "🟢 Acquisition / merger",
+     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "01:59",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/SASTASUNDR_25122026015240_Reg30IntimationStockExchangeNOC_Signed.pdf"
+    },
+    {
+     "symbol": "FUSIONCX",
+     "company": "Fusion CX Limited",
+     "tone": "positive",
+     "what": "Partnership / JV",
+     "headline": "Memorandum of Understanding/Agreements",
+     "verdict": "🟢 Partnership / JV",
+     "analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders.",
+     "time": "01:32",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/FUSIONCX_25122026013221_SEIntimationFusionCXLimitedIntimationofLoanAgreementSigned.pdf"
+    }
+   ],
+   "headlines": [
+    {
+     "title": "Sensex Sheds 755 Points, Nifty Slips Below 25,300 on Fed Fears",
+     "source": "BW Businessworld",
+     "time": "02:40",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS2ZjVGpITlltbHk4RjFVOWtmaHZwRldZbGp2N3FmdjFQbGdMVGdOUDJJWW5meXNldEpSellGN3hhSi1KOUhNTXNobm9oaE5MRFFuSkFNWG92eHhxZnBfRFUyYmN3Rmc4UEtsVWJ4YzFaNE8yeV9lU21aaElIdE9ob25aY0tBbjNBQ3NzazlRdHh0UG9iWGg2RkVmSzZWb09kWEVJYTBBaEc?oc=5"
+    }
+   ]
   }
  ],
  "look_ahead": [
