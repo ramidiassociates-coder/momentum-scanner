@@ -1,0 +1,151 @@
+{
+ "date": "2026-12-25",
+ "updated": "2026-12-25 01:09",
+ "reason": "Christmas",
+ "title": "Market holiday today: Christmas",
+ "line": "NSE and BSE are closed today. Saturday and Sunday are also holidays. Trading starts again Monday, 28 Dec at 9:15 AM.",
+ "last_trading_day": "2026-12-24",
+ "next_trading_day": "2026-12-28",
+ "stretch": [
+  [
+   "2026-12-25",
+   "Christmas"
+  ],
+  [
+   "2026-12-26",
+   "Saturday"
+  ],
+  [
+   "2026-12-27",
+   "Sunday"
+  ]
+ ],
+ "summary": [
+  "🏖️ NSE and BSE are closed today. Saturday and Sunday are also holidays. Trading starts again Monday, 28 Dec at 9:15 AM.",
+  "📊 Last trading day (Thursday, 24 Dec): the market fell.",
+  "📈 Nifty 50 closed at 25,526 on Thursday (+0.24% that day). Over the week it lost 0.8%.",
+  "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
+  "📰 1 news item so far today. Most of the news looks good for the market."
+ ],
+ "india_markets": [
+  {
+   "name": "Nifty 50",
+   "level": 25526.0,
+   "day": 0.0023876028114961922,
+   "week": -0.007872607476889448,
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Sensex",
+   "level": 82965.328125,
+   "day": 0.0016149112845722513,
+   "week": -0.00823710797484034,
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Bank Nifty",
+   "level": 62990.5,
+   "day": 0.004008670842697626,
+   "week": -0.014381275114055736,
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Smallcaps (ETF)",
+   "level": 180.9199981689453,
+   "day": 0.008416445437901876,
+   "week": -0.005442281750502098,
+   "date": "2026-12-23"
+  }
+ ],
+ "world_markets": [
+  {
+   "name": "US: S&P 500",
+   "level": 7430.93017578125,
+   "day": 0.0071140017119928345,
+   "week": 0.017750203903879935,
+   "date": "2026-12-24"
+  },
+  {
+   "name": "US: Nasdaq",
+   "level": 25187.150390625,
+   "day": 0.006320256502857502,
+   "week": 0.012012558044779631,
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Japan (Nikkei)",
+   "level": 60196.62890625,
+   "day": -0.013390008708355383,
+   "week": -0.0047240665891561395,
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Hong Kong (Hang Seng)",
+   "level": 22593.490234375,
+   "day": 0.016320263346649044,
+   "week": 0.026666932921525888,
+   "date": "2026-12-23"
+  },
+  {
+   "name": "Brent crude",
+   "level": 88.22000122070312,
+   "day": -0.026806401150275327,
+   "week": -0.019995506437312516,
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Gold",
+   "level": 3646.699951171875,
+   "day": 0.007765393455282599,
+   "week": -0.008483088719188014,
+   "date": "2026-12-24"
+  },
+  {
+   "name": "US dollar in ₹",
+   "level": 92.8270034790039,
+   "day": 0.0008485852046258291,
+   "week": 0.005763102734551717,
+   "date": "2026-12-24"
+  }
+ ],
+ "last_day": {
+  "headline": "📉 The market is falling today",
+  "summary": [
+   "Nifty 50 is -0.96% and Sensex -0.99%.",
+   "849 of 1,276 stocks are down and 427 are up; 21 have fallen 5% or more and 30 have risen 5% or more.",
+   "Small companies are doing better than big ones (smallcaps -0.3%, midcaps -0.8%).",
+   "Falling most: Software - Application -2.1%, Utilities -1.6%, Steel -1.5%."
+  ]
+ },
+ "days": [
+  {
+   "date": "2026-12-25",
+   "label": "Friday, 25 Dec",
+   "reason": "Christmas",
+   "mood": "pos",
+   "mood_line": "Most of the news looks good for the market.",
+   "india": [
+    {
+     "headline": "'Next phase of GST reforms to bring certainty, cut compliance costs': FM Nirmala Sitharaman",
+     "topic": "🧾 Tax & GST",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market",
+     "simple": "GST (the tax added to the price of goods and services) is being cut on some items. Those items get cheaper for buyers, which usually raises demand and helps the companies that sell them. (The headline does not name the product, so open the link to see which sector it is.)",
+     "time": "00:16",
+     "source": "Economic Times",
+     "link": "https://economictimes.indiatimes.com/news/economy/policy/next-phase-of-gst-reforms-to-bring-certainty-cut-compliance-costs-fm-nirmala-sitharaman/articleshow/137025829.cms"
+    }
+   ],
+   "world": [],
+   "company": [],
+   "headlines": []
+  }
+ ],
+ "look_ahead": [
+  "📅 The market opens Monday, 28 Dec at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
+  "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
+  "🇺🇸 The US market (S&P 500) rose 0.7% at its last close. Indian shares often take a positive cue from that, but it is a hint, not a rule.",
+  "👀 Watch: 🧾 Tax & GST: 'Next phase of GST reforms to bring certainty, cut compliance costs': FM Nirmala Sitharaman. 🟢 Positive for the market",
+  "Educational only, not investment advice."
+ ]
+}
