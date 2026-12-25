@@ -263,6 +263,21 @@ def slot_of(item: dict) -> str:
     return "midday" if sl == "short" else sl
 
 
+WEEKLY_STALE_DAYS = 3   # a weekly recap (kind "weekend") is old news after this: never post it later than that
+
+
+def stale(item: dict, day: dt.date) -> bool:
+    """A dated weekly recap (Weekend Masala) that missed its slot by more than WEEKLY_STALE_DAYS is skipped, so
+    viewers never get last week's market news days late. Episodes are timeless and never go stale."""
+    if item.get("kind") != "weekend":
+        return False
+    late = (day - dt.date.fromisoformat(item["date"])).days
+    if late > WEEKLY_STALE_DAYS:
+        print(f"[reels] {item['id']} is {late} days old: skipped (weekly recaps go stale)")
+        return True
+    return False
+
+
 def due(queue: list, posted: list, day: dt.date, slot: str = "main", any_date: bool = True) -> dict | None:
     """The next approved, unposted entry of this slot's series. Each slot posts one a day, in date order, so a
     skipped or missed day never leaves a gap: dates set the order (and, with any_date=False, "not before")."""
@@ -272,7 +287,8 @@ def due(queue: list, posted: list, day: dt.date, slot: str = "main", any_date: b
     ready = [(i, q) for i, q in enumerate(queue) if q.get("approved") is True and q["id"] not in done
              and q["file"] not in done_files and slot_of(q) == slot
              and day - dt.timedelta(days=30) <= dt.date.fromisoformat(q["date"])
-             and (any_date or dt.date.fromisoformat(q["date"]) <= day)]
+             and (any_date or dt.date.fromisoformat(q["date"]) <= day)
+             and not stale(q, day)]
     ready.sort(key=lambda iq: (iq[1]["date"], iq[0]))
     return ready[0][1] if ready else None
 
