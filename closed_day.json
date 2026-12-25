@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-25 17:15",
+ "updated": "2026-12-25 20:30",
  "reason": "Christmas",
  "title": "Market holiday today: Christmas",
  "line": "NSE and BSE are closed today. Saturday and Sunday are also holidays. Trading starts again Monday, 28 Dec at 9:15 AM.",
@@ -25,7 +25,7 @@
   "📊 Last trading day (Thursday, 24 Dec): the market fell.",
   "📈 Nifty 50 closed at 25,280 on Thursday (-0.96% that day). Over the week it lost 1.7%.",
   "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
-  "📰 51 news items so far today. The news is mixed: some good, some worrying."
+  "📰 54 news items so far today. The news is mixed: some good, some worrying."
  ],
  "india_markets": [
   {
@@ -33,13 +33,6 @@
    "level": 25280.400390625,
    "day": -0.009621547025581711,
    "week": -0.017418407839418393,
-   "date": "2026-12-24"
-  },
-  {
-   "name": "Sensex",
-   "level": 82179.203125,
-   "day": -0.009475343710032447,
-   "week": -0.017634402255634507,
    "date": "2026-12-24"
   },
   {
@@ -74,10 +67,10 @@
   },
   {
    "name": "Japan (Nikkei)",
-   "level": 60245.0390625,
-   "day": -0.00610986019691262,
-   "week": -0.003923665232407059,
-   "date": "2026-12-25"
+   "level": 60615.390625,
+   "day": 0.006956564285388378,
+   "week": 0.002199634423316388,
+   "date": "2026-12-24"
   },
   {
    "name": "Hong Kong (Hang Seng)",
@@ -125,6 +118,16 @@
    "mood": "mixed",
    "mood_line": "The news is mixed: some good, some worrying.",
    "india": [
+    {
+     "headline": "Higher nominal GDP growth may give Centre, states fiscal room: RBI paper",
+     "topic": "📈 Economy: inflation & growth",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Banks, Infrastructure & capital goods, Cement",
+     "simple": "India's economy is growing faster (or experts raised their growth forecast). A faster-growing economy usually means more sales and profits for companies, especially banks, infrastructure, cement and carmakers.",
+     "time": "18:21",
+     "source": "Business Standard",
+     "link": "https://www.business-standard.com/economy/news/higher-nominal-gdp-growth-may-give-centre-states-fiscal-room-rbi-paper-126122500572_1.html"
+    },
     {
      "headline": "FY27 fiscal deficit target of 4.3% achievable; may fall to 4% in FY28: EY",
      "topic": "📒 Budget & government spending",
@@ -176,6 +179,16 @@
      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ENnpvSE9YY1llRVNsS0FOd0s4ZmtMSERJZXRISHI0aXhZcFhpTE9BRHdKTld2Q0p5RVJpbWJDdFBrOVAzaTJ2cG9iSU8zeVlROVhyQk91ZkVERmM0Nm9yRl92V25VQU5xMUxwTWFROEU?oc=5"
     },
     {
+     "headline": "ASSOCHAM seeks zero import duty on refinery feedstocks, LNG; calls for removal of crude NCCD",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "mixed",
+     "verdict": "🟡 Mixed. Bad for: Refiners",
+     "simple": "India is making some imported goods cheaper by cutting the import duty. Companies that buy those goods (as raw material) save money, but Indian makers of the same product face cheaper foreign competition.",
+     "time": "02:37",
+     "source": "ET EnergyWorld",
+     "link": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQQk01bEg4eGZDX29yOWJsa0JqaUZ1Z3RGOVdnQ2JFQkh2SVpVZGZJd0JYQWotRE1zNkVEdm1nVEZkdlRVODd5UTRycUYzZHNYV210TmJqRzBWR3AySEZmejNjWVJlbmJuLWItUHV1bWh1Q1plTUxqUUFWSHpreDNHcmMzYTREMW5KbG5QbDVLZ0EyajZXNUtpZGZ1VEg2OWowTGRnU20yZlVRQ0liSndkOWluUFFGSG91X1V5MWIzd0JzS0NSV1loamhKRTdyQmtaTkc0YnV5djhSVzlNOGRuTGJqbnNmeXRZUlpzT2RreFRqcGPSAfgBQVVfeXFMTktBRHNaNnhmZEhpZjJLM2ZLV2pBYThHZW9EQl9oQUkzQm9DdDNOcE1XVkQzWnFwTk5LTEVjZ2IyYTJDcW1LVnhCZUpKS3drNUVkUXBEX1hfSUlwYVpUR1RWWnRfODNNT1VqU3V1Z2xCTHo0N0lRU3p4bHVXa25CY2YtLW8xTjBOdlNuS0N4cTZ2ZmM1VkZkcmhDVW1zQVU2bFFObFNQSHhEY3FrMVpsd19TUHpGeWctNU9ZSVlVcTQ5YjQ5U2JxcjJjVk1XckVwWkZzNUFVeEZSSjZQRG81dnpkaW1pdHZKeXNmODVMUm5tNVFnbjFIaGk?oc=5"
+    },
+    {
      "headline": "RBI keeps repo rate unchanged at 5.25%, retains neutral policy stance",
      "topic": "🏦 RBI & interest rates",
      "mood": "mixed",
@@ -208,6 +221,16 @@
    ],
    "world": [
     {
+     "headline": "China urges US to stop military threats against Cuba, lift sanctions",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Refiners, Oil marketing (petrol pump) companies, Airlines",
+     "simple": "Sanctions are penalties that stop others from trading with a country or company. If the target sells oil (like Russia or Iran), India may lose access to cheaper oil, which raises costs for refiners and petrol-pump companies and can push oil prices up. Sanctions also add to world tension, which makes markets nervous.",
+     "time": "17:59",
+     "source": "The Times of India",
+     "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQWGZHZGczWVJvX2FHQWtnNGpmV2pDMmFNU2RVUURyZmV1aHpTdHRBVmZkNUl2dzhPd3BCcXI1bVZKSzNuVUktMjh5Z2ZlQm9HS2UxeWhHYm9iWWtKdVZfdjlUVnk2amZkeW1oYk8xalVVQVFrUUJVS3l5WFRXeEZpWVlpVEZrbTN6WEh4UUhyMVpITlVDS19UT05ESGxOaEJwVDVtUktWVkQ3ODlFMFNkbGZ6WmNwaEszRFY2U1hBNWtHQ241WjRweTJVVEg4aXFvVEIxOdIB2gFBVV95cUxQLVAyQ2lvU1Z5SEZObC1WTm9pSEc1VlFtaGxDemJEdHpLN1hlcFdGR0hzOS1iQXBPYXV5TzBDR1JOTllEWVhPdzFla2ZDc28wdkc1WlNJSkVoS3BfR3F0TmVSU0tkWndDZlNDb09JU2tnN1kzOXE3ZnVXaVpfMlBzWW43NGFGUExYTzZvdTNpY29QYlBSanNUTGhWVlBPa2xKOWRobzdheEdhNHJiYjdkY3Y4TTNyNFZTUjFCaEhlYVptLTFxb1hYNFpkQkpRVnhoVlJHQzZEQjdKdw?oc=5"
+    },
+    {
      "headline": "Indian exporters cautious on US tariff relief for silk, apparel, carpets",
      "topic": "🚢 Trade, tariffs & sanctions",
      "mood": "pos",
@@ -239,6 +262,42 @@
     }
    ],
    "company": [
+    {
+     "symbol": "SHRENIK",
+     "company": "Shrenik Limited",
+     "tone": "negative",
+     "what": "Default / insolvency",
+     "headline": "Outcome of the 6th (Sixth) Meeting of the Committee of Creditors (CoC) of Shrenik Limited (In CIRP",
+     "verdict": "🔴 Default / insolvency",
+     "analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency.",
+     "time": "19:54",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/SHRENIK_25122026195322_Outcome_6th_CoC_Meeting-signed.pdf"
+    },
+    {
+     "symbol": "TORNTPOWER",
+     "company": "Torrent Power Ltd",
+     "tone": "negative",
+     "what": "Regulator action",
+     "headline": "Disclosure Pursuant To Regulation 30 Of SEBI LODR",
+     "verdict": "🔴 Regulator action",
+     "analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions.",
+     "time": "18:03",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/af96e39c-bc47-4d0f-aeaa-8e27b905f877.pdf"
+    },
+    {
+     "symbol": "AKSHAR",
+     "company": "Akshar Spintex Ltd",
+     "tone": "negative",
+     "what": "Plant shut / accident",
+     "headline": "Intimation Regarding Resumption Of Operations At Company'S Factory - Update",
+     "verdict": "🔴 Plant shut / accident",
+     "analysis": "A plant stoppage cuts production and sales until it restarts.",
+     "time": "17:38",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/016c6855-fd27-49b2-8229-d9fff2c077bf.pdf"
+    },
     {
      "symbol": "TVVISION",
      "company": "TV Vision Limited",
@@ -310,6 +369,66 @@
      "time": "14:08",
      "source": "NSE filing",
      "link": "https://nsearchives.nseindia.in/corporate/AMIORG_25122026140752_Intimation_SCNswSigned.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "Shining Tools Ltd",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Acquisition",
+     "verdict": "🟢 Acquisition / merger",
+     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "19:27",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/8cb5207e-c087-4739-a95d-561f21011229.pdf"
+    },
+    {
+     "symbol": "LCCPROJECT",
+     "company": "LCC Projects Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/Receiving of orders/contracts",
+     "verdict": "⚪ Small order",
+     "analysis": "Order worth about ₹47 Cr = 1% of a year's sales (about 4 days of sales): small compared with the company's size: unlikely to move the stock by itself.",
+     "time": "19:19",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/LCCPROJECTS_25122026191852_Reg30BaggingofOrder251226SIGNED.pdf"
+    },
+    {
+     "symbol": "RAILTEL",
+     "company": "Railtel Corporation Of India Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/Receiving of orders/contracts",
+     "verdict": "⚪ Small order",
+     "analysis": "Order worth about ₹40 Cr = 2% of a year's sales (about 7 days of sales): small compared with the company's size: unlikely to move the stock by itself.",
+     "time": "18:35",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/RAILTEL_25122026183452_25DEC2026.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "Jyoti Ltd-$",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/receiving of order(s) or contract(s)",
+     "verdict": "",
+     "analysis": "",
+     "time": "18:17",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/221bbd4c-3a6f-478d-8c2e-ca14422cd60e.pdf"
+    },
+    {
+     "symbol": "WEWORK",
+     "company": "WeWork India Management Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/Receiving of orders/contracts",
+     "verdict": "🟢 Big order",
+     "analysis": "Order worth about ₹464 Cr = 17% of a year's sales (about 2.0 months of sales): a meaningful win: can lift sales and profit noticeably.",
+     "time": "17:29",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/WEWORK_25122026172923_WeWork_-_Receipt_of_Order_-_Amgen.pdf"
     },
     {
      "symbol": "",
@@ -442,105 +561,45 @@
      "time": "15:09",
      "source": "BSE filing",
      "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/530e4640-19d7-4035-96ce-92183c4a401d.pdf"
-    },
-    {
-     "symbol": "MINDACORP",
-     "company": "Minda Corporation Limited",
-     "tone": "positive",
-     "what": "Partnership / JV",
-     "headline": "Memorandum of Understanding/Agreements",
-     "verdict": "🟢 Partnership / JV",
-     "analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders.",
-     "time": "15:00",
-     "source": "NSE filing",
-     "link": "https://nsearchives.nseindia.in/corporate/MINDACORP_25122026150040_StockExchangeHirain.pdf"
-    },
-    {
-     "symbol": "",
-     "company": "Zenith Healthcare Ltd",
-     "tone": "positive",
-     "what": "Acquisition / merger",
-     "headline": "Receipt Of The Observation Letter With 'No Adverse Observations' From BSE Limited In Relation To The Scheme Of Amalgamation Of Achyut Healthcare Limited With And Into Zenith Healthcare Limited And Their Respective Shareh",
-     "verdict": "🟢 Acquisition / merger",
-     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
-     "time": "14:58",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/645a0042-6ba2-460f-b210-b562eb68cc0c.pdf"
-    },
-    {
-     "symbol": "WAAREERTL",
-     "company": "Waaree Renewable Technologies Limited",
-     "tone": "positive",
-     "what": "Order win",
-     "headline": "Bagging/Receiving of orders/contracts by Material Subsidiary of the Company",
-     "verdict": "🟢 Order win",
-     "analysis": "Order value not stated in the filing.",
-     "time": "14:51",
-     "source": "NSE filing",
-     "link": "https://nsearchives.nseindia.in/corporate/WAAREERTL_25122026145051_Intimation-s.pdf"
-    },
-    {
-     "symbol": "",
-     "company": "Cryogenic Ogs Ltd",
-     "tone": "positive",
-     "what": "Order win",
-     "headline": "Bagging/receiving of order(s) or contract(s)",
-     "verdict": "",
-     "analysis": "",
-     "time": "14:29",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/11e42e86-b1ef-4f29-bd68-2ab7ae487ffc.pdf"
-    },
-    {
-     "symbol": "",
-     "company": "Sellwin Traders Ltd",
-     "tone": "positive",
-     "what": "Partnership / JV",
-     "headline": "Intimation Pursuant To Regulation 30 Of The SEBI (Listing Obligations And Disclosure Requirements) Regulations, 2015-Memorandum Of Understanding",
-     "verdict": "🟢 Partnership / JV",
-     "analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders.",
-     "time": "14:28",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b3e4eb13-02d8-401b-8e35-a92710ef47cd.pdf"
-    },
-    {
-     "symbol": "MGEL",
-     "company": "Mangalam Global Enterprise Limited",
-     "tone": "positive",
-     "what": "Fund raise",
-     "headline": "The receipt of in-principle approvals for the preferential issue of 3,00,00,000 (Three Crore) convertible warrants",
-     "verdict": "🟢 Fund raise",
-     "analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
-     "time": "14:24",
-     "source": "NSE filing",
-     "link": "https://nsearchives.nseindia.in/corporate/MGEL_25122026141702_MGEL_Disclosure_InPrinciple_Approval_Signed.pdf"
-    },
-    {
-     "symbol": "ELGIRUBCO",
-     "company": "Elgi Rubber Company Limited",
-     "tone": "positive",
-     "what": "Acquisition / merger",
-     "headline": "Conversion of the outstanding loans into equity shares of Elgi Rubber Company Holdings B.V., the Netherlands, a wholly owned subsidiary",
-     "verdict": "🟢 Acquisition / merger (big)",
-     "analysis": "Amount about ₹132 Cr = 38.9% of the company's yearly sales: big for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
-     "time": "13:42",
-     "source": "NSE filing",
-     "link": "https://nsearchives.nseindia.in/corporate/ELGIRUBCO_25122026134038_ELGIRUBCO_BM_Outcome_25122026.pdf"
-    },
-    {
-     "symbol": "",
-     "company": "Artefact Projects Ltd",
-     "tone": "positive",
-     "what": "Order win",
-     "headline": "Award_of_Order_Receipt_of_Order",
-     "verdict": "",
-     "analysis": "",
-     "time": "13:08",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/1095346d-b59f-48d4-8892-e37418a86d64.pdf"
     }
    ],
    "headlines": [
+    {
+     "title": "Stock market holidays in 2027: No extra day off for investors as 9 trading holidays fall on weekends | Check full list",
+     "source": "Livemint",
+     "time": "20:15",
+     "link": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQU0JKYURxM2h3UmdUTC1NMmo1Z0djZU1HZ2J0bzdES0ZWbnhRZlVjOGtSVWFEMzRBVmFaNnI4WDFoNVdnRUg0dHRhaGEwM2tHdG1MMkFXdXR6V0psLWZYRGNDajVBTHpWOGxPV0taWkNjOGZWckUxUEpWQWNuX2hXMjNHRHQwckcwQ3J6VWc2UkhFOXVhWFVDU2FOckEtN01MUUMtT2RSeTc1SEM4Ql9acEFLY3hhVHg1Z2RKZlBUaHRjT0RyRW10OFlYS1VKS2tkczlYNTdBT2xIUkVtMm5rSE50ekNOM3NIcXN1MWdmNy01aG1TM0pnVmdFNkNHc05qbEFpVEFZTGhORzZwUUpLNGhia9IBmAJBVV95cUxPa0tQMmstZk40b0VFTlNvQl9fbnpRQVRKZUZTYUxPS2NkTmR0bEdyRUE1RlpFRlhUSWQzb1gzVE9MV1UyREVudGlmRVlMTk51TW9PdC1fNVRsT3U2Z3o3TkdQaEhCT2x4SmNvSW9LREZtQ1ItMEJoc3Y4NjhCN1JlcUJ4V20tTEZtNnU3VzM5U0lrd19iY2Nfdm1RWnlwRC1oUmVrVHl1RVpjcmJoTjNqMVV1M0tpd0pKcnhJWWtMQXJVSWRVZ2NubURYLU0xS0ZWa2tUdmZPY0k0OG1ZZnNoeDdmWEZjSE1TN3dhRVNDWW9pVk5sSUl6Vk5WVjczUUNSTWNyY1EzTkpmX2ZnTHd1Y2VQUGZUS003?oc=5"
+    },
+    {
+     "title": "Stock Market Week Ahead: Why January Is Critical",
+     "source": "Investor's Business Daily",
+     "time": "19:36",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSTItalU1RTJLaHJCbmZpUFZ3WFNNY3pEMWM0aWM1bUJuOXFTNjJvS3pDVDdrYW5KMTd0b184YVNtU0g3WGlfemlpSHNfNHl3SnVDS2p1ajQ1ZzVMcmJUX00yOFZfYnBReWJ2LTNzTkl2NEZRdVF3RGk2OEQ0WTdlT1ZycWVDQkZlM2FpUHYwVlNzQm5yNHBJYXZvMF9kMC1fT0FKMzF0eWI?oc=5"
+    },
+    {
+     "title": "Nifty likely to end 2026 in the red, for the first time since 2015",
+     "source": "BusinessLine",
+     "time": "18:22",
+     "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNa05NcUZUbExHMlQ0bzU5NWRjSVlqR1l2UnVwdmxfTEJ6V2ZES3Vtd1dpVFZ6NnhCdUo3SmRGRGo3aTJhaGhoSTYtNEJYdkdURW1KOVVqOXlsQk50SkcyeWdXRjNCdTJaZVdDcGdOajctVXNKMEJUT1ZNdk9YTlc4MTBTaDkyZEVpVmNvMTRORDJPdzlRR0VGOXBXYU5Ib0xMTFQyVFFLcS1hd1I3WFFEZ2QxS3ZDZHVFZGpiUVRHVlg1ckNBbzlOUFVZbHpnaEh4dkNWMGpOdVlKWVdsM1N30gHmAUFVX3lxTE9XWFZyQktsMGZNSW94S0QxT1BfN1UyOVE3S0dmaHNKVm54S21MLW8teHFGVFhVMmRGOHlSajFIREpFT195c080LTdaeThKTDhwME1kdU1XbmY5d2ZJTHBDck9Fb0N4VVJiaGtyNGQybl83ZmwxeWlLdjdLM1U0TmZlTjhMLWNYck1wQ1F0djRneFFTVklrSWZjTkRxeVEyeFVsczUybElodHRvOWJDVDZWeVFSNmMtMlJrZmUybXU2SDJXcFRkbVNoaVNuSllBaWlOT2x0SWxVTE1rTEx5cUFRQW9sQy1n?oc=5"
+    },
+    {
+     "title": "BSE SENSEX Closed for Christmas at 82,179.20 After 1.8% Weekly Loss",
+     "source": "BBN Times",
+     "time": "18:09",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTFBPM2Q2czdmT2hnMER5N1RiY2xTZFhKSEFYNEZjNWJJSS11TFJaaG0zLUNIS2NTUll3Q1UyS0lHNGtkamRfOEE3TTZ5WHgyMGJpczZVZnJrRndvWGV3Qmh1cnB0QUtHSlVyZmI5U1MwTjd1RUw0SlZUTnhHNGFyLW1kVnRvLXNmdDFwMThGcFhLdFhoSHdSV0NYSkdSRXh5NkNn?oc=5"
+    },
+    {
+     "title": "Is the stock market open on Christmas Day 2026? When it reopens",
+     "source": "The Providence Journal",
+     "time": "15:49",
+     "link": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPcGFMWjBGcm1tejVDdlNUUEtVVE9Bd1hBdmxoQ29XZ0F3R04xMG5FX3p2RmUwY3k4MjR0NE5WbURQNDJPbDVzWnl0Z1FlSTdPVGdELU5aYUtTWjB5N1h5akQ0TTQ3X0QtQktNVlpiVm1lLWxtNFRBLUVXdC1ZMHRMTnpuX2lheHc5LXFYbHNjWG1fcy1WR05vVDh6WXdhQmo0X1pzSW4xZnBkZ2dfMGRvcTNJbkt4aEhCWXBfX3BnbVI4YmhWZkhBYVZ6U3h0dmY0blE4WGRSZUJ5dlJYaWdkd01rb0Q?oc=5"
+    },
+    {
+     "title": "Nifty and Sensex in 2026: Major Market Events That Shaped D-Street",
+     "source": "Outlook Money",
+     "time": "15:43",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOaGp5N2UzNUJFMHJ4QUhNMEN5QXpTR2NwS0xVaFVkWE4zWGRfZVVmYTZIUXRSN19TRlV4YVd0VkVMUTJZOGYtd1laWXN2RklIU0ZjQWdocVFhRU8xUS01eldMck9lakZDd0hvREtYZ2gwRHEwdkI0ZExnYVRDNHFvLWF5QUNNQ3U4UWgtYUFlN0NzOG9UcjJqMU9XZGlkb3JucTFV0gGwAUFVX3lxTFByWXNLR1puMURkV1pIYVZSSk9IcW1mRTZsNExvdDlfeDU3Z0hOZ2lDYl81R1A5dlBHdEhvcDlSS1owQlMzQ3ZyX2xBSUZleGZtWXh5Nm9OTEprcTU2MHVOUGctZkFjLWFzWHdWM1BjRG9vT3pvX3RXd2FWeTlqVi1iUHE5S3REM2hLdzRrMEtuaGlWRUZPejRxOG91QWZsTnJQTEtqVExGRU9MYmZveXc0?oc=5"
+    },
     {
      "title": "Bank Nifty prediction: Index crashes 1,000 points this week, falls below 20-DMA; check support, resistance levels",
      "source": "Livemint",
@@ -558,12 +617,6 @@
      "source": "National Herald",
      "time": "14:51",
      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPbjFGNzBoMWc4WXF2WXlaR0RQRzNLS2RobmJzYzBiRjdvcGszWllNTXluQ3pIOFpvalgtS296SjNHWHpUSTUyNW9ROWdteUJLQzltRlFkcW55VGpBV2E5eVJWanVJeElQY29RdXd4TXBKSGJ6QTZzZGh1SS1FOGQ3Sk44aTNBSDRORWVYWnpUQTZleThzcVM3X193ZS04b0dvTHFnWXJteWo3bFpGbU1QWFNHX2Z4X1E4bmtsaTZmdC1sQdIBzwFBVV95cUxNSjNFZWtOSVpYU1JqUTNCTDRNeURiRFRkZWNZdTV4YUkzMUt6U29kYnlnSFN3VVZtWHNLTlhESjB6b2hsa2hIbmZXOWx1eU04ckJqaWlxbWY3SFpoeXUyWjZYTzlmTDhNcE1MMXMyRjg2end6MkNpcUkxWlo5NXY0WVViLTFWdWE0UHZ6N2dVVmN6cm12RmJkMHR6YUxBck85M1JTQjNwNWg3cjV3Mzc1S3NnVUNGVWhGM0ZqZWZYcWthaEFpMzQtWmJ0SzlpX1E?oc=5"
-    },
-    {
-     "title": "Trent - Top Nifty stocks of 2026: Eternal, Adani Ports, 8 others defy weakness as Nifty dips almost 4%",
-     "source": "The Economic Times",
-     "time": "14:39",
-     "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQN2syRWNuRlJTOTNMZ2FkX0VUSk9JajdNdWNsVUJRMVBGVkRidml2ejJrMkZvd1hpMlBURXd1OUw5TTF5cmdKZ2dhbFBkeWJ5aUpabFVxM0lrMXh0MmRuQ0lpOEJKRnVFeUtpMXVLY253NEhhSU9EWHJMOWsya09xUjd6Zk56d3NmeGZXMXRnYkQ1TVViMURsSC1Zem5uOVh4VnJDRl9PZ2F4RldfSEI0MXhxbGZLc0gxeE43MHc1M3JYT01GMFZhM1R6bzRZakVBNGRyWnpsUWduUWQxUFBNaHRLSlZVeTFMTWNMRDQ1Vkl6NEVNTHZiUE8zUy0?oc=5"
     },
     {
      "title": "Top Nifty stocks of 2026: Eternal, Adani Ports, 8 others defy weakness as Nifty dips almost 4%",
@@ -600,36 +653,6 @@
      "source": "Business Today",
      "time": "10:24",
      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMnQwbGZ6T0p5YkItN0hLU0hDMmszdjRWRnNON0ViX2s2ZWpSUFN0Z1RPZjBKcTB5d1piVFpKY2NySjRxOUhsaFFCckl2SmxFR0ZIVzdQaFMycWZpY0Z5cDh1NXQ2anpmNzZHMUtOLXljYlZVaFRRUmRaQTJUay1FZ2YwdW84TEN0OWdIallWbFZ2Wm5ROW0zUGgwXy1sUTk0cGRPUWo4Vzk5Zmp5cG9ySzVvT2ZPbTFMUzRRTVRR0gHDAUFVX3lxTE4wbVA2dmhfZGhPZDBLaWoyWHN1NUtLVk1MM0xrcTVTNmRMcy1GcnRueU5kNTJvX2ZRNHpFeGlFbFpTOFZ4NW16RHpYZUU3U2FzM2h3ckFhNG51QWRVcmNRb2tmN0JPQXpXZVhBcFZRUjFlVlV3ZnhMQ1BSZnF6Q2hPdzJZb2ZJQ1FhZlN0RGtsNWxhd0NKNVZ6Q2Q1eTZyMHZJQm84NW5YU0JsNGwtT1ZwYW01eFpKOTlSVlk1aWN3NGtzaw?oc=5"
-    },
-    {
-     "title": "NSE, BSE Holiday Today, December 25: Why Is Stock Market Closed for 3 Days? Sensex, Nifty Weekly Outlook",
-     "source": "Goodreturns",
-     "time": "10:24",
-     "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPeWU2Z2cySVUtbDhweTEyVFBlcmNIN09VNnhnWF9BWlg3cWJWYnJrdnFNSWFlS1BDRkh5eWVramlYVEFWYUJXdEpGWEZkTV9fajFJWFFiUy1ObzBmQW5wdXU5UmJWaTRTQXJEUVVKc2V6TmQ1VVl2bUF2R1ZfUGNKZ012MWRabDJtT1A3OVBsd3RjSkhhYmRCT1h4OFlzNTFBc0JBZTFJWjhkbUJ6M0M4M1RTM0VCSjZBQ2xhMUQ2ZW12Z2dqbU1LNlRaV0dZaHVfTDJPUVBTUEpIMXJEa1E?oc=5"
-    },
-    {
-     "title": "Multibagger rewards: 93 stocks more than double in 2026 even as Sensex, Nifty struggle to swing into green",
-     "source": "The Economic Times",
-     "time": "10:19",
-     "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxNWVVOZFFaVTZOQ0xrM0VJajVwb2h3WnJQb2RkdGpvaU0xRG5lWUhDeUV2ODRkaFh3Y3hObWZ2R0V0T0tDNmZOR2RiZnhXY2x5d0xMNVBnYmo4LUdXeXoxbENRbUlfNlZ6d1NPVDc1dFRtYlJjY0lBY21ZQzNsVlhwdld0OVVPd0I4NkJLQVdkQzYxdU1YRk1Scl9VSmM4Wjd0MDhVMlpqbFdrSmVPRXBCeDBZWFIyZ0U4Zk5STGdpOFhWQnFpUkRtNW1ZWEJzcTg5RE1VeGhJTEN0eXN2Uk9zeHlNUFQzeGlxdUkzNzZfekpIUmMtX2dLdWowVkVsUUNRekRBU3lTQXRFOGVRdUYycTlGLWtJZTNSRGFMbHluWndkaWpV0gGqAkFVX3lxTFA3aHNKaXBMYktZSVRrZmVybkhXeHZ2Y21aQ2twUTVhM3JGeG8taFBnTk5kVWRmcW9EM3BHWlE0RV9pVkZudlVxR1pCRV9JV01TeUxfWDJBOEhMRENfRFRZNUk4WFRUSC1KT2NMVE5tOFBydll5NTVxc3hqd3h6R1F6WGRiRmRGdjFCTHBDaU8xTldBNVhBZXZkZWNMeXZCZVhsdmhUcGd1bjVaR2V0RVAweVlfcUVMQ25TVE04US1DV005SjVoYm1RYUFySUhud2pqYWxJQWxZUjBrQzVNTm1obURoUHQySE5seFlBTk5FeTBTMXlqU1hZeTFfUUkzRDVKRTlqdHpJQ2c5aUFJZUY3X0gxMW1fcUJlVHV1cGNMUDItR3R2VFNSdGc?oc=5"
-    },
-    {
-     "title": "Nifty at 32,200 in 2027? Shrikant Chouhan shares market outlook and top sector bets",
-     "source": "Zee Business",
-     "time": "10:09",
-     "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNdkoyRmN5b3JZYjBOdnBHbXRJV3U5WUFVV25nYlRWMXpzMkV0LW8zRVVudGpPUkEzYng4djZ6SnNzVEtwYlZjV0xuTEV5TE9sMlFnYU9wQjRiZXNRYXVDcF9pN2VWMmlkaVRTSVZZTV8zS2U3XzZoMWFIY01GbEowb0MwMFBoc1RRSXI0NDQ4ZmRYX2w3QU9vSWYzbnl6eGFrQUJDWUpfdU45a0J2cDJiOEJGaThmWDFPRUNjRkJRTF9MQ0FoMUlR?oc=5"
-    },
-    {
-     "title": "Coles Group rises on Australian stock market after raising sales outlook",
-     "source": "재경일보",
-     "time": "09:10",
-     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1SMi14QWF5bnNpODVwZ1pBTFFPQ3Y1SktOOEJUeDBOT294Y1FJd1dQVGN5NjF1bFRaLURoYnVpZE9Mb2d4OV9oUU1BZzlDbTdPdk01a3FFVVFPNUFpSkEtUHhR?oc=5"
-    },
-    {
-     "title": "FMCG stocks trail Nifty 50 on slow consumption recovery",
-     "source": "The New Indian Express",
-     "time": "08:45",
-     "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNR0xRVHpJZGNnY0lFczBCVWJ2M2p4Z1kzU0plUW1kbXJLelVaOFlPV192dmlsNXl3alFCa1R2MmFUTy05d180YjJ6bW1WQnlXdzE5ZmtGbC1tNEtvdGZtU2REdmxnZkpwdVRZajFwbUpzRldheW1kckhVRk50ZHRGenZyanNnLWVUcE1FenZwdXl1VWlQb2tDWXgwOW9Rck1IbTMyZkMxdmFOaEtUY2fSAbsBQVVfeXFMTjY0VUx6N1VZOGw1Qzl0UkIteTRfdDR1M3ROa2FPcEJiaWlOal9hMFZ5R01Dd2RZTnJpNktoU05mSWoxaTBSTnNubWE0VTZaOHBneVlpYU1CV3JGMHlLdS1RaTFBWVhXbEJtSmZ4SkNPSjdPcklYd3htZXpYWjJxWkVQYk9PVWhXekN6TjcycUV6Z25WVnh4YXNtWmZKQ3JaWDJrSjRRM2NDY1RBNVpVMTRhLUhXS0ctdE5nUQ?oc=5"
     }
    ]
   }
@@ -638,9 +661,9 @@
   "📅 The market opens Monday, 28 Dec at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
   "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
   "🇺🇸 The US market (S&P 500) rose 0.7% at its last close. Indian shares often take a positive cue from that, but it is a hint, not a rule.",
+  "👀 Watch: 📈 Economy: inflation & growth: Higher nominal GDP growth may give Centre, states fiscal room: RBI paper. 🟢 Positive for the market. Good for: Banks, Infrastructure & capital goods, Cement",
   "👀 Watch: 🏦 RBI & interest rates: RBI injects short-term funds as call rate climbs above repo rate. 🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
   "👀 Watch: 🏦 RBI & interest rates: RBI Repo Rate Increased to 6%: Home and Car Loan EMIs May Rise. 🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
-  "👀 Watch: 🧾 Tax & GST: 'Next phase of GST reforms to bring certainty, cut compliance costs': FM Nirmala Sitharaman. 🟢 Positive for the market",
   "Educational only, not investment advice."
  ]
 }
