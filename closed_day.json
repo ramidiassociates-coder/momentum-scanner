@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26 00:55",
+ "updated": "2026-12-26 02:57",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed today. Sunday is also a holiday. Friday (Christmas) was also a holiday. Trading starts again Monday, 28 Dec at 9:15 AM.",
@@ -25,7 +25,7 @@
   "📊 Last trading day (Thursday, 24 Dec): the market fell.",
   "📈 Nifty 50 closed at 25,280 on Thursday (-0.96% that day). Over the week it lost 1.7%.",
   "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
-  "📰 No big market news yet today. We check again a few times during the day."
+  "📰 1 news item so far today. A quiet news day: nothing big for the market came out."
  ],
  "india_markets": [
   {
@@ -127,7 +127,14 @@
    "india": [],
    "world": [],
    "company": [],
-   "headlines": []
+   "headlines": [
+    {
+     "title": "Sensex Falls 786 Points, Nifty at 25,280 | Market Outlook",
+     "source": "theopenpress.in",
+     "time": "02:17",
+     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQ3cwYmhnOVdEM2doN3Vpa1V6bUg2MmdCM3UwaTNtTUFCeHA3NHVUQ1RrVGprU254MXZYenNfejVDTTVramhlQXJxbW5DUmtjY29pSGl3dUYtODA3ek5EOGhENDNmY1UwTk95eTN4MzNaaDZMSlV2d1F0a3czQzV6NWVTMl96a3VQNFpJMm01OUUtSnRSUGJsNnQ2eFVQSUd6Snc?oc=5"
+    }
+   ]
   },
   {
    "date": "2026-12-25",
@@ -390,15 +397,15 @@
     },
     {
      "symbol": "NEWGEN",
-     "company": "Newgen Software Technologies Ltd",
+     "company": "Newgen Software Technologies Limited",
      "tone": "positive",
      "what": "Order win",
-     "headline": "Bagging/receiving of order(s) or contract(s)",
-     "verdict": "⚪ Small order",
-     "analysis": "Order worth about ₹15 Cr = 1% of a year's sales (about 3 days of sales): small compared with the company's size: unlikely to move the stock by itself.",
-     "time": "22:15",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/0d6dfacf-ee92-4ecc-a939-96b7ba525be9.pdf"
+     "headline": "Bagging/Receiving of orders/contracts",
+     "verdict": "🟢 Order win",
+     "analysis": "Order value not stated in the filing.",
+     "time": "22:19",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/NEWGEN2_25122026221922_STOCKEXCHANGE25122026.pdf"
     },
     {
      "symbol": "",
@@ -649,6 +656,12 @@
      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQaGoyd1BhRC1oWjN2NnlLcjQydDhmSkQ4bWNONWk4RDNqUkVucktkMjN3elJHYXduWEVkWElRMHVqeVY0d0JOa18xSFFSVENpdmdBdmNtOWxtQ29wOW5TN00tdDBHVjBxSHk2ZnByRmNQcjFReFAtSjZjU2xmSHYxMWgzWTdKVGp6Vm5ONTRpemJUVlplb3dVR3dmVkhweU0xSFgxVmFBekp3LTZmRTNtYnE4cUh0SDBJekN1RXdTa0dPOGg3eURoUkdMLVBNWmd0UkxuODZKQzJJZmNuSk0wRWFwUVgzZEFxLUc5V19NWXY0Q1QzaGpnVlpfUS1FVE5PQ3pWUGhCTEpBcWvSAZACQVVfeXFMUDZYVzg4UVp5YU5mbFEzTHNyNGZOcDdyNU5Ya2pGVEh4T3U4RlJMeTNuc1d4UTYyRjVZamxIcnVad1ZoWEFqMXNnMWlkMmlsbmlXS0Fob2lUM1JnOVFQaVktbHdaUHZodDEweVlPb2s2enh3YnRWZEtkdXVSY21aSVEtd1dCMVZ4TXNMOEFvUTdZYkxXU01nby1Wb1ppSVdmM0l4N3drZHZOanZNZnFINmxTbk1kQmJrYjgycVUyNjVKZ2JiNjBnaDNVeDE4QXkyalRIZGxfUS1vbnUtZVQzdVZyZV9ScnBLaGs1V0NYT1BlSDk2eWhiU2ZCYkJsQmJvT0hNMXNCN1psc2ctUkdfdkY?oc=5"
     },
     {
+     "title": "Technical Analysis of UTI Nifty 10 yr Benchmark G-Sec ETF Exchange Traded Fund Units (BSE:GILT10BETA)",
+     "source": "TradingView",
+     "time": "15:08",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1aVnNDQ0o5dG1Ia3hQV1ZBdTFEdDA5WDhSV2lXQWRyZDBGNWxiSURpbEEzeEZ4SVQyWHFvYi1ERV81SjNJZGZIdk1IcFdRN05JYi1kNFZfdENGeFJReThhZU1QUUljMEt6YnFveVlWWQ?oc=5"
+    },
+    {
      "title": "Gift Nifty and Global Cues: Why It Moves Before the Market Opens",
      "source": "TaxGuru",
      "time": "15:05",
@@ -665,12 +678,6 @@
      "source": "Economic Times",
      "time": "14:13",
      "link": "https://economictimes.indiatimes.com/markets/stocks/news/top-nifty-stocks-of-2026-eternal-adani-ports-8-others-defy-weakness-as-nifty-dips-almost-4/slideshow/137036594.cms"
-    },
-    {
-     "title": "ETMarkets Smart Talk | Nifty target of 29,500: 5 factors that could drive India's next market rally, says",
-     "source": "The Economic Times",
-     "time": "13:44",
-     "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNc1NWOFhIOEh4bzI0c3M0Y2RLU1R3czhNUTdPYllTVlhwZ1kzQ20tb1g0VlBqWDM5Q1pGdXQ4b3NMLUE2aUhmNXRnVF9fYWZIQnZfajBfTzdDU09ISTMxeTdoVy0zVzZkWnhGMnQ3RUszaFVTNjBJYmozb1NBSlUzOTF2aF9YZnhFRTY3Mk83UG1xMWlJRk9abEtoQlp2QzZOMDd0NFNEMnZPdUZPSGpLSm9oTzJ4Zk9FVThDcUNBVllnSS1BRTNTdW9RbmZzbkNqMHE3cW9vcEEyRWpQRW9taFJSNVQ4WnF3TVF1azhyYVlWV0YxalhiUk9BRFlYWTF0QmJnYndZWmRyU0VYc1hUQXJ5bUpFd9IBmwJBVV95cUxOU2VyM2J0SkxoME5mT3F4Ry1FRF9MQTEyNEZIYVZ3aUNpUHhKeVJnYTVBSDZLNlU3RjB0T3ZlTk01NTJKT1BFVTNySTRTdVF6eXVoSTBHZTlERFo1aWNBRFA2MjFrVTBGVG9HdXJtQ0hiZGdWUmRuM3JZenVKYjU2d0dRMF9IUW1rX1U4akVJcEM0UzRyZFhHWkhJS0J1M1kzUU9RX0V3MjdIUGI1OXBkNWxYTlctUkQ4dUNOOGtudUpoYTRaZ0dLdmc0ODZGbmhuTnhTRHMyMEM1Y1Q0Tno5Y2w2TXpjdTVXejJpSUZBRWtxUGEzOWdJRXBndlVhWVlWd2xmdGFXWXROTTB2ZDFRbFFkRW9KT2hnbVJZ?oc=5"
     }
    ]
   }
