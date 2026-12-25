@@ -11,10 +11,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "check = test the connection; dry-run = show what would post; publish = post the Hindi episode now; publish-midday = post the Telugu episode now; audit = list what is on Instagram and what posts next (posts nothing)"
+        description: "check = test the connection; dry-run = show what would post; publish = post the Hindi episode now; publish-midday = post the Telugu episode now; audit = list what is on Instagram and what posts next (posts nothing); daily = what the timer does: post today's Reel at its time only if nothing has posted today"
         default: check
         type: choice
-        options: [check, dry-run, audit, publish, publish-midday]
+        options: [check, dry-run, audit, publish, publish-midday, daily]
 
 permissions:
   contents: write
@@ -58,7 +58,7 @@ jobs:
           # renew the 60-day token once a week (saved automatically only if GH_SECRETS_TOKEN is set)
           if [ "$(date -u +%u)" = "1" ] && [ -n "$GH_SECRETS_TOKEN" ]; then python instagram_reels.py --refresh || true; fi
           # scheduled: wait for the best posting time and post (see POST_TIME); the WhatsApp kit follows the post
-          if [ "${{ github.event_name }}" = "schedule" ]; then python instagram_reels.py --scheduled; exit 0; fi
+          if [ "${{ github.event_name }}" = "schedule" ] || [ "$MODE" = "daily" ]; then python instagram_reels.py --scheduled; exit 0; fi
           python instagram_reels.py --publish
       - name: Record what was posted
         if: github.event_name != 'schedule' || steps.gate.outputs.go == 'true'
