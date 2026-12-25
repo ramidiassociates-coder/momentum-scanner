@@ -1,0 +1,20 @@
+name: TEMP special quantum swipe
+on:
+  push:
+    branches: ["claude/special-quantum-*"]
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+      IG_COLLABORATORS: ${{ vars.IG_COLLABORATORS || 'ramidisanthosh_ca' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pynacl pillow
+      - run: python social/special/quantum/post.py

@@ -1,0 +1,17 @@
+What is a quantum computer? Think of a spinning coin 🪙
+
+Your phone uses 0 or 1, like a coin lying on a table. A quantum computer uses qubits, which can be a mix of 0 and 1, like a coin while it spins. The moment you look, it lands on one side.
+
+🇮🇳 India's story: on 21 December 2026, Srsti Quantum (Vijayawada) and SRM Institute showed a 10-qubit chip in Andhra Pradesh. Bengaluru's QpiAI launched a 25-qubit computer in 2025.
+
+Reality check: it is still early. These machines make many mistakes, and IBM hopes to have one that fixes its own errors by 2029.
+
+💡 Money lesson: a great technology is not always a great share.
+
+Which future technology should we explain next? Comment 1, 2, 3 or 4 👇
+
+Sources: PIB, ETV Bharat, The Deep Tech, NIST, IBM.
+
+Learning only, not investment advice.
+
+#QuantumComputing #FutureTech #AndhraPradesh #FinancialLiteracy #LearnInvesting
