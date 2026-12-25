@@ -196,17 +196,17 @@
     "cover_title": "Profit ante enti?"
   },
   {
-    "id": "2026-12-20-daily-ep06-te",
-    "date": "2026-12-20",
+    "id": "2026-12-26-daily-ep06-hi",
+    "date": "2026-12-26",
     "kind": "daily",
-    "lang": "te",
-    "file": "videos/anna/class_ep06_te.mp4",
-    "caption": "Anna's Class, Episode 6: Dividend ante enti? 🥭 | Telugu\n\nJai Veer Anna chai profit lo vaata adigadu! 😂 Anna Ammamma maamidi chettu tho explain chesadu:\n✅ Share = chettu lo chinna bhaagam\n✅ Dividend = chettu icche pandlu: company shareholders ki icche profit lo bhaagam\n✅ Prathi share ki istaaru: ₹5 × 10 shares = ₹50\n✅ Anni companies ivvavu, dividend guarantee kaadu\n\n📤 Share market nerchukovali anukune friend ki ee video pampandi\n💬 Comment cheyyandi: Anna next emi explain cheyyali?\n\nNext: \"Bulls, bears ante enti?\" Follow avvandi!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #ShareMarketTelugu #Dividend #FinancialLiteracy #AashaSignals",
+    "lang": "hi",
+    "file": "videos/anna/class_ep06_hi.mp4",
+    "caption": "Anna's Class, Episode 6: Dividend kya hai? 🥭 | Hindi\n\nJai Veer ne Anna ki chai ke profit mein hissa maanga! 😂 Anna ne Nani ke aam ke ped se samjhaaya:\n✅ Share = ped ka chhota hissa\n✅ Dividend = ped ke aam: company shareholders ko profit ka hissa deti hai\n✅ Har share par milta hai: ₹5 × 10 share = ₹50\n✅ Har company nahi deti, dividend pakka nahi hota\n\n📤 Share market seekhna chahne wale dost ko ye video bhejiye\n💬 Comment kijiye: Anna agla kya samjhaaye?\n\nAgla: \"Bull aur bear kya hain?\" Follow kijiye!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketHindi #ShareMarketHindi #Dividend #FinancialLiteracy #AashaSignals",
     "approved": true,
-    "teaser": "videos/anna/teasers/ep06_te.mp4",
-    "wa_caption": "Jai Veer Anna chai profit lo vaata adigadu! 😂 Dividend ante enti? Maamidi chettu tho Anna chepthadu. Full episode 👉",
-    "cover_kicker": "EPISODE 6 · TELUGU",
-    "cover_title": "Dividend ante enti?"
+    "teaser": "videos/anna/teasers/ep06_hi.mp4",
+    "wa_caption": "Jai Veer ne Anna ki chai ke profit mein hissa maanga! 😂 Dividend kya hai? Aam ke ped se Anna samjhaate hain. Full episode 👉",
+    "cover_kicker": "EPISODE 6 · HINDI",
+    "cover_title": "Dividend kya hai?"
   },
   {
     "id": "2026-12-19-weekend-w2-hi",
@@ -220,5 +220,18 @@
     "wa_caption": "Is hafte market: dheemi train, ek bada jhatka! 🚂 Kya hua Budhvaar ko? Weekend Masala 👉",
     "cover_kicker": "WEEKEND MASALA · HINDI",
     "cover_title": "Dheemi train, ek bada jhatka!"
+  },
+  {
+    "id": "2026-12-25-weekend-w3-te",
+    "date": "2026-12-25",
+    "kind": "weekend",
+    "lang": "te",
+    "file": "videos/anna/2026-12-24_te.mp4",
+    "caption": "Christmas Special Weekend Masala 🎄🕵️ | 21–24 Dec 2026 | Telugu\n\nMoosina Talupu Mystery! Rendu vaaraala kritham adigaamu: Nifty 26,000 talupu teruvutundaa? Ippudu 25,280. Evaru venakki nettaaru? 4 suspects:\n1️⃣ Profit booking: November 6 samvatsaraallo best nela\n2️⃣ Crude oil $90 paina, Mangalavaaram ~$94\n3️⃣ Videshi investors Somavaaram ~₹9,430 cr ammaaru (Indian funds ~₹7,655 cr konnaayi)\n4️⃣ America dharalu 3.8% → Nifty IT −2.4%\n🔍 Company clues: PSU banks −4.3%, Yes Bank +6.6%\n🚪 Theerpu chivarilo! Chivari varaku choodandi.\n\n📤 Share market nerchukovali anukune friend ki pampandi\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #ShareMarketTelugu #Nifty50 #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/weekend_2026-12-25_te.mp4",
+    "wa_caption": "21–24 Dec market mystery 🕵️ Nifty 26,000 talupu enduku moosukundi? 4 suspects, theerpu chivarilo! Christmas Weekend Masala 👉",
+    "cover_kicker": "WEEKEND MASALA · 21–24 DEC · TELUGU",
+    "cover_title": "Moosina Talupu Mystery!"
   }
 ]
