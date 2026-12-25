@@ -1,271 +1,4 @@
 {
-"DSSL|Order win|2026-12-14 18:27": {
-"order_cr": 122.07,
-"order_pct_sales": 7.6,
-"verdict": "🟢 Medium order",
-"analysis": "Order worth about ₹122 Cr = 8% of a year's sales (about 27 days of sales): a useful win: adds to the order book but won't change the picture alone."
-},
-"ASIANENE|Order win|2026-12-14 18:20": {
-"order_cr": 80.0,
-"order_pct_sales": 7.2,
-"verdict": "🟢 Medium order",
-"analysis": "Order worth about ₹80 Cr = 7% of a year's sales (about 26 days of sales): a useful win: adds to the order book but won't change the picture alone."
-},
-"POWERICA|Order win|2026-12-14 17:42": {
-"verdict": "🟢 Order win",
-"analysis": "Order value not stated in the filing."
-},
-"DCXINDIA|Order win|2026-12-14 17:19": {
-"order_cr": 61.5,
-"order_pct_sales": 10.8,
-"verdict": "🟢 Big order",
-"analysis": "Order worth about ₹62 Cr = 11% of a year's sales (about 1.3 months of sales): a meaningful win: can lift sales and profit noticeably."
-},
-"AARVI|Order win|2026-12-14 16:37": {
-"order_cr": 12.53,
-"order_pct_sales": 1.9,
-"verdict": "⚪ Small order",
-"analysis": "Order worth about ₹13 Cr = 2% of a year's sales (about 7 days of sales): small compared with the company's size: unlikely to move the stock by itself."
-},
-"AURIONPRO|Order win|2026-12-14 15:51": {
-"order_cr": 64.52,
-"order_pct_sales": 4.3,
-"verdict": "🟢 Medium order",
-"analysis": "Order worth about ₹65 Cr = 4% of a year's sales (about 16 days of sales): a useful win: adds to the order book but won't change the picture alone."
-},
-"RITES|Order win|2026-12-14 15:31": {
-"order_cr": 27.54,
-"order_pct_sales": 1.1,
-"verdict": "⚪ Small order",
-"analysis": "Order worth about ₹28 Cr = 1% of a year's sales (about 4 days of sales): small compared with the company's size: unlikely to move the stock by itself."
-},
-"ADROITINFO|Order win|2026-12-14 12:59": {
-"order_cr": 11.48,
-"order_pct_sales": 19.9,
-"verdict": "🟢 Big order",
-"analysis": "Order worth about ₹11 Cr = 20% of a year's sales (about 2.4 months of sales): a meaningful win: can lift sales and profit noticeably."
-},
-"PACEDIGITK|Order win|2026-12-14 11:47": {
-"order_cr": 1073.74,
-"order_pct_sales": 34.6,
-"verdict": "🟢 Very big order",
-"analysis": "Order worth about ₹1,074 Cr = 35% of a year's sales (about 4.2 months of sales): a very large win for this company: can change its growth for the year."
-},
-"ACSTECH|Order win|2026-12-14 19:06": {
-"order_cr": 88.19,
-"order_pct_sales": 22.2,
-"verdict": "🟢 Big order",
-"analysis": "Order worth about ₹88 Cr = 22% of a year's sales (about 2.7 months of sales): a meaningful win: can lift sales and profit noticeably."
-},
-"BCPL|Order win|2026-12-14 19:05": {
-"order_cr": 18.63,
-"order_pct_sales": 7.6,
-"verdict": "🟢 Medium order",
-"analysis": "Order worth about ₹19 Cr = 8% of a year's sales (about 27 days of sales): a useful win: adds to the order book but won't change the picture alone."
-},
-"HOMEFIRST|Approval / licence|2026-12-14 18:30": {
-"verdict": "🟢 Approval / licence",
-"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
-},
-"CIFL|Regulator action|2026-12-14 18:39": {
-"verdict": "🔴 Regulator action",
-"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
-},
-"ULTRACEMCO|New plant / capacity|2026-12-14 18:39": {
-"verdict": "🟢 New plant / capacity (big)",
-"analysis": "Amount about ₹55,000 Cr = 15.3% of the company's market value: big for its size. More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully.",
-"amount_cr": 55000.0
-},
-"MEDPLUS|Bonus / split / buyback|2026-12-14 18:45": {
-"verdict": "🟢 Bonus / split / buyback (small)",
-"analysis": "Amount about ₹130 Cr = 1.7% of the company's yearly sales: small for its size. A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers.",
-"amount_cr": 130.0
-},
-"CIFL|Licence withdrawn|2026-12-14 18:45": {
-"verdict": "🔴 Licence withdrawn",
-"analysis": "A licence or approval was withdrawn: the business that depends on it may stop."
-},
-"Panafic Industrials Ltd|Top executive quit|2026-12-14 18:53": {
-"verdict": "🔴 Top executive quit",
-"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
-},
-"HAPPSTMNDS|Acquisition / merger|2026-12-14 19:10": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"GLOSTERLTD|Acquisition / merger|2026-12-14 19:12": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"ACMESOLAR|New plant / capacity|2026-12-14 19:32": {
-"verdict": "🟢 New plant / capacity",
-"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
-},
-"Axel Polymers Ltd|Tax / regulatory order|2026-12-14 19:38": {
-"verdict": "🔵 Tax / regulatory order",
-"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
-},
-"ALLDIGI|Bonus / split / buyback|2026-12-14 19:41": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"SUKHJITS|Bonus / split / buyback|2026-12-14 09:55": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"DYNAMATECH|Tax / regulatory order|2026-12-14 11:00": {
-"verdict": "🔵 Tax / regulatory order",
-"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
-},
-"QUADFUTURE|Acquisition / merger|2026-12-14 11:30": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"AXISCADES|Partnership / JV|2026-12-14 11:49": {
-"verdict": "🟢 Partnership / JV",
-"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
-},
-"SMARTLINK|Acquisition / merger|2026-12-14 12:42": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"EMIL|New plant / capacity|2026-12-14 13:56": {
-"verdict": "🟢 New plant / capacity",
-"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
-},
-"GPPL|Legal case|2026-12-14 15:55": {
-"verdict": "🔵 Legal case (small)",
-"analysis": "Amount about ₹30 Cr = 2.3% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
-"amount_cr": 29.82
-},
-"GESHIP|Bonus / split / buyback|2026-12-14 16:26": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"INA|Top executive quit|2026-12-14 16:27": {
-"verdict": "🔴 Top executive quit",
-"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
-},
-"DRREDDY|Tax / regulatory order|2026-12-14 16:29": {
-"verdict": "🔵 Tax / regulatory order",
-"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
-},
-"MANINFRA|Bonus / split / buyback|2026-12-14 16:45": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"Vikas WSP Ltd|Default / insolvency|2026-12-14 16:51": {
-"verdict": "🔴 Default / insolvency",
-"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
-},
-"Duroply Industries Ltd|Regulator action|2026-12-14 17:06": {
-"verdict": "🔴 Regulator action",
-"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
-},
-"PROZONER|Bonus / split / buyback|2026-12-14 17:11": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"Agribio Spirits Ltd|Acquisition / merger|2026-12-14 17:21": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"SUPRIYA|Bonus / split / buyback|2026-12-14 17:23": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"SPAL|Bonus / split / buyback|2026-12-14 17:25": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"DALBHARAT|Bonus / split / buyback|2026-12-14 17:26": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"Cian Healthcare Ltd|Promoter selling|2026-12-14 17:27": {
-"verdict": "🔴 Promoter selling",
-"analysis": "Owners reducing their stake: the market often reads it as a lack of confidence."
-},
-"DCW|Bonus / split / buyback|2026-12-14 17:31": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
-"JYOTHYLAB|New launch|2026-12-14 17:42": {
-"verdict": "🟢 New launch",
-"analysis": "New products can add sales; the effect is usually gradual."
-},
-"MADHUCON|Results out|2026-12-14 17:43": {
-"verdict": "🟡 Mixed: still in loss, but smaller",
-"tone_hint": "info",
-"quarter": "Sep 2026",
-"sales_yoy": -66.7,
-"profit_yoy": 84.0,
-"sales_qoq": -14.0,
-"profit_qoq": -223.5,
-"margin": -16.0,
-"margin_prev_year": -39.0,
-"analysis": "Sep 2026 quarter: loss ₹21 Cr (a year ago loss ₹131 Cr), sales down 67%; operating margin -16% (was -39%): more profit on each ₹100 of sales; vs last quarter: sales down 14%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
-},
-"RELIGARE|Fund raise|2026-12-14 17:45": {
-"verdict": "🟢 Fund raise",
-"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
-},
-"Lakhotia Polyesters (India) Ltd|Acquisition / merger|2026-12-14 17:48": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"BLBLIMITED|Promoter pledge|2026-12-14 17:49": {
-"verdict": "🔴 Promoter pledge",
-"analysis": "Promoters borrowed against their shares. If the price falls, lenders may sell them, which pushes the price down further."
-},
-"KEI|Rating upgrade|2026-12-14 17:53": {
-"verdict": "🟢 Rating upgrade",
-"analysis": "A better credit rating means lenders see less risk: borrowing gets cheaper."
-},
-"GABRIEL|Plant shut / accident|2026-12-14 18:00": {
-"verdict": "🔴 Plant shut / accident",
-"analysis": "A plant stoppage cuts production and sales until it restarts."
-},
-"SHAKTIPUMP|New plant / capacity|2026-12-14 18:02": {
-"verdict": "🟢 New plant / capacity",
-"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
-},
-"Kaycee Industries Ltd|Acquisition / merger|2026-12-14 18:11": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"OSIAHYPER|Default / insolvency|2026-12-14 18:13": {
-"verdict": "🔴 Default / insolvency",
-"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
-},
-"CGCL|Fund raise|2026-12-14 18:22": {
-"verdict": "🟢 Fund raise",
-"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
-},
-"APOLLOHOSP|Acquisition / merger|2026-12-14 18:22": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"SHRENIK|Default / insolvency|2026-12-14 19:41": {
-"verdict": "🔴 Default / insolvency",
-"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
-},
-"LT|Partnership / JV|2026-12-14 20:08": {
-"verdict": "🟢 Partnership / JV",
-"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
-},
-"JKCEMENT|New plant / capacity|2026-12-14 20:22": {
-"verdict": "🟢 New plant / capacity",
-"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
-},
-"HUBTOWN|Fund raise|2026-12-14 20:34": {
-"verdict": "🟢 Fund raise",
-"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
-},
-"TATASTEEL|Tax / regulatory order|2026-12-14 21:30": {
-"verdict": "🔵 Tax / regulatory order",
-"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
-},
 "KPIL|Order win|2026-12-15 08:46": {
 "order_cr": 35000.0,
 "order_pct_sales": 125.7,
@@ -3574,10 +3307,6 @@
 "verdict": "🔴 Promoter selling",
 "analysis": "Owners reducing their stake: the market often reads it as a lack of confidence."
 },
-"TRUALT|Approval / licence|2026-12-24 19:49": {
-"verdict": "🟢 Approval / licence",
-"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
-},
 "BLS|Fund raise|2026-12-24 19:58": {
 "verdict": "🟢 Fund raise",
 "analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
@@ -3603,10 +3332,6 @@
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Amount about ₹70 Cr. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
 "amount_cr": 69.96
-},
-"DALBHARAT|Bonus / split / buyback|2026-12-24 17:50": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
 },
 "PANAMAPET|Bonus / split / buyback|2026-12-24 17:51": {
 "verdict": "🟢 Bonus / split / buyback",
@@ -3695,5 +3420,289 @@
 "Sharvaya Metals Ltd|Fund raise|2026-12-24 20:14": {
 "verdict": "🟢 Fund raise",
 "analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"CANTABIL|Order win|2026-12-25 15:47": {
+"verdict": "🟢 Order win",
+"analysis": "Order value not stated in the filing."
+},
+"ANNU|Order win|2026-12-25 11:56": {
+"order_cr": 1.31,
+"verdict": "🟢 Order win",
+"analysis": "Order worth about ₹1 Cr (company's yearly sales not available to compare)"
+},
+"HCC|Order win|2026-12-25 10:26": {
+"order_cr": 234.0,
+"order_pct_sales": 6.1,
+"verdict": "🟢 Medium order",
+"analysis": "Order worth about ₹234 Cr = 6% of a year's sales (about 22 days of sales): a useful win: adds to the order book but won't change the picture alone."
+},
+"RAMKY|Order win|2026-12-24 21:22": {
+"order_cr": 500.0,
+"order_pct_sales": 24.1,
+"verdict": "🟢 Big order",
+"analysis": "Order worth about ₹500 Cr = 24% of a year's sales (about 2.9 months of sales): a meaningful win: can lift sales and profit noticeably."
+},
+"UDS|Order win|2026-12-24 20:41": {
+"order_cr": 0.57,
+"order_pct_sales": 0.0,
+"verdict": "⚪ Small order",
+"order_pct_mcap": 0.04,
+"analysis": "Order worth about ₹57 lakh = 0% of a year's sales (about less than 3 days of sales): small compared with the company's size: unlikely to move the stock by itself. It is 0.0% of the company's market value."
+},
+"WAAREERTL|Order win|2026-12-25 14:51": {
+"verdict": "🟢 Order win",
+"analysis": "Order value not stated in the filing."
+},
+"Sellwin Traders Ltd|Partnership / JV|2026-12-25 14:28": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"KANSAINER|Tax / regulatory order|2026-12-25 14:40": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"MONARCH|Licence withdrawn|2026-12-25 14:56": {
+"verdict": "🔴 Licence withdrawn",
+"analysis": "A licence or approval was withdrawn: the business that depends on it may stop."
+},
+"Zenith Healthcare Ltd|Acquisition / merger|2026-12-25 14:58": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"MINDACORP|Partnership / JV|2026-12-25 15:00": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"Achyut Healthcare Ltd|Acquisition / merger|2026-12-25 15:09": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"CANTABIL|Tax / regulatory order|2026-12-25 15:12": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"ASIANPAINT|Penalty / tax demand|2026-12-25 15:22": {
+"verdict": "🔴 Penalty / tax demand (small)",
+"analysis": "Amount about ₹5 Cr = 0.0% of the company's yearly sales: small for its size. A penalty or tax demand is a one-time cost; it matters only if it is large compared with the company's profit.",
+"amount_cr": 4.79
+},
+"AMJLAND|Tax / regulatory order|2026-12-25 15:24": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"GODIGIT|Regulator action|2026-12-25 15:30": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"MAXESTATES|Legal case|2026-12-25 15:31": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹3 Cr = 0.0% of the company's market value: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 2.59
+},
+"MATANGI|Results out|2026-12-24 17:13": {
+"verdict": "⚪ Not enough history to compare",
+"tone_hint": "info",
+"quarter": "Sep 2026",
+"sales_yoy": null,
+"profit_yoy": null,
+"sales_qoq": 10.7,
+"profit_qoq": 40.2,
+"margin": 29.06,
+"margin_prev_year": null,
+"analysis": "Sep 2026 quarter: sales up 11% and profit up 40% vs last quarter; vs last quarter: sales up 11%, profit up 40%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"Sharvaya Metals Ltd|Acquisition / merger|2026-12-24 20:21": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"AONESTEELS|Acquisition / merger|2026-12-24 20:28": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹8 Cr = 0.2% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 7.92
+},
+"SILLVERTON|Tax / regulatory order|2026-12-24 20:28": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"TRUALT|Approval / licence|2026-12-24 20:29": {
+"verdict": "🟢 Approval / licence",
+"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
+},
+"Integrated Hitech Ltd|Approval / licence|2026-12-24 20:38": {
+"verdict": "🟢 Approval / licence",
+"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
+},
+"MINALIND|Acquisition / merger|2026-12-24 20:43": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"CESC|Acquisition / merger|2026-12-24 20:55": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"INFY|Partnership / JV|2026-12-24 20:59": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"FUSIONCX|New launch|2026-12-24 21:04": {
+"verdict": "🟢 New launch",
+"analysis": "New products can add sales; the effect is usually gradual."
+},
+"MANKIND|Tax / regulatory order|2026-12-24 21:24": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"MAXESTATES|Acquisition / merger|2026-12-24 21:27": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹1 Cr = 0.0% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 1.0
+},
+"THOMASCOOK|Acquisition / merger|2026-12-24 21:28": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹33 lakh = 0.0% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 0.33
+},
+"SOMANYCERA|Acquisition / merger|2026-12-24 21:28": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹18 Cr = 0.6% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 18.43
+},
+"THOMASCOOK|Fund raise|2026-12-24 21:28": {
+"verdict": "🟢 Fund raise (small)",
+"analysis": "Amount about ₹33 lakh = 0.0% of the company's market value: small for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+"amount_cr": 0.33
+},
+"BNALTD|Tax / regulatory order|2026-12-24 21:33": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"GLAXO|Tax / regulatory order|2026-12-24 21:39": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹16 lakh = 0.0% of the company's market value: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 0.16
+},
+"AHLEAST|Tax / regulatory order|2026-12-24 21:41": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹2 Cr = 1.9% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 2.48
+},
+"UDS|Tax / regulatory order|2026-12-24 21:44": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹57 lakh = 0.0% of the company's market value: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 0.57
+},
+"BKMINDST|Approval / licence|2026-12-24 21:47": {
+"verdict": "🟢 Approval / licence",
+"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
+},
+"DALBHARAT|Bonus / split / buyback|2026-12-24 21:51": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"GABRIEL|Partnership / JV|2026-12-24 22:07": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"CHOLAFIN|Fund raise|2026-12-24 22:19": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"SUPRIYA|Bonus / split / buyback|2026-12-24 22:21": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"SRIT|Legal case|2026-12-24 22:29": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹3 Cr = 0.7% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 2.61
+},
+"PANACEABIO|Legal case|2026-12-24 22:37": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹83 lakh = 0.1% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 0.83
+},
+"PANACEABIO|Penalty / tax demand|2026-12-24 22:38": {
+"verdict": "🔴 Penalty / tax demand (small)",
+"analysis": "Amount about ₹83 lakh = 0.1% of the company's yearly sales: small for its size. A penalty or tax demand is a one-time cost; it matters only if it is large compared with the company's profit.",
+"amount_cr": 0.83
+},
+"MOTHERSON|Acquisition / merger|2026-12-24 23:29": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"NTPCGREEN|New plant / capacity|2026-12-24 23:39": {
+"verdict": "🟢 New plant / capacity",
+"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
+},
+"FUSIONCX|Partnership / JV|2026-12-25 01:32": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"HEALTHX|Acquisition / merger|2026-12-25 01:59": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"NTPC|New plant / capacity|2026-12-25 10:23": {
+"verdict": "🟢 New plant / capacity",
+"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
+},
+"ETERNAL|Tax / regulatory order|2026-12-25 10:24": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹51 Cr = 0.0% of the company's market value: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 50.52
+},
+"SMT|Tax / regulatory order|2026-12-25 12:22": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹4 Cr = 0.3% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 4.33
+},
+"VMM|Tax / regulatory order|2026-12-25 12:40": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"PACEDIGITK|Approval / licence|2026-12-25 13:06": {
+"verdict": "🟢 Approval / licence",
+"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
+},
+"ELGIRUBCO|Acquisition / merger|2026-12-25 13:42": {
+"verdict": "🟢 Acquisition / merger (big)",
+"analysis": "Amount about ₹132 Cr = 38.9% of the company's yearly sales: big for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 131.61
+},
+"ACUTAAS|Regulator action|2026-12-25 14:08": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"DEEPAKFERT|Tax / regulatory order|2026-12-25 14:19": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹3 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 3.21
+},
+"JSFB|Rating downgrade|2026-12-25 14:19": {
+"verdict": "🔴 Rating downgrade",
+"analysis": "Lenders see more risk: borrowing gets costlier and it can point to weaker finances."
+},
+"VISL|Tax / regulatory order|2026-12-25 14:21": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹20 lakh = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 0.2
+},
+"MGEL|Fund raise|2026-12-25 14:24": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"BAJAJELEC|Tax / regulatory order|2026-12-25 15:33": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹4 Cr = 0.1% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 3.66
+},
+"GODIGIT|Legal case|2026-12-25 15:34": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹3 Cr = 0.0% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 2.87
+},
+"TVVISION|Default / insolvency|2026-12-25 15:39": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
 }
 }
