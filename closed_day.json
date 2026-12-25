@@ -1,6 +1,6 @@
 {
  "date": "2026-12-25",
- "updated": "2026-12-25 20:30",
+ "updated": "2026-12-25 22:51",
  "reason": "Christmas",
  "title": "Market holiday today: Christmas",
  "line": "NSE and BSE are closed today. Saturday and Sunday are also holidays. Trading starts again Monday, 28 Dec at 9:15 AM.",
@@ -25,7 +25,7 @@
   "📊 Last trading day (Thursday, 24 Dec): the market fell.",
   "📈 Nifty 50 closed at 25,280 on Thursday (-0.96% that day). Over the week it lost 1.7%.",
   "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
-  "📰 54 news items so far today. The news is mixed: some good, some worrying."
+  "📰 55 news items so far today. The news is mixed: some good, some worrying."
  ],
  "india_markets": [
   {
@@ -33,6 +33,13 @@
    "level": 25280.400390625,
    "day": -0.009621547025581711,
    "week": -0.017418407839418393,
+   "date": "2026-12-24"
+  },
+  {
+   "name": "Sensex",
+   "level": 82179.203125,
+   "day": -0.009475343710032447,
+   "week": -0.017634402255634507,
    "date": "2026-12-24"
   },
   {
@@ -259,6 +266,16 @@
      "time": "10:43",
      "source": "The Times of India",
      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPWjEzZUctMi13c1VTV3F6RjB6WGxIUGJwWEd3anVRT3dZSEstZkRTT0VRRmlpdmNBZW0wRjJQRHZMZWdwYWJGWi1nUlM3MzAwaUo2Q2lfa1NETFVWMDltN2RZRzg4WFdtLTBIb0FtYk54UDd6LTNURllBcEVib2tEUzdJa09UeEtVX1R0VVNSdmM3Q0pSSG93UFpYdGN2MlJfa2VtNU1iay00bXFLcGFUSmFfRXFoSldmamtnU3pfVVZyWi1PajhzQzloV213Y1NJZXNTQVctWTFpMGhpSTZPZ3Jwa3hDUXlXcnRxb1VLbVJ2d9IB9wFBVV95cUxOVVFQT0dwakpkWTZFSXJZSUtjVGVRSlFGUUNScGlWeDVwYWplTzNyRzhuSTVZUUVFU2pXSllGOEsyTU5SRUc5U05CYUFERktmN216OW00bmw3QUI1U3RERmwzTVpTelhmaHlUeVVodmxFU0JLNldlck02eVpCQXhJWW9YT00zTTNOVjBwY1l5WVRQQmRXUnVvckhxNFJYWXptRDVuSXRha2JLNWRrM25WQ01hanNnNHpZX2pXTDNkRHRpc0tOQV96ai1lZ2ozZzhVWGRKcW5vYU54TXlDd0h2d1Z3TVlsRXBfUk5yVHhlZGJlQl9JOFdB?oc=5"
+    },
+    {
+     "headline": "Trump signs order imposing 100 per cent tariff on anthracite coal imports",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Power, Textiles & garments, Seafood (shrimp) exporters",
+     "simple": "Countries agreed to cut tariffs (the tax on imported goods) or are close to a trade deal. Indian goods become cheaper for foreign buyers, so exporters can win more orders. Some Indian makers may also face more competition from imports covered by the deal.",
+     "time": "10:02",
+     "source": "Mid-Day",
+     "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPaGhfZVNtZm84VjRMRmNLa1R0ektGaDRnNGp4MHNWOUg3Z2F5TUN5OW9wZG55Q21heUNHck1DMEZRQ3JFQWJjcUFoTl9ZOEFWTXFLNzNDSG1ZWjRYbTZ0d0dqSERON2R1d0Zxbl9lUUdCQWduQjBNLVUxdUhudmJ6ZHAzaFRNWHd2SWI5Sl95MTVpUElhMlFKRUhxbVdhTnM4NUo0dW40X3laR1BINnRCWjdWMXJFYU0tQkdFZ2hYY1RsQVpsekYyVXBR?oc=5"
     }
    ],
    "company": [
@@ -369,6 +386,18 @@
      "time": "14:08",
      "source": "NSE filing",
      "link": "https://nsearchives.nseindia.in/corporate/AMIORG_25122026140752_Intimation_SCNswSigned.pdf"
+    },
+    {
+     "symbol": "NEWGEN",
+     "company": "Newgen Software Technologies Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/Receiving of orders/contracts",
+     "verdict": "🟢 Order win",
+     "analysis": "Order value not stated in the filing.",
+     "time": "22:19",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/NEWGEN2_25122026221922_STOCKEXCHANGE25122026.pdf"
     },
     {
      "symbol": "",
@@ -549,21 +578,15 @@
      "time": "15:19",
      "source": "BSE filing",
      "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/b9d4fc29-e5eb-402b-8394-229179476471.pdf"
-    },
-    {
-     "symbol": "",
-     "company": "Achyut Healthcare Ltd",
-     "tone": "positive",
-     "what": "Acquisition / merger",
-     "headline": "Receipt Of The Observation Letter With 'No Adverse Observations' From BSE Limited In Relation To The Scheme Of Amalgamation Of Achyut Healthcare Limited With And Into Zenith Healthcare Limited And Their Respective Shareh",
-     "verdict": "🟢 Acquisition / merger",
-     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
-     "time": "15:09",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/530e4640-19d7-4035-96ce-92183c4a401d.pdf"
     }
    ],
    "headlines": [
+    {
+     "title": "Stock Market Today: Russell 2000 Outperforms the S&P 500 and Nasdaq in 2026",
+     "source": "Coinpaper",
+     "time": "20:58",
+     "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPampSM1pZaXFCa3luT1JlZmRRWkNSOU1uSmdJZTRLMmJtWUplWVRNOHpEdjdUVVpsc25qUFNZczZSbXo4X1FHblVuWDNTeUxvWVZndm8tbnZUQkp5UjdtMC1hLUppSmE5XzZKR3RCdnd0ZXB3aDMyVWxDdjdFSGc1U3Zic284Q190TUlvM2J2TkJYOGZxY09Fa1c4NnVHZVhYLWFhanJueTVJdw?oc=5"
+    },
     {
      "title": "Stock market holidays in 2027: No extra day off for investors as 9 trading holidays fall on weekends | Check full list",
      "source": "Livemint",
@@ -577,6 +600,12 @@
      "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOSTItalU1RTJLaHJCbmZpUFZ3WFNNY3pEMWM0aWM1bUJuOXFTNjJvS3pDVDdrYW5KMTd0b184YVNtU0g3WGlfemlpSHNfNHl3SnVDS2p1ajQ1ZzVMcmJUX00yOFZfYnBReWJ2LTNzTkl2NEZRdVF3RGk2OEQ0WTdlT1ZycWVDQkZlM2FpUHYwVlNzQm5yNHBJYXZvMF9kMC1fT0FKMzF0eWI?oc=5"
     },
     {
+     "title": "Stock Market Year-Ender 2026: Top Gainers, Losers, And Key Market Trends",
+     "source": "Outlook Money",
+     "time": "18:38",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPckVFbGg2S2Z2T3drQW9vQlpVWXZuR2xIY21CTmRlblZCSjI0Z1gyUnBFQ3RXVldOZGk1a0NEXzd2X1BHNEJoOC04bGtMb2ItbGJ2VmlOWDdoSmVxNGRSY0RpRVlCQTExQnZiVVRmRHlQWjBhQVVhN0RPLW5YSXFlNDhSZHozTGxhQ1J5MXhrN1p6ZGJSenkzR18yaEFIUDZ3SzUyNGFoZ2XSAbYBQVVfeXFMTldoX0ZGYk1acWRMNW9hSGs2d0lIX1FrLXlXRUZ5a0NuUVhxcGZFRnhBU3Z3VnVtSWJMYy0wb0p0d1l3MENVRmxYX3NtODNDaWdsT0szWFUtbFFWSGZkb0pIOXd6SVVsMEp5bHNGVkV1LVMwWTVNOC1lYWhtY0xiNkVSaU9nZGlVTEhSemtYZ2ROMm56RUQtYjNxQ0k3NTVHbm9wZzFuNng3US15RUlkQlFPWGdSUGc?oc=5"
+    },
+    {
      "title": "Nifty likely to end 2026 in the red, for the first time since 2015",
      "source": "BusinessLine",
      "time": "18:22",
@@ -587,6 +616,18 @@
      "source": "BBN Times",
      "time": "18:09",
      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOTFBPM2Q2czdmT2hnMER5N1RiY2xTZFhKSEFYNEZjNWJJSS11TFJaaG0zLUNIS2NTUll3Q1UyS0lHNGtkamRfOEE3TTZ5WHgyMGJpczZVZnJrRndvWGV3Qmh1cnB0QUtHSlVyZmI5U1MwTjd1RUw0SlZUTnhHNGFyLW1kVnRvLXNmdDFwMThGcFhLdFhoSHdSV0NYSkdSRXh5NkNn?oc=5"
+    },
+    {
+     "title": "Indian Stock Market Ends Lower as Nifty Falls 0.96% Dec 24",
+     "source": "Multibagg AI",
+     "time": "16:31",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNOE1TMTEyREhTcXRmLVl3WnZ0RWRvaEpJbVBZWXFwSDU5cjE0LUwzSWJiaGlzSXpNSkpOXzRzYmY0azhpRkI0Q09EZlpzV2V6ZGJtRmU4ZkNZWnAzTzVVWFpfY19UT25SUXdwOGRMNm5VLWh1U2w5RTZkM2tyMW8tSFhHemRBZHM?oc=5"
+    },
+    {
+     "title": "Stock Market Today: Nifty Falls 0.96%, Sensex Drops 786 Points",
+     "source": "Multibagg AI",
+     "time": "16:30",
+     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQekRzRHZXYS02aEVxWTFaNVdLUXZXY04xLXhHZVIxQTZxUEJiV05ud0JMWGJCY1NaYmN1alhaMGZETUlXUnVuUHRpYmZZVUN0WHNrQ09FQnhEdG9FTmFyZElhMUlzdUplcml2bnh5WjZSMDB3Q2lUNEhXR3pvUlpPdVJGaHpEOVdp?oc=5"
     },
     {
      "title": "Is the stock market open on Christmas Day 2026? When it reopens",
@@ -607,6 +648,12 @@
      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQaGoyd1BhRC1oWjN2NnlLcjQydDhmSkQ4bWNONWk4RDNqUkVucktkMjN3elJHYXduWEVkWElRMHVqeVY0d0JOa18xSFFSVENpdmdBdmNtOWxtQ29wOW5TN00tdDBHVjBxSHk2ZnByRmNQcjFReFAtSjZjU2xmSHYxMWgzWTdKVGp6Vm5ONTRpemJUVlplb3dVR3dmVkhweU0xSFgxVmFBekp3LTZmRTNtYnE4cUh0SDBJekN1RXdTa0dPOGg3eURoUkdMLVBNWmd0UkxuODZKQzJJZmNuSk0wRWFwUVgzZEFxLUc5V19NWXY0Q1QzaGpnVlpfUS1FVE5PQ3pWUGhCTEpBcWvSAZACQVVfeXFMUDZYVzg4UVp5YU5mbFEzTHNyNGZOcDdyNU5Ya2pGVEh4T3U4RlJMeTNuc1d4UTYyRjVZamxIcnVad1ZoWEFqMXNnMWlkMmlsbmlXS0Fob2lUM1JnOVFQaVktbHdaUHZodDEweVlPb2s2enh3YnRWZEtkdXVSY21aSVEtd1dCMVZ4TXNMOEFvUTdZYkxXU01nby1Wb1ppSVdmM0l4N3drZHZOanZNZnFINmxTbk1kQmJrYjgycVUyNjVKZ2JiNjBnaDNVeDE4QXkyalRIZGxfUS1vbnUtZVQzdVZyZV9ScnBLaGs1V0NYT1BlSDk2eWhiU2ZCYkJsQmJvT0hNMXNCN1psc2ctUkdfdkY?oc=5"
     },
     {
+     "title": "Technical Analysis of UTI Nifty 10 yr Benchmark G-Sec ETF Exchange Traded Fund Units (BSE:GILT10BETA)",
+     "source": "TradingView",
+     "time": "15:08",
+     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1aVnNDQ0o5dG1Ia3hQV1ZBdTFEdDA5WDhSV2lXQWRyZDBGNWxiSURpbEEzeEZ4SVQyWHFvYi1ERV81SjNJZGZIdk1IcFdRN05JYi1kNFZfdENGeFJReThhZU1QUUljMEt6YnFveVlWWQ?oc=5"
+    },
+    {
      "title": "Gift Nifty and Global Cues: Why It Moves Before the Market Opens",
      "source": "TaxGuru",
      "time": "15:05",
@@ -623,36 +670,6 @@
      "source": "Economic Times",
      "time": "14:13",
      "link": "https://economictimes.indiatimes.com/markets/stocks/news/top-nifty-stocks-of-2026-eternal-adani-ports-8-others-defy-weakness-as-nifty-dips-almost-4/slideshow/137036594.cms"
-    },
-    {
-     "title": "ETMarkets Smart Talk | Nifty target of 29,500: 5 factors that could drive India's next market rally, says",
-     "source": "The Economic Times",
-     "time": "13:44",
-     "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNc1NWOFhIOEh4bzI0c3M0Y2RLU1R3czhNUTdPYllTVlhwZ1kzQ20tb1g0VlBqWDM5Q1pGdXQ4b3NMLUE2aUhmNXRnVF9fYWZIQnZfajBfTzdDU09ISTMxeTdoVy0zVzZkWnhGMnQ3RUszaFVTNjBJYmozb1NBSlUzOTF2aF9YZnhFRTY3Mk83UG1xMWlJRk9abEtoQlp2QzZOMDd0NFNEMnZPdUZPSGpLSm9oTzJ4Zk9FVThDcUNBVllnSS1BRTNTdW9RbmZzbkNqMHE3cW9vcEEyRWpQRW9taFJSNVQ4WnF3TVF1azhyYVlWV0YxalhiUk9BRFlYWTF0QmJnYndZWmRyU0VYc1hUQXJ5bUpFd9IBmwJBVV95cUxOU2VyM2J0SkxoME5mT3F4Ry1FRF9MQTEyNEZIYVZ3aUNpUHhKeVJnYTVBSDZLNlU3RjB0T3ZlTk01NTJKT1BFVTNySTRTdVF6eXVoSTBHZTlERFo1aWNBRFA2MjFrVTBGVG9HdXJtQ0hiZGdWUmRuM3JZenVKYjU2d0dRMF9IUW1rX1U4akVJcEM0UzRyZFhHWkhJS0J1M1kzUU9RX0V3MjdIUGI1OXBkNWxYTlctUkQ4dUNOOGtudUpoYTRaZ0dLdmc0ODZGbmhuTnhTRHMyMEM1Y1Q0Tno5Y2w2TXpjdTVXejJpSUZBRWtxUGEzOWdJRXBndlVhWVlWd2xmdGFXWXROTTB2ZDFRbFFkRW9KT2hnbVJZ?oc=5"
-    },
-    {
-     "title": "Sensex Sheds 923 Points, Nifty Falls Below 25,700 As IT, PSU Banks Lead Sell-off",
-     "source": "TradingView",
-     "time": "12:55",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNTDBLc2Y5SGYtMGNXQ1BxeWw0c3hGUFdSVUdOaDZ1cVF1bFdpQjBqNk1sRmtWaDJsUGxTVEFOWWZXVGVmcTRCVk0wSEpCRUdKQUFNeHdzejhhMWVjdVpodnBsazUtdTU1U3RtMmFVSkhwVEl6VWJpTVF0VzJkT3YxcTg2cmpQV2JlVk15ckRHcEVVQ25tZ2M4SmNabUhlSkRrR0tUdWtaU0NwNWE1SjhfOW9hV0hlcTU4UWVlUWNKaUREXzNhbk52N1NnQUprSUhY?oc=5"
-    },
-    {
-     "title": "Nifty 50 Prediction for Monday: 25,200 Support Test, 28 Dec 2026",
-     "source": "Univest",
-     "time": "12:02",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE04TE1XM3ZDTDdObElWaW9lbmFDQ3BITWlTTzB0b2plbnlhRnRPOHVhcGIzWGItSzdGRjEzMDA4eFY5THI0TnlkdjlzWVRqa3IwOThRLVNzQWE4ZTl5Y0VESFIxck96ZTJKTkh4LW04WQ?oc=5"
-    },
-    {
-     "title": "Stock Market Prediction for Monday: Key Levels, 28 Dec 2026",
-     "source": "Univest",
-     "time": "11:24",
-     "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBZZTdUQmRkZXZUeDhWQURUY1BDTHI3ZGtCOGdKQ3FwbXAyR19uZ21JYk9OOGRjREs3ZlpxVGJNX0lJQ2w1Y0J6aHg0OFhXVThJLTYtRm9lMEdZOGdlZ052cjgwd3hETDlPSDFaMHhleG5fTmdW?oc=5"
-    },
-    {
-     "title": "Nifty headed for first negative close in 11 years; what's next?",
-     "source": "Business Today",
-     "time": "10:24",
-     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNMnQwbGZ6T0p5YkItN0hLU0hDMmszdjRWRnNON0ViX2s2ZWpSUFN0Z1RPZjBKcTB5d1piVFpKY2NySjRxOUhsaFFCckl2SmxFR0ZIVzdQaFMycWZpY0Z5cDh1NXQ2anpmNzZHMUtOLXljYlZVaFRRUmRaQTJUay1FZ2YwdW84TEN0OWdIallWbFZ2Wm5ROW0zUGgwXy1sUTk0cGRPUWo4Vzk5Zmp5cG9ySzVvT2ZPbTFMUzRRTVRR0gHDAUFVX3lxTE4wbVA2dmhfZGhPZDBLaWoyWHN1NUtLVk1MM0xrcTVTNmRMcy1GcnRueU5kNTJvX2ZRNHpFeGlFbFpTOFZ4NW16RHpYZUU3U2FzM2h3ckFhNG51QWRVcmNRb2tmN0JPQXpXZVhBcFZRUjFlVlV3ZnhMQ1BSZnF6Q2hPdzJZb2ZJQ1FhZlN0RGtsNWxhd0NKNVZ6Q2Q1eTZyMHZJQm84NW5YU0JsNGwtT1ZwYW01eFpKOTlSVlk1aWN3NGtzaw?oc=5"
     }
    ]
   }
