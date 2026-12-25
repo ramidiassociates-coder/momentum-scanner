@@ -233,5 +233,33 @@
     "wa_caption": "21–24 Dec market mystery 🕵️ Nifty 26,000 talupu enduku moosukundi? 4 suspects, theerpu chivarilo! Christmas Weekend Masala 👉",
     "cover_kicker": "WEEKEND MASALA · 21–24 DEC · TELUGU",
     "cover_title": "Moosina Talupu Mystery!"
+  },
+  {
+    "id": "2026-12-26-midday-ep06-te",
+    "date": "2026-12-26",
+    "kind": "daily",
+    "slot": "midday",
+    "lang": "te",
+    "file": "videos/anna/class_ep06_te.mp4",
+    "caption": "Anna's Class, Episode 6: Dividend ante enti? 🥭 | Telugu\n\nJai Veer Anna chai profit lo vaata adigaadu! 😂 Anna Nani maamidi chettu tho explain chesaaru:\n✅ Share = chettu lo chinna bhaagam\n✅ Dividend = chettu maamidi pandlu: company shareholders ki profit lo vaata istundi\n✅ Prathi share ki vastundi: ₹5 × 10 shares = ₹50\n✅ Anni companies ivvavu, dividend guarantee kaadu\n\n📤 Share market nerchukovali anukune friend ki ee video pampandi\n💬 Comment cheyyandi: Anna next emi explain cheyyali?\n\nNext: \"Bull, bear ante enti?\" Follow avvandi!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #ShareMarketTelugu #Dividend #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep06_te.mp4",
+    "wa_caption": "Jai Veer Anna chai profit lo vaata adigaadu! 😂 Dividend ante enti? Maamidi chettu tho Anna explain chesaaru. Full episode 👉",
+    "cover_kicker": "EPISODE 6 · TELUGU",
+    "cover_title": "Dividend ante enti?"
+  },
+  {
+    "id": "2026-12-26-weekend-w3-hi",
+    "date": "2026-12-26",
+    "kind": "weekend",
+    "slot": "main",
+    "lang": "hi",
+    "file": "videos/anna/2026-12-24_hi.mp4",
+    "caption": "Christmas Special Weekend Masala 🎄🕵️ | 21–24 Dec 2026 | Hindi\n\nBand Darwaze ki Mystery! Do hafte pehle humne poocha tha: kya Nifty 26,000 ka darwaza kholega? Ab 25,280 par. Kisne peeche dhakela? 4 suspects:\n1️⃣ Profit booking: November 6 saal ka sabse achha mahina tha\n2️⃣ Crude oil $90 ke upar, Mangalvaar ko ~$94\n3️⃣ Videshi investors ne Somvaar ko ~₹9,430 cr beche (Indian funds ne ~₹7,655 cr khareede)\n4️⃣ America mein mehngai 3.8% → Nifty IT −2.4%\n🔍 Company clues: PSU banks −4.3%, Yes Bank +6.6%\n🚪 Faisla aakhir mein! Aakhir tak dekhiye.\n\n📤 Share market seekhna chahne wale dost ko bhejiye\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketHindi #ShareMarketHindi #Nifty50 #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/weekend_2026-12-25_hi.mp4",
+    "wa_caption": "21–24 Dec market mystery 🕵️ Nifty 26,000 ka darwaza kyun band hua? 4 suspects, faisla aakhir mein! Christmas Weekend Masala 👉",
+    "cover_kicker": "WEEKEND MASALA · 21–24 DEC · HINDI",
+    "cover_title": "Band Darwaze ki Mystery!"
   }
 ]
