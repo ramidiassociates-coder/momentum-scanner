@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26 19:53",
+ "updated": "2026-12-26 22:09",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed today. Sunday is also a holiday. Friday (Christmas) was also a holiday. Trading starts again Monday, 28 Dec at 9:15 AM.",
@@ -25,7 +25,7 @@
   "📊 Last trading day (Thursday, 24 Dec): the market fell.",
   "📈 Nifty 50 closed at 25,280 on Thursday (-0.96% that day). Over the week it lost 1.7%.",
   "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
-  "📰 43 news items so far today. The news is mixed: some good, some worrying."
+  "📰 45 news items so far today. The news is mixed: some good, some worrying."
  ],
  "india_markets": [
   {
@@ -248,6 +248,30 @@
      "link": "https://nsearchives.nseindia.in/corporate/MHRIL_26122026125511_SEFiling.pdf"
     },
     {
+     "symbol": "MAXESTATES",
+     "company": "Max Estates Limited",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Incorporation of two wholly owned subsidiaries",
+     "verdict": "🟢 Acquisition / merger",
+     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "21:03",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/MEL_26122026210256_MEL_Intimation_Incorporation_Habitat_and_Spaces_26122026.pdf"
+    },
+    {
+     "symbol": "TANFACIND",
+     "company": "Tanfac Industries Limited",
+     "tone": "positive",
+     "what": "New plant / capacity",
+     "headline": "Commencement of Commercial Operations of New Downstream Fluorinated Chemical Manufacturing Facility",
+     "verdict": "🟢 New plant / capacity",
+     "analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully.",
+     "time": "21:00",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/TANFAC_26122026210007_Intimation.pdf"
+    },
+    {
      "symbol": "",
      "company": "Samyak International Ltd",
      "tone": "positive",
@@ -454,6 +478,24 @@
    ],
    "headlines": [
     {
+     "title": "Indian stock market 2026: Best and worst stocks, sectors and Nifty returns",
+     "source": "BusinessLine",
+     "time": "21:53",
+     "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPTEpGS0c1Y3p3UGRhbzVpNWtwemRhX1dFMGtubElDUjJZM2lDN3VHSHVEUUFvOWEyTFNxZUhULWF1b25zUDBsN25uTzljWEZQMlZaamhmWE5ZdDdKTENqNHUyMWtiT0x2NnI2aDFuNzZMbFA2bE1Yb2lWQlNLLXRBQVlucmFhYW90TlpueVlGazFpM2xCTmY1eUo2ZE1oLTZHUW4tY0JJNnVTalRDRDhfeTB3NHlGS1FHLVpXRWRyWEJQc0FZbFBFRG9zNFhzZTJJMXduZmZiQWw0Mi1rMk1Ba3A3TVVrTGtYQ2JXUko1cFVLbDV3SEpvSFRKb0PSAYMCQVVfeXFMTi14dF9wNW9PZVVWaERaMmtobzVBakJjUThXbXZIWnFTZmI5UDFRQjM1a0s2SVRRblJWWTRjMnRNQ1VMZGxpNjRfekduOGVRLXlmU0F2eGFpSEdfVEZoNFJIQU1vOUowaG1qMVZsbklaSkVnX1JqMXJ4NnhZOEZKZFJrTnpyS3FHUDRtQlI1RHREVUpHb3dJMmFnU1BYVUJDdEdldjN3amF0bzdMZGI2TmRicTJzRDh6RGdmZ3ZFd3dPeVFWWWFqa1l0cEVweE1CR1AxZEREdVpfTVpTWkU4emRjbjcwdWI1X0JrRkpmbEdPTm8wVjFkNlZYNkMxVlphcjl4dw?oc=5"
+    },
+    {
+     "title": "Sensex drops in early trade, Nifty below 25,400 amid negative cues",
+     "source": "DD News",
+     "time": "20:28",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNVVaem9IT1ZiSGxJaHJuaC1RYjNzSWxfb2U2VkwxNldNdjlXU0dQdFZVWlA5MmNyaklFREtpdGNPQWlfTjFLNUdHd3JINi1yYXV0UTN3N3RKVmZTenBZRG80RDlHU3FhMEpoQTU1ZjRUenNHbEtUSU5waW1mRW9nbmlLRlBwYUFSemN5MWxlTWU5X1JO?oc=5"
+    },
+    {
+     "title": "Indian Stock Market Outlook Next Week, December 28-January 1st: Sensex, Nifty to Face Fresh Selling Pressure",
+     "source": "Goodreturns",
+     "time": "19:51",
+     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOdU9HUmlObkZzU2hYWjExME1BdmUxdENFZWlkN0JWay1qTGIyTV9WTUJ0ZUVuaTZLZE93M1pPYkwwNFkzampVNmE4eGgzYlFad3h0M3YwcE82emUzTWQwSWhxM1lieHNaOFpZUGp0UE9JYkpKTG80ZTFhNlVBcXM0N0lHZXNGTVZYVWNRQ3BmaHZEdmxMNW9QWHhBUWJZOTFQcDlMYmlDQXQ0bExhOVQ4cDJNOHprYkVWXy1ib2MxSXRrRzF1S2pTVnEyaEpIclMwTnBHUEhVY3haQQ?oc=5"
+    },
+    {
      "title": "Nifty In 2026: A Look At The 5 Biggest Crashes And Rallies Of The Year",
      "source": "Ommcom News",
      "time": "18:33",
@@ -496,12 +538,6 @@
      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9PRWVSZDVGOFZLX3V1cDJwYXdyYjI2OFE3RHA5cGNNbHpaV0wwanI5dEI0LVF2V0NWSFhfTDZmOHJEWE1rZTRzbDY3c0otR2JWdHprbEwyZlZmeEdpV21RM2RXemJTdkJMbXJaM19SLUZ2UUw1OFMzTzI0ZjRLUQ?oc=5"
     },
     {
-     "title": "Sensex drops in early trade, Nifty below 25,400 amid negative cues",
-     "source": "DD News",
-     "time": "16:18",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNVVaem9IT1ZiSGxJaHJuaC1RYjNzSWxfb2U2VkwxNldNdjlXU0dQdFZVWlA5MmNyaklFREtpdGNPQWlfTjFLNUdHd3JINi1yYXV0UTN3N3RKVmZTenBZRG80RDlHU3FhMEpoQTU1ZjRUenNHbEtUSU5waW1mRW9nbmlLRlBwYUFSemN5MWxlTWU5X1JO?oc=5"
-    },
-    {
      "title": "Between Red and Green: Nifty 50's top 5 worst and best days in 2026",
      "source": "CNBC TV18",
      "time": "16:16",
@@ -530,18 +566,6 @@
      "source": "Liquide Blog",
      "time": "14:21",
      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQSjhKV1JlTngzSno0ZXMwMExVVTQxZEY3M09MY0FoRk43WFR6WW9BNWpmZ2RyT0FVbTJDdjhXLS1SLTQzVTYwd1pZblZNUU9aMllwUC01bDdtdGU5NW05aVRsR210a1dSTDctblFGU2ktckYwMHJXanFBQm9udTJvNUxmUlN5eVVOM0VDQXgzVThZVGxSeWkwS1I1cGZfYVU?oc=5"
-    },
-    {
-     "title": "Sensex, Nifty log steepest weekly losses in two months amid FII selling, rising US bond yields",
-     "source": "Moneycontrol.com",
-     "time": "14:14",
-     "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPWmxBRWh0Q3pTUDIzRG9qX3EtaUNISk5UTGZ1YklXYjdWWE52cFVQSWNnTk44Q3lzRnN2UEJlMFFYZkhGNHY2dW9wcEdocnh2T3V3b1BIVEJoM19nVms0TGQ5WTVNdnBYaGRETjB4SXNXLUNfcTNvRlFoVXdrR2xXUnpYN2FqUWlXQXBidW5BajR0X2VzVHV4NzJXamxyekVEQ1dEeVJEcElYclUwNDlGZXFlSTYzV3V4WHNaM2FySFQ0bGpORkdldVF6SVVkYlcxSndLTTNMdjVkYV9CRmFfZ19wSk5NS1l5eTVSWElsd1pmVXVXLTRj0gH8AUFVX3lxTE95N1l6SXRmdk9TekM0ZmV3SGVneVJJSU1JTDNyalA4Ym5mQzNXdVlWRmZaN0N5dTJtTWhKQmN6eFVwcF9GeDdRSlFDSFR0VzNpMnBPTm95VF9pQVlsM0lud2pTUkdLcjNGWDg5bkpDZS1LSDcwUVYwOEpiZ2ZONFhDWE9vOC0xVDllNDhnS2p2SE12VWxlS09YRmlTQk55R25XTk5kZ1NwX3RIcGw5b1FLQm0yclhLSUtRNUVHY3d4cVd1R3dPREtUSC1maGZEVkx4WFgyckxJUGR5X2J5WWhJaEdfb0VnbnVENUhlb1BfUVNUVzlteHdvZzZKZw?oc=5"
-    },
-    {
-     "title": "# Indian Stock Market Outlook: Investors Urged to Stay Invested as Markets Show Signs of Recovery",
-     "source": "AIMA Media",
-     "time": "12:50",
-     "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4tNno1T0EwWW02WHgwWnhrVFVYVjEweWwyemtVbXl6dnhqYzZuOEtXVTRUY1FGTFZpdXNTSVlETWpaVjdWQWtuWVFtNk5HX05Vd1VsVnhraWhaYUgyZXc?oc=5"
     }
    ]
   },
@@ -1111,22 +1135,22 @@
      "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNc1NWOFhIOEh4bzI0c3M0Y2RLU1R3czhNUTdPYllTVlhwZ1kzQ20tb1g0VlBqWDM5Q1pGdXQ4b3NMLUE2aUhmNXRnVF9fYWZIQnZfajBfTzdDU09ISTMxeTdoVy0zVzZkWnhGMnQ3RUszaFVTNjBJYmozb1NBSlUzOTF2aF9YZnhFRTY3Mk83UG1xMWlJRk9abEtoQlp2QzZOMDd0NFNEMnZPdUZPSGpLSm9oTzJ4Zk9FVThDcUNBVllnSS1BRTNTdW9RbmZzbkNqMHE3cW9vcEEyRWpQRW9taFJSNVQ4WnF3TVF1azhyYVlWV0YxalhiUk9BRFlYWTF0QmJnYndZWmRyU0VYc1hUQXJ5bUpFd9IBmwJBVV95cUxOU2VyM2J0SkxoME5mT3F4Ry1FRF9MQTEyNEZIYVZ3aUNpUHhKeVJnYTVBSDZLNlU3RjB0T3ZlTk01NTJKT1BFVTNySTRTdVF6eXVoSTBHZTlERFo1aWNBRFA2MjFrVTBGVG9HdXJtQ0hiZGdWUmRuM3JZenVKYjU2d0dRMF9IUW1rX1U4akVJcEM0UzRyZFhHWkhJS0J1M1kzUU9RX0V3MjdIUGI1OXBkNWxYTlctUkQ4dUNOOGtudUpoYTRaZ0dLdmc0ODZGbmhuTnhTRHMyMEM1Y1Q0Tno5Y2w2TXpjdTVXejJpSUZBRWtxUGEzOWdJRXBndlVhWVlWd2xmdGFXWXROTTB2ZDFRbFFkRW9KT2hnbVJZ?oc=5"
     },
     {
+     "title": "Sensex, Nifty open flat amid mixed cues; IT shares shine",
+     "source": "DD News",
+     "time": "11:10",
+     "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQbkhCOEpZOXVWTGRwRGZWTDJPbWI0a1pQZnhpVF9QUC1MLVlqalFwQ2dOQ3VJYU5mM1pGVUJJaHcyWDhPZnZ4RkVsWXRQaVdjSm9XZDJ5NG1Tems0bW5jdlllRy0ydzFYUF9wLVNOTi1MUEdFZFJLQ01YamJaRXRvb0pPR1A1YlU?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty fall nearly 2 percent amid US–Iran war",
+     "source": "DD News",
+     "time": "10:58",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQTWdyUGx3OUdGVnNSd0lzX1VyNS1FQ1ZrSXNIaVZySm1DYUwxQ0F5LUhGdHFSenJGbWhrZmZsZW1oTmV5UWhjdDRRMmxpX2hsMlM3aFNFeW96SzF3QzA5MUYxNVhOaEF4N0dzcTJpUHBrYUVKdlNmYk5aNzllYUU0b3dVRHM?oc=5"
+    },
+    {
      "title": "Sensex, Nifty Under Pressure as IT, Metal and PSU Bank Shares Fall",
      "source": "DD News",
      "time": "10:55",
      "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObWduanFLUjhUeTVIajhabi1jYXh5TzNnSTZWWUhJblpIWnliOFJubkpXenJ2MHpnQ3BVQVFCaG5FWl9RcEkydzItZmt1Z09GajdBZzEzaEtoUmhHWTJRLUxob2NZRHoxYzlqMVczV0h6MmVCSjFMQTJDb1VtYTBvSlJGdkwyc3g0VW8zWGdlc0c3dHRO?oc=5"
-    },
-    {
-     "title": "Stock markets fall in early trade dragged by IT firms, US Fed rate hike jitters",
-     "source": "DD News",
-     "time": "10:51",
-     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOWk0THBWNFR4aDRRNHdFcUxQcDB0Q0ZUc0JTU1Y3eEFrNXdJdVQ4Q2RkVndLME5vTzZkT0hhbDJweW9pR1V2RTkwdkhpajM5OUZBbW5pbWpsZXoyUG1EWUpWMmlWanpmYllkRkRIWWJfVEFwbzI5Y3J0TWUtOU9LWjMyQVM1SC1ZMmtpSktVZDgwMmcyWGd6UGx2cDVQMFJTSlRPYlpHcw?oc=5"
-    },
-    {
-     "title": "Sensex jumps over 400 points, Nifty holds above 23,360 as crude oil prices ease",
-     "source": "DD News",
-     "time": "10:41",
-     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWDd4YmhkeWV2Y1VIUV9SVGpWcV9KNmZQeFVaNjFFZWxmcTIxM3dkMnFUTVVsbEY2b2dhNTJaSVF5UXpLZl9DYTVMd2psYVBrWF96TkN0dHZlb3h2emdBRmVhc2kyRm1zVnEzdktZSmpuZ20zb2FrQWNwRDhBdFhtWUFtME5DdkMzU251SGdveVFTMS1Pd19kZUxQRjdlclYzY082ZmdB?oc=5"
     }
    ]
   }
