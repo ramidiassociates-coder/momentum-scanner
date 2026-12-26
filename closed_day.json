@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26 16:45",
+ "updated": "2026-12-26 19:53",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed today. Sunday is also a holiday. Friday (Christmas) was also a holiday. Trading starts again Monday, 28 Dec at 9:15 AM.",
@@ -25,7 +25,7 @@
   "📊 Last trading day (Thursday, 24 Dec): the market fell.",
   "📈 Nifty 50 closed at 25,280 on Thursday (-0.96% that day). Over the week it lost 1.7%.",
   "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
-  "📰 39 news items so far today. The news is mixed: some good, some worrying."
+  "📰 43 news items so far today. The news is mixed: some good, some worrying."
  ],
  "india_markets": [
   {
@@ -201,6 +201,18 @@
    "company": [
     {
      "symbol": "",
+     "company": "Rama Paper Mills Ltd",
+     "tone": "negative",
+     "what": "Default / insolvency",
+     "headline": "Corporate Insolvency Resolution Process (CIRP)-Approval of Resolution plan by Tribunal",
+     "verdict": "🔴 Default / insolvency",
+     "analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency.",
+     "time": "19:46",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9edb817c-a0ce-4b83-9625-57dd2db7d11c.pdf"
+    },
+    {
+     "symbol": "",
      "company": "K&R Rail Engineering Ltd",
      "tone": "negative",
      "what": "Auditor quit",
@@ -236,16 +248,40 @@
      "link": "https://nsearchives.nseindia.in/corporate/MHRIL_26122026125511_SEFiling.pdf"
     },
     {
-     "symbol": "INA",
-     "company": "Insolation Energy Ltd",
-     "tone": "negative",
-     "what": "Plant shut / accident",
-     "headline": "Strikes /Lockouts / Disturbances",
-     "verdict": "🔴 Plant shut / accident",
-     "analysis": "A plant stoppage cuts production and sales until it restarts.",
-     "time": "12:38",
+     "symbol": "",
+     "company": "Samyak International Ltd",
+     "tone": "positive",
+     "what": "Fund raise",
+     "headline": "Preferential Issue",
+     "verdict": "🟢 Fund raise",
+     "analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+     "time": "18:58",
      "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/60e419d2-98c1-4cdf-ae60-780f3d0b86a6.pdf"
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/7c715969-be73-41cc-bc98-6dec6b4aa08a.pdf"
+    },
+    {
+     "symbol": "OMPOWER",
+     "company": "Om Power Transmission Ltd",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Intimation Under Regulation 30 Of The Securities And Exchange Board Of India (Listing Obligations And Disclosure Requirements) Regulations, 2015 - Acquisition Of The Balance Equity Shares Of OPTL Green Energy Private Lim",
+     "verdict": "🟢 Acquisition / merger",
+     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "18:07",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/ca89edb8-0b4a-49ad-9e39-7a917478eb16.pdf"
+    },
+    {
+     "symbol": "NEUEON",
+     "company": "Neueon Corporation Ltd",
+     "tone": "positive",
+     "what": "Partnership / JV",
+     "headline": "Memorandum of Understanding /Agreements",
+     "verdict": "🟢 Partnership / JV",
+     "analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders.",
+     "time": "17:41",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/67e7bcd8-c016-4aa7-8c6b-8b94b743a339.pdf"
     },
     {
      "symbol": "PGEL",
@@ -344,16 +380,28 @@
      "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/af3b913d-41d6-4eda-8285-13c5b3db35d1.pdf"
     },
     {
+     "symbol": "EIHOTEL",
+     "company": "EIH Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Action(s) initiated or orders passed",
+     "verdict": "🔵 Tax / regulatory order",
+     "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "18:12",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/EIHOTEL01_26122026181147_EIHSTXorder26122026.pdf"
+    },
+    {
      "symbol": "",
-     "company": "Jyoti Ltd-$",
-     "tone": "positive",
-     "what": "Order win",
-     "headline": "Bagging/receiving of order(s) or contract(s)",
+     "company": "Ambar Protein Industries Ltd",
+     "tone": "info",
+     "what": "Results out",
+     "headline": "SUBMISSION OF REVISED FINANCIAL RESULTS ALONG WITH BOARD RESOLUTION - REGULATION 33(2)(B) - QUARTER ENDED SEPTEMBER 2026 ORIGINAL SUBMITTED ON 05TH NOVEMBER 2026",
      "verdict": "",
      "analysis": "",
-     "time": "12:02",
+     "time": "17:55",
      "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2d996ed3-fd5b-41bf-9857-708ecac53ff9.pdf"
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/3ad89921-c719-4860-a69d-4e1f1232d399.pdf"
     },
     {
      "symbol": "",
@@ -406,6 +454,54 @@
    ],
    "headlines": [
     {
+     "title": "Nifty In 2026: A Look At The 5 Biggest Crashes And Rallies Of The Year",
+     "source": "Ommcom News",
+     "time": "18:33",
+     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaEhTeXRJVjRsYkxSMUktWUNjLTE4RjhyZ1duVUpoT0wxM1NpTmRzVExQWk5ncTQ1NUtVekZlVzFnU2lDei1HcU9Gd1Q5bjI4eGZrR2ZXOXFJRUw0ZWxLcU9JM0h5WlR0YVFFUEZjQ01GZjNkYlRTSGtod0pjczlOVnFyQ0s3WFJYdnlCNmtJUi13dmplYWhlWnBwVVpiS1FRUTFhbHRJYWtSSG8?oc=5"
+    },
+    {
+     "title": "Nifty 50 and BSE Sensex Fall 1.74% as FIIs Sell ₹13,805 Crore",
+     "source": "Multibagg AI",
+     "time": "18:30",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxObWptV0ZndUNTZHd1bzR4U09rQlF6NjNBeGg3djVfNmU2RUF1VDFzQ3pRQlhVQlMzelNiUjdoZ1dwak9ya3V0WTZmWUhrRUVTNnZtU2d5WndfSnc1Um50N1ZGckEwcE1JOE94SFdQYy1idDZPVEhUVHBwdG1SRkNnbG9n?oc=5"
+    },
+    {
+     "title": "Sensex Falls 673 Points, Nifty Slips Below 25,750 as IT and Metal Stocks Slide",
+     "source": "INDIA New England News",
+     "time": "18:17",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNbno5SVZsWVJMaW5ON0NXN3R4SzdGOUsyajRqRkFKOEZxTjJTTkk1eFdKd3gxelJmS0R1eVYzbzFyWmJNVFhpR2FvSkEwNkxMT0w3ckhianRobVJWZTVPNWN0Tk9zLUV3ajQyRzhkN0RWc3RqeWZwdGhFMFJ3NFh2dkVFYnVmOWFZcTNINGxFRm9td2NvRFlOM01pcGk2UmtmVW1YTlRBcEg?oc=5"
+    },
+    {
+     "title": "Oman’s stock market gains on positive 2027 outlook",
+     "source": "Times of Oman",
+     "time": "18:09",
+     "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPT3pNdUduXzExRVZBMmZLMU9BOFRFYUhFNVUzZk5CQlNGZzY0MGlUV3FPTzVtWmJLYmExSGJnU3RXTXZGNkVWbDdYaTJZWXU2d09pMmVMZE5aSEY3VTNpRXNjY2ExLUlmdDJFQ2dSYkFNdVQyNkN5ZER4dmZQMm44UlRLT0tyTDZNU0xxU24tbzRTQQ?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty Extend Losses As Brent Crude Climbs Above $93",
+     "source": "BW Businessworld",
+     "time": "17:36",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOenBkRkVNaDFkc3gwR2xTN0dINkg4MjFFckFNOS04d0E5RzZCM2p2OEY0R2VhSFhNampQZ29xam00VmdHTmxrMnVZcGU2SWd1LVE1X2ZIRm8tbkJpRGtEa0pRR3I5d0o2Rm9BSHNtbGVZVWEzYkliUHlwb2thTEJfVzVaTjdqNDNhRzdUM2NVQXFsQWhYbkdJNkxVeE41MnNZcURJ?oc=5"
+    },
+    {
+     "title": "Stock market triggers for next week: FII, DII activity, Nifty levels and global cues to watch",
+     "source": "ET Now",
+     "time": "16:34",
+     "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQeS11Wm12S1NNUTBlNmRfVXJSS2k0b09QUk5TM1hSWHBvSTd0LUtxODZsdDZUQWNIQ0JhSDlNejZfeWpwRkkxVzZsUERDYXlmYUVNbldtaTlINTBtWVByamFveTJfWWZua3lLYXg5YWVrRUVQNndpanFCVEE5WG8wd0wtc3NHdm55WWZWWnBPVi1BSElTR0JHV0wtdzNBaXhkMDB5dDNzZnh0cWdlNjB1dEYyS2dIQ1RpTjNSbDV4YURnY291azZWOHg1SlktcUcyTzJCeUdwdVczUdIB3wFBVV95cUxQc0FpazVtZ1FfZFZkSlhhcWRCZkszR0dfdlJRbnEyeDgzZUF3WnpJSU9xU2N0WDBMS1NnZTFnSHpibURBdzByRURFcXZTQUZLdDBfbU9IZEVteUdXcDVHNW5pelhlMkt6SUtBSEFwdUViNk1HRkJldDM0bWIyWFpkMUY2RjNrdFBtVVdfdnJrcFNLdlVsZXF1cWdsUUVvaWhUak1kU3RTNDY0dXBWb0xuSjFkb05ubkwtR18zUUNNQ21zeFlMTDhnb3pqRWh4ZTVBZmlHQ1gtOGRDMkh1MW1Z?oc=5"
+    },
+    {
+     "title": "NIFTY 50 Total Return Index trails S&P 500 by ₹65.79 lakh",
+     "source": "Multibagg AI",
+     "time": "16:30",
+     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9PRWVSZDVGOFZLX3V1cDJwYXdyYjI2OFE3RHA5cGNNbHpaV0wwanI5dEI0LVF2V0NWSFhfTDZmOHJEWE1rZTRzbDY3c0otR2JWdHprbEwyZlZmeEdpV21RM2RXemJTdkJMbXJaM19SLUZ2UUw1OFMzTzI0ZjRLUQ?oc=5"
+    },
+    {
+     "title": "Sensex drops in early trade, Nifty below 25,400 amid negative cues",
+     "source": "DD News",
+     "time": "16:18",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNVVaem9IT1ZiSGxJaHJuaC1RYjNzSWxfb2U2VkwxNldNdjlXU0dQdFZVWlA5MmNyaklFREtpdGNPQWlfTjFLNUdHd3JINi1yYXV0UTN3N3RKVmZTenBZRG80RDlHU3FhMEpoQTU1ZjRUenNHbEtUSU5waW1mRW9nbmlLRlBwYUFSemN5MWxlTWU5X1JO?oc=5"
+    },
+    {
      "title": "Between Red and Green: Nifty 50's top 5 worst and best days in 2026",
      "source": "CNBC TV18",
      "time": "16:16",
@@ -430,12 +526,6 @@
      "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9nTjFiRjlLSHRDR1p1cG05TmNxSTBKcmh3bzFOUmdZcXl6M2tkdjg1NHhuZEotUy1TdlRfVy1wVEt3T1hjOE00MFJQdDFvaTRyNjkyNGxROWUyNzNEeWVBQWdmX0Q5WmJhVnZWaA?oc=5"
     },
     {
-     "title": "Sensex, Nifty post biggest weekly drop in two months on FII selloff, US yields",
-     "source": "FlipItMoney",
-     "time": "14:46",
-     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPMUNMX3RCUFRaQTl5YUZyczI0T2JGNlI0WjZqc2diSldkQjFSTkZnU2w5X1hpZDRuYWpKeTF6TTBIZGoyWDVuMmJhRGRYQzhOZy1zSGlUcVVSczdjX3J5czdhZ3c4NTZ3UXZCVEZHeE42ZlZMYmxwYVVTRkhTNVVkcGJjMXVxbDRJWHVPalZDMHFhb25jd2dTek0zbWJSaFNzendCWDZn?oc=5"
-    },
-    {
      "title": "Share Market News: Nifty 50 Outlook & Prediction",
      "source": "Liquide Blog",
      "time": "14:21",
@@ -452,48 +542,6 @@
      "source": "AIMA Media",
      "time": "12:50",
      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE4tNno1T0EwWW02WHgwWnhrVFVYVjEweWwyemtVbXl6dnhqYzZuOEtXVTRUY1FGTFZpdXNTSVlETWpaVjdWQWtuWVFtNk5HX05Vd1VsVnhraWhaYUgyZXc?oc=5"
-    },
-    {
-     "title": "F&O Talk: 25,600 is the immediate resistance for Nifty, says Sudeep Shah; gives 5 stocks for final week of",
-     "source": "The Economic Times",
-     "time": "12:46",
-     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQTjdvQ1Fna3lYMHREbUlRNzNzb2Zpd0lTb3ZCNzJPMDRNTDkwTlR0RmdnLWw0dlhWVUVmODNVVkVDd1VpaVdmU1hZYU1BaVFoSW1VOVJDOFR5RVVSUVYxV3J3c0VxM0lTck1TaGZFUllrMzF2T21XT0tnNEptQ19GX2l1ZWdSUUNEMGs1MjBJS055SnlzQWpnUjB4ZVg5bnp0Y1Q5a1FZdDVwVzUtQTE5LUtIVmkwSzc0cGs1eHRfREVFaDdxQW9xTS11eC1QZFdJX0RvTDVGMWRhZDROQU5UYW5sVUtjV0N6d0swX05QV2RFdmd0MUloNW9sV0pWN1cxckdENGRweGxyZUhj0gGSAkFVX3lxTE4tVjdPWTloZ1MxX0dyUlFiaFF5dDZoWFNxcHJfT3daY3hZdzhNbi1mYmpBdGtWU0JqNGduNnVGY1JiN2pxTVpocWtCNFdUSVJUYU5rR0ZzZ1cxcDhtQkN1S1l1V1FHazBxeGluYWU4eDNmOGVXdVI1aTJFR2x3SGdJS29COV9OdW9jTHFpdUcyV1lxQXRScHBHdzRkRHljcGNDMUJMMTZXWUdieTB1V1BmYkN2aHNMSmZPSmFlU1ZUMkRCLVBIUXVLUndYVVV2ajM3ZTNDanBrekYzSWhMZE9HUlE4bHBST1RMRm5nYnoxdWNzYjRaMmd2WHN4U2NiNFcyNUhOSklpX0xZenduZWVNaWc?oc=5"
-    },
-    {
-     "title": "NIFTY 50 Misses 2026 Brokerage Targets as Index Falls 3.31%",
-     "source": "Multibagg AI",
-     "time": "12:30",
-     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPTlg4b1VPRXFwZTVMN2N0UGVNZFVVUlBTZXQ2QWdKMWlfTk1RQUZteFIxeEJsb0pxb1BpcHNidExUaFdNZlI3LXNUSjJKYmRBRzJJbUt1RHY3eGYxRDFzaTZMMi11azg0RkVuaENMVi1yNklxNVo2N215NTNqVXBzS1diLW9xdE45NkE?oc=5"
-    },
-    {
-     "title": "Nifty prediction for Monday: Experts see further downside towards 25,000; check support and resistance levels next week",
-     "source": "Livemint",
-     "time": "12:27",
-     "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOa3N6U3phZktfMk9VNkg4b1RyTE5PLW9CaERxR2pHMHBJNVZja1NTOER4UXljZk52clRHenhidEx2WTZhZnc2eEZMRVRCYmxzRW44ek5CXzdGZk9xa1ZFd3JkcUd3UUxCbEhGVWNoQ1lpU1RkTnd2aE9YanIwZGJ4ZHA3YTlOcDR2VzFzQzJHbGFRRUtPZEZUR1otYTFQMjNZckZod3VqWmp0dVlBMEVhRHdVRDF5Z1RJSVdaNE5UNUJOS204Z3VuTXBsZzd0U0FyYlZFMlhBVWFQMDhqYXRhc0hXVzFzM213S21iRGYycjd5RTF5cDhKa29nZ2RNREV1YW53QUJSSGZHVms5UExBTE9ZSHZBd9IBmwJBVV95cUxOUTdNLVZvcUhzMVl5T1R4OTQ5a1Z6UzVJMDNKS1pwS2pDWmg1QjBmcmxzT2MyRDY2Nkg5dWFsano3cGdoRFNrUi02aVlHMkRucG96d0FBUUo2Zi1oendMWEhNa05CR3BwUHlxYzFEa1FGYlBlZlNvRnMtZHlXLVBlZ1o5cF9yMDhXdlNjN1ZoYU8yVTdKblRfYUsydVd6VkNtNXNWZkZCVzY3clVhUWlMVXhyeTdqb0NKUnVyUC1CRFVhU2lidkVrREpTVkFjRFpWbkRIaGZKTmprODFCNHJFS3RtQjNYRVlsalFTQWttSjRCa0NRYk9fU2xid1JFa2JnMDZCdTZJX2JDMEktd3dyS0ZLM0dhNGNFTjk4?oc=5"
-    },
-    {
-     "title": "Sensex, Nifty Pre-Market Cues: All You Need To Know Going Into Trade On Feb. 13",
-     "source": "NDTV Profit",
-     "time": "12:14",
-     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPbmltekVJUG44dWhwUExCYUU4dV9KT21tazVnUDc3dHBRTjI4d2k5RVF3ODg5b1did3VrXzFPSGl4ak5td3NSZldNQTVFc1d0ZUNsWDNjNkFreERqbU1iNHRfV3g0QlY4c3dSUFd6YXhNNklqaTVUbXAyMTFzZjBxTHVwMG1ub0RudUpzS1NZUnJKOVV0SWZCcQ?oc=5"
-    },
-    {
-     "title": "From Sigma Advanced To Cupid: These Shares Delivered Bumper Returns In 2026; Sensex, Nifty Prediction For 2027",
-     "source": "ETV Bharat",
-     "time": "11:57",
-     "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNcVg1M3ZBRHVHa1pDNkFDUHdWV0p5YVo3OGY2eElfb0lXNjQ4Z0VRbVhuLTZ5WS1zb3JIemV3bDczMXBTRW9vUnh4ZHpGN0Rac05VM2owTGZYa3pDNWFsbkFfTWJtVlNJTXlxTjRnMmJ1enZmNG9PNTk2UVdMYlY0OWhQYjN0WEhDVUxhT3A3ODRSaXlwaHRETGZrYzE1ZWJuMXppc2ZGRkVrak8wbmNxbTZjeDZ1VFV1OVltcWFfcVdFZi0zZUN1bzZUZ3N3VlAwX0JVTkwxTjlwZW1jY1pjNWtXONIB6AFBVV95cUxQVmhlck5vcnFJUmxKMXh5TUxwakhWb3U4TXdDOXlEYVV3dk81MV8wZHhxaUkzamZWMjhGNTlNTzhOa2NKNjhYRWJOU3ozd3ZLc21OVjdWZTJ2NTM3a0plTlhIWEQ2NXF3Mk9WUjI5RThJaEVjZnJyZ3ZVcTRxT1g2TmRxcmFVa2s3bTJZa1ZCcEZoN2lXT2N2cXhhVXRSaVczeFUxWDItSDZ2LXN5SjR3ZlgwVlJDZzd0bmsta0pXWkVpZUxQZFZlRTRVcjBZa29HRm1CQVQ2QWZBOW1KMkt5Q05hbU1HMml4?oc=5"
-    },
-    {
-     "title": "Sensex, Nifty Extend Losses As Brent Crude Climbs Above $93",
-     "source": "BW Businessworld",
-     "time": "11:42",
-     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOenBkRkVNaDFkc3gwR2xTN0dINkg4MjFFckFNOS04d0E5RzZCM2p2OEY0R2VhSFhNampQZ29xam00VmdHTmxrMnVZcGU2SWd1LVE1X2ZIRm8tbkJpRGtEa0pRR3I5d0o2Rm9BSHNtbGVZVWEzYkliUHlwb2thTEJfVzVaTjdqNDNhRzdUM2NVQXFsQWhYbkdJNkxVeE41MnNZcURJ?oc=5"
-    },
-    {
-     "title": "Share Market Live, Share Market Today: Latest Share Market News, Share Market Live Updates on The Economic Times",
-     "source": "The Economic Times",
-     "time": "11:13",
-     "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBvU1A3YXdwdkdEeEhvQ1lLLVhhUk9sWUdXUFdDb1F4NjUxRDlnVDFkOUNjdFVjbTBBc09kNmNkRl9UbzkyOFVvbjIxYjFoMVQ3MUNJNGFmOA?oc=5"
     }
    ]
   },
@@ -565,16 +613,6 @@
      "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNYXRGLUtJNkhGVWptUzRHcWpJeHdJc0lNTXprYjVTNmZkcFNmVFpwSHczYVJhRTZtQnU5SXlWUjRaSkgxa0FyRDd0QmJCVTZTcTRUQ3lVbnVvUndLeG85MF92TlU3c3c3WFBBUnpHanhGWl9JYWFjdjZoUmlIZm90WjBISDhqcXdOUjVjVm95cUZfRVlTdE95aGtOLXhqOWdUUENPVHdtY1dQZkVuZ3VPM3ExYV9LaFcxWERicTVONGY4YWl6SG5YSklQR2RwN0JKOXYtcDB5Y3lLOTlwODFmN0ZwbFN0V2tfQVhHb29B?oc=5"
     },
     {
-     "headline": "RBI Repo Rate Increased to 6%: Home and Car Loan EMIs May Rise",
-     "topic": "🏦 RBI & interest rates",
-     "mood": "neg",
-     "verdict": "🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
-     "simple": "The RBI raised the repo rate: the rate at which banks borrow from the RBI. Home, car and business loans get costlier over the next few months, so EMIs can go up, and new fixed deposits pay a little more. The RBI does this to control rising prices (inflation). Costlier loans usually slow down spending, so shares of companies that depend on borrowing often fall on this news.",
-     "time": "04:21",
-     "source": "LiveChennai",
-     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5ENnpvSE9YY1llRVNsS0FOd0s4ZmtMSERJZXRISHI0aXhZcFhpTE9BRHdKTld2Q0p5RVJpbWJDdFBrOVAzaTJ2cG9iSU8zeVlROVhyQk91ZkVERmM0Nm9yRl92V25VQU5xMUxwTWFROEU?oc=5"
-    },
-    {
      "headline": "ASSOCHAM seeks zero import duty on refinery feedstocks, LNG; calls for removal of crude NCCD",
      "topic": "🚢 Trade, tariffs & sanctions",
      "mood": "mixed",
@@ -603,6 +641,16 @@
      "time": "00:16",
      "source": "Economic Times",
      "link": "https://economictimes.indiatimes.com/news/economy/policy/next-phase-of-gst-reforms-to-bring-certainty-cut-compliance-costs-fm-nirmala-sitharaman/articleshow/137025829.cms"
+    },
+    {
+     "headline": "RBI's 50 basis point repo hike to 6 per cent: what it means for personal loan borrowers on fixed and floating rates",
+     "topic": "🏦 RBI & interest rates",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
+     "simple": "The RBI raised the repo rate: the rate at which banks borrow from the RBI. Home, car and business loans get costlier over the next few months, so EMIs can go up, and new fixed deposits pay a little more. The RBI does this to control rising prices (inflation). Costlier loans usually slow down spending, so shares of companies that depend on borrowing often fall on this news.",
+     "time": "00:00",
+     "source": "PropNewsTime",
+     "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPUWlqUGIzZ08tRWQzTXBZQTNVc2hia1Y2MG53UWpEWjkyTHhFWlBjMHFhSTRQd19SdFg2SktPNXBIeTJ0LTNQZzREQ2VaVHhPeU1qbUR1b2xKY1NBaWhYcTRlc21CLUlYdFFzbXhycXAxNm9Sekh1LS16ekYyc0k1WU44M20zNl8yWkdibkt5Y29kbUY1QzZLRm9qczhxM3NiZDNGMVBHeXVSMWVNRFNlcV9oVTlfTFB3TUNkRkJZaTJKX3gtREl0Y2dXWW1xZnlFWmZiN3NXQmZfRjFUcFkydnNONnJVTmlXdUxlbDNJSkpjMjNfWGd6MV9R?oc=5"
     }
    ],
    "world": [
@@ -991,22 +1039,10 @@
    ],
    "headlines": [
     {
-     "title": "Sensex drops in early trade, Nifty below 25,400 amid negative cues",
-     "source": "DD India",
-     "time": "23:57",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZlZVMFpxWWpSWi1VNHlzUUpHZURtYUdoWlRlbF9UTXY1azJRSGptZ0ZFZnJ2VE5Sa21XVjBxZndlRUhUem9lWjF0NXJtb3RIWm5lUDloTlZUb08zcUkxbWpETlNTMV9TYmhOWVNKcWt5aUtfNjBjOTcyY0tXX0ZqbDFQWDEtUm56akQ3bGxycXFET1lScnlsLTJvTQ?oc=5"
-    },
-    {
      "title": "Sensex falls, Nifty below 25,500 as crude oil nears $90",
      "source": "DD News",
      "time": "22:44",
      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWlRVdjVMOTAwVVFFNkVmVTAzd01VdDBkTURQa1czU2pVTmtHTnJCTU5qWW1oRXF5RmpvUjlKSlJ4clhzd2tXRjVMQ01RSS0tcldRX09VR0ROWEFrSUtKUmZDUlRiZE1GZlJnRXVjZlNvVVNLWUdLaEdlTVYyMC1XYjlzb3o?oc=5"
-    },
-    {
-     "title": "BSE Sensex falls 786 points to 82,179 on weekly expiry",
-     "source": "Multibagg AI",
-     "time": "21:30",
-     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOcmxBZ25NcG02UnBKRU1WZ3hjdkVnSlVjVlRpUkZvdE1kZWxNMVU0RWdud3QxbjhpbThENU9XODRxN1c1MG1JbFBOMXBfYnoxbUxQTkJpa1MtV1R4NG1kbDllS1VjUzRMSmhUQ1FSRVRzd0pEZ2NOMVV1UTJXM1k1cA?oc=5"
     },
     {
      "title": "Stock Market Today: Russell 2000 Outperforms the S&P 500 and Nasdaq in 2026",
@@ -1075,10 +1111,22 @@
      "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxNc1NWOFhIOEh4bzI0c3M0Y2RLU1R3czhNUTdPYllTVlhwZ1kzQ20tb1g0VlBqWDM5Q1pGdXQ4b3NMLUE2aUhmNXRnVF9fYWZIQnZfajBfTzdDU09ISTMxeTdoVy0zVzZkWnhGMnQ3RUszaFVTNjBJYmozb1NBSlUzOTF2aF9YZnhFRTY3Mk83UG1xMWlJRk9abEtoQlp2QzZOMDd0NFNEMnZPdUZPSGpLSm9oTzJ4Zk9FVThDcUNBVllnSS1BRTNTdW9RbmZzbkNqMHE3cW9vcEEyRWpQRW9taFJSNVQ4WnF3TVF1azhyYVlWV0YxalhiUk9BRFlYWTF0QmJnYndZWmRyU0VYc1hUQXJ5bUpFd9IBmwJBVV95cUxOU2VyM2J0SkxoME5mT3F4Ry1FRF9MQTEyNEZIYVZ3aUNpUHhKeVJnYTVBSDZLNlU3RjB0T3ZlTk01NTJKT1BFVTNySTRTdVF6eXVoSTBHZTlERFo1aWNBRFA2MjFrVTBGVG9HdXJtQ0hiZGdWUmRuM3JZenVKYjU2d0dRMF9IUW1rX1U4akVJcEM0UzRyZFhHWkhJS0J1M1kzUU9RX0V3MjdIUGI1OXBkNWxYTlctUkQ4dUNOOGtudUpoYTRaZ0dLdmc0ODZGbmhuTnhTRHMyMEM1Y1Q0Tno5Y2w2TXpjdTVXejJpSUZBRWtxUGEzOWdJRXBndlVhWVlWd2xmdGFXWXROTTB2ZDFRbFFkRW9KT2hnbVJZ?oc=5"
     },
     {
-     "title": "Sensex Sheds 923 Points, Nifty Falls Below 25,700 As IT, PSU Banks Lead Sell-off",
-     "source": "TradingView",
-     "time": "12:55",
-     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNTDBLc2Y5SGYtMGNXQ1BxeWw0c3hGUFdSVUdOaDZ1cVF1bFdpQjBqNk1sRmtWaDJsUGxTVEFOWWZXVGVmcTRCVk0wSEpCRUdKQUFNeHdzejhhMWVjdVpodnBsazUtdTU1U3RtMmFVSkhwVEl6VWJpTVF0VzJkT3YxcTg2cmpQV2JlVk15ckRHcEVVQ25tZ2M4SmNabUhlSkRrR0tUdWtaU0NwNWE1SjhfOW9hV0hlcTU4UWVlUWNKaUREXzNhbk52N1NnQUprSUhY?oc=5"
+     "title": "Sensex, Nifty Under Pressure as IT, Metal and PSU Bank Shares Fall",
+     "source": "DD News",
+     "time": "10:55",
+     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObWduanFLUjhUeTVIajhabi1jYXh5TzNnSTZWWUhJblpIWnliOFJubkpXenJ2MHpnQ3BVQVFCaG5FWl9RcEkydzItZmt1Z09GajdBZzEzaEtoUmhHWTJRLUxob2NZRHoxYzlqMVczV0h6MmVCSjFMQTJDb1VtYTBvSlJGdkwyc3g0VW8zWGdlc0c3dHRO?oc=5"
+    },
+    {
+     "title": "Stock markets fall in early trade dragged by IT firms, US Fed rate hike jitters",
+     "source": "DD News",
+     "time": "10:51",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOWk0THBWNFR4aDRRNHdFcUxQcDB0Q0ZUc0JTU1Y3eEFrNXdJdVQ4Q2RkVndLME5vTzZkT0hhbDJweW9pR1V2RTkwdkhpajM5OUZBbW5pbWpsZXoyUG1EWUpWMmlWanpmYllkRkRIWWJfVEFwbzI5Y3J0TWUtOU9LWjMyQVM1SC1ZMmtpSktVZDgwMmcyWGd6UGx2cDVQMFJTSlRPYlpHcw?oc=5"
+    },
+    {
+     "title": "Sensex jumps over 400 points, Nifty holds above 23,360 as crude oil prices ease",
+     "source": "DD News",
+     "time": "10:41",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWDd4YmhkeWV2Y1VIUV9SVGpWcV9KNmZQeFVaNjFFZWxmcTIxM3dkMnFUTVVsbEY2b2dhNTJaSVF5UXpLZl9DYTVMd2psYVBrWF96TkN0dHZlb3h2emdBRmVhc2kyRm1zVnEzdktZSmpuZ20zb2FrQWNwRDhBdFhtWUFtME5DdkMzU251SGdveVFTMS1Pd19kZUxQRjdlclYzY082ZmdB?oc=5"
     }
    ]
   }
