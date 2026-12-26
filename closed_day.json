@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26 22:09",
+ "updated": "2026-12-26 23:48",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed today. Sunday is also a holiday. Friday (Christmas) was also a holiday. Trading starts again Monday, 28 Dec at 9:15 AM.",
@@ -25,7 +25,7 @@
   "📊 Last trading day (Thursday, 24 Dec): the market fell.",
   "📈 Nifty 50 closed at 25,280 on Thursday (-0.96% that day). Over the week it lost 1.7%.",
   "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
-  "📰 45 news items so far today. The news is mixed: some good, some worrying."
+  "📰 50 news items so far today. The news is mixed: some good, some worrying."
  ],
  "india_markets": [
   {
@@ -126,6 +126,16 @@
    "mood_line": "The news is mixed: some good, some worrying.",
    "india": [
     {
+     "headline": "Govt weighs raw hair export curbs amid shortages",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market",
+     "simple": "The government is stopping or taxing the export of a product (often a food item, to keep prices low at home). Indian companies that sell it abroad lose those sales, and the product gets cheaper inside India. (The headline does not name the product, so open the link to see which sector it is.)",
+     "time": "23:29",
+     "source": "Economic Times",
+     "link": "https://economictimes.indiatimes.com/news/economy/foreign-trade/govt-weighs-raw-hair-export-curbs-amid-shortages/articleshow/137068981.cms"
+    },
+    {
      "headline": "Home, Car Loan EMIs May Rise Further As RBI Bulletin Flags Food Inflation Concerns",
      "topic": "📈 Economy: inflation & growth",
      "mood": "neg",
@@ -174,19 +184,29 @@
      "time": "06:00",
      "source": "Livemint",
      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaUJ5Ny04UTdoV0RuQVRiMms2RFIyUlQ2MkRDRXV4eXZHN1JnRTJWX0EtSV9BUXYwSzZSclBDT2E0R0N5WTZHalExM3BpY2tzV1RqcjN5VHdxSzFMRmdac3FSYVhmbGtYQXpEWTFxdmRZdXgzRlN3SHVZYWJrS05HM2dlM0MwdzZUQjZNV1JiNEhKYUxMUUFHdXhrSDN1TE9NQThsNEJPN3JfLTlMTk9OYzdzY09mUdIBuwFBVV95cUxNZW1KRm5rSS1LQi0yQ21MR2VDdmJvWXVobUJDNTNkaWZyMERVcDFacThORk1HdW9YNXZEcEVPay1UbXE0cDV2MXE5dFZuV3FvdDZsT1J2endPLWI2RlJOdXNNclR2V0Vkd3d1X2l2WVZTUWhyeERjWjZva2g2Zm9SZWNVZ013VXRVUE9JWVNLem9qOWsxNVBUNFdUMTZLRGtWaEMxOTVqTnpPZXpTRURyakVOaVVyTXhIa053?oc=5"
-    },
-    {
-     "headline": "INDIA RUPEE-Rupee slips along with local stocks and Chinese yuan even as dollar softens",
-     "topic": "🛢️ Oil, gold & rupee",
-     "mood": "mixed",
-     "verdict": "🟡 Mixed. Good for: IT services, Pharma, Textiles & garments. Bad for: Oil marketing (petrol pump) companies, Electronics manufacturing, Airlines",
-     "simple": "The rupee got weaker against the US dollar: one dollar now buys more rupees. Companies that earn in dollars (IT services, pharma exporters, textile exporters) earn more rupees. Companies that pay in dollars for imports (oil, electronics parts, aircraft leases) pay more. A fast fall also makes foreign investors nervous.",
-     "time": "03:47",
-     "source": "bfsi.economictimes.indiatimes.com",
-     "link": "https://news.google.com/rss/articles/CBMilwJBVV95cUxQekpSR1NjR2tqZjBjVVFoR3JtNDljX09nLV90VkwtMEx3WnZreDEzM1A4c1JqY0d5MktLM3RBQ1ozeGczclRzMXRPMzJxWFNNNWQ1dDFQTlNXaHBaQm55UlVZbWJoZExSdld1bHJiZlpfOTgxbGNjSTVSbWhfVkhWT1VjUmJ3OGtXeTRTTUQ2VWdHTnRCVDdmMlkwN0xwcm4xVlkwVnBDNVNvRVZCVVNNZlM3U2gwWERMNG92SG1CcDhaQkdnM2EzazFuajlRWGszSmlBSGp6QldzaURkb0Q4UjVQQlY2NXVQX0NnWk94bHN3Y0dSLXpOeEpxSkxxVVYzR0dBc2V5S2swd0FXdEVyOTZRclVBYlnSAeIBQVVfeXFMUDVWTjR5UDJERWJqRnFraHdFdk5jVnJ1bDFZZHhrS0JiMldpNzU3Nlk4eEM0OUNpbG5nQjBNN21uRTNXd3ljUEdwUU5oUFI0RjFYREVjLW1IZHVCZ3htVXFCdUR1VnZUQzVHLW1JSHE2dUZfR0hNMFBZMTRqcHlsUk81STZUUGpBS0hMWVRPamcwdHB2Z2dsWUlOWlBlWUNhc1Z0YVdURkFINHR1Y2g0VDU0RmcwcjlHTnNBak5QenVFdHRmelVIbDI2NmRKbnp1QjU4cUxSczJlS3JSTHdDRVZCQQ?oc=5"
     }
    ],
    "world": [
+    {
+     "headline": "Weekly Currency Review: Rupee Faces Sustained Pressure from Rising Crude Oil Prices and Foreign Fund Outflows",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
+     "time": "16:19",
+     "source": "Hindusthan Samachar English",
+     "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOZ2dERktUaHpfVmZSWm54VmRyc1lWZ1hTOFJBWFRrWlMyZDM2amJOS3dhV3ZsY054VTRHaExRWTdxV2daWlBYNUljQkZ3YmdDUjVtNkZQQUFoc0ZmM1VtUUZLbzA5VWQ2bkVGSlJWcldPci1HWGJ2TU5kU21URjdSWWhJVnEyLUQ0clhjZTFB?oc=5"
+    },
+    {
+     "headline": "Weekly Commodity Review: Crude Oil Gains on Geopolitical Tensions, Gold and Silver Stage Strong Recovery from Lows",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "mixed",
+     "verdict": "🟡 Mixed. Good for: Gold-loan companies. Bad for: Jewellers",
+     "simple": "Gold got costlier, often because people are worried about the economy or wars and buy gold as a safe store of value. Gold-loan companies can lend more against the same gold. Jewellers' stock becomes more valuable, but high prices can keep some shoppers away.",
+     "time": "16:18",
+     "source": "Hindusthan Samachar English",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOQmh3c0ptTWhuc05DcWF1eE5RNkFVRjQyMXc0Y0tCU2pvZTAzNFRiR3N0RnpMNXRGNlJ3T1pROFppTmp2Zmp6cjlhZGdfZDZVV1N1cEJrMEhpWHJSc29GamJ3RHdrUUdmM2tjN1lXNTJ5UFNGMENndF9wZnFhbnZHYldhUjRjMHZhOFVLaQ?oc=5"
+    },
     {
      "headline": "India-EU FTA: Beyond tariff cuts, what the deal unlocks for Indian businesses",
      "topic": "🚢 Trade, tariffs & sanctions",
@@ -196,6 +216,16 @@
      "time": "16:05",
      "source": "Economic Times",
      "link": "https://economictimes.indiatimes.com/news/economy/foreign-trade/india-eu-free-trade-agreement-fta-tariff-cuts-services-digital-trade-intellectual-property-customs-msmes-carbon-border-tax/articleshow/137059730.cms"
+    },
+    {
+     "headline": "Stock markets decline for 2nd day amid rising crude oil prices; Tata Group stocks under pressure",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
+     "time": "09:41",
+     "source": "DD News",
+     "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxObzdEY3haUU1udnlxa1RxVWZnemRLWWVURmVlOHRLdDRwd2VWOS1Yb3dHaEp1QWkyOWRrRllyOTVGYVJvdWtyYnVuQW00SFNtQ2dwbENQaTFjTEFFX182MktVS1ZBcU1scmpBSVB3NTE3UDBibURMUEFVc081S2wyOEdWclg0NVBHMVNIcjh0WVBBdFZsaVpYU1hVUXFNU0hDS0FoQUJsRFBSTmZZU1FnNXZmS0k3WjFsYlQ4WVpR?oc=5"
     }
    ],
    "company": [
@@ -246,6 +276,42 @@
      "time": "12:56",
      "source": "NSE filing",
      "link": "https://nsearchives.nseindia.in/corporate/MHRIL_26122026125511_SEFiling.pdf"
+    },
+    {
+     "symbol": "SHALPAINTS",
+     "company": "Shalimar Paints Limited",
+     "tone": "positive",
+     "what": "Partnership / JV",
+     "headline": "Fujairah clinker plant of 2",
+     "verdict": "🟢 Partnership / JV",
+     "analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders.",
+     "time": "23:18",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/SHALPAINTS_26122026231736_BSENSEReg30ClinkerPlant.pdf"
+    },
+    {
+     "symbol": "SHALPAINTS",
+     "company": "Shalimar Paints Limited",
+     "tone": "positive",
+     "what": "New plant / capacity",
+     "headline": "Commencement of commercial production/operations",
+     "verdict": "🟢 New plant / capacity (big)",
+     "analysis": "Amount about ₹1,264 Cr = 22.6% of the company's market value: big for its size. More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully.",
+     "time": "23:15",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/SHALPAINTS_26122026231518_BSENSEReg30ClinkerPlant.pdf"
+    },
+    {
+     "symbol": "ARIHANT",
+     "company": "Arihant Foundations & Housing Ltd-$",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Acquisition",
+     "verdict": "🟢 Acquisition / merger",
+     "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "22:53",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/03a9df2d-5ad3-4ec4-9a15-ae8d8d45186e.pdf"
     },
     {
      "symbol": "MAXESTATES",
@@ -462,18 +528,6 @@
      "time": "12:11",
      "source": "NSE filing",
      "link": "https://nsearchives.nseindia.in/corporate/WHIRLPOOL_26122026121101_Disclosure.pdf"
-    },
-    {
-     "symbol": "PIIND",
-     "company": "PI Industries Limited",
-     "tone": "info",
-     "what": "Tax / regulatory order",
-     "headline": "Receipt of an Order under Section 73 from the Department of Goods and Service Tax, Maharashtra",
-     "verdict": "🔵 Tax / regulatory order (small)",
-     "analysis": "Amount about ₹3 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
-     "time": "09:34",
-     "source": "NSE filing",
-     "link": "https://nsearchives.nseindia.in/corporate/PIIND_26122026093325_GSTOrderDisclosureFsd.pdf"
     }
    ],
    "headlines": [
@@ -607,6 +661,16 @@
      "link": "https://www.business-standard.com/economy/news/fy27-fiscal-deficit-target-of-4-3-achievable-may-fall-to-4-in-fy28-ey-126122500385_1.html"
     },
     {
+     "headline": "Foreign Investors Pull Out ₹13,800 Crore from Indian Equities as Market Sentiment Weakens",
+     "topic": "💸 Foreign investors (FII/FPI)",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Bad for: Banks, IT services",
+     "simple": "Foreign investors (FIIs/FPIs) are taking money out of Indian shares. They own a big part of India's largest companies, so their selling usually pulls the Nifty and Sensex down, especially large banks, and weakens the rupee. Indian mutual funds buying at the same time can soften the fall.",
+     "time": "12:01",
+     "source": "Bold News",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTU5pSXlfTjA2WF9UUWJpTjR3RkEyNVVaT2NNb3JFUnRULVM4YkF5RkNLZjBLV1puRWQ4THpSa1ctOVU0TGItbEVjckNfY0lJU3lKYWlvdlpzY3BQM05zcnpkdkt6aUQ3VTBOMFNPNzRtSGdaTlVXSFRxMnFTSjJlQjN3cklHQVpUV0NSSmJ3UEs0Tm8zX3lNb0cxb0ljWXpibExpT3ZYV0pxREJOVEtMbWg3QVhKcC1WQThTWEdDOWRTUQ?oc=5"
+    },
+    {
      "headline": "Rupee likely to hover near 92-94/$ as dollar stays firm: UBI",
      "topic": "🛢️ Oil, gold & rupee",
      "mood": "mixed",
@@ -665,16 +729,6 @@
      "time": "00:16",
      "source": "Economic Times",
      "link": "https://economictimes.indiatimes.com/news/economy/policy/next-phase-of-gst-reforms-to-bring-certainty-cut-compliance-costs-fm-nirmala-sitharaman/articleshow/137025829.cms"
-    },
-    {
-     "headline": "RBI's 50 basis point repo hike to 6 per cent: what it means for personal loan borrowers on fixed and floating rates",
-     "topic": "🏦 RBI & interest rates",
-     "mood": "neg",
-     "verdict": "🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
-     "simple": "The RBI raised the repo rate: the rate at which banks borrow from the RBI. Home, car and business loans get costlier over the next few months, so EMIs can go up, and new fixed deposits pay a little more. The RBI does this to control rising prices (inflation). Costlier loans usually slow down spending, so shares of companies that depend on borrowing often fall on this news.",
-     "time": "00:00",
-     "source": "PropNewsTime",
-     "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPUWlqUGIzZ08tRWQzTXBZQTNVc2hia1Y2MG53UWpEWjkyTHhFWlBjMHFhSTRQd19SdFg2SktPNXBIeTJ0LTNQZzREQ2VaVHhPeU1qbUR1b2xKY1NBaWhYcTRlc21CLUlYdFFzbXhycXAxNm9Sekh1LS16ekYyc0k1WU44M20zNl8yWkdibkt5Y29kbUY1QzZLRm9qczhxM3NiZDNGMVBHeXVSMWVNRFNlcV9oVTlfTFB3TUNkRkJZaTJKX3gtREl0Y2dXWW1xZnlFWmZiN3NXQmZfRjFUcFkydnNONnJVTmlXdUxlbDNJSkpjMjNfWGd6MV9R?oc=5"
     }
    ],
    "world": [
@@ -709,6 +763,16 @@
      "link": "https://www.thehindubusinessline.com/economy/indian-exporters-cautious-on-us-tariff-relief-for-silk-apparel-carpets/article71856003.ece"
     },
     {
+     "headline": "Stock markets decline amid elevated crude oil prices, selling in PSU banks",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Oil marketing (petrol pump) companies, Paints, Airlines. Bad for: Oil & gas producers",
+     "simple": "Crude oil got cheaper. That is good news for India, which imports most of its oil: costs fall for petrol-pump companies, paints, airlines and tyres, and inflation can ease. Oil producers earn less.",
+     "time": "13:50",
+     "source": "DD India",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSjhqeGFxUFpqV3htb1JJRDBQTHNXNHVQdENKNWxUM3hBUmFYQ2IzbnpEeV9weWUzVU1yY2xHVGstcTM0OWphQzZ1QmxUWERfcXhzczc5cWU2ZGRsNmhoTkpiMmxPeVg2U29HZnM2Y1dyWFVKaWtEXzkwdzF5QkZQNFdPQVpJSTZqNHdlZEw2TlpjUDhPLWQyQURHQWlFUTJ4MDRTUEQzVQ?oc=5"
+    },
+    {
      "headline": "Silver and gold prices in India under pressure as markets brace for more Fed rate hikes",
      "topic": "🇺🇸 US Fed & global rates",
      "mood": "neg",
@@ -737,16 +801,6 @@
      "time": "10:29",
      "source": "DD News",
      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVHZ4Sm5jUUp2ejRpakFqZmRlMFMzUzN2NHVSdkN6d0FSZE5xMlA1cXlaN3JkRGlTRDI4dnljYVdjOGltQUdyem41dTBsVkFPY19RX2VRZ29rNWI1M283RGRpcnR4RjY4U3VUZVl0b2FYOHlDUF9TMUZZMlpKa1dINzh0TlZ4Yy1mdjg1YTQ4RFd4REJLMF9WbG9RTEJTMmJnY1p4QU1IQQ?oc=5"
-    },
-    {
-     "headline": "Sensex, Nifty slide nearly 1% as crude oil prices surge amid Iran conflict",
-     "topic": "🛢️ Oil, gold & rupee",
-     "mood": "neg",
-     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
-     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
-     "time": "10:10",
-     "source": "DD News",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPS1BCT3dwVkVjQ2QyVU8xQ2VFYkVIV1RhUnUzeDY1R01OUzBJSGd3cmdPZVdsajN2WHRWQ2VKaEtJU1V2Tmd0dklfSXl2QkQ5OGk1dEEzZGo3YUJqRHBiUDl1bENkZHlWbXR4RzRqQ2F2SlM2Sm41SXV5MmtNUUk4WTU3bzg4M1U3TEZRWjBXX0hFMXBZYTUweUxRTXhaVDA?oc=5"
     },
     {
      "headline": "Sensex, Nifty Extend Losses as Rising Oil Prices Weigh on Investor Sentiment",
@@ -1147,10 +1201,10 @@
      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQTWdyUGx3OUdGVnNSd0lzX1VyNS1FQ1ZrSXNIaVZySm1DYUwxQ0F5LUhGdHFSenJGbWhrZmZsZW1oTmV5UWhjdDRRMmxpX2hsMlM3aFNFeW96SzF3QzA5MUYxNVhOaEF4N0dzcTJpUHBrYUVKdlNmYk5aNzllYUU0b3dVRHM?oc=5"
     },
     {
-     "title": "Sensex, Nifty Under Pressure as IT, Metal and PSU Bank Shares Fall",
+     "title": "Sensex, Nifty close in red amid bond yield spike and global uncertainty",
      "source": "DD News",
-     "time": "10:55",
-     "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxObWduanFLUjhUeTVIajhabi1jYXh5TzNnSTZWWUhJblpIWnliOFJubkpXenJ2MHpnQ3BVQVFCaG5FWl9RcEkydzItZmt1Z09GajdBZzEzaEtoUmhHWTJRLUxob2NZRHoxYzlqMVczV0h6MmVCSjFMQTJDb1VtYTBvSlJGdkwyc3g0VW8zWGdlc0c3dHRO?oc=5"
+     "time": "10:53",
+     "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQc1ZWXzlmNVVQdkxnWjVxUExoLWJ6SThlNFlEXzAtblpEcEhXeEVBcHc1bml6RWFTN3J1YXZjTXM1NmlzSDJWTkRXVU1aZmxaamhKUTV2WnNrLVAxRzNvcXE3cEdQV2lKeUoyUmNfaGFLOXJHMVk0WXpZNWtFNUlTaWU4X3o5RzIzNUdJSFVOTHE2bDdfTlVUNG81Mlc?oc=5"
     }
    ]
   }
@@ -1159,9 +1213,9 @@
   "📅 The market opens Monday, 28 Dec at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
   "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
   "🇺🇸 The US market (S&P 500) rose 0.7% at its last close. Indian shares often take a positive cue from that, but it is a hint, not a rule.",
+  "👀 Watch: 🚢 Trade, tariffs & sanctions: Govt weighs raw hair export curbs amid shortages. 🔴 Negative for the market",
   "👀 Watch: 📈 Economy: inflation & growth: Home, Car Loan EMIs May Rise Further As RBI Bulletin Flags Food Inflation Concerns. 🔴 Negative for the market. Bad for: Real estate, Autos, NBFCs / finance companies",
   "👀 Watch: 🏦 RBI & interest rates: Repo rate can be raised further to 6.50% to rein in inflation: RBI December bulletin. 🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
-  "👀 Watch: 💸 Foreign investors (FII/FPI): The near 94,000-crore cushion to India's FPI sell-off. 🔴 Negative for the market. Bad for: Banks, IT services",
   "Educational only, not investment advice."
  ]
 }
