@@ -1,6 +1,6 @@
 {
  "date": "2026-12-26",
- "updated": "2026-12-26 02:57",
+ "updated": "2026-12-26 13:07",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed today. Sunday is also a holiday. Friday (Christmas) was also a holiday. Trading starts again Monday, 28 Dec at 9:15 AM.",
@@ -25,7 +25,7 @@
   "📊 Last trading day (Thursday, 24 Dec): the market fell.",
   "📈 Nifty 50 closed at 25,280 on Thursday (-0.96% that day). Over the week it lost 1.7%.",
   "🌎 US markets at their last close: S&P 500 +0.7%, Nasdaq +0.6%.",
-  "📰 1 news item so far today. A quiet news day: nothing big for the market came out."
+  "📰 27 news items so far today. The news is mixed: some good, some worrying."
  ],
  "india_markets": [
   {
@@ -74,10 +74,10 @@
   },
   {
    "name": "Japan (Nikkei)",
-   "level": 60615.390625,
-   "day": 0.006956564285388378,
-   "week": 0.002199634423316388,
-   "date": "2026-12-24"
+   "level": 60245.0390625,
+   "day": -0.00610986019691262,
+   "week": -0.003923665232407059,
+   "date": "2026-12-25"
   },
   {
    "name": "Hong Kong (Hang Seng)",
@@ -105,7 +105,7 @@
    "level": 92.93000030517578,
    "day": 0.000872398007412345,
    "week": 0.006879053951116321,
-   "date": "2026-12-25"
+   "date": "2026-12-26"
   }
  ],
  "last_day": {
@@ -122,17 +122,240 @@
    "date": "2026-12-26",
    "label": "Saturday, 26 Dec",
    "reason": "Saturday",
-   "mood": "quiet",
-   "mood_line": "A quiet news day: nothing big for the market came out.",
-   "india": [],
-   "world": [],
-   "company": [],
+   "mood": "mixed",
+   "mood_line": "The news is mixed: some good, some worrying.",
+   "india": [
+    {
+     "headline": "Farmers’ health Capital in MSP: The need for Budget 2027",
+     "topic": "📒 Budget & government spending",
+     "mood": "mixed",
+     "verdict": "🟡 Watch: the effect depends on the details. Sectors to watch: Infrastructure & capital goods, Railways, Defence",
+     "simple": "The Union Budget decides how much the government will spend (roads, railways, defence, housing, farmers) and which taxes go up or down. Sectors that get more money usually gain, and those that face new taxes usually fall. The fiscal deficit is how much more the government spends than it earns: a smaller deficit is usually welcomed by the market.",
+     "time": "09:35",
+     "source": "BusinessLine",
+     "link": "https://www.thehindubusinessline.com/economy/agri-business/farmers-health-capital-in-msp-the-need-for-budget-2027/article71856789.ece"
+    },
+    {
+     "headline": "Repo rate can be raised further to 6.50% to rein in inflation: RBI December bulletin",
+     "topic": "🏦 RBI & interest rates",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
+     "simple": "The RBI raised the repo rate: the rate at which banks borrow from the RBI. Home, car and business loans get costlier over the next few months, so EMIs can go up, and new fixed deposits pay a little more. The RBI does this to control rising prices (inflation). Costlier loans usually slow down spending, so shares of companies that depend on borrowing often fall on this news.",
+     "time": "08:50",
+     "source": "News9live",
+     "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPc1JiV1U1Mlp4OHFGNW85aXA5cVVFd1BfWC1JQkFiRGJGM1lYbkx2UHFzR0lySmxxMWhtWEtzd00tTTlsWkVRWEZxVFNhWXViN1BOMTNtclRmTXZZZ3dwS3FBOGlvVjR5RnJiNVo3eGVjWXpybEE1c0p0eTVkU3FnOHBKMUlFeExWTFQ3Q3pEMlR4YWVZUFk2QnRhVTYtTUdNbGF5clpGVUx0V2drejBzT3lYeV9ZdFdJYXNWSTl3VXV5Unk2azR5cV9JTFN1bkXSAdQBQVVfeXFMT0ctOERJR2labkRtSW1HRldyUWh1VE04dnp0SVBaS0pfd2pmSGdOZ3ptNV9LMUJwUGRUOUJKcDNEdG1JamhCUlA2VUdwOVUwMjZIb3JwU0NyZlVOT3dMa2NvQXhnZFJZUXdBU0tPeVpFVl93VHByczRCSWNnZk8xWXJKR0VpaHJpX0NHbE9VbURHdENQN2Y0YVk3ZGtGeVMzcDlCakpINmxqV2hWZkRxWTNWV05JcXcwS1pENG1UR0IzSC1pckpqLVpVZDZFRzk4VEVTTjQ?oc=5"
+    },
+    {
+     "headline": "The near 94,000-crore cushion to India's FPI sell-off",
+     "topic": "💸 Foreign investors (FII/FPI)",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Bad for: Banks, IT services",
+     "simple": "Foreign investors (FIIs/FPIs) are taking money out of Indian shares. They own a big part of India's largest companies, so their selling usually pulls the Nifty and Sensex down, especially large banks, and weakens the rupee. Indian mutual funds buying at the same time can soften the fall.",
+     "time": "06:00",
+     "source": "Livemint",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaUJ5Ny04UTdoV0RuQVRiMms2RFIyUlQ2MkRDRXV4eXZHN1JnRTJWX0EtSV9BUXYwSzZSclBDT2E0R0N5WTZHalExM3BpY2tzV1RqcjN5VHdxSzFMRmdac3FSYVhmbGtYQXpEWTFxdmRZdXgzRlN3SHVZYWJrS05HM2dlM0MwdzZUQjZNV1JiNEhKYUxMUUFHdXhrSDN1TE9NQThsNEJPN3JfLTlMTk9OYzdzY09mUdIBuwFBVV95cUxNZW1KRm5rSS1LQi0yQ21MR2VDdmJvWXVobUJDNTNkaWZyMERVcDFacThORk1HdW9YNXZEcEVPay1UbXE0cDV2MXE5dFZuV3FvdDZsT1J2endPLWI2RlJOdXNNclR2V0Vkd3d1X2l2WVZTUWhyeERjWjZva2g2Zm9SZWNVZ013VXRVUE9JWVNLem9qOWsxNVBUNFdUMTZLRGtWaEMxOTVqTnpPZXpTRURyakVOaVVyTXhIa053?oc=5"
+    }
+   ],
+   "world": [
+    {
+     "headline": "US-China trade truce lifts emerging market stocks",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Textiles & garments, Seafood (shrimp) exporters, Jewellers",
+     "simple": "Countries agreed to cut tariffs (the tax on imported goods) or are close to a trade deal. Indian goods become cheaper for foreign buyers, so exporters can win more orders. Some Indian makers may also face more competition from imports covered by the deal. (The headline does not name the product, so open the link to see which sector it is.)",
+     "time": "09:07",
+     "source": "The Economic Times",
+     "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBvU1A3YXdwdkdEeEhvQ1lLLVhhUk9sWUdXUFdDb1F4NjUxRDlnVDFkOUNjdFVjbTBBc09kNmNkRl9UbzkyOFVvbjIxYjFoMVQ3MUNJNGFmOA?oc=5"
+    }
+   ],
+   "company": [
+    {
+     "symbol": "MHRIL",
+     "company": "Mahindra Holidays & Resorts India Limited",
+     "tone": "negative",
+     "what": "Legal case",
+     "headline": "Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
+     "verdict": "🔴 Legal case (large: 7% of yearly sales)",
+     "analysis": "Amount about ₹211 Cr = 6.8% of the company's yearly sales: meaningful for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+     "time": "12:56",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/MHRIL_26122026125511_SEFiling.pdf"
+    },
+    {
+     "symbol": "INA",
+     "company": "Insolation Energy Ltd",
+     "tone": "negative",
+     "what": "Plant shut / accident",
+     "headline": "Strikes /Lockouts / Disturbances",
+     "verdict": "🔴 Plant shut / accident",
+     "analysis": "A plant stoppage cuts production and sales until it restarts.",
+     "time": "12:38",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/60e419d2-98c1-4cdf-ae60-780f3d0b86a6.pdf"
+    },
+    {
+     "symbol": "",
+     "company": "Jyoti Ltd-$",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/receiving of order(s) or contract(s)",
+     "verdict": "",
+     "analysis": "",
+     "time": "12:02",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/2d996ed3-fd5b-41bf-9857-708ecac53ff9.pdf"
+    },
+    {
+     "symbol": "GLOBAL",
+     "company": "Global Education Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Awarding of order(s)/contract(s)",
+     "verdict": "⚪ Small order",
+     "analysis": "Order worth about ₹1 Cr = 1% of a year's sales (about 5 days of sales): small compared with the company's size: unlikely to move the stock by itself. It is 0.1% of the company's market value.",
+     "time": "11:45",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/GLOBAL_26122026114503_General_Business_Update261220261.pdf"
+    },
+    {
+     "symbol": "RMC",
+     "company": "RMC Switchgears Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Awarding of order(s)/contract(s) worth 2 Crores",
+     "verdict": "⚪ Small order",
+     "analysis": "Order worth about ₹2 Cr = 1% of a year's sales (about less than 3 days of sales): small compared with the company's size: unlikely to move the stock by itself.",
+     "time": "11:20",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/RMC_26122026112001_LETTER_OFAWARD_INTIMATION_26122026.pdf"
+    },
+    {
+     "symbol": "MATANGI",
+     "company": "Matangi Rubber Limited",
+     "tone": "info",
+     "what": "Results out",
+     "headline": "Submission of Press Release in respect of Unaudited Consolidated and Standalone Financial Results for the quarter and half-year ended September 30, 2026",
+     "verdict": "⚪ Not enough history to compare",
+     "analysis": "Sep 2026 quarter: sales up 11% and profit up 40% vs last quarter; vs last quarter: sales up 11%, profit up 40%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected.",
+     "time": "12:27",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/MATANGI_26122026122712_Matangi_Rubber_Limited_Letterhead_v2.pdf"
+    },
+    {
+     "symbol": "WHIRLPOOL",
+     "company": "Whirlpool of India Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Action(s) taken or orders passed",
+     "verdict": "🔵 Tax / regulatory order (small)",
+     "analysis": "Amount about ₹3 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "12:11",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/WHIRLPOOL_26122026121101_Disclosure.pdf"
+    },
+    {
+     "symbol": "PIIND",
+     "company": "PI Industries Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Receipt of an Order under Section 73 from the Department of Goods and Service Tax, Maharashtra",
+     "verdict": "🔵 Tax / regulatory order (small)",
+     "analysis": "Amount about ₹3 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "09:34",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/PIIND_26122026093325_GSTOrderDisclosureFsd.pdf"
+    }
+   ],
    "headlines": [
     {
-     "title": "Sensex Falls 786 Points, Nifty at 25,280 | Market Outlook",
+     "title": "F&O Talk: 25,600 is the immediate resistance for Nifty, says Sudeep Shah; gives 5 stocks for final week of",
+     "source": "The Economic Times",
+     "time": "12:46",
+     "link": "https://news.google.com/rss/articles/CBMijAJBVV95cUxQTjdvQ1Fna3lYMHREbUlRNzNzb2Zpd0lTb3ZCNzJPMDRNTDkwTlR0RmdnLWw0dlhWVUVmODNVVkVDd1VpaVdmU1hZYU1BaVFoSW1VOVJDOFR5RVVSUVYxV3J3c0VxM0lTck1TaGZFUllrMzF2T21XT0tnNEptQ19GX2l1ZWdSUUNEMGs1MjBJS055SnlzQWpnUjB4ZVg5bnp0Y1Q5a1FZdDVwVzUtQTE5LUtIVmkwSzc0cGs1eHRfREVFaDdxQW9xTS11eC1QZFdJX0RvTDVGMWRhZDROQU5UYW5sVUtjV0N6d0swX05QV2RFdmd0MUloNW9sV0pWN1cxckdENGRweGxyZUhj0gGSAkFVX3lxTE4tVjdPWTloZ1MxX0dyUlFiaFF5dDZoWFNxcHJfT3daY3hZdzhNbi1mYmpBdGtWU0JqNGduNnVGY1JiN2pxTVpocWtCNFdUSVJUYU5rR0ZzZ1cxcDhtQkN1S1l1V1FHazBxeGluYWU4eDNmOGVXdVI1aTJFR2x3SGdJS29COV9OdW9jTHFpdUcyV1lxQXRScHBHdzRkRHljcGNDMUJMMTZXWUdieTB1V1BmYkN2aHNMSmZPSmFlU1ZUMkRCLVBIUXVLUndYVVV2ajM3ZTNDanBrekYzSWhMZE9HUlE4bHBST1RMRm5nYnoxdWNzYjRaMmd2WHN4U2NiNFcyNUhOSklpX0xZenduZWVNaWc?oc=5"
+    },
+    {
+     "title": "Nifty prediction for Monday: Experts see further downside towards 25,000; check support and resistance levels next week",
+     "source": "Livemint",
+     "time": "12:27",
+     "link": "https://news.google.com/rss/articles/CBMilgJBVV95cUxOa3N6U3phZktfMk9VNkg4b1RyTE5PLW9CaERxR2pHMHBJNVZja1NTOER4UXljZk52clRHenhidEx2WTZhZnc2eEZMRVRCYmxzRW44ek5CXzdGZk9xa1ZFd3JkcUd3UUxCbEhGVWNoQ1lpU1RkTnd2aE9YanIwZGJ4ZHA3YTlOcDR2VzFzQzJHbGFRRUtPZEZUR1otYTFQMjNZckZod3VqWmp0dVlBMEVhRHdVRDF5Z1RJSVdaNE5UNUJOS204Z3VuTXBsZzd0U0FyYlZFMlhBVWFQMDhqYXRhc0hXVzFzM213S21iRGYycjd5RTF5cDhKa29nZ2RNREV1YW53QUJSSGZHVms5UExBTE9ZSHZBd9IBmwJBVV95cUxOUTdNLVZvcUhzMVl5T1R4OTQ5a1Z6UzVJMDNKS1pwS2pDWmg1QjBmcmxzT2MyRDY2Nkg5dWFsano3cGdoRFNrUi02aVlHMkRucG96d0FBUUo2Zi1oendMWEhNa05CR3BwUHlxYzFEa1FGYlBlZlNvRnMtZHlXLVBlZ1o5cF9yMDhXdlNjN1ZoYU8yVTdKblRfYUsydVd6VkNtNXNWZkZCVzY3clVhUWlMVXhyeTdqb0NKUnVyUC1CRFVhU2lidkVrREpTVkFjRFpWbkRIaGZKTmprODFCNHJFS3RtQjNYRVlsalFTQWttSjRCa0NRYk9fU2xid1JFa2JnMDZCdTZJX2JDMEktd3dyS0ZLM0dhNGNFTjk4?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty Extend Losses As Brent Crude Climbs Above $93",
+     "source": "BW Businessworld",
+     "time": "11:42",
+     "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOenBkRkVNaDFkc3gwR2xTN0dINkg4MjFFckFNOS04d0E5RzZCM2p2OEY0R2VhSFhNampQZ29xam00VmdHTmxrMnVZcGU2SWd1LVE1X2ZIRm8tbkJpRGtEa0pRR3I5d0o2Rm9BSHNtbGVZVWEzYkliUHlwb2thTEJfVzVaTjdqNDNhRzdUM2NVQXFsQWhYbkdJNkxVeE41MnNZcURJ?oc=5"
+    },
+    {
+     "title": "Stock Market Weekly: Sensex Falls 1,475 Points, Nifty Slips",
+     "source": "HDFC Sky",
+     "time": "10:54",
+     "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLVpYWHJDcUV5SGpZWnhNb0gzcG44YnR4cDFWUFpIaUVLNEJEUnc1dGxGN0hHV3BuRnlud3VScDJrbmstbDdaUk1kRmdlNjBxV2dIYjM1b1p6Y1pnOEM2OG05MkM3aG5tWThFOF9tdldMVk5wcE1SY0tOUHYzd3BiRFVvQXNRVElFSVBFV2ZKRjJXLVZWbUN6OXJaU21xUGVGRWdlMXVn?oc=5"
+    },
+    {
+     "title": "Economy And Stock Market Outlook For 2027 (Upgrade)",
+     "source": "Seeking Alpha",
+     "time": "10:47",
+     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPYjlKTWVUSHVNNlhBRVNkXzR3Y2hVanpsMXdJa2tkN2R2NlNuX0xobjRRbXlheU5KMWVIVVZJN3VsMXMzTGJmbFJ3S1VudEl6czFLcmMyeE1JZUxUN1VPd1pSN08tcElWSk80dEl6bGJIT09hYnh6NkVUYTJsMmcxbFpzaTdqcFdCd2c?oc=5"
+    },
+    {
+     "title": "Stock market week ahead: Wall Street’s recovery gathers momentum, but can the bulls keep control?",
+     "source": "Forex.com",
+     "time": "10:27",
+     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPa0xWUWFuQnVVb0gtU3hDRW5WdldSSGQ2T1YwdE9IcW1fcUxVVEJLWGhIRzdMb3NxUUIxbUltdkVOUnR0YUhJTENIWGVLZmIwcW9Ib0dyM1dhVFB0Y1Y0SEJmRi10YnpZS21jNjE1U01NWGVacEpkMWZ6M2VnM3NEQmpLcHhvTmRsRlhyNWViNlJaMU9VYlRZS2x2eUpBR2hFX1ppZ2N2ZVAxT0NNZnBYc0NfZlA0WDVRR0E2Y19nTEQtNnU3ejdPTGk2X1poeFRSX3p3dmFmaTY?oc=5"
+    },
+    {
+     "title": "Worst Nifty losers of 2026: Infosys, HDFC Bank, 8 others that dragged the benchmark lower. See full list",
+     "source": "Economic Times",
+     "time": "10:22",
+     "link": "https://economictimes.indiatimes.com/markets/stocks/news/worst-nifty-losers-of-2026-infosys-hdfc-bank-8-others-that-dragged-the-benchmark-lower-see-full-list/slideshow/137053980.cms"
+    },
+    {
+     "title": "Why Nifty Down 3.25% in 2026? The “Wall of Worry” That Kept the Index Below 26,500 for Two Years",
+     "source": "NiftyTrader",
+     "time": "10:05",
+     "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1ncy11WldiLTI4azVQYU1GTlR0OVNnX1pEVmUtemtxZXloSXhjYkh1aU9JeHR3VVRLckdyMElwMUFZRWx6RVVLMEdMQ2dkQWI4aG94UWJxenR0OHZVbktlRnhRQjlvelR2QWUwcHBnSHk?oc=5"
+    },
+    {
+     "title": "Prospects of Nifty year-end rally look uncertain this time",
+     "source": "The New Indian Express",
+     "time": "09:56",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPU1NvWVhJWW9CUDRTOWdtLTZvQVpMbWNpcm0wOFRrdUw2TXhiRDhiYXZKTTBkOUpwQm5lYnVmcXFBel9KTDVnSFpxTTJWOFFfMXFpM003cUxSR0FJOGY3X3ZWSUl4UjBjbWNWcXN6WEE5RW14UkVqMVlVR0xmR3pSTDMtLVZOXzJvdVUtTWh5SGZlYURiWllFUURERFAxU29EUzRWZ281WFVWY0l1U1JsV3pR0gG_AUFVX3lxTFBmVnRoQWkxQ2RISm81a0FqN2ZBcE5nTklMaFdaNVYzYkRZeHAzM2RoLUNCWkYyd1FVMlF0U3ZaOEVYSUhDUjVjR3B4bHFSYmJvVkxJZ016dWFHT1JYVEg0Y2plZ29idVpkeGlsdHpWWGFqZVFmMkZRUWd3RGlSNW9jdjllRldDTURxdjh5UHZtR2lBZlhpQURoS2hBSXIzb2RhWGhVaVBwMlV1WGkxRDh0LUZJRXU3ZFVGVkRoeFhj?oc=5"
+    },
+    {
+     "title": "Adani Group steals the Dalal Street show, leaves Tata and Reliance behind in 2026",
+     "source": "Economic Times",
+     "time": "09:50",
+     "link": "https://economictimes.indiatimes.com/markets/stocks/news/adani-group-steals-the-dalal-street-show-leaves-tata-and-reliance-behind-in-2026/slideshow/137053682.cms"
+    },
+    {
+     "title": "Nifty's December blues: Vatsal Bhuva on how much more markets could fall and 2 stocks to buy",
+     "source": "The Economic Times",
+     "time": "09:45",
+     "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNTFMzajVXVFp4M19rM3B4bjREaVlqUUlOZ1ZoOVZyX2xrSUpHTVlmOE8wZlNFWkNpRlVvSXB1UEJGNGM3Y25CV1RGajBUOWtLSDNnMzRWZWxISWpveGZQRnB5ZW9EYktPSDhwekFWdXhvNHIyMlBLMlBHMldBdEJnZW13elpnbGxtcmtheld1bHlrMEdfSHBKX1ZraHFpNE9OcUdWZllnM1UtaXRFd2gxUGROZUtKUTJEQW5QR0hhZUFZYThkTmRyTEpBVmpzWWFBVlNtSjdoeWZIZ0pJX0M2VDhSWV9fTEZBdnQ1bVg5ZFl0V0hWZnFz0gH8AUFVX3lxTFBSQmpxUjV3UFlPaW1xNWI1WkVXWkdqeWF4elNwMU1JT2I0MHJ1MldCU3k2QmtkOHBhQ0JJbWdTRUR4b09mVGNwWW92OUQ4UnRtN0JMel9KNU5TM21nZnZJT3I3NGx6eGZ2UWtHdGEwQW1hY0puRHZvaHozWHpxbWFvMERKaURuaVFZUDBKS1NCWWxZTkpwTGJIWUtnTnBSRlpIc1RPeHhCWGlhNnFveWUyYnEzcnNzVHZ2NDU5Z3ZXQ3pXNzhncFU1NVZVYjRRTzgwdzNSWDFRdkV5N25DYkg5WTIyNWNub1c0aDBlMlNqcFM5SEE1V0JwRFcwRQ?oc=5"
+    },
+    {
+     "title": "Chartist Talk: Will Nifty's 25,000 support come under pressure? Sudeep Shah bets on 2 smallcaps,...",
+     "source": "Moneycontrol.com",
+     "time": "08:58",
+     "link": "https://news.google.com/rss/articles/CBMiuwJBVV95cUxOYTA3LW1wd0lQYjdaRmlSQWhwZmNqa1lQNUd1X2lmcnlrOXh3OWpzZDJQRjljVnNjaW5rSnludXF2Y2w1cWRfQ0RsWDVQeU1aUDJGX0RGLV9TSGlMSzczTVU0Mjd0S0tCdFY3VXQ0RmxnV1lnYzlQR3NTeGhrRzhaT0tQVlFqZmFiWFV4dVRFN09FOVdqbXRrcUh4QUl2WThPUW9FS1pVcGxxb3JlYW5CdW45VG1MLXE4R3dnZ1ZzWU00eUEzQXY2U3ZUaV9HRHdoMjV2dmlfWmVZWUNudVhJeXN1UERHUW9OT3otTGU1eW4zbFV4ekVSbXh3MUZXSUIxQlVCMjZFcUc2X0NnTDBkM2I2b1FOS2hrRl9OUjd1NjNwOXljQkd4YlpRQnQteUJ6bWRxSlRiUlEzZTDSAcACQVVfeXFMUERRaHlrcE4yRjk0SjBHMTN3OHA5UEozenpsQ0thTlo0cVVNQmpjWHM1djJaQ3F5YmZ6d0VMQUNKQzk1eDRjcloteU5HM19IUEVUdG5NN1g0S2dpX0x5S2hZMTJuSTRvYmxzZ2NBd2Y4dTlneGRtTWpTWGhGd3YxeW9vanVkZG5uOVpsTUJSMENBREhfRUxYYms1OUxZdG5HUDk5T2Rvd2xJRExKZjRqZkZJTmJOSzNEa2ZCSGhwVlNRbktqTFpDSnR2eVJNcUNLV2FQT09hNXM3Z0lKTmtsQmVXaUl6ZEhSVmZ2OEl3MHhHQ1hxanJjRXlvYWNhRWtCNUp6bVZCS0N4RDRQMmI1Mnp5OE5oeTF6NHpzbEdMdVQ4dVZHVmtUcU5BNl9ydnhyYmQteUJFUWhRUHZOd3lWN24?oc=5"
+    },
+    {
+     "title": "Nifty Set To End 2026 In Red For First Time Since 2015",
+     "source": "BW Businessworld",
+     "time": "08:36",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObGFDUHFPZmhJaGFlTDVUVUZ6Y2h1WVVMQ1NORGNCY3NkS1hnYklLcm5sSkU1bGpVcWIyMHR4bWVfeGJCaTBmZGdFc2FSTmRWTHBLclRsemRfUkxwLUluc2pETHFQam1qSkdwajBnS2dlR09KNlFSeUZEbHZ1aGtRR2xwcmlHRkY4REJkdzVfdnp3TlJnaU83OWxlWktmQzg?oc=5"
+    },
+    {
+     "title": "Stock Market Today December 26, 2026: Market Closed, Nifty at 25,280 and Sectors to Watch on Monday",
      "source": "theopenpress.in",
-     "time": "02:17",
-     "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPQ3cwYmhnOVdEM2doN3Vpa1V6bUg2MmdCM3UwaTNtTUFCeHA3NHVUQ1RrVGprU254MXZYenNfejVDTTVramhlQXJxbW5DUmtjY29pSGl3dUYtODA3ek5EOGhENDNmY1UwTk95eTN4MzNaaDZMSlV2d1F0a3czQzV6NWVTMl96a3VQNFpJMm01OUUtSnRSUGJsNnQ2eFVQSUd6Snc?oc=5"
+     "time": "08:20",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBickx0NTFNbzBudUlwZUlNUFJoZXIyS2EwajE4ZW1HemNmMlVIbFlaOHJ4c1NZbm45WjI4SDMtRzJTd1dsMjZ5RWVPN21QZkhlTEcxWWE2SGFMb09seDkyREZ5SXBoS0t4RndmWGtQcmRWRllkX1E?oc=5"
+    },
+    {
+     "title": "Sensex Sheds 376 Points, Nifty Slips Below 25,570 As Crude Prices Rise",
+     "source": "BW Businessworld",
+     "time": "06:56",
+     "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdGo1ZmF5N2ViNXB2Y0xjQ0JZOGhxZnFjQzh2eFBORl9wTHlBX3BTaTZzSXpaaWVtMnJMNEgzZnFhcnhOc3RTYmltVHBpd2E5UXdGNnE4eHpLSHk4VEdnbW84WjhmR3B5SGVtT0NqQlNvLVN3Nm5xNkhHZDAwTWo3RzVIdGYxbFBYVGtjOTFsc2c2RTBpXzNlYXVMX2czYXMteG1OU0pRNnctYUp6LVFnbEtfRQ?oc=5"
     }
    ]
   },
@@ -172,6 +395,16 @@
      "time": "15:38",
      "source": "Business Standard",
      "link": "https://www.business-standard.com/economy/news/fy27-fiscal-deficit-target-of-4-3-achievable-may-fall-to-4-in-fy28-ey-126122500385_1.html"
+    },
+    {
+     "headline": "Foreign Investors Pull Out ₹13,800 Crore from Indian Equities as Market Sentiment Weakens",
+     "topic": "💸 Foreign investors (FII/FPI)",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Bad for: Banks, IT services",
+     "simple": "Foreign investors (FIIs/FPIs) are taking money out of Indian shares. They own a big part of India's largest companies, so their selling usually pulls the Nifty and Sensex down, especially large banks, and weakens the rupee. Indian mutual funds buying at the same time can soften the fall.",
+     "time": "12:01",
+     "source": "Bold News",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTU5pSXlfTjA2WF9UUWJpTjR3RkEyNVVaT2NNb3JFUnRULVM4YkF5RkNLZjBLV1puRWQ4THpSa1ctOVU0TGItbEVjckNfY0lJU3lKYWlvdlpzY3BQM05zcnpkdkt6aUQ3VTBOMFNPNzRtSGdaTlVXSFRxMnFTSjJlQjN3cklHQVpUV0NSSmJ3UEs0Tm8zX3lNb0cxb0ljWXpibExpT3ZYV0pxREJOVEtMbWg3QVhKcC1WQThTWEdDOWRTUQ?oc=5"
     },
     {
      "headline": "Rupee likely to hover near 92-94/$ as dollar stays firm: UBI",
@@ -232,19 +465,19 @@
      "time": "00:43",
      "source": "DD News",
      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYVdNR3pSSEdvNWpvQmRQUE93bnc4NEZFbDVMNmc5VEJrOFJFUVYtWW9idk45V0lqWW95WUo5cVpDYzRhZkRyZ1k5SjRIRkphRnZ2UGtRaDFndEdvZkRmeUw1UFdna21uRFRsajhUTkNIYUtkczFzUzVxdnBWVDg0dkIxVEtTMW5fVkFSUFhKWGE5emRHdWlsdQ?oc=5"
-    },
-    {
-     "headline": "'Next phase of GST reforms to bring certainty, cut compliance costs': FM Nirmala Sitharaman",
-     "topic": "🧾 Tax & GST",
-     "mood": "pos",
-     "verdict": "🟢 Positive for the market",
-     "simple": "GST (the tax added to the price of goods and services) is being cut on some items. Those items get cheaper for buyers, which usually raises demand and helps the companies that sell them. (The headline does not name the product, so open the link to see which sector it is.)",
-     "time": "00:16",
-     "source": "Economic Times",
-     "link": "https://economictimes.indiatimes.com/news/economy/policy/next-phase-of-gst-reforms-to-bring-certainty-cut-compliance-costs-fm-nirmala-sitharaman/articleshow/137025829.cms"
     }
    ],
    "world": [
+    {
+     "headline": "Sensex falls, Nifty below 25,500 as crude oil nears $90",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Oil marketing (petrol pump) companies, Paints, Airlines. Bad for: Oil & gas producers",
+     "simple": "Crude oil got cheaper. That is good news for India, which imports most of its oil: costs fall for petrol-pump companies, paints, airlines and tyres, and inflation can ease. Oil producers earn less.",
+     "time": "22:44",
+     "source": "DD News",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWlRVdjVMOTAwVVFFNkVmVTAzd01VdDBkTURQa1czU2pVTmtHTnJCTU5qWW1oRXF5RmpvUjlKSlJ4clhzd2tXRjVMQ01RSS0tcldRX09VR0ROWEFrSUtKUmZDUlRiZE1GZlJnRXVjZlNvVVNLWUdLaEdlTVYyMC1XYjlzb3o?oc=5"
+    },
     {
      "headline": "China urges US to stop military threats against Cuba, lift sanctions",
      "topic": "🚢 Trade, tariffs & sanctions",
@@ -284,6 +517,46 @@
      "time": "10:43",
      "source": "The Times of India",
      "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPWjEzZUctMi13c1VTV3F6RjB6WGxIUGJwWEd3anVRT3dZSEstZkRTT0VRRmlpdmNBZW0wRjJQRHZMZWdwYWJGWi1nUlM3MzAwaUo2Q2lfa1NETFVWMDltN2RZRzg4WFdtLTBIb0FtYk54UDd6LTNURllBcEVib2tEUzdJa09UeEtVX1R0VVNSdmM3Q0pSSG93UFpYdGN2MlJfa2VtNU1iay00bXFLcGFUSmFfRXFoSldmamtnU3pfVVZyWi1PajhzQzloV213Y1NJZXNTQVctWTFpMGhpSTZPZ3Jwa3hDUXlXcnRxb1VLbVJ2d9IB9wFBVV95cUxOVVFQT0dwakpkWTZFSXJZSUtjVGVRSlFGUUNScGlWeDVwYWplTzNyRzhuSTVZUUVFU2pXSllGOEsyTU5SRUc5U05CYUFERktmN216OW00bmw3QUI1U3RERmwzTVpTelhmaHlUeVVodmxFU0JLNldlck02eVpCQXhJWW9YT00zTTNOVjBwY1l5WVRQQmRXUnVvckhxNFJYWXptRDVuSXRha2JLNWRrM25WQ01hanNnNHpZX2pXTDNkRHRpc0tOQV96ai1lZ2ozZzhVWGRKcW5vYU54TXlDd0h2d1Z3TVlsRXBfUk5yVHhlZGJlQl9JOFdB?oc=5"
+    },
+    {
+     "headline": "Crude oil steadies near $91/bbl after sharp swings; gold ends week at ₹1.25 lakh, silver slips 0.6% – key moves this week",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Oil marketing (petrol pump) companies, Paints, Airlines. Bad for: Oil & gas producers",
+     "simple": "Crude oil got cheaper. That is good news for India, which imports most of its oil: costs fall for petrol-pump companies, paints, airlines and tyres, and inflation can ease. Oil producers earn less.",
+     "time": "10:30",
+     "source": "Upstox",
+     "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNdWlMbTI0aWpUZlVYajg3bFNpZzBsNm1nemtlT2p0engyRGxjalFKdTBKM2l2SXR6VzN6QVZ6ZzBPZVhBWjQwUXlkRlR2QmRUWDgtU0VCRkY5WGt2bEdJYU1GUTVBMU4xazlEUHhub3RBSUxMaDRfd01SS1R4N3FFMDh2NE1ZZHVvMko0YTE0Z3EzZDZKQzY4b01Jc3ozUmdJb25jbkhMQm5CWV94Q2VwNlRVaDZqaVFkRDVFT2owRGtQYzlUUEhYc3VBY25EdENPbDBCQXFwcVkweGJKQnBwR21qQ2ltLVRWb3NjOTVEeTZGbXJpaW1uYkhVeTNfdk1wMDZUMEVTY0NhQQ?oc=5"
+    },
+    {
+     "headline": "Indian equities open subdued amid weak global cues and higher crude oil prices",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
+     "time": "10:29",
+     "source": "DD News",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOVHZ4Sm5jUUp2ejRpakFqZmRlMFMzUzN2NHVSdkN6d0FSZE5xMlA1cXlaN3JkRGlTRDI4dnljYVdjOGltQUdyem41dTBsVkFPY19RX2VRZ29rNWI1M283RGRpcnR4RjY4U3VUZVl0b2FYOHlDUF9TMUZZMlpKa1dINzh0TlZ4Yy1mdjg1YTQ4RFd4REJLMF9WbG9RTEJTMmJnY1p4QU1IQQ?oc=5"
+    },
+    {
+     "headline": "Sensex, Nifty slide nearly 1% as crude oil prices surge amid Iran conflict",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
+     "time": "10:10",
+     "source": "DD News",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPS1BCT3dwVkVjQ2QyVU8xQ2VFYkVIV1RhUnUzeDY1R01OUzBJSGd3cmdPZVdsajN2WHRWQ2VKaEtJU1V2Tmd0dklfSXl2QkQ5OGk1dEEzZGo3YUJqRHBiUDl1bENkZHlWbXR4RzRqQ2F2SlM2Sm41SXV5MmtNUUk4WTU3bzg4M1U3TEZRWjBXX0hFMXBZYTUweUxRTXhaVDA?oc=5"
+    },
+    {
+     "headline": "Sensex, Nifty Extend Losses as Rising Oil Prices Weigh on Investor Sentiment",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
+     "time": "02:29",
+     "source": "INDIA New England News",
+     "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPempVNG9Ob2ZmTExyZG1oMW5rRUtzX1JUUmV3Mmk4WndIaW9WOWFxVHNxcHhIMGZNR3VrSjdWdmNzVF9hNjl4UFJjYXExTjJqQllxYU12M0hLU2JDSUxsSHVXcDVmdUFqdEFRRXZPc3N3VUtyM0tFWDJNWndQdGVkYzJhTnU2RWktdW9NUFVJYmdHa3VYRDlla1Ntd1hUZzkyV0txUks0cw?oc=5"
     }
    ],
    "company": [
@@ -590,10 +863,34 @@
    ],
    "headlines": [
     {
+     "title": "Sensex drops in early trade, Nifty below 25,400 amid negative cues",
+     "source": "DD India",
+     "time": "23:57",
+     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZlZVMFpxWWpSWi1VNHlzUUpHZURtYUdoWlRlbF9UTXY1azJRSGptZ0ZFZnJ2VE5Sa21XVjBxZndlRUhUem9lWjF0NXJtb3RIWm5lUDloTlZUb08zcUkxbWpETlNTMV9TYmhOWVNKcWt5aUtfNjBjOTcyY0tXX0ZqbDFQWDEtUm56akQ3bGxycXFET1lScnlsLTJvTQ?oc=5"
+    },
+    {
+     "title": "Sensex falls, Nifty below 25,500 as crude oil nears $90",
+     "source": "DD News",
+     "time": "22:44",
+     "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOWlRVdjVMOTAwVVFFNkVmVTAzd01VdDBkTURQa1czU2pVTmtHTnJCTU5qWW1oRXF5RmpvUjlKSlJ4clhzd2tXRjVMQ01RSS0tcldRX09VR0ROWEFrSUtKUmZDUlRiZE1GZlJnRXVjZlNvVVNLWUdLaEdlTVYyMC1XYjlzb3o?oc=5"
+    },
+    {
+     "title": "BSE Sensex falls 786 points to 82,179 on weekly expiry",
+     "source": "Multibagg AI",
+     "time": "21:30",
+     "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOcmxBZ25NcG02UnBKRU1WZ3hjdkVnSlVjVlRpUkZvdE1kZWxNMVU0RWdud3QxbjhpbThENU9XODRxN1c1MG1JbFBOMXBfYnoxbUxQTkJpa1MtV1R4NG1kbDllS1VjUzRMSmhUQ1FSRVRzd0pEZ2NOMVV1UTJXM1k1cA?oc=5"
+    },
+    {
      "title": "Stock Market Today: Russell 2000 Outperforms the S&P 500 and Nasdaq in 2026",
      "source": "Coinpaper",
      "time": "20:58",
      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPampSM1pZaXFCa3luT1JlZmRRWkNSOU1uSmdJZTRLMmJtWUplWVRNOHpEdjdUVVpsc25qUFNZczZSbXo4X1FHblVuWDNTeUxvWVZndm8tbnZUQkp5UjdtMC1hLUppSmE5XzZKR3RCdnd0ZXB3aDMyVWxDdjdFSGc1U3Zic284Q190TUlvM2J2TkJYOGZxY09Fa1c4NnVHZVhYLWFhanJueTVJdw?oc=5"
+    },
+    {
+     "title": "DSP Nifty FMCG ETF (FMCGADD.BO) Options Chain - Yahoo Finance",
+     "source": "Yahoo! Finance Canada",
+     "time": "20:15",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA4REVaS0tXUkU5SXZudVJWRTJid0xqc0djMmRXcXpVN3FYbUV6cE96R1NRdXppZHAybGpKaGJCQ055WjZPRVUtTjQ0MGZyWG5Gdk93UW15YnZ5OVUxaEJLS3BJTlQ?oc=5"
     },
     {
      "title": "Stock market holidays in 2027: No extra day off for investors as 9 trading holidays fall on weekends | Check full list",
@@ -654,30 +951,6 @@
      "source": "Livemint",
      "time": "15:22",
      "link": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxQaGoyd1BhRC1oWjN2NnlLcjQydDhmSkQ4bWNONWk4RDNqUkVucktkMjN3elJHYXduWEVkWElRMHVqeVY0d0JOa18xSFFSVENpdmdBdmNtOWxtQ29wOW5TN00tdDBHVjBxSHk2ZnByRmNQcjFReFAtSjZjU2xmSHYxMWgzWTdKVGp6Vm5ONTRpemJUVlplb3dVR3dmVkhweU0xSFgxVmFBekp3LTZmRTNtYnE4cUh0SDBJekN1RXdTa0dPOGg3eURoUkdMLVBNWmd0UkxuODZKQzJJZmNuSk0wRWFwUVgzZEFxLUc5V19NWXY0Q1QzaGpnVlpfUS1FVE5PQ3pWUGhCTEpBcWvSAZACQVVfeXFMUDZYVzg4UVp5YU5mbFEzTHNyNGZOcDdyNU5Ya2pGVEh4T3U4RlJMeTNuc1d4UTYyRjVZamxIcnVad1ZoWEFqMXNnMWlkMmlsbmlXS0Fob2lUM1JnOVFQaVktbHdaUHZodDEweVlPb2s2enh3YnRWZEtkdXVSY21aSVEtd1dCMVZ4TXNMOEFvUTdZYkxXU01nby1Wb1ppSVdmM0l4N3drZHZOanZNZnFINmxTbk1kQmJrYjgycVUyNjVKZ2JiNjBnaDNVeDE4QXkyalRIZGxfUS1vbnUtZVQzdVZyZV9ScnBLaGs1V0NYT1BlSDk2eWhiU2ZCYkJsQmJvT0hNMXNCN1psc2ctUkdfdkY?oc=5"
-    },
-    {
-     "title": "Technical Analysis of UTI Nifty 10 yr Benchmark G-Sec ETF Exchange Traded Fund Units (BSE:GILT10BETA)",
-     "source": "TradingView",
-     "time": "15:08",
-     "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1aVnNDQ0o5dG1Ia3hQV1ZBdTFEdDA5WDhSV2lXQWRyZDBGNWxiSURpbEEzeEZ4SVQyWHFvYi1ERV81SjNJZGZIdk1IcFdRN05JYi1kNFZfdENGeFJReThhZU1QUUljMEt6YnFveVlWWQ?oc=5"
-    },
-    {
-     "title": "Gift Nifty and Global Cues: Why It Moves Before the Market Opens",
-     "source": "TaxGuru",
-     "time": "15:05",
-     "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBZd3V0SW1PUWJndVAteTh0Z3VpNVBXcU1NNTZIQWdOa3hPMVN5UEJleF81ZnZTZ1NKRUw0TWJnM3dVMWRYX1M1SGJVVDZuZFZQaDU1dlZUQVBMTXhTcGFzM2hsT09mai1VMGMxQmdlMWNkd0ZCTkZndUdxR08xQQ?oc=5"
-    },
-    {
-     "title": "Crude oil, geopolitical tensions drag Nifty towards first annual loss since 2015",
-     "source": "National Herald",
-     "time": "14:51",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPbjFGNzBoMWc4WXF2WXlaR0RQRzNLS2RobmJzYzBiRjdvcGszWllNTXluQ3pIOFpvalgtS296SjNHWHpUSTUyNW9ROWdteUJLQzltRlFkcW55VGpBV2E5eVJWanVJeElQY29RdXd4TXBKSGJ6QTZzZGh1SS1FOGQ3Sk44aTNBSDRORWVYWnpUQTZleThzcVM3X193ZS04b0dvTHFnWXJteWo3bFpGbU1QWFNHX2Z4X1E4bmtsaTZmdC1sQdIBzwFBVV95cUxNSjNFZWtOSVpYU1JqUTNCTDRNeURiRFRkZWNZdTV4YUkzMUt6U29kYnlnSFN3VVZtWHNLTlhESjB6b2hsa2hIbmZXOWx1eU04ckJqaWlxbWY3SFpoeXUyWjZYTzlmTDhNcE1MMXMyRjg2end6MkNpcUkxWlo5NXY0WVViLTFWdWE0UHZ6N2dVVmN6cm12RmJkMHR6YUxBck85M1JTQjNwNWg3cjV3Mzc1S3NnVUNGVWhGM0ZqZWZYcWthaEFpMzQtWmJ0SzlpX1E?oc=5"
-    },
-    {
-     "title": "Top Nifty stocks of 2026: Eternal, Adani Ports, 8 others defy weakness as Nifty dips almost 4%",
-     "source": "Economic Times",
-     "time": "14:13",
-     "link": "https://economictimes.indiatimes.com/markets/stocks/news/top-nifty-stocks-of-2026-eternal-adani-ports-8-others-defy-weakness-as-nifty-dips-almost-4/slideshow/137036594.cms"
     }
    ]
   }
@@ -686,6 +959,9 @@
   "📅 The market opens Monday, 28 Dec at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
   "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
   "🇺🇸 The US market (S&P 500) rose 0.7% at its last close. Indian shares often take a positive cue from that, but it is a hint, not a rule.",
+  "👀 Watch: 🏦 RBI & interest rates: Repo rate can be raised further to 6.50% to rein in inflation: RBI December bulletin. 🔴 Negative for the market. Good for: Banks. Bad for: Real estate, Autos, NBFCs / finance companies",
+  "👀 Watch: 💸 Foreign investors (FII/FPI): The near 94,000-crore cushion to India's FPI sell-off. 🔴 Negative for the market. Bad for: Banks, IT services",
+  "👀 Watch: 🚢 Trade, tariffs & sanctions: US-China trade truce lifts emerging market stocks. 🟢 Positive for the market. Good for: Textiles & garments, Seafood (shrimp) exporters, Jewellers",
   "Educational only, not investment advice."
  ]
 }
