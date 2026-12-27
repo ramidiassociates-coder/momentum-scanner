@@ -261,5 +261,33 @@
     "wa_caption": "21–24 Dec market mystery 🕵️ Nifty 26,000 ka darwaza kyun band hua? 4 suspects, faisla aakhir mein! Christmas Weekend Masala 👉",
     "cover_kicker": "WEEKEND MASALA · 21–24 DEC · HINDI",
     "cover_title": "Band Darwaze ki Mystery!"
+  },
+  {
+    "id": "2026-12-27-midday-ep07-te",
+    "date": "2026-12-27",
+    "kind": "daily",
+    "slot": "midday",
+    "lang": "te",
+    "file": "videos/anna/class_ep07_te.mp4",
+    "caption": "Anna's Class, Episode 7: Bull, bear ante enti? 🐂🐻 | Telugu\n\nJai Veer bull, Aasha bear! 😂 Anna simple ga explain chesadu:\n✅ Bull kommulu PAIKI = market paiki\n✅ Bear panja KINDAKI = market kindaki\n✅ Bull market: nelala tarabadi dharalu perugutaayi\n✅ Bear market: oka anchanaa, recent high nundi ~20% patanam (~10% ayite correction)\n🔍 Ee December bear aa? Kaadu! Nifty 30 Nov nundi sumaaru 3% matrame kindaki\n\n📤 Share market nerchukovali anukune friend ki ee video pampandi\n💬 Comment cheyyandi: meeru bull aa, bear aa?\n\nNext: \"IPO ante enti?\" Follow avvandi!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #ShareMarketTelugu #BullVsBear #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep07_te.mp4",
+    "wa_caption": "Jai Veer bull, Aasha bear! 🐂🐻 Ee December bear market aa? Anna chepthadu. Full episode 👉",
+    "cover_kicker": "EPISODE 7 · TELUGU",
+    "cover_title": "Bull, bear ante enti?"
+  },
+  {
+    "id": "2026-12-27-daily-ep07-hi",
+    "date": "2026-12-27",
+    "kind": "daily",
+    "slot": "main",
+    "lang": "hi",
+    "file": "videos/anna/class_ep07_hi.mp4",
+    "caption": "Anna's Class, Episode 7: Bull aur bear kya hain? 🐂🐻 | Hindi\n\nJai Veer bana bull, Aasha bani bear! 😂 Anna ne aasaan bhasha mein samjhaaya:\n✅ Bull ke seeng UPAR = market upar\n✅ Bear ka panja NEECHE = market neeche\n✅ Bull market: mahinon tak daam badhte hain\n✅ Bear market: ek andaaza, haal ke high se ~20% giraavat (~10% ho toh correction)\n🔍 Kya ye December bear hai? Nahi! Nifty 30 Nov se sirf lagbhag 3% neeche\n\n📤 Share market seekhna chahne wale dost ko ye video bhejiye\n💬 Comment kijiye: aap bull ho ya bear?\n\nAgla: \"IPO kya hai?\" Follow kijiye!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketHindi #ShareMarketHindi #BullVsBear #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep07_hi.mp4",
+    "wa_caption": "Jai Veer bull, Aasha bear! 🐂🐻 Kya ye December bear market hai? Anna batate hain. Full episode 👉",
+    "cover_kicker": "EPISODE 7 · HINDI",
+    "cover_title": "Bull aur bear kya hain?"
   }
 ]
