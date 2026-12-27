@@ -85,7 +85,6 @@ _T = {
     "Paper trading: practise with virtual ₹10 lakh": {
         "te": "పేపర్ ట్రేడింగ్: వర్చువల్ ₹10 లక్షలతో సాధన చేయండి",
         "hi": "पेपर ट्रेडिंग: वर्चुअल ₹10 लाख से अभ्यास करें"},
-    "🧮 Tax & money tools": {"te": "🧮 పన్ను & డబ్బు టూల్స్", "hi": "🧮 टैक्स और पैसे के टूल"},
     "🎓 Learn corner: 2-minute lessons": {"te": "🎓 నేర్చుకునే మూల: 2 నిమిషాల పాఠాలు",
                                           "hi": "🎓 सीखने का कोना: 2 मिनट के पाठ"},
     "Short, plain-language lessons. Each ends with one quick question to check yourself.": {

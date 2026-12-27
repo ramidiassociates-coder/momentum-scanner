@@ -23,7 +23,7 @@ from pathlib import Path
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 OPEN_TIME, CLOSE_TIME = dt.time(9, 15), dt.time(15, 30)
 
-# NSE circular NSE/FAOP/71777 (equity and F&O trading holidays, 2026). Holidays that fall on a Saturday or
+# NSE circulars NSE/FAOP/71777 (2026) and NSE/CMTR/78111 (2027), equity and F&O trading holidays. Holidays that fall on a Saturday or
 # Sunday are left out: the market is shut on those days anyway.
 NSE_HOLIDAYS: dict[dt.date, str] = {
     dt.date(2026, 1, 26): "Republic Day",
@@ -41,6 +41,16 @@ NSE_HOLIDAYS: dict[dt.date, str] = {
     dt.date(2026, 11, 10): "Diwali Balipratipada",
     dt.date(2026, 11, 24): "Guru Nanak Jayanti (Prakash Gurpurb)",
     dt.date(2026, 12, 25): "Christmas",
+    dt.date(2027, 1, 26): "Republic Day",
+    dt.date(2027, 3, 10): "Id-Ul-Fitr (Ramzan Eid)",
+    dt.date(2027, 3, 22): "Holi",
+    dt.date(2027, 3, 26): "Good Friday",
+    dt.date(2027, 4, 14): "Dr. Baba Saheb Ambedkar Jayanti",
+    dt.date(2027, 4, 15): "Shri Ram Navami",
+    dt.date(2027, 4, 19): "Shri Mahavir Jayanti",
+    dt.date(2027, 5, 17): "Bakri Id",
+    dt.date(2027, 6, 16): "Muharram",
+    dt.date(2027, 10, 29): "Diwali Laxmi Pujan",   # one-hour Muhurat trading in the evening (NSE announces the time)
 }
 YEARS_KNOWN = {d.year for d in NSE_HOLIDAYS}
 

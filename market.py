@@ -51,10 +51,12 @@ LONG_TTL = 6 * 3600
 
 
 def market_open_now(now=None) -> bool:
-    """True on weekdays between 9:00 AM and 4:00 PM IST, when daily prices can still change."""
+    """True on trading days (not weekends or NSE holidays) between 9:00 AM and 4:00 PM IST, when daily prices can
+    still change."""
     import datetime as dt
+    import market_calendar
     now = now or dt.datetime.now(dt.timezone(dt.timedelta(hours=5, minutes=30)))
-    return now.weekday() < 5 and (9, 0) <= (now.hour, now.minute) < (16, 0)
+    return market_calendar.is_trading_day(now.date()) and (9, 0) <= (now.hour, now.minute) < (16, 0)
 
 
 def merge_recent(long: pd.DataFrame, recent: pd.DataFrame | None) -> pd.DataFrame:
@@ -113,7 +115,7 @@ def overview() -> tuple[pd.DataFrame, pd.DataFrame, dict[str, pd.DataFrame]]:
 
 def breadth(prices: dict[str, pd.DataFrame]) -> dict:
     """Market breadth from the scanned stocks."""
-    a200 = a50 = hi = lo = adv = n = 0
+    a200 = a50 = hi = lo = adv = dec = n = 0
     for t, df in prices.items():
         if t.startswith("^") or len(df) < 200:
             continue
@@ -124,10 +126,11 @@ def breadth(prices: dict[str, pd.DataFrame]) -> dict:
         hi += df.High.iloc[-1] >= df.High.iloc[-252:].max()
         lo += df.Low.iloc[-1] <= df.Low.iloc[-252:].min()
         adv += c.iloc[-1] > c.iloc[-2]
+        dec += c.iloc[-1] < c.iloc[-2]
     if not n:
         return {}
     return {"stocks": n, "pct_above_200": a200 / n, "pct_above_50": a50 / n, "new_highs": int(hi),
-            "new_lows": int(lo), "advancers": int(adv), "decliners": int(n - adv)}
+            "new_lows": int(lo), "advancers": int(adv), "decliners": int(dec), "unchanged": int(n - adv - dec)}
 
 
 def commodities() -> tuple[pd.DataFrame, dict[str, pd.DataFrame]]:

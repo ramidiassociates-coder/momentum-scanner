@@ -37,11 +37,21 @@ def _reload_changed_helpers() -> None:
     import importlib
     import os
     import sys
+    import threading
+    # one visitor at a time: two people opening the app right after a restart could otherwise get a half-loaded file
+    lock = sys.__dict__.setdefault("_aasha_reload_lock", threading.RLock())
+    with lock:
+        _reload_changed_helpers_locked(importlib, os, sys)
+
+
+def _reload_changed_helpers_locked(importlib, os, sys) -> None:
     here = os.path.dirname(os.path.abspath(__file__))
     for name, mod in list(sys.modules.items()):
         f = getattr(mod, "__file__", None)
         if not f or name == "__main__" or os.path.dirname(os.path.abspath(f)) != here:
             continue
+        if getattr(getattr(mod, "__spec__", None), "_initializing", False):
+            continue   # another visitor's page is loading it right now, so it is already the new version
         try:
             mtime = os.path.getmtime(f)
             if getattr(mod, "_aasha_mtime", None) != mtime:  # no stamp yet = loaded before this check existed
@@ -638,8 +648,10 @@ def _today_holder() -> dict:
 
 
 def _market_hours(t_: dt.datetime) -> bool:
-    """Weekday, 9:20 AM to 3:50 PM IST (a little after the close, for the closing picture)."""
-    return t_.weekday() < 5 and (9, 20) <= (t_.hour, t_.minute) <= (15, 50)
+    """Trading day (not a weekend or NSE holiday), 9:20 AM to 3:50 PM IST (a little after the close, for the
+    closing picture)."""
+    import market_calendar
+    return market_calendar.is_trading_day(t_.date()) and (9, 20) <= (t_.hour, t_.minute) <= (15, 50)
 
 
 def load_today() -> dict:
@@ -1765,8 +1777,21 @@ def _today_age(td_: dict) -> tuple[str, bool]:
     if up_.date() != now_.date():
         return f"from the last trading day, {up_:%a %d %b} (closing picture at {when_})", True
     mins_ = int((now_ - up_).total_seconds() // 60)
-    market_open_ = now_.weekday() < 5 and (9, 15) <= (now_.hour, now_.minute) <= (15, 30)
+    import market_calendar
+    market_open_ = market_calendar.is_trading_day(now_.date()) and (9, 15) <= (now_.hour, now_.minute) <= (15, 30)
     return f"updated today at {when_} IST ({mins_} min ago)", market_open_ and mins_ > 40
+
+
+def _today_words(td_: dict) -> tuple[str, list[str]]:
+    """Headline and summary lines; in the past tense once that trading day is over ('The market fell on Thursday')."""
+    import intraday
+    day_ = str(td_.get("date", ""))
+    over_ = td_.get("status") == "closed" or day_ < dt.datetime.now(IST).date().isoformat()
+    head_, lines_ = td_.get("headline", ""), td_.get("summary", [])
+    if not over_ or not day_:
+        return head_, lines_
+    when_ = "today" if day_ == dt.datetime.now(IST).date().isoformat() else f"on {dt.date.fromisoformat(day_):%A}"
+    return intraday.past_tense(head_, when_), [intraday.past_tense(l_, when_) for l_ in lines_]
 
 
 def _pct_md(x_) -> str:
@@ -1807,10 +1832,11 @@ def today_banner() -> None:
         return
     age_, old_ = _today_age(td_)
     box_ = {"down": st.error, "up": st.success, "mixed_up": st.warning, "mixed_down": st.warning}.get(td_.get("mood"), st.info)
-    first_ = " ".join(td_.get("summary", [])[:2])
+    head_, lines_ = _today_words(td_)
+    first_ = " ".join(lines_[:2])
     if "last trading day" in age_:
         box_ = st.info
-    box_(f"**{td_.get('headline', '')}**, {age_}. {first_}  \nOpen the **{_labels[1]}** tab to see which stocks "
+    box_(f"**{head_}**, {age_}. {first_}  \nOpen the **{_labels[1]}** tab to see which stocks "
          "and sectors are moving and why.")
 
 
@@ -1971,7 +1997,8 @@ with tab_today:
                         st.info("The market has not opened yet today (or it is a holiday), so this is the last trading "
                                 "day's picture. Today's first update comes about 15 minutes after 9:15 AM.")
                     box_ = {"down": st.error, "up": st.success, "mixed_up": st.warning, "mixed_down": st.warning}.get(td_.get("mood"), st.info)
-                    box_(f"### {td_.get('headline', '')}\n" + "\n".join(f"- {_md_safe(l_)}" for l_ in td_.get("summary", [])))
+                    head_, lines_ = _today_words(td_)
+                    box_(f"### {head_}\n" + "\n".join(f"- {_md_safe(l_)}" for l_ in lines_))
 
                     ix_ = td_.get("indices", [])
                     if ix_:
@@ -2162,8 +2189,10 @@ with tab_mkt:
             pass
         if not idx_t.empty:
             cols_ = st.columns(len(idx_t))
+            # before the market opens, and on closed days, the change is the last trading day's, not today's
+            chg_word_ = "today" if market_status().get("state") in ("open", "after_close") else "last trading day"
             for i, (_, r) in enumerate(idx_t.iterrows()):
-                cols_[i].metric(r["name"], f"{r['level']:,.0f}", f"{r['1D']:+.2%} today" if pd.notna(r["1D"]) else None)
+                cols_[i].metric(r["name"], f"{r['level']:,.0f}", f"{r['1D']:+.2%} {chg_word_}" if pd.notna(r["1D"]) else None)
                 cols_[i].caption(f"**{r['stage']}**: {r['detail']}")
         bfile = scanner.RESULTS_DIR / "breadth.json"
         if bfile.exists():
@@ -2896,16 +2925,8 @@ with tab_fo:
                         days_left = 7
                 else:   # next expiry: Nifty weekly (Tuesday), Bank Nifty monthly (last Tuesday)
                     today_ = dt.date.today()
-                    if nse_sym == "NIFTY":
-                        days_left = (1 - today_.weekday()) % 7 or 7
-                    else:
-                        def _last_tue(y, m):
-                            d_ = (dt.date(y + m // 12, m % 12 + 1, 1) - dt.timedelta(days=1))
-                            return d_ - dt.timedelta(days=(d_.weekday() - 1) % 7)
-                        e_ = _last_tue(today_.year, today_.month)
-                        if e_ <= today_:
-                            e_ = _last_tue(today_.year + today_.month // 12, today_.month % 12 + 1)
-                        days_left = (e_ - today_).days
+                    later_ = [e_ for e_ in fo_mod.estimated_expiries(nse_sym, today_) if e_ > today_]
+                    days_left = (later_[0] - today_).days
                 g1, g2, g3 = st.columns(3)
                 days_left = g1.number_input("Days to expiry", 1, 90, int(days_left), key="fo_days")
                 lot = g2.number_input("Lot size", 1, 500, lot_default, key=f"fo_lot_{nse_sym}",
@@ -4592,7 +4613,9 @@ with tab_hist:
         st.caption("Every swing setup and every new momentum pick is written down the day it appears and then "
                    "followed with real prices: did it hit the target, the stop-loss, or is it still open? Nothing is "
                    "edited later, so this is an honest forward test, not a back-test. Swing trades follow the "
-                   "setup's own stop, target and maximum holding days; momentum picks are followed for about a month.")
+                   "setup's own stop, target and maximum holding days; momentum picks are followed for about a month. "
+                   "Note: a fault stopped the app from writing down new momentum picks from 15 to 24 Dec 2026. They were "
+                   "added on 28 Dec from the lists the app had saved on each of those days, winners and losers alike.")
         tlog = pd.read_csv(track_mod.LOG) if track_mod.LOG.exists() else pd.DataFrame()
         if tlog.empty:
             st.info("The track record starts with the next daily scan.")

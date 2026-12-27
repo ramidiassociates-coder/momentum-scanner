@@ -243,12 +243,54 @@ def _fill_bare_names(df: pd.DataFrame) -> pd.DataFrame:
     return df.drop(columns=["bare"])
 
 
+def adjust_unit_changes(nav: pd.Series) -> pd.Series:
+    """Undo unit splits and face-value changes in a daily NAV series. A fund's NAV never doubles or halves in one
+    day by itself: such a jump means the units were re-cut (UTI Liquid 10 to 1, gold ETFs 100 to 1), and investors
+    neither gained nor lost. Earlier NAVs are rescaled so that day shows no change."""
+    if len(nav) < 2:
+        return nav
+    step = nav / nav.shift(1)
+    jump = step.where((step > 1.9) | (step < 0.55), 1.0).fillna(1.0)
+    if (jump == 1.0).all():
+        return nav
+    after = jump[::-1].cumprod()[::-1].shift(-1).fillna(1.0)   # product of all later jumps
+    return nav * after
+
+
+# a change over the period (new NAV / old NAV) outside this range is far more likely a unit split than a real move
+PLAUSIBLE = {"1M": (0.6, 1.7), "3M": (0.55, 2.0), "6M": (0.5, 2.5), "1Y": (0.45, 3.0), "3Y": (0.4, 5.5), "5Y": (0.35, 9.0)}
+
+
+def _fix_split_returns(df: pd.DataFrame, asof: dt.date) -> pd.DataFrame:
+    """Funds whose return looks impossible: recompute from the split-adjusted daily NAVs, blank if not available."""
+    df = df.copy()
+    odd = pd.Series(False, index=df.index)
+    for lab, (lo, hi) in PLAUSIBLE.items():
+        if lab in df:
+            yrs = PERIODS[lab] / 365
+            ratio = (1 + df[lab]) ** (yrs if yrs > 1 else 1)
+            odd |= df[lab].notna() & ((ratio < lo) | (ratio > hi))
+    _prefetch(df.code[odd].tolist())
+    for i in df.index[odd]:
+        nav = _nav(df.at[i, "code"])
+        for lab, days in PERIODS.items():
+            yrs = days / 365
+            past = nav[nav.index <= pd.Timestamp(asof - dt.timedelta(days=days))] if len(nav) else nav
+            if not len(past) or (pd.Timestamp(asof - dt.timedelta(days=days)) - past.index[-1]).days > 10:
+                df.at[i, lab] = np.nan
+                continue
+            g = float(nav.iloc[-1] / past.iloc[-1])
+            df.at[i, lab] = g ** (1 / yrs) - 1 if yrs > 1 else g - 1
+    print(f"[mf] {int(odd.sum())} schemes with a unit split or odd jump: returns recomputed from daily NAVs")
+    return df
+
+
 def build(save: bool = True) -> pd.DataFrame:
     df = _fill_bare_names(parse_nav_all(_get(NAV_ALL)))
     df = df[(df.structure == "Open Ended") & df.name.map(is_growth)].copy()
     navd = pd.to_datetime(df.nav_date, format="%d-%b-%Y", errors="coerce")
     # AMFI keeps merged / wound-up share classes with their last NAV (some from 2018-2019): not investable
-    df = df[navd >= navd.max() - pd.Timedelta(days=STALE_DAYS)].copy()
+    df = df[(navd >= navd.max() - pd.Timedelta(days=STALE_DAYS)) & (df.nav > 0)].copy()  # NAV 0 = scheme matured
     df["plan"] = df.name.map(plan_of)
     asof = navd.max().date()
     for label, days in PERIODS.items():
@@ -258,6 +300,7 @@ def build(save: bool = True) -> pd.DataFrame:
         r = df.nav / past - 1
         df[label] = np.where(yrs > 1, (1 + r) ** (1 / yrs) - 1, r)
         print(f"[mf] {label}: NAVs for {past.notna().sum():,} schemes on {d}")
+    df = _fix_split_returns(df, asof)
     df["asof"] = asof.isoformat()
     df = rank(df)
     if save:
@@ -291,7 +334,7 @@ def history(code: str) -> tuple[dict, pd.Series]:
         return js.get("meta", {}), pd.Series(dtype=float)
     s = pd.Series(pd.to_numeric(d.nav, errors="coerce").values,
                   index=pd.to_datetime(d.date, format="%d-%m-%Y")).sort_index().dropna()
-    return js.get("meta", {}), s[s > 0]
+    return js.get("meta", {}), adjust_unit_changes(s[s > 0])
 
 
 def risk_stats(nav: pd.Series) -> dict:

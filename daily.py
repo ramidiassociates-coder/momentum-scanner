@@ -25,6 +25,8 @@ DIARY = RESULTS / "market_diary.csv"
 # what we follow every day (Yahoo symbols)
 CORE = {"nifty": "^NSEI", "banknifty": "^NSEBANK", "midcap": "^NSEMDCP50", "smallcap": "HDFCSML250.NS",
         "vix": "^INDIAVIX", "usdinr": "USDINR=X", "crude": "BZ=F", "gold": "GC=F", "sp500": "^GSPC"}
+INDIAN = {"banknifty", "midcap", "smallcap", "vix"}   # trade on the same days as the Nifty
+MIN_SECTORS = 8   # name a best and worst sector only when at least this many of the 14 have the day's price
 GLOBAL_OVERNIGHT = {"sp500"}   # US closes after India: for an Indian day, use the US session before it
 
 DIARY_COLS = ["date", "nifty", "nifty_chg", "nifty_vs_ema50", "nifty_vs_sma200", "banknifty_chg", "midcap_chg",
@@ -291,9 +293,16 @@ def rows_from_prices(data: dict[str, pd.DataFrame]) -> pd.DataFrame:
     c = nifty.Close
     ema50 = c.ewm(span=50, adjust=False).mean()
     sma200 = c.rolling(200, min_periods=60).mean()
-    chg = {k: (data[t].Close.pct_change() if t in data else None) for k, t in CORE.items()}
+
+    def same_days(s: pd.Series) -> pd.Series:
+        """Day change on the Nifty's own trading days: blank when Yahoo has no price for that day or the day
+        before, so an old move is never shown as today's."""
+        return s.reindex(c.index).pct_change(fill_method=None)
+
+    chg = {k: (same_days(data[t].Close) if k in INDIAN else data[t].Close.pct_change()) if t in data else None
+           for k, t in CORE.items()}
     lvl = {k: (data[t].Close if t in data else None) for k, t in CORE.items()}
-    sec_chg = {name: data[t].Close.pct_change() for name, t in SECTORS.items() if t in data}
+    sec_chg = {name: same_days(data[t].Close) for name, t in SECTORS.items() if t in data}
     rows = []
     for d in c.index[1:]:
         r = {"date": d.date().isoformat(), "nifty": float(c.loc[d]), "nifty_chg": float(chg["nifty"].loc[d]),
@@ -303,17 +312,21 @@ def rows_from_prices(data: dict[str, pd.DataFrame]) -> pd.DataFrame:
             s = chg[k]
             if s is None:
                 continue
-            if k in GLOBAL_OVERNIGHT:
+            if k in INDIAN:
+                r[f"{k}_chg"] = float(s.loc[d])
+                if k == "vix":
+                    r[k] = float(lvl[k].reindex(c.index).loc[d])
+            elif k in GLOBAL_OVERNIGHT:
                 prior = s[s.index < d].dropna()      # the US session that ended before India opened
                 r[f"{k}_chg"] = float(prior.iloc[-1]) if len(prior) else np.nan
             else:
                 ss = s[s.index <= d].dropna()         # FX and commodities trade on other calendars
                 r[f"{k}_chg"] = float(ss.iloc[-1]) if len(ss) and (d - ss.index[-1]).days <= 4 else np.nan
-                if k in ("vix", "usdinr", "crude"):
+                if k in ("usdinr", "crude"):
                     lv = lvl[k][lvl[k].index <= d].dropna()
                     r[k] = float(lv.iloc[-1]) if len(lv) else np.nan
         moves = {n: float(s.loc[d]) for n, s in sec_chg.items() if d in s.index and pd.notna(s.loc[d])}
-        if moves:
+        if len(moves) >= MIN_SECTORS:
             best = max(moves, key=moves.get)
             worst = min(moves, key=moves.get)
             r.update(best_sector=best, best_sector_chg=moves[best], worst_sector=worst,
@@ -363,7 +376,10 @@ def merge(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
         return old.reindex(columns=DIARY_COLS)
     o = old.set_index("date").reindex(columns=DIARY_COLS[1:])
     n = new.set_index("date").reindex(columns=DIARY_COLS[1:])
-    n = n.combine_first(o.loc[o.index.isin(n.index)])
+    keep = ["pct_above_50", "pct_above_200", "advancers", "decliners", "new_highs", "new_lows", "news_good",
+            "news_bad", "top_news"]
+    o_same = o.loc[o.index.isin(n.index), keep]
+    n[keep] = n[keep].astype(object).combine_first(o_same.astype(object)).reindex(n.index)[keep]
     out = pd.concat([o[~o.index.isin(n.index)], n]).sort_index()
     return out.reset_index().rename(columns={"index": "date"}).reindex(columns=DIARY_COLS)
 

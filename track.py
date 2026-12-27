@@ -64,10 +64,23 @@ def dedupe(log: pd.DataFrame) -> pd.DataFrame:
     if log.empty:
         return log
     log = log.drop_duplicates(["date", "ticker", "kind"], keep="first")
+    # momentum picks have no stop: that column can hold None, which .round() cannot handle (this silently stopped
+    # the momentum log from 11 to 24 Dec 2026)
+    entry, stop = pd.to_numeric(log.entry, errors="coerce"), pd.to_numeric(log.stop, errors="coerce")
     key = log[["ticker", "kind"]].astype(str).agg("|".join, axis=1) + "|" + \
-        log.entry.round(2).astype(str) + "|" + log.stop.round(2).astype(str)
+        entry.round(2).astype(str) + "|" + stop.round(2).astype(str)
     swing_ = log.kind.astype(str).str.startswith("Swing")
     return log[~(swing_ & key.duplicated(keep="first"))].reset_index(drop=True)
+
+
+def split_factor(entry: float, close: float) -> float:
+    """How much to multiply a logged price by when the share was split or gave a bonus later. Price history is
+    adjusted for splits but the logged entry is not (Bosch, 23 Dec 2026: 1 share became 20, so Rs 54,735 became
+    Rs 2,737). 1.0 when the two prices simply agree."""
+    if not (entry > 0 and close > 0) or 0.75 < close / entry < 1.33:
+        return 1.0
+    r = entry / close
+    return 1 / (round(r * 2) / 2) if r > 1 else float(round(1 / r))
 
 
 def evaluate(log: pd.DataFrame, closes: dict[str, pd.DataFrame]) -> pd.DataFrame:
@@ -81,12 +94,20 @@ def evaluate(log: pd.DataFrame, closes: dict[str, pd.DataFrame]) -> pd.DataFrame
     ret is the blended result of the whole position after COST_PCT round-trip costs; `fill` is the buy price."""
     out = []
     log = dedupe(log)
+    log = log.assign(**{c: pd.to_numeric(log[c], errors="coerce") for c in ("entry", "stop", "target")})
     for r in log.itertuples():
         h = closes.get(r.ticker)
         rec = r._asdict()
         rec.update(status="No data", ret=None, days=None, exit=None, fill=None)
         hold = int(r.max_hold) if pd.notna(r.max_hold) and r.max_hold else 15
         if h is not None and not h.empty and r.entry:
+            on_day = h.Close[h.index.date <= dt.date.fromisoformat(r.date)]
+            k = split_factor(float(r.entry), float(on_day.iloc[-1])) if len(on_day) else 1.0
+            if k != 1.0:
+                t1_ = getattr(r, "target1", np.nan)
+                r = r._replace(entry=r.entry * k, stop=r.stop * k, target=r.target * k,
+                               **({"target1": t1_ * k} if hasattr(r, "target1") else {}))
+                rec.update(entry=round(r.entry, 2), stop=r.stop, target=r.target)
             after = h[h.index.date > dt.date.fromisoformat(r.date)].iloc[:hold]
             rec["status"], rec["days"] = "Open", len(after)
             buy_stop = str(getattr(r, "entry_type", "")) == "buy_stop"

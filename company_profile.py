@@ -429,6 +429,9 @@ KNOWN: dict[str, tuple] = {
 INDUSTRY_PLAIN = {
     "Aerospace & Defense": "makes defence equipment, aircraft parts or weapons systems, mostly for the armed forces",
     "Agricultural Inputs": "makes things farmers buy: fertilisers, pesticides or seeds",
+    "Medical Distribution": "buys medicines and medical supplies in bulk and delivers them to chemists and hospitals",
+    "Paper & Paper Products": "makes paper, packaging board or paper products",
+    "Tools & Accessories": "makes hand tools, cutting tools or small parts used in factories and homes",
     "Airlines": "runs passenger flights",
     "Airports & Air Services": "runs airports or airport services",
     "Aluminum": "makes aluminium metal and products",

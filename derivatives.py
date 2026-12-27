@@ -128,22 +128,27 @@ def _last_tuesday(y: int, m: int) -> dt.date:
 
 def estimated_expiries(symbol: str, today: dt.date | None = None, n: int = 4) -> list[dt.date]:
     """Next expiry dates by the usual NSE rule: Nifty every Tuesday, others the last Tuesday of the month.
-    Exchange holidays move an expiry to the previous trading day, which this does not know about."""
-    today = today or dt.date.today()
+    When that Tuesday is an NSE holiday (e.g. 26 Jan 2027) the expiry moves to the previous trading day."""
+    import market_calendar as cal
+
+    def moved(d: dt.date) -> dt.date:
+        return d if cal.is_trading_day(d) else cal.prev_trading_day(d)
+
+    today = today or dt.datetime.now(cal.IST).date()
     out: list[dt.date] = []
     if symbol in WEEKLY:
         d = today + dt.timedelta(days=(1 - today.weekday()) % 7)
         while len(out) < n:
-            if d >= today:
-                out.append(d)
+            if moved(d) >= today:
+                out.append(moved(d))
             d += dt.timedelta(days=7)
-        mon = [_last_tuesday(today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1)
+        mon = [moved(_last_tuesday(today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1))
                for k in range(3)]
         out = sorted(set(out) | {m for m in mon if m >= today})
     else:
         k = 0
         while len(out) < n:
-            e = _last_tuesday(today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1)
+            e = moved(_last_tuesday(today.year + (today.month - 1 + k) // 12, (today.month - 1 + k) % 12 + 1))
             if e >= today:
                 out.append(e)
             k += 1

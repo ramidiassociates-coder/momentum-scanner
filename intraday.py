@@ -350,6 +350,26 @@ def mood_of(nifty: float | None, adv: int, dec: int) -> str:
     return "up" if nifty > 0 else "down"
 
 
+_PAST = [("The market is falling today", "The market fell {w}"), ("The market is rising today", "The market rose {w}"),
+         ("A quiet day so far: the market is mostly flat", "A quiet day: the market ended mostly flat {w}"),
+         ("Nifty is up, but most shares are falling today", "Nifty ended up {w}, but most shares fell"),
+         ("Nifty is down, but most shares are rising today", "Nifty ended down {w}, but most shares rose"),
+         ("Nifty 50 is ", "Nifty 50 closed "), (" stocks are down and ", " stocks fell and "), (" are up", " rose"),
+         (" have fallen 5% or more", " fell 5% or more"), (" have risen 5% or more", " rose 5% or more"),
+         ("Small companies are doing ", "Small companies did "), ("Falling most:", "Fell most:"),
+         ("Rising most:", "Rose most:"), ("are moving the index, while most other shares go the other way",
+                                          "moved the index, while most other shares went the other way"),
+         ("does not show how most portfolios are doing today", "does not show how most portfolios did"),
+         ("'fear gauge', is ", "'fear gauge', moved ")]
+
+
+def past_tense(line: str, when: str) -> str:
+    """A line of summary_lines() reworded for a day that is over: 'The market fell on Thursday'."""
+    for now_, then in _PAST:
+        line = line.replace(now_, then.format(w=when))
+    return line
+
+
 def summary_lines(mood: str, idx: dict, br: dict, groups_up: list, groups_down: list, glob: dict) -> tuple[str, list[str]]:
     n = idx.get("Nifty 50")
     tot = max(1, br["adv"] + br["dec"])
@@ -597,6 +617,9 @@ def _selftest() -> None:
                              {"adv": 400, "dec": 1500, "down5": 60, "up5": 5}, [],
                              [{"group": "Textiles", "pct": -0.031}], {})
     check("summary headline", h.startswith("📉"))
+    check("past tense after the day is over", past_tense(h, "on Thursday") == "📉 The market fell on Thursday"
+          and past_tense(lines[0], "on Thursday").startswith("Nifty 50 closed -1.20%")
+          and " fell and 400 rose; 60 fell 5% or more and 5 rose 5% or more." in past_tense(lines[1], "on Thursday"))
     check("summary mentions small caps", any("Small companies are doing worse" in x for x in lines))
     check("summary mentions VIX", any("fear gauge" in x for x in lines))
     d = pd.DataFrame({"Open": [1, 1, 1.0], "High": [1, 1, 1.0], "Low": [1, 1, 1.0], "Close": [100, 110, 104.5],
