@@ -2852,5 +2852,98 @@
 "OBCL|Acquisition / merger|2026-12-28 16:43": {
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"PREMEXPLN|Order win|2026-12-28 17:44": {
+"order_cr": 374.84,
+"order_pct_sales": 89.7,
+"verdict": "🟢 Very big order",
+"analysis": "Order worth about ₹375 Cr = 90% of a year's sales (about 10.8 months of sales): a very large win for this company: can change its growth for the year."
+},
+"HILINFRA|Order win|2026-12-28 17:34": {
+"order_cr": 108.08,
+"order_pct_sales": 11.7,
+"verdict": "🟢 Big order",
+"order_pct_mcap": 19.37,
+"analysis": "Order worth about ₹108 Cr = 12% of a year's sales (about 1.4 months of sales): a meaningful win: can lift sales and profit noticeably. It is 19.4% of the company's market value."
+},
+"HCC|Order win|2026-12-28 17:30": {
+"order_cr": 375.0,
+"order_pct_sales": 9.9,
+"verdict": "🟢 Medium order",
+"analysis": "Order worth about ₹375 Cr = 10% of a year's sales (about 1.2 months of sales): a useful win: adds to the order book but won't change the picture alone."
+},
+"ORIRAIL|Order win|2026-12-28 17:08": {
+"order_cr": 4.78,
+"order_pct_sales": 0.8,
+"verdict": "⚪ Small order",
+"analysis": "Order worth about ₹5 Cr = 1% of a year's sales (about less than 3 days of sales): small compared with the company's size: unlikely to move the stock by itself."
+},
+"ANNU|Order win|2026-12-28 17:00": {
+"order_cr": 52.42,
+"verdict": "🟢 Order win",
+"analysis": "Order worth about ₹52 Cr (company's yearly sales not available to compare)"
+},
+"MANGALAM|Tax / regulatory order|2026-12-28 17:07": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"TMT India Ltd|Acquisition / merger|2026-12-28 17:12": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"SECURKLOUD|Fraud / default|2026-12-28 17:12": {
+"verdict": "🔴 Fraud / default",
+"analysis": ""
+},
+"BHARATFORG|Acquisition / merger|2026-12-28 17:12": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹50 Cr = 0.3% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 49.96
+},
+"SUPRIYA|Bonus / split / buyback|2026-12-28 17:14": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"Prodocs Solutions Ltd|Partnership / JV|2026-12-28 17:21": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"ADANIENT|Fund raise|2026-12-28 17:21": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"MANGALAM|Acquisition / merger|2026-12-28 17:21": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"BGRENERGY|Tax / regulatory order|2026-12-28 17:26": {
+"verdict": "🔴 Tax / regulatory order (large: 5% of yearly sales)",
+"analysis": "Amount about ₹8 Cr = 5.2% of the company's yearly sales: meaningful for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 8.26
+},
+"SWARA|Acquisition / merger|2026-12-28 17:27": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"BHARTIARTL|Tax / regulatory order|2026-12-28 17:36": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"INDIGO|Tax / regulatory order|2026-12-28 16:59": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"ABAN|Default / insolvency|2026-12-28 17:52": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"SHAREINDIA|Tax / regulatory order|2026-12-28 17:55": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"LLOYDSME|Acquisition / merger|2026-12-28 17:57": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹607 Cr = 2.5% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 606.76
 }
 }
