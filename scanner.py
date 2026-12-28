@@ -387,8 +387,9 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
         for old in sorted(RESULTS_DIR.glob("scan_*.csv"))[:-30]:  # keep the last 30 daily files
             old.unlink(missing_ok=True)
 
+    swing_breadth = None
     if swing:
-        run_swing(prices, names, fund=bool(fund_top), save=save)
+        swing_breadth = run_swing(prices, names, fund=bool(fund_top), save=save).attrs.get("swing_breadth_pct")
     if save:
         try:
             import track
@@ -396,15 +397,16 @@ def run_scan(source: str = "auto", cfg: dict | None = None, prices: dict | None 
         except Exception as e:
             print(f"[track] prices not saved: {e}")
     try:
-        import json
         from market import breadth
         RESULTS_DIR.mkdir(exist_ok=True)
-        (RESULTS_DIR / "breadth.json").write_text(json.dumps({**breadth(prices),
-                                                             "date": dt.date.today().isoformat()}))
+        # dated by the last price bar (a late scan can run after midnight)
+        b_ = {**breadth(prices), "date": bar_day}
+        if swing_breadth is not None:   # the swing market-breadth gate, for the app's stock checker
+            b_["swing_breadth_pct"] = swing_breadth
+        (RESULTS_DIR / "breadth.json").write_text(json.dumps(b_))
     except Exception as e:
         print(f"[breadth] {e}")
     try:
-        import json
         from market import sector_members
         (RESULTS_DIR / "sector_members.json").write_text(json.dumps(sector_members()))
     except Exception as e:  # keep the previous file if NSE is not reachable
@@ -458,14 +460,6 @@ def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
         sw.insert(0, "scan_date", bar_day)
         sw.to_csv(RESULTS_DIR / "swing_latest.csv", index=False)
         stats.to_csv(RESULTS_DIR / "swing_stats.csv", index=False)
-        if "breadth" in stats.attrs:  # the swing market-breadth gate, for the app's stock checker
-            bf = RESULTS_DIR / "breadth.json"
-            try:
-                b_ = json.loads(bf.read_text()) if bf.exists() else {}
-                b_["swing_breadth_pct"] = round(stats.attrs["breadth"], 1)
-                bf.write_text(json.dumps(b_))
-            except Exception as e:
-                print(f"[swing] breadth not saved: {e}")
         try:
             import track
             track.log_swing(sw, day=bar_day)
@@ -473,6 +467,8 @@ def run_swing(prices: dict, names: dict, fund: bool = True, save: bool = True,
             print(f"[track] swing log skipped: {e}")
     n_ok = int((~sw.watch_only).sum()) if "watch_only" in sw else len(sw)
     print(f"[swing] {n_ok} setups today, {len(sw) - n_ok} on the watchlist")
+    if "breadth" in stats.attrs:
+        sw.attrs["swing_breadth_pct"] = round(float(stats.attrs["breadth"]), 1)
     return sw
 
 

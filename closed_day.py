@@ -264,7 +264,8 @@ def build(now: dt.datetime | None = None, force: bool = False) -> dict | None:
            "summary": summary(st, snap, india_m, world_m, (t0["mood"], t0["mood_line"]), n_today),
            "india_markets": [{"name": k, **v} for k, v in india_m.items()],
            "world_markets": [{"name": k, **v} for k, v in world_m.items()],
-           "last_day": {"headline": snap.get("headline", ""), "summary": snap.get("summary", [])[:4]}
+           "last_day": {"headline": intraday.past_tense(snap.get("headline", ""), f"on {last:%A}"),
+                        "summary": [intraday.past_tense(x, f"on {last:%A}") for x in snap.get("summary", [])[:4]]}
            if snap.get("date") == last.isoformat() else {},
            "days": by_day,
            "look_ahead": look_ahead(st, ev, world_m, t0["india"], t0["world"])}

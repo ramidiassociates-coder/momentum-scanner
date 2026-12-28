@@ -306,7 +306,7 @@ THEMES = [
     {"id": "trade", "topic": "🚢 Trade, tariffs & sanctions",
      "rx": r"tariffs?|trade (deal|pact|agreement|talks|war|truce|negotiations?)|\bftas?\b|free trade|\bceta\b|\bbta\b",
      "not": r"(power|electricity|telecom|mobile|gas|transmission|water|toll|feed-in|rail|metro|bus|airport|"
-            r"cable|dth) tariffs?|tariff (order|petition|plan|hike for (power|electricity))|data tariffs?",
+            r"cable|dth|ceiling|telecommunications?) tariffs?|\b(jio|airtel|vodafone|trai)\b|\btariffs?\b.{0,30}\b(mw|solar project)\b|tariff (order|petition|plan|hike for (power|electricity))|data tariffs?",
      "dirs": [("down", r"\b(signs?|signed|signing|seals?|sealed|conclud\w*|finali[sz]\w*|clears?|cleared|nod|"
                        r"approv\w*|cuts?|reduc\w*|lowers?|lowered|relief|remov\w*|exempt\w*|truce|rollback|"
                        r"rolls? back|pause[sd]?|eases?|eased|breakthrough|nears?|close to|wrap up|in place|"
@@ -355,6 +355,7 @@ THEMES = [
               "matter most for India, because India imports most of its oil.", [], []),
      }, "watch": ["refiners", "omc"]},
     {"id": "crude", "topic": "🛢️ Oil, gold & rupee", "rx": r"\bcrude\b|\bbrent\b|oil prices?|\bopec\+?|oil price",
+     "not": r"palm oil|edible oil|(crude|oil|gold) imports?",   # how much was bought, not the oil price
      "dirs": [("up", UP_W + r"|\b(output cut|production cut|supply cut)\b"),
               ("down", DOWN_W + r"|\b(pullback|slump\w*|glut|oversupply)\b"),
               ("hold", r"\b(stable|steady|flat|unchanged|range-?bound)\b")],
@@ -548,7 +549,28 @@ for _t in THEMES:
 
 MAYBE = re.compile(r"\b(may|might|likely|expected|expects?|could|seen|sees|plans?|planning|proposes?|proposed|proposal|"
                    r"draft|mulls?|considers?|weighs?|eyes|eyeing|mooted|set to|poll|ahead of|hopes?|looms?|nears?|talks|"
-                   r"negotiat\w*|close to|wants?|seeks?|pushes|presses)\b", re.I)
+                   r"negotiat\w*|close to|wants?|seeks?|pushes|presses|braces?|bets?|odds|wish ?list|look(s|ing)? (to|for)|"
+                   r"urges?|demands?|calls? for|in sight|predicts?|forecasts?|signals?)\b", re.I)
+# RBI rate decisions come in the first days of every second month (February, April, June...). A "RBI keeps / raises
+# repo rate" headline on any other day is an old story that a website published again (DD News did this on 27 Dec 2026
+# with three different decisions), and other rate headlines then are comments, not a new decision.
+RBI_DECISION = re.compile(r"\b(rbi|reserve bank)( of india)?('s)?( mpc| monetary policy committee)?\b[^,;]{0,25}\b(raises?|raised|"
+                          r"hikes?|hiked|cuts?|lowers?|slashes|reduces?|keeps?|kept|holds?|leaves?|maintains?|retains?|"
+                          r"announces?|increases?)\b.{0,40}\b(repo|policy|interest|key|lending)?\b.{0,12}\brates?\b|"
+                          r"repo rate (is |was )?(hiked|raised|increased|cut|reduced|lowered|kept|unchanged|retained)", re.I)
+MPC_STARTS = re.compile(r"\bmpc\b.{0,20}(meeting|meet) (begins|starts|kicks)", re.I)
+CRUDE_UP = re.compile(r"(crude|brent|oil)( oil)?( prices?)? (nears?|tops?|crosses|crossed|above|at|near|breaches|hovers? (near|above)|"
+                      r"stays? (high|above)|holds? above) (us)?\$\s?\d|(elevated|costlier|high|surging|rising|soaring) (crude|oil|brent)|"
+                      r"(crude|brent|oil)( oil)?( prices?)?,?( and| &)?( fiis?| fpis?| foreign)?( selling)? (weighs?|drags?)", re.I)
+# a move word that belongs to something else in the headline: "Sensex falls as crude...", "stocks slide as oil..."
+OTHER_SUBJECT = re.compile(r"\b(sensex|nifty|rupee|stocks?|shares?|markets?|equities|indices|index|bonds?|dalal street|gold|"
+                           r"silver)\b[\w\s,&'-]{0,25}$", re.I)
+
+
+def _rbi_season(when) -> bool:
+    """Is this date inside the days around an RBI policy decision (1st to 12th of an even month)?"""
+    t = pd.to_datetime(when, errors="coerce")
+    return pd.isna(t) or (t.month % 2 == 0 and t.day <= 12)
 # opinion pieces, explainers and tips that mention a theme word but are not news events
 NOT_NEWS = re.compile(r"\b(opinion|column|podcast|quiz|webinar|stocks? to buy|best .{0,20} to buy|"
                       r"how to (save|invest|read)|personal finance|mutual funds? to)\b", re.I)
@@ -569,11 +591,20 @@ NEAREST = {"crude", "rupee", "gold", "inflation", "growth"}
 
 def _direction(theme: dict, text: str) -> str:
     """The direction whose word appears first in the headline ('' if none)."""
+    if theme["id"] == "crude" and CRUDE_UP.search(text):
+        return "up"
+    if theme["id"] == "rupee" and re.search(r"(surrender|erase|pare|give|gave|trim)\w*( up)?( \w+)? gains?|under pressure|"
+                                            r"sustained pressure", text, re.I):
+        return "down"
     if theme["id"] in NEAREST:  # prices: the move word next to the thing that moved ("stocks up as oil retreats")
         m0 = theme["_rx"].search(text)
         best = None
         for d, rx in theme["_dirs"]:
             for m in rx.finditer(text):
+                if theme["id"] == "crude" and not re.match(r"\s+(global |us )?(crude|oil|brent)", text[m.end():], re.I):
+                    clause = re.split(r"\b(?:as|on|after|amid|while|tracking)\b|[;,]", text[:m.start()])[-1]
+                    if OTHER_SUBJECT.search(clause) and not theme["_rx"].search(clause):
+                        continue
                 # a word right after the subject ("oil prices retreat") beats one before it ("stocks higher as oil")
                 dist = m.start() - m0.end() if m.start() >= m0.end() else 25 + m0.start() - m.end()
                 if best is None or dist < best[0]:
@@ -642,8 +673,9 @@ def _event_part(h: str) -> str:
     return ": ".join(x for x in keep if x)
 
 
-def explain(headline: str, details: str = "") -> dict | None:
-    """Theme, direction and plain-language effects for one headline, or None if it isn't big-picture news."""
+def explain(headline: str, details: str = "", when=None) -> dict | None:
+    """Theme, direction and plain-language effects for one headline, or None if it isn't big-picture news.
+    when: the publishing time, used to tell a new RBI decision from an old one published again."""
     h = _event_part(re.sub(r"\s+", " ", str(headline or "")).strip().lstrip("| "))
     if not h or NOT_NEWS.search(h) or QUESTION.search(h) or "?" in str(headline):
         return None
@@ -660,6 +692,14 @@ def explain(headline: str, details: str = "") -> dict | None:
         if th.get("need_named") and not named:
             continue
         d = _direction(th, h)
+        if th["id"] == "rbi_policy" and when is not None and not _rbi_season(when):
+            if MPC_STARTS.search(h) or (RBI_DECISION.search(h) and not MAYBE.search(h)):
+                return None     # an old decision, published again
+            d = ""              # comment on rates, not a new decision
+        if th["id"] == "trade" and d == "down" and re.search(r"\b(impos(e|es|ed|ing)|slaps?)\b", h, re.I):
+            d = "up"            # "Trump signs order imposing 100% tariff"
+        if th["id"] == "gst" and re.search(r"evasion|arrest|prosecution|fraud|notices?|compliance|registration|refunds?", h, re.I):
+            d = ""              # GST law and enforcement, not a change in the tax rate
         if th["id"] == "gst" and re.search(r"collection|mop-?up|revenue", h, re.I):
             d = "coll_up" if d == "up" else "coll_down" if d == "down" else ""
         if th["id"] == "trade" and d != "up" and TRADE_STALL.search(h) and \
@@ -668,7 +708,7 @@ def explain(headline: str, details: str = "") -> dict | None:
         fx = th["fx"].get(d) if d else None
         if fx is None:
             # no clear direction: keep it only for themes where the news itself is the event (Budget, new rules)
-            if (th["dirs"] and th["id"] not in KEEP_UNCLEAR) or "" not in th["fx"]:
+            if (th["dirs"] and th["id"] not in KEEP_UNCLEAR and th["id"] != "rbi_policy") or "" not in th["fx"]:
                 continue
             d, fx = "", th["fx"][""]
         title, mood, simple, gain, lose = fx
@@ -677,15 +717,20 @@ def explain(headline: str, details: str = "") -> dict | None:
         watch_k = [] if (gain_k or lose_k) else _expand(th.get("watch", []), named)
         if NAMED in gain + lose and not named:
             simple += " (The headline does not name the product, so open the link to see which sector it is.)"
+        maybe = bool(MAYBE.search(h))
+        line = verdict(mood, gain_k, lose_k, watch_k)
+        if maybe and d and (gain_k or lose_k):   # a hope, forecast or request must not read like a done thing
+            simple = "Not final yet: this is a forecast, request or plan. If it happens, this is the usual effect. " + simple
+            line = line.replace(" Positive for", " If it happens: positive for").replace(" Negative for", " If it happens: negative for")
         return {"theme": th["id"], "topic": th["topic"], "direction": d, "title": title, "mood": mood,
-                "verdict": verdict(mood, gain_k, lose_k, watch_k), "simple": simple,
+                "verdict": line, "simple": simple,
                 "gain_sectors": " · ".join(SECTORS[k][0] for k in gain_k),
                 "gain_stocks": " ".join(_stocks(gain_k)),
                 "lose_sectors": " · ".join(SECTORS[k][0] for k in lose_k),
                 "lose_stocks": " ".join(_stocks(lose_k)),
                 "watch_sectors": " · ".join(SECTORS[k][0] for k in watch_k),
                 "watch_stocks": " ".join(_stocks(watch_k)),
-                "maybe": "yes" if MAYBE.search(h) else ""}
+                "maybe": "yes" if maybe else ""}
     return None
 
 
@@ -723,7 +768,7 @@ def _rss(url: str) -> list[dict]:
 
 
 def _row(published, source, headline, details, link, official=False, fx=None) -> dict | None:
-    fx = fx or explain(headline, details)
+    fx = fx or explain(headline, details, published or None)
     if not fx:
         return None
     return {"published": published, "source": source, "official": "yes" if official else "",
@@ -878,6 +923,19 @@ def merge(rows: list[dict], old: pd.DataFrame) -> pd.DataFrame:
     return out.sort_values(["when", "lead"], ascending=[False, False])[COLS + ["story", "lead"]]
 
 
+def reexplain(old: pd.DataFrame) -> pd.DataFrame:
+    """Headlines saved earlier are explained again with today's rules, so a corrected rule also corrects them."""
+    out = []
+    for r in old.to_dict("records"):
+        if r.get("official") != "yes":
+            fx = explain(r.get("headline", ""), r.get("details", ""), r.get("published") or None)
+            if not fx:
+                continue
+            r.update(fx)
+        out.append(r)
+    return pd.DataFrame(out, columns=old.columns)
+
+
 def build() -> pd.DataFrame:
     rows = []
     for fn in (rbi_official, fed_official, news_feeds):
@@ -888,6 +946,7 @@ def build() -> pd.DataFrame:
     try:
         old = pd.read_csv(OUT, dtype=str).fillna("")
         old = old.drop(columns=[c for c in ("story", "lead") if c in old.columns])
+        old = reexplain(old)
     except Exception:
         old = pd.DataFrame(columns=COLS)
     if not rows:
@@ -949,6 +1008,20 @@ def _selftest() -> None:
         ("GST registration cancellation to go automatic from Dec 1, refund streamlined", None, None),
         ("RBI hikes repo rate by 50 bps to 6%: What it means for your loans, EMIs and savings", "rbi_policy", "up"),
         ("Indian Stocks Edge Higher as Oil Prices Retreat", "crude", "down"),
+        ("Sensex falls, Nifty below 25,500 as crude oil nears $90", "crude", "up"),
+        ("Stock markets decline amid elevated crude oil prices, selling in PSU banks", "crude", "up"),
+        ("Sensex, Nifty Rebound as Crude Oil Retreats; Realty, Auto and PSU Banks Lead Gains", "crude", "down"),
+        ("'Will make our mines boom': Trump signs order imposing 100% tariff on anthracite coal imports", "trade", "up"),
+        ("Jio, Bharti Airtel look attractive at current valuations; 10% tariff hike likely: Axis Capital", None, None),
+        ("GST evasion cases against corporates hit 5-year high in FY26; Infosys among top 10", None, None),
+        ("Rupee Surrenders Early Gains as Rising Dollar Demand Weighs on Indian Currency", "rupee", "down"),
+    ]
+    dated = [   # RBI headlines: a new decision, an old one published again, and comments between two decisions
+        ("RBI raises repo rate by 50 basis points to 6%", "2026-12-04 10:30", "up"),
+        ("RBI raises repo rate by 50 basis points to 6% amid rising inflation", "2026-12-27 00:38", None),
+        ("RBI keeps repo rate unchanged at 5.25%, retains neutral policy stance", "2026-12-27 00:26", None),
+        ("RBI MPC meeting begins today; repo rate likely to remain unchanged", "2026-12-27 00:35", None),
+        ("Falling energy prices could limit RBI rate hikes, ICICI Bank report says", "2026-12-19 16:22", ""),
     ]
     bad = 0
     for h, theme, d in cases:
@@ -959,6 +1032,15 @@ def _selftest() -> None:
         print("OK " if ok else "BAD", got, "|", h)
         if fx and not ok:
             print("     ", fx["title"])
+    for h, when, d in dated:
+        fx = explain(h, "", when)
+        ok = (fx["direction"] if fx else None) == d
+        bad += not ok
+        print("OK " if ok else "BAD", fx and fx["direction"], "|", when, h)
+    fx = explain("Tax reforms gather pace; investors look to Budget 2027 for LTCG, STT relief")
+    if not fx or "If it happens" not in fx["verdict"]:
+        bad += 1
+        print("BAD a hoped-for tax cut must not read like a done one")
     fx = explain("Govt imposes anti-dumping duty on Chinese steel imports for five years")
     print("\nExample:", fx["title"], "|", fx["verdict"], "|", fx["gain_stocks"], "|", fx["simple"][:100])
     now = pd.Timestamp.now().floor("min")
