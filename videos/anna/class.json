@@ -1,5 +1,16 @@
 [
   {
+    "ep": 8,
+    "date": "2026-12-29",
+    "title": "What is an IPO?",
+    "summary": "Jai Veer wants to list Anna's chai stall as 'Chai Veer Limited'! Anna explains an IPO, a company's first sale of shares to the public: why companies raise money, the price band and lot, applying with UPI, the lucky draw when too many people apply, and why listing day can go up or down. Big picture: Indian IPOs raised a record of about ₹1.94 lakh crore in 2026.",
+    "files": {
+      "en": "videos/anna/class_ep08_en.mp4",
+      "te": "videos/anna/class_ep08_te.mp4",
+      "hi": "videos/anna/class_ep08_hi.mp4"
+    }
+  },
+  {
     "ep": 7,
     "date": "2026-12-27",
     "title": "Bulls and bears",
