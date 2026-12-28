@@ -2945,5 +2945,97 @@
 "verdict": "🟢 Acquisition / merger (small)",
 "analysis": "Amount about ₹607 Cr = 2.5% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
 "amount_cr": 606.76
+},
+"RVNL|Order win|2026-12-28 18:23": {
+"verdict": "🟢 Order win",
+"analysis": "Order value not stated in the filing."
+},
+"IOLCP|Legal case|2026-12-28 18:22": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹28 lakh = 0.0% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 0.28
+},
+"DMART|Tax / regulatory order|2026-12-28 18:17": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹11 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 10.55
+},
+"DRREDDY|Tax / regulatory order|2026-12-28 18:14": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"EDELWEISS|Acquisition / merger|2026-12-28 19:20": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"VOGL|Top executive quit|2026-12-28 19:08": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"VAML|Top executive quit|2026-12-28 18:45": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"PCJEWELLER|Fund raise|2026-12-28 18:26": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"FIBE|Acquisition / merger|2026-12-28 18:26": {
+"verdict": "🟢 Acquisition / merger (big)",
+"analysis": "Amount about ₹1,288 Cr = 29.2% of the company's yearly sales: big for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 1288.05
+},
+"GREENPLY|Tax / regulatory order|2026-12-28 18:24": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹2 Cr = 0.1% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 1.6
+},
+"HIMATSEIDE|Fund raise|2026-12-28 20:55": {
+"verdict": "🟢 Fund raise (meaningful)",
+"analysis": "Amount about ₹200 Cr = 8.1% of the company's yearly sales: meaningful for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+"amount_cr": 200.0
+},
+"DPSCLTD|Default / insolvency|2026-12-28 20:27": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"IRMENERGY|Acquisition / merger|2026-12-28 19:57": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"EPIGRAL|Acquisition / merger|2026-12-28 19:27": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹9 lakh = 0.0% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 0.09
+},
+"ACE Software Exports Ltd-$|Fund raise|2026-12-28 19:24": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"D & H India Ltd-$|Tax / regulatory order|2026-12-28 19:23": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"MAHLOG|Legal case|2026-12-28 19:21": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹56 lakh = 0.0% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 0.56
+},
+"BLUECLOUDS|Acquisition / merger|2026-12-28 21:50": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹8 Cr = 0.7% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 8.22
+},
+"UNOMINDA|Tax / regulatory order|2026-12-28 21:54": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"Zelio E Mobility Ltd|Regulator action|2026-12-28 22:48": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"RRKABEL|Tax / regulatory order|2026-12-28 23:05": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
 }
 }
