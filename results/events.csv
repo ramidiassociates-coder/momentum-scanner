@@ -1,12 +1,10 @@
 ticker,name,event,date
 DLF.NS,DLF Limited,Quarterly results,2027-01-14
 HDFCAMC.NS,HDFC Asset Management Company Limited,Quarterly results,2027-01-14
-ICICIBANK.NS,ICICI Bank Limited,Quarterly results,2027-01-14
 TECHM.NS,Tech Mahindra Limited,Quarterly results,2027-01-14
-FEDERALBNK.NS,The Federal Bank  Limited,Quarterly results,2027-01-14
 INDHOTEL.NS,The Indian Hotels Company Limited,Quarterly results,2027-01-14
 UNIONBANK.NS,Union Bank of India,Quarterly results,2027-01-14
-YESBANK.NS,Yes Bank Limited,Quarterly results,2027-01-16
+ICICIBANK.NS,ICICI Bank Limited,Quarterly results,2027-01-16
 BHEL.NS,Bharat Heavy Electricals Limited,Quarterly results,2027-01-19
 PERSISTENT.NS,Persistent Systems Limited,Quarterly results,2027-01-19
 PNB.NS,Punjab National Bank,Quarterly results,2027-01-19
@@ -33,18 +31,22 @@ PAYTM.NS,One 97 Communications Limited,Quarterly results,2027-01-28
 SUNPHARMA.NS,Sun Pharmaceutical Industries Limited,Quarterly results,2027-01-28
 TVSMOTOR.NS,TVS Motor Company Limited,Quarterly results,2027-01-28
 PHOENIXLTD.NS,The Phoenix Mills Limited,Quarterly results,2027-01-28
-BANKBARODA.NS,Bank of Baroda,Quarterly results,2027-01-29
 CHOLAFIN.NS,Cholamandalam Investment and Finance Company Limited,Quarterly results,2027-01-29
 GLENMARK.NS,Glenmark Pharmaceuticals Limited,Quarterly results,2027-01-29
 MARICO.NS,Marico Limited,Quarterly results,2027-01-29
+STARHEALTH.NS,Star Health and Allied Insurance Company Limited,Quarterly results,2027-01-29
 ABCAPITAL.NS,Aditya Birla Capital Limited,Quarterly results,2027-02-03
+BHARTIARTL.NS,Bharti Airtel Limited,Quarterly results,2027-02-03
 METROPOLIS.NS,Metropolis Healthcare Limited,Quarterly results,2027-02-03
 PIDILITIND.NS,Pidilite Industries Limited,Quarterly results,2027-02-03
 SIEMENS.NS,Siemens Limited,Quarterly results,2027-02-03
 SOLARINDS.NS,Solar Industries India Limited,Quarterly results,2027-02-03
 BAJAJHLDNG.NS,Bajaj Holdings & Investment Limited,Quarterly results,2027-02-04
+EMAMILTD.NS,Emami Limited,Quarterly results,2027-02-04
 NYKAA.NS,FSN E-Commerce Ventures Limited,Quarterly results,2027-02-04
-UNOMINDA.NS,UNO Minda Limited,Quarterly results,2027-02-04
+SBIN.NS,State Bank of India,Quarterly results,2027-02-04
+TIMKEN.NS,Timken India Limited,Quarterly results,2027-02-04
+TRENT.NS,Trent Limited,Quarterly results,2027-02-04
 BOSCHLTD.NS,Bosch Limited,Quarterly results,2027-02-05
 DIVISLAB.NS,Divi's Laboratories Limited,Quarterly results,2027-02-06
 NAVINFLUOR.NS,Navin Fluorine International Limited,Quarterly results,2027-02-08
@@ -54,7 +56,6 @@ APOLLOHOSP.NS,Apollo Hospitals Enterprise Limited,Quarterly results,2027-02-10
 EICHERMOT.NS,Eicher Motors Limited,Quarterly results,2027-02-10
 MOTHERSON.NS,Samvardhana Motherson International Limited,Quarterly results,2027-02-10
 TITAN.NS,Titan Company Limited,Quarterly results,2027-02-10
-FLUOROCHEM.NS,Gujarat Fluorochemicals Limited,Quarterly results,2027-02-11
 HAL.NS,Hindustan Aeronautics Limited,Quarterly results,2027-02-11
 M&M.NS,Mahindra & Mahindra Limited,Quarterly results,2027-02-11
 TORNTPHARM.NS,Torrent Pharmaceuticals Limited,Quarterly results,2027-02-12
