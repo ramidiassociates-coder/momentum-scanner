@@ -3052,11 +3052,6 @@
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
 },
-"TVSELECT|Legal case|2026-12-29 17:32": {
-"verdict": "🔵 Legal case",
-"analysis": "Amount about ₹8 Cr. A court case or dispute: it matters only if the amount or the business at stake is large.",
-"amount_cr": 7.82
-},
 "FOSECOIND|Acquisition / merger|2026-12-29 17:28": {
 "verdict": "🟢 Acquisition / merger",
 "analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
@@ -3069,9 +3064,26 @@
 "verdict": "🟢 Partnership / JV",
 "analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
 },
-"CLEANMAX|Acquisition / merger|2026-12-29 20:11": {
+"SK Minerals & Additives Ltd|Acquisition / merger|2026-12-29 20:42": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"WAAREEENER|Partnership / JV|2026-12-29 20:20": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"Shiva Granito Export Ltd|Fund raise|2026-12-29 20:16": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"CLEANMAX|Acquisition / merger|2026-12-29 20:42": {
 "verdict": "🟢 Acquisition / merger (small)",
 "analysis": "Amount about ₹2 Cr = 0.1% of the company's yearly sales: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
 "amount_cr": 2.5
+},
+"TVSELECT|Legal case|2026-12-29 20:44": {
+"verdict": "🔵 Legal case",
+"analysis": "Amount about ₹33 lakh. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 0.33
 }
 }
