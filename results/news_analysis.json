@@ -103,26 +103,6 @@
 "verdict": "🔴 Regulator action",
 "analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
 },
-"Kairosoft AI Solutions Ltd|Fund raise|2026-12-20 11:16": {
-"verdict": "🟢 Fund raise",
-"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
-},
-"Neelkanth Rockminerals Ltd|Fund raise|2026-12-20 17:36": {
-"verdict": "🟢 Fund raise",
-"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
-},
-"CEIGALL|Tax / regulatory order|2026-12-20 18:23": {
-"verdict": "🔵 Tax / regulatory order",
-"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
-},
-"AFFLE|Acquisition / merger|2026-12-20 19:56": {
-"verdict": "🟢 Acquisition / merger",
-"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
-},
-"PATANJALI|Bonus / split / buyback|2026-12-20 23:55": {
-"verdict": "🟢 Bonus / split / buyback",
-"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
-},
 "STEELXIND|New plant / capacity|2026-12-21 09:06": {
 "verdict": "🟢 New plant / capacity",
 "analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
@@ -3273,11 +3253,6 @@
 "analysis": "Amount about ₹85 Cr = 2.5% of the company's market value: small for its size. More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully.",
 "amount_cr": 85.0
 },
-"ICICIGI|Tax / regulatory order|2026-12-30 18:23": {
-"verdict": "🔵 Tax / regulatory order (small)",
-"analysis": "Amount about ₹2 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
-"amount_cr": 2.33
-},
 "GREENPOWER|New plant / capacity|2026-12-30 18:38": {
 "verdict": "🟢 New plant / capacity",
 "analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
@@ -3297,5 +3272,142 @@
 "MANKIND|Tax / regulatory order|2026-12-30 20:24": {
 "verdict": "🔵 Tax / regulatory order",
 "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"HEGAM|Order win|2026-12-30 20:39": {
+"order_cr": 25.76,
+"order_pct_sales": 1.3,
+"verdict": "⚪ Small order",
+"order_pct_mcap": 0.24,
+"analysis": "Order worth about ₹26 Cr = 1% of a year's sales (about 5 days of sales): small compared with the company's size: unlikely to move the stock by itself. It is 0.2% of the company's market value."
+},
+"ARE&M|Order win|2026-12-30 23:12": {
+"verdict": "🟢 Order win",
+"analysis": "Order value not stated in the filing."
+},
+"TALBROAUTO|Acquisition / merger|2026-12-30 21:09": {
+"verdict": "🟢 Acquisition / merger (meaningful)",
+"analysis": "Amount about ₹150 Cr = 5.5% of the company's market value: meaningful for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 150.0
+},
+"TALBROAUTO|Partnership / JV|2026-12-30 21:14": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
+},
+"EDELWEISS|Acquisition / merger|2026-12-30 21:24": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"SANDHAR|Regulator action|2026-12-30 21:28": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"SINTERCOM|Tax / regulatory order|2026-12-30 21:33": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹3 Cr = 2.4% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 2.55
+},
+"PRESTIGE|Acquisition / merger|2026-12-30 21:56": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"ADVANCE|Legal case|2026-12-30 22:12": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹2 Cr = 0.2% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 1.84
+},
+"PARASHLTH|Tax / regulatory order|2026-12-30 22:17": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹28 Cr = 1.4% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 28.08
+},
+"NTPCGREEN|New plant / capacity|2026-12-30 22:22": {
+"verdict": "🟢 New plant / capacity",
+"analysis": "More capacity means the company can sell more in the coming years; the benefit usually shows up 1-3 years later, once the plant is running fully."
+},
+"KIMS|Acquisition / merger|2026-12-30 22:26": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹40 Cr = 0.1% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 40.0
+},
+"BLUECLOUDS|Top executive quit|2026-12-30 22:34": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"LEMONTREE|Tax / regulatory order|2026-12-30 22:37": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹21 lakh = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 0.21
+},
+"ICICIGI|Tax / regulatory order|2026-12-30 23:17": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹19 Cr = 0.1% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 18.75
+},
+"MONOMARK|Results out|2026-12-30 12:44": {
+"verdict": "⚪ Not enough history to compare",
+"tone_hint": "info",
+"quarter": "Sep 2026",
+"sales_yoy": null,
+"profit_yoy": null,
+"sales_qoq": 28.2,
+"profit_qoq": 233.3,
+"margin": 9.0,
+"margin_prev_year": null,
+"analysis": "Sep 2026 quarter: sales up 28% and profit up 233% vs last quarter; vs last quarter: sales up 28%, profit up 233%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"MILEGEARS|Results out|2026-12-30 17:10": {
+"verdict": "⚪ Not enough history to compare",
+"tone_hint": "info",
+"quarter": "Sep 2026\n            \n            (S)",
+"sales_yoy": null,
+"profit_yoy": null,
+"sales_qoq": 0.4,
+"profit_qoq": -17.6,
+"margin": 20.0,
+"margin_prev_year": null,
+"analysis": "Sep 2026\n            \n            (S) quarter: sales up 0% and profit down 18% vs last quarter; vs last quarter: sales up 0%, profit down 18%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"UJINPHARMA|Results out|2026-12-30 17:22": {
+"verdict": "⚪ Not enough history to compare",
+"tone_hint": "info",
+"quarter": "Sep 2026",
+"sales_yoy": null,
+"profit_yoy": null,
+"sales_qoq": -0.3,
+"profit_qoq": 11.1,
+"margin": 3.6,
+"margin_prev_year": null,
+"analysis": "Sep 2026 quarter: sales down 0% and profit up 11% vs last quarter; vs last quarter: sales down 0%, profit up 11%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"JAINREC|Tax / regulatory order|2026-12-30 20:36": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹31 Cr = 0.3% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 31.38
+},
+"THOMASCOOK|Tax / regulatory order|2026-12-30 20:40": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹9 lakh = 0.0% of the company's market value: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 0.09
+},
+"HEXT|Acquisition / merger|2026-12-30 20:47": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"URAVIDEF|Acquisition / merger|2026-12-30 21:04": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"ARE&M|Tax / regulatory order|2026-12-30 23:17": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹7 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 7.31
+},
+"Conart Engineers Ltd-$|Acquisition / merger|2026-12-30 23:57": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"NDLVENTURE|Acquisition / merger|2026-12-31 00:12": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
 }
 }
