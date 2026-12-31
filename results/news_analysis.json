@@ -3902,5 +3902,37 @@
 "verdict": "🔵 Tax / regulatory order (small)",
 "analysis": "Amount about ₹26 Cr = 0.0% of the company's market value: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
 "amount_cr": 25.71
+},
+"Refex Renewables & Infrastructure Ltd|Tax / regulatory order|2026-12-31 17:49": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"Astron Paper & Board Mill Ltd|Default / insolvency|2026-12-31 17:47": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"Deepak Spinners Ltd-$|Acquisition / merger|2026-12-31 17:34": {
+"verdict": "🟢 Acquisition / merger",
+"analysis": "Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business."
+},
+"Padmanabh Industries Ltd|Top executive quit|2026-12-31 18:00": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"Vellora Impact Ltd|Fund raise|2026-12-31 19:07": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"Siti Networks Ltd|Default / insolvency|2026-12-31 18:40": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"Aar Shyam India Investment Company Ltd|Top executive quit|2026-12-31 19:24": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"CRYSTALCP|Partnership / JV|2026-12-31 21:13": {
+"verdict": "🟢 Partnership / JV",
+"analysis": "A tie-up can open new business, but MoUs are often non-binding: the real impact comes only if it turns into orders."
 }
 }
