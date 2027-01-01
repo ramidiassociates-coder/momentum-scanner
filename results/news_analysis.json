@@ -3969,5 +3969,79 @@
 "verdict": "🔵 Tax / regulatory order (small)",
 "analysis": "Amount about ₹34 lakh = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
 "amount_cr": 0.34
+},
+"RITES|Order win|2027-01-01 19:26": {
+"order_cr": 24.04,
+"order_pct_sales": 1.0,
+"verdict": "⚪ Small order",
+"analysis": "Order worth about ₹24 Cr = 1% of a year's sales (about 4 days of sales): small compared with the company's size: unlikely to move the stock by itself."
+},
+"ARSSBL|Order win|2027-01-01 17:59": {
+"verdict": "🟢 Order win",
+"analysis": "Order value not stated in the filing."
+},
+"ARSSBL|Tax / regulatory order|2027-01-01 18:02": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"EMMVEE|Tax / regulatory order|2027-01-01 17:49": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹38 Cr = 0.6% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 38.45
+},
+"EMMVEE|Regulator action|2027-01-01 17:49": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"GERMAN|Top executive quit|2027-01-01 19:15": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"MTEDUCARE|Default / insolvency|2027-01-01 19:04": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"MHRIL|Legal case|2027-01-01 18:48": {
+"verdict": "🔵 Legal case (small)",
+"analysis": "Amount about ₹36 Cr = 1.2% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+"amount_cr": 36.3
+},
+"SHUKRAMED|Fund raise|2027-01-01 18:45": {
+"verdict": "🟢 Fund raise (big)",
+"analysis": "Amount about ₹526 Cr = 465.9% of the company's yearly sales: big for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+"amount_cr": 526.5
+},
+"CAPTRUST|Fraud / forensic audit|2027-01-01 18:18": {
+"verdict": "🔴 Fraud / forensic audit",
+"analysis": "Serious: questions about whether the accounts can be trusted. Stocks often fall sharply."
+},
+"LAXMIDENTL|Approval / licence|2027-01-01 18:10": {
+"verdict": "🟢 Approval / licence",
+"analysis": "A needed approval removes a hurdle (for example, a US FDA nod lets a pharma plant keep or start selling in the US)."
+},
+"IXIGO|Regulator action|2027-01-01 19:29": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"Panth Infracon Ltd|Fund raise|2027-01-01 19:39": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"Hit Kit Global Solutions Ltd|Top executive quit|2027-01-01 19:48": {
+"verdict": "🔴 Top executive quit",
+"analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"SBIN|Tax / regulatory order|2027-01-01 20:37": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"PCJEWELLER|Fund raise|2027-01-01 20:46": {
+"verdict": "🟢 Fund raise",
+"analysis": "Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price."
+},
+"HONASA|Acquisition / merger|2027-01-01 21:12": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹85 Cr = 0.4% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 85.0
 }
 }
