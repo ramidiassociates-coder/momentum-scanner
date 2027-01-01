@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "updated": "2027-01-02 02:30",
+ "updated": "2027-01-02 03:54",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 4 Jan at 9:15 AM.",
@@ -21,7 +21,7 @@
   "📊 Last trading day (Friday, 1 Jan): a quiet day, the market was mostly flat.",
   "📈 Nifty 50 closed at 25,310 on Friday (+0.92% that day). Over the week it gained 0.1%, while small companies did worse (-1.6%).",
   "🌎 US markets at their last close: S&P 500 -0.9%, Nasdaq -1.0%.",
-  "📰 4 news items so far today. A quiet news day: nothing big for the market came out."
+  "📰 6 news items so far today. A quiet news day: nothing big for the market came out."
  ],
  "india_markets": [
   {
@@ -162,10 +162,22 @@
    ],
    "headlines": [
     {
+     "title": "SENSEX, NIFTY ERASE OPENING LOSSES, END FLAT ON FIRST TRADING OF 2027 AMID GEOPOLITICAL CONCERNS, ELEVATED CRUDE | The Business Guardian - newspaper",
+     "source": "Magzter",
+     "time": "03:48",
+     "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPNUNvbW00MUswUFcxR2M2WWlkS2Y3TE5Td1I5TmFNWWYwQkJoQnU2VC01SDdGZFRHOGZEU0hrd3pRaWpGcFQtdl90UmlCUVV6M2I2OVlYbmJEYkFrZHZHR19ySlhDSkEwbldXMTJ5MXJqNE10Zm92QlpPa25Vc2kxUFBWOWZ2eEpfMm0zdzVUeFo0YzhkSFlPSG1FQ2Q2NHFWWktWUm05aVQta2toNDE4ejF6OEFscFpKR0NRQVotZFVWRUZpVmRSbXZyVGJ1aDRJTGNtanBNbHRaTmxlVUpOdzlDVkVpb2RXaGdzUE9oNUNHMkI5QUM3UlIyMF9Ua0Ruc2Jr?oc=5"
+    },
+    {
      "title": "Nifty 50 falls 0.14% as oil surge clouds 2027 market start",
      "source": "Multibagg AI",
      "time": "01:08",
      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaklZY09KR3lmSWRQbzJ6TzZyU3MzUEkyVW1lWUZHR3NqRG1HUjVrWDBhOFdBVkEwMm1PSklmeTVxUGVDTE9uT3FjYXVYX3YxY3h4U0dHT0ZLRGZSME5YWUpFMk9rblZCVlpEaTJiek9LbkZVZzhzRUtzR2JPWkQtV2xn?oc=5"
+    },
+    {
+     "title": "Bulls see Nifty revival in 2027 as earnings, domestic demand and capex improve",
+     "source": "Informist",
+     "time": "00:31",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdGwzdmNCMERqVnJSbEM0eVhFcFlqSjVzNGhxNEJwRGlsREFXMHBOZkYxRVU5QktUcGNpVHphZWM2b0s2LXdnTXYtbTBTSnVFVHdYSGUyVDRPNmh3V2YwVDRmOGg1NTBHZ3FsYlEwZFVPVUNpQ2stQkRqa0NGTFpGWDhMVEY1aDkwWTMyWFdZbkRCa0xyZHB3UVM0SjIxTjNrNnUySWhUQmpYS2NUSjRCc1k2akJvc0VYY2oyQ0RmTQ?oc=5"
     }
    ]
   }
