@@ -3621,12 +3621,6 @@
 "verdict": "🟢 Big order",
 "analysis": "Order worth about ₹601 Cr = 16% of a year's sales (about 1.9 months of sales): a meaningful win: can lift sales and profit noticeably."
 },
-"RVNL|Order win|2027-01-01 13:08": {
-"order_cr": 6.08,
-"order_pct_sales": 0.0,
-"verdict": "⚪ Small order",
-"analysis": "Order worth about ₹6 Cr = 0% of a year's sales (about less than 3 days of sales): small compared with the company's size: unlikely to move the stock by itself."
-},
 "CANHLIFE|Order win|2027-01-01 13:05": {
 "verdict": "🟢 Order win",
 "analysis": "Order value not stated in the filing."
@@ -3890,5 +3884,90 @@
 "Sellwin Traders Ltd|Top executive quit|2027-01-01 16:16": {
 "verdict": "🔴 Top executive quit",
 "analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given."
+},
+"RVNL|Order win|2027-01-01 17:37": {
+"order_cr": 614.05,
+"order_pct_sales": 3.0,
+"verdict": "🟢 Medium order",
+"analysis": "Order worth about ₹614 Cr = 3% of a year's sales (about 11 days of sales): a useful win: adds to the order book but won't change the picture alone."
+},
+"GNFC|Order win|2027-01-01 16:56": {
+"order_cr": 177.39,
+"order_pct_sales": 1.9,
+"verdict": "⚪ Small order",
+"analysis": "Order worth about ₹177 Cr = 2% of a year's sales (about 7 days of sales): small compared with the company's size: unlikely to move the stock by itself."
+},
+"IRCON|Order win|2027-01-01 16:45": {
+"order_cr": 919.63,
+"order_pct_sales": 9.6,
+"verdict": "🟢 Medium order",
+"analysis": "Order worth about ₹920 Cr = 10% of a year's sales (about 1.2 months of sales): a useful win: adds to the order book but won't change the picture alone."
+},
+"HEGAM|Strong results|2027-01-01 14:42": {
+"verdict": "🟢 Strong: sales and profit both up well",
+"tone_hint": "positive",
+"quarter": "Sep 2026",
+"sales_yoy": 144.3,
+"profit_yoy": 58.5,
+"sales_qoq": 45.3,
+"profit_qoq": 97.4,
+"margin": 46.0,
+"margin_prev_year": 45.0,
+"analysis": "Sep 2026 quarter vs a year ago: sales up 144%, net profit up 59%; operating margin 46% (was 45%); vs last quarter: sales up 45%, profit up 97%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"Kairosoft AI Solutions Ltd|Regulator action|2027-01-01 16:44": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"LICHSGFIN|Regulator action|2027-01-01 16:35": {
+"verdict": "🔴 Regulator action",
+"analysis": "A regulator has acted against the company or its people: can bring penalties or restrictions."
+},
+"JENBURPH|Bonus / split / buyback|2027-01-01 16:33": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"DCW|Bonus / split / buyback|2027-01-01 17:33": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"SUPRIYA|Bonus / split / buyback|2027-01-01 17:21": {
+"verdict": "🟢 Bonus / split / buyback",
+"analysis": "A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers."
+},
+"BRNL|Tax / regulatory order|2027-01-01 17:10": {
+"verdict": "🔵 Tax / regulatory order",
+"analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal."
+},
+"PBA Infrastructure Ltd|Default / insolvency|2027-01-01 17:10": {
+"verdict": "🔴 Default / insolvency",
+"analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency."
+},
+"CRAFTSMAN|Acquisition / merger|2027-01-01 16:58": {
+"verdict": "🟢 Acquisition / merger (small)",
+"analysis": "Amount about ₹150 Cr = 0.4% of the company's market value: small for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+"amount_cr": 150.0
+},
+"LICHSGFIN|Tax / regulatory order|2027-01-01 16:57": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹5 Cr = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 4.73
+},
+"SRGHFL|Weak results|2026-12-31 21:39": {
+"verdict": "🔴 Weak: slipped into a loss",
+"tone_hint": "negative",
+"quarter": "Sep 2026\n            \n            (S)",
+"sales_yoy": -37.5,
+"profit_yoy": -1900.0,
+"sales_qoq": -44.4,
+"profit_qoq": -1900.0,
+"margin": -520.0,
+"margin_prev_year": 23.0,
+"analysis": "Sep 2026\n            \n            (S) quarter: loss ₹144 Cr (a year ago profit ₹8.0 Cr), sales down 38%; operating margin -520% (was 23%): less profit on each ₹100 of sales; vs last quarter: sales down 44%. Compared with the company's own past numbers (free analyst estimates aren't available), not with what the market expected."
+},
+"GAEL|Tax / regulatory order|2027-01-01 17:36": {
+"verdict": "🔵 Tax / regulatory order (small)",
+"analysis": "Amount about ₹34 lakh = 0.0% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+"amount_cr": 0.34
 }
 }
