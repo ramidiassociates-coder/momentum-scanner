@@ -1,5 +1,16 @@
 [
   {
+    "ep": 9,
+    "date": "2027-01-03",
+    "title": "What is SEBI?",
+    "summary": "Jai Veer is at cricket practice, so it's Aasha and Anna! SEBI is the stock market's umpire: set up in 1988 with legal powers from 1992, it makes rules for companies, brokers, exchanges and mutual funds, checks IPO papers and punishes cheating. It keeps the game fair but never promises profit. Safety tip: beware of 'sure-shot tips' and 'double money' promises, and check whether an adviser is SEBI-registered.",
+    "files": {
+      "en": "videos/anna/class_ep09_en.mp4",
+      "te": "videos/anna/class_ep09_te.mp4",
+      "hi": "videos/anna/class_ep09_hi.mp4"
+    }
+  },
+  {
     "ep": 8,
     "date": "2026-12-29",
     "title": "What is an IPO?",

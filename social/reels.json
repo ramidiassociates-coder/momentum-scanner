@@ -317,5 +317,33 @@
     "wa_caption": "Jai Veer Anna ki chai ki dukaan ka IPO! \"Chai Veer Limited\" 😂 IPO kya hai? Anna batate hain. Full episode 👉",
     "cover_kicker": "EPISODE 8 · HINDI",
     "cover_title": "IPO kya hai?"
+  },
+  {
+    "id": "2027-01-03-midday-ep09-te",
+    "date": "2027-01-03",
+    "kind": "daily",
+    "slot": "midday",
+    "lang": "te",
+    "file": "videos/anna/class_ep09_te.mp4",
+    "caption": "Anna's Class, Episode 9: SEBI ante enti? 🧑‍⚖️ | Telugu\n\nEe roju Jai Veer cricket practice lo, Aasha matrame! Anna cricket umpire tho explain chesadu:\n✅ SEBI = stock market umpire\n✅ Rules pedutundi, companies/brokers ni choostundi, mosam chesthe shiksha (1988 nundi)\n✅ SEBI aata ni fair ga unchutundi, kaani laabham guarantee cheyyadu\n⚠️ \"Sure-shot tips\", \"dabbu double\" promises tho jaagratta! Adviser SEBI-registered aa ani check cheyyandi\n🙏 Mana page SEBI-registered kaadu, anduke manam nerpistaam matrame\n\n📤 Friend ki pampandi, vaallani kooda safe ga unchandi\n\nNext: \"Mutual fund ante enti?\" Follow avvandi!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #ShareMarketTelugu #SEBI #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep09_te.mp4",
+    "wa_caption": "Stock market umpire evaru? 🏏 SEBI ante enti, sure-shot tips tho jaagratta! Anna chepthadu. Full episode 👉",
+    "cover_kicker": "EPISODE 9 · TELUGU",
+    "cover_title": "SEBI ante enti?"
+  },
+  {
+    "id": "2027-01-03-daily-ep09-hi",
+    "date": "2027-01-03",
+    "kind": "daily",
+    "slot": "main",
+    "lang": "hi",
+    "file": "videos/anna/class_ep09_hi.mp4",
+    "caption": "Anna's Class, Episode 9: SEBI kya hai? 🧑‍⚖️ | Hindi\n\nAaj Jai Veer cricket practice par, sirf Aasha! Anna ne cricket umpire se samjhaaya:\n✅ SEBI = stock market ka umpire\n✅ Niyam banaata hai, companies/brokers par nazar, dhokhe par saza (1988 se)\n✅ SEBI khel ko imaandaar rakhta hai, par munaafe ka vaada nahi karta\n⚠️ \"Sure-shot tips\" aur \"paisa double\" se saavdhaan! Adviser SEBI-registered hai ya nahi, check kijiye\n🙏 Hamara page SEBI-registered nahi hai, isliye hum sirf sikhaate hain\n\n📤 Dost ko bhejiye, unhe bhi safe rakhiye\n\nAgla: \"Mutual fund kya hai?\" Follow kijiye!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketHindi #ShareMarketHindi #SEBI #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep09_hi.mp4",
+    "wa_caption": "Stock market ka umpire kaun? 🏏 SEBI kya hai, aur sure-shot tips se saavdhaan! Anna batate hain. Full episode 👉",
+    "cover_kicker": "EPISODE 9 · HINDI",
+    "cover_title": "SEBI kya hai?"
   }
 ]
