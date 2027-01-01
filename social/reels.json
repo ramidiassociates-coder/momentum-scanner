@@ -319,6 +319,34 @@
     "cover_title": "IPO kya hai?"
   },
   {
+    "id": "2027-01-02-midday-weekend-w4-te",
+    "date": "2027-01-02",
+    "kind": "weekend",
+    "slot": "midday",
+    "lang": "te",
+    "file": "videos/anna/2026-12-31_te.mp4",
+    "caption": "New Year Weekend Masala 🎆 | 28–31 Dec 2026 + 2026 recap | Telugu\n\nHappy New Year! 2026 oka roller coaster 🎢\n📊 Chivari vaaram: Nifty 25,280 → 25,310, daadaapu flat\n📉 Budhavaaram −196 (banks, US rate bhayam) · 📈 Guruvaaram +0.9% (metals +2.2%)\n🎢 2026: record 26,329 (2 Jan) → low 22,232 (8 Oct) → November +13.4%\n📅 2026 result: sumaaru −3%, 2015 tarvaata modati nashtam samvatsaram\n💡 Anna lesson: erra samvatsaraalu vastaayi, zoom out, opika. 2027 evaru cheppaleru!\n\n💬 Mee New Year resolution enti? Comment cheyyandi!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #ShareMarketTelugu #Nifty50 #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/weekend_2027-01-02_te.mp4",
+    "wa_caption": "2026 oka roller coaster! 🎢 Record nundi 16% patanam, malli jump. Samvatsaram ela mugisindi? New Year Weekend Masala 👉",
+    "cover_kicker": "WEEKEND MASALA · 28–31 DEC · TELUGU",
+    "cover_title": "2026: Roller Coaster Samvatsaram!"
+  },
+  {
+    "id": "2027-01-02-weekend-w4-hi",
+    "date": "2027-01-02",
+    "kind": "weekend",
+    "slot": "main",
+    "lang": "hi",
+    "file": "videos/anna/2026-12-31_hi.mp4",
+    "caption": "New Year Weekend Masala 🎆 | 28–31 Dec 2026 + 2026 recap | Hindi\n\nHappy New Year! 2026 ek roller coaster tha 🎢\n📊 Aakhri hafta: Nifty 25,280 → 25,310, lagbhag seedha\n📉 Budhvaar −196 (banks, US rate ka darr) · 📈 Guruvaar +0.9% (metals +2.2%)\n🎢 2026: record 26,329 (2 Jan) → low 22,232 (8 Oct) → November +13.4%\n📅 2026 ka nateeja: lagbhag −3%, 2015 ke baad pehla ghaate ka saal\n💡 Anna ki seekh: laal saal bhi aate hain, zoom out, dhairya. 2027 koi nahi bata sakta!\n\n💬 Aapka New Year resolution kya hai? Comment kijiye!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketHindi #ShareMarketHindi #Nifty50 #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/weekend_2027-01-02_hi.mp4",
+    "wa_caption": "2026 ek roller coaster tha! 🎢 Record se 16% giraavat, phir chhalaang. Saal kaise khatam hua? New Year Weekend Masala 👉",
+    "cover_kicker": "WEEKEND MASALA · 28–31 DEC · HINDI",
+    "cover_title": "2026: Roller Coaster Saal!"
+  },
+  {
     "id": "2027-01-03-midday-ep09-te",
     "date": "2027-01-03",
     "kind": "daily",
