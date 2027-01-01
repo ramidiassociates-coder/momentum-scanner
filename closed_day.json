@@ -1,0 +1,179 @@
+{
+ "date": "2027-01-02",
+ "updated": "2027-01-02 02:30",
+ "reason": "Saturday",
+ "title": "Market holiday today: it is Saturday",
+ "line": "NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 4 Jan at 9:15 AM.",
+ "last_trading_day": "2027-01-01",
+ "next_trading_day": "2027-01-04",
+ "stretch": [
+  [
+   "2027-01-02",
+   "Saturday"
+  ],
+  [
+   "2027-01-03",
+   "Sunday"
+  ]
+ ],
+ "summary": [
+  "🏖️ NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 4 Jan at 9:15 AM.",
+  "📊 Last trading day (Friday, 1 Jan): a quiet day, the market was mostly flat.",
+  "📈 Nifty 50 closed at 25,310 on Friday (+0.92% that day). Over the week it gained 0.1%, while small companies did worse (-1.6%).",
+  "🌎 US markets at their last close: S&P 500 -0.9%, Nasdaq -1.0%.",
+  "📰 4 news items so far today. A quiet news day: nothing big for the market came out."
+ ],
+ "india_markets": [
+  {
+   "name": "Nifty 50",
+   "level": 25309.900390625,
+   "day": 0.009220990619433378,
+   "week": 0.0011669118979198423,
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Sensex",
+   "level": 82249.1875,
+   "day": 0.008617982357058462,
+   "week": 0.0008516068827479906,
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Bank Nifty",
+   "level": 62959.55078125,
+   "day": 0.004885629862631635,
+   "week": -0.00027868512228346187,
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Smallcaps (ETF)",
+   "level": 177.4600067138672,
+   "day": 0.004585410955957769,
+   "week": -0.015915239217245247,
+   "date": "2026-12-31"
+  }
+ ],
+ "world_markets": [
+  {
+   "name": "US: S&P 500",
+   "level": 7265.60986328125,
+   "day": -0.008979147159510537,
+   "week": -0.02224759331460402,
+   "date": "2026-12-31"
+  },
+  {
+   "name": "US: Nasdaq",
+   "level": 24493.169921875,
+   "day": -0.009569434295702561,
+   "week": -0.027552956884249524,
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Japan (Nikkei)",
+   "level": 61060.4609375,
+   "day": 0.005014373947141326,
+   "week": 0.013535087497479337,
+   "date": "2026-12-30"
+  },
+  {
+   "name": "Hong Kong (Hang Seng)",
+   "level": 22773.48046875,
+   "day": 0.0021858095398454847,
+   "week": 0.0033514974605617365,
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Brent crude",
+   "level": 90.33000183105469,
+   "day": 0.037917994921802034,
+   "week": -0.005176224723640321,
+   "date": "2026-12-31"
+  },
+  {
+   "name": "Gold",
+   "level": 3596.699951171875,
+   "day": 0.01785710090892212,
+   "week": -0.013711026591023079,
+   "date": "2026-12-31"
+  },
+  {
+   "name": "US dollar in ₹",
+   "level": 93.55500030517578,
+   "day": -0.0013481559362146234,
+   "week": 0.007603757597430594,
+   "date": "2027-01-01"
+  }
+ ],
+ "last_day": {
+  "headline": "😐 A quiet day: the market ended mostly flat on Friday",
+  "summary": [
+   "Nifty 50 closed -0.14% and Sensex -0.02%.",
+   "493 of 1,230 stocks fell and 737 rose; 11 fell 5% or more and 42 rose 5% or more.",
+   "Fell most: Services -1.2%, Oil Gas & Consumable Fuels -0.5%, Metals & Mining -0.4%.",
+   "Rose most: Auto Parts +3.1%, Drug Manufacturers - Specialty & Generic +2.5%, Textile Manufacturing +2.3%."
+  ]
+ },
+ "days": [
+  {
+   "date": "2027-01-02",
+   "label": "Saturday, 2 Jan",
+   "reason": "Saturday",
+   "mood": "quiet",
+   "mood_line": "A quiet news day: nothing big for the market came out.",
+   "india": [],
+   "world": [],
+   "company": [
+    {
+     "symbol": "STYLEBAAZA",
+     "company": "Baazar Style Retail Ltd",
+     "tone": "positive",
+     "what": "Bonus / split / buyback",
+     "headline": "Corporate Action-Intimation of Sub division / Stock Split",
+     "verdict": "🟢 Bonus / split / buyback (big)",
+     "analysis": "Amount about ₹400 Cr = 11.0% of the company's market value: big for its size. A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers.",
+     "time": "00:17",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fc4d627a-364e-4b5b-9fab-d1fe563704ed.pdf"
+    },
+    {
+     "symbol": "STYLEBAAZA",
+     "company": "Baazar Style Retail Ltd",
+     "tone": "positive",
+     "what": "Acquisition / merger",
+     "headline": "Acquisition",
+     "verdict": "🟢 Acquisition / merger (big)",
+     "analysis": "Amount about ₹400 Cr = 11.0% of the company's market value: big for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
+     "time": "00:12",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9b73d112-ed7a-4fb2-a728-a302d0091852.pdf"
+    },
+    {
+     "symbol": "STYLEBAAZA",
+     "company": "Baazar Style Retail Ltd",
+     "tone": "positive",
+     "what": "Fund raise",
+     "headline": "Preferential Issue",
+     "verdict": "🟢 Fund raise (big)",
+     "analysis": "Amount about ₹400 Cr = 11.0% of the company's market value: big for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
+     "time": "00:00",
+     "source": "BSE filing",
+     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a649493b-3dde-4947-8c12-3f2f621a21bb.pdf"
+    }
+   ],
+   "headlines": [
+    {
+     "title": "Nifty 50 falls 0.14% as oil surge clouds 2027 market start",
+     "source": "Multibagg AI",
+     "time": "01:08",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaklZY09KR3lmSWRQbzJ6TzZyU3MzUEkyVW1lWUZHR3NqRG1HUjVrWDBhOFdBVkEwMm1PSklmeTVxUGVDTE9uT3FjYXVYX3YxY3h4U0dHT0ZLRGZSME5YWUpFMk9rblZCVlpEaTJiek9LbkZVZzhzRUtzR2JPWkQtV2xn?oc=5"
+    }
+   ]
+  }
+ ],
+ "look_ahead": [
+  "📅 The market opens Monday, 4 Jan at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
+  "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
+  "🇺🇸 The US market (S&P 500) fell 0.9% at its last close. Indian shares often take a weak cue from that, but it is a hint, not a rule.",
+  "Educational only, not investment advice."
+ ]
+}
