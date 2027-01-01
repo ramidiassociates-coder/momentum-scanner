@@ -289,5 +289,33 @@
     "wa_caption": "Jai Veer bull, Aasha bear! 🐂🐻 Kya ye December bear market hai? Anna batate hain. Full episode 👉",
     "cover_kicker": "EPISODE 7 · HINDI",
     "cover_title": "Bull aur bear kya hain?"
+  },
+  {
+    "id": "2026-12-29-midday-ep08-te",
+    "date": "2026-12-29",
+    "kind": "daily",
+    "slot": "midday",
+    "lang": "te",
+    "file": "videos/anna/class_ep08_te.mp4",
+    "caption": "Anna's Class, Episode 8: IPO ante enti? 🔔 | Telugu\n\nJai Veer Anna chai stall ki IPO cheyyalanukunnadu: \"Chai Veer Limited\"! 😂 Anna simple ga explain chesadu:\n✅ IPO = company modatisaari public ki shares ammadam\n✅ Price band, minimum lot, broker/bank app lo UPI tho apply\n✅ Ekkuva mandi apply chesthe lucky draw, andariki shares raavu\n✅ Listing roju dhara paiki leda kindaki, FY26 lo average listing laabham ~7% matrame\n🇮🇳 2026 lo IPOs dwaaraa record ~₹1.94 lakh crore\n\n📤 Share market nerchukovali anukune friend ki ee video pampandi\n💬 Comment cheyyandi: Chai Veer Ltd share kontaaraa? 😄\n\nNext: \"SEBI ante enti?\" Follow avvandi!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #ShareMarketTelugu #IPO #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep08_te.mp4",
+    "wa_caption": "Jai Veer Anna chai stall ki IPO! \"Chai Veer Limited\" 😂 IPO ante enti? Anna chepthadu. Full episode 👉",
+    "cover_kicker": "EPISODE 8 · TELUGU",
+    "cover_title": "IPO ante enti?"
+  },
+  {
+    "id": "2026-12-29-daily-ep08-hi",
+    "date": "2026-12-29",
+    "kind": "daily",
+    "slot": "main",
+    "lang": "hi",
+    "file": "videos/anna/class_ep08_hi.mp4",
+    "caption": "Anna's Class, Episode 8: IPO kya hai? 🔔 | Hindi\n\nJai Veer Anna ki chai ki dukaan ka IPO karna chahta hai: \"Chai Veer Limited\"! 😂 Anna ne aasaan bhasha mein samjhaaya:\n✅ IPO = company ka public ko pehli baar share bechna\n✅ Price band, minimum lot, broker/bank app se UPI ke saath apply\n✅ Zyaada log apply karein toh lucky draw, sabko share nahi milte\n✅ Listing ke din daam upar ya neeche, FY26 mein average listing faayda sirf ~7%\n🇮🇳 2026 mein IPO se record ~₹1.94 lakh crore\n\n📤 Share market seekhna chahne wale dost ko ye video bhejiye\n💬 Comment kijiye: Chai Veer Ltd ka share lenge? 😄\n\nAgla: \"SEBI kya hai?\" Follow kijiye!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketHindi #ShareMarketHindi #IPO #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep08_hi.mp4",
+    "wa_caption": "Jai Veer Anna ki chai ki dukaan ka IPO! \"Chai Veer Limited\" 😂 IPO kya hai? Anna batate hain. Full episode 👉",
+    "cover_kicker": "EPISODE 8 · HINDI",
+    "cover_title": "IPO kya hai?"
   }
 ]
