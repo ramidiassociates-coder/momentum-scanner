@@ -373,5 +373,33 @@
     "wa_caption": "Stock market ka umpire kaun? 🏏 SEBI kya hai, aur sure-shot tips se saavdhaan! Anna batate hain. Full episode 👉",
     "cover_kicker": "EPISODE 9 · HINDI",
     "cover_title": "SEBI kya hai?"
+  },
+  {
+    "id": "2027-01-04-midday-ep10-te",
+    "date": "2027-01-04",
+    "kind": "daily",
+    "slot": "midday",
+    "lang": "te",
+    "file": "videos/anna/class_ep10_te.mp4",
+    "caption": "Anna's Class, Episode 10: Mutual fund ante enti? 🧺 | Telugu\n\nJai Veer cricket nundi vachhesaadu! 🏏 Anna pandla buttha tho explain chesadu:\n✅ Mutual fund = chaala mandi dabbu okate butthalo\n✅ Fund manager aa dabbu tho chaala companies shares kontaaru, chinna yearly fees\n✅ SIP = prathi nela chinna mottham, hundi lo ₹500 laaga\n🇮🇳 Nov 2026: sumaaru 10 crore SIP accounts, okka nela lo ₹31,965 crore (AMFI)\n⚠️ Returns guarantee kaadu, equity funds kooda padavachu\n\n📤 Friend ki pampandi\n💬 Comment cheyyandi: meeru SIP gurinchi vinnaaraa?\n\nNext: \"Inflation ante enti?\" Follow avvandi!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketTelugu #MutualFunds #SIP #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep10_te.mp4",
+    "wa_caption": "Mutual fund ante enti? 🧺 Pandla buttha tho Anna simple ga chepthadu, Jai Veer kooda vachhesaadu! Full episode 👉",
+    "cover_kicker": "EPISODE 10 · TELUGU",
+    "cover_title": "Mutual fund ante enti?"
+  },
+  {
+    "id": "2027-01-04-daily-ep10-hi",
+    "date": "2027-01-04",
+    "kind": "daily",
+    "slot": "main",
+    "lang": "hi",
+    "file": "videos/anna/class_ep10_hi.mp4",
+    "caption": "Anna's Class, Episode 10: Mutual fund kya hai? 🧺 | Hindi\n\nJai Veer cricket se wapas! 🏏 Anna ne phalon ki tokri se samjhaaya:\n✅ Mutual fund = bahut logon ka paisa ek tokri mein\n✅ Fund manager us paise se kai companies ke share khareedta hai, chhoti yearly fees\n✅ SIP = har mahine chhoti rakam, gullak mein ₹500 jaisa\n🇮🇳 Nov 2026: lagbhag 10 crore SIP accounts, ek mahine mein ₹31,965 crore (AMFI)\n⚠️ Return pakka nahi, equity funds bhi gir sakte hain\n\n📤 Dost ko bhejiye\n💬 Comment kijiye: kya aapne SIP ke baare mein suna hai?\n\nAgla: \"Mehngai kya hai?\" Follow kijiye!\n\nLearning only, not investment advice. We are not SEBI-registered advisers.\n\n#StockMarketHindi #MutualFunds #SIP #FinancialLiteracy #AashaSignals",
+    "approved": true,
+    "teaser": "videos/anna/teasers/ep10_hi.mp4",
+    "wa_caption": "Mutual fund kya hai? 🧺 Phalon ki tokri se Anna aasaan bhasha mein samjhaate hain, Jai Veer bhi wapas! Full episode 👉",
+    "cover_kicker": "EPISODE 10 · HINDI",
+    "cover_title": "Mutual fund kya hai?"
   }
 ]
