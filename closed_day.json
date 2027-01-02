@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "updated": "2027-01-02 17:15",
+ "updated": "2027-01-02 20:15",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 4 Jan at 9:15 AM.",
@@ -21,7 +21,7 @@
   "📊 Last trading day (Friday, 1 Jan): a quiet day, the market was mostly flat.",
   "📈 Nifty 50 closed at 25,276 on Friday (-0.14% that day). Over the week it lost 0.0%, while small companies did worse (-1.4%).",
   "🌎 US markets at their last close: S&P 500 -0.9%, Nasdaq -1.0%.",
-  "📰 43 news items so far today. Most of the news looks worrying for the market."
+  "📰 50 news items so far today. Most of the news looks worrying for the market."
  ],
  "india_markets": [
   {
@@ -122,6 +122,36 @@
    "mood_line": "Most of the news looks worrying for the market.",
    "india": [
     {
+     "headline": "El Nino: AP to provide cattle feed at 75% subsidy in drought-hit districts",
+     "topic": "🌾 Monsoon & farming",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Bad for: Tractors & rural demand, Fertilisers & agri inputs, FMCG (daily-use goods)",
+     "simple": "Weak or late rains can hurt crops and farmers' incomes, so rural buying of tractors, two-wheelers and daily-use goods can slow, and food prices can rise (higher inflation).",
+     "time": "18:37",
+     "source": "BusinessLine",
+     "link": "https://www.thehindubusinessline.com/economy/agri-business/el-nino-ap-to-provide-cattle-feed-at-75-subsidy-in-drought-hit-districts/article71883499.ece"
+    },
+    {
+     "headline": "FIIs become net buyers with Rs 64.7 billion inflows, DIIs sustain December buying momentum",
+     "topic": "💸 Foreign investors (FII/FPI)",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Banks, IT services",
+     "simple": "Foreign investors (FIIs/FPIs) are putting money into Indian shares. They own a big part of India's largest companies, so their buying usually lifts the Nifty and Sensex, especially large banks and IT companies, and supports the rupee.",
+     "time": "17:19",
+     "source": "The Tribune",
+     "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQbEZKQlZIYzNhUXVOM3I1dDg5RkZFejBnTVRaODdfVF9uRkRRWkVCRm1QUWl3cV9pbElJaHl5elNLd0ZXYmxTdGNBQWowdjNTMlZIRGszS1NPVDIwamRCNHZYSVFqMFE1Z3dHWjN2bjNGZnNmWGJtOE5vd3VTYnZGSkgwSktGbWpBYVgtRmQ4bHp4WXg1UGkwNU5TWnZtRnp3LUxBYkpMckJCNUJKa1RTaXBvVDRGSVp2YWNOdnRDVVUxcUh6YmRQa1Jmd2lVVnVrellUZ0REVjBwNnhiT3hhMWtENE1UYlA0aHpPMVZn0gHuAUFVX3lxTFBsRkpCVkhjM2FRdU4zcjV0ODlGRkV6MGdNVFo4N19UX25GRFFaRUJGbVBRaXdxX2lsSUloeXl6U0t3RldibFN0Y0FBajB2M1MyVkhEazNLU09UMjBqZEI0dlhJUWowUTVnd0daM3ZuM0Zmc2ZYYm04Tm93dVNidkZKSDBKS0ZtakFhWC1GZDhsenhZeDVQaTA1TlNadm1GenctTEFiSkxyQkI1QkprVFNpcG9UNEZJWnZhY052dENVVTFxSHpiZFBrUmZ3aVVWdWt6WVRnRERWMHA2eGJPeGExa0Q0TVRiUDRoek8xVmc?oc=5"
+    },
+    {
+     "headline": "India extends cotton import duty exemption until June 2027",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "mixed",
+     "verdict": "🟡 Mixed. Good for: Textiles & garments",
+     "simple": "India is making some imported goods costlier (an import duty, an anti-dumping duty on cheap foreign goods, or a quality rule). This protects Indian companies that make the same product, because foreign goods can no longer undercut their price. Companies that buy that product as a raw material pay more.",
+     "time": "17:06",
+     "source": "Indian Transport & Logistics News",
+     "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZXd3VFl3OXdqMl9EX2NVX0FKNHhPNkR5UVExanZ2QjAzdEpnRzlUcURrMTZTbG1KRDd4OXlEc0NfVWlSckpCb0ozek1Wdk5JVVg4QXdZNjA0Y0Y2bWdCWU12WFp5X1V6QTZlNnhqbVM1c1hyY1Nvd2JLR2N1R1gyRUxPdDVrakVYU2NwY1IzWkpVMFVraHBtU9IBngFBVV95cUxNSFhqX3hNb25KelllY3lpZ3BhLW4wblJqU3p1bG15VzhVR0N3cmJ1U3hSNER2SkdzM05VdUdhTWF0NkMydzd1djdvci1vdzhqS2M5WkVua3prZkp2dlBMUHkybDJkNkV1bmNZa1N4Y3lnUXY1MFdlakhEd1otRWMyYW1MenNJbkdfNVNTVnZTd2VCdFJWUFY1X2lDWUpmQQ?oc=5"
+    },
+    {
      "headline": "India extends cotton import duty exemption to June 2027",
      "topic": "🚢 Trade, tariffs & sanctions",
      "mood": "mixed",
@@ -133,6 +163,26 @@
     }
    ],
    "world": [
+    {
+     "headline": "India-UK trade deal to intensify liquor, luxury car competition but steep price cuts unlikely immediately: Economist",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Bad for: Liquor, Autos, Textiles & garments",
+     "simple": "A tariff is a tax a country puts on goods coming in from other countries. When tariffs on Indian goods go up, Indian exporters become costlier for foreign buyers and can lose orders. Export-heavy sectors like textiles, shrimp, gems and jewellery and auto parts are usually hit first. A trade war also makes the whole market nervous.",
+     "time": "19:13",
+     "source": "ANI News",
+     "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxQNDd2MllJendSMG80SDlsME9Xdk9vR2lSYmNrWmxWZDdzQ05GTWd3VDlTaE0wU0RteXN3andFQ1RoVHhvcTVuU2ZJV2w3RXpKazJFRHBRYXhoMEZkaTJPdUtLb0VWUFhraWo2dnp6dmRVMjFuYmdMN0YyV2JUVTA4d3lUVkl3dG8zdFdlMHVPN3hTeU9TT3o4RXFubnBXdGhTbHgxbi02SnJ4dmdNc2U2dnZzeWlEbGJMTzJRVWpLZzFBZEtCOC1SUlN0UFB4NDNDdHdGYU1ZQTNuNGY1MTI4REd3cDZ3UWNMOFo3c1dmOHF5a3pEUk5SQUN3?oc=5"
+    },
+    {
+     "headline": "US-Iran war escalates again: What it means for India’s oil, gas supplies",
+     "topic": "⚔️ Wars & world tension",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Defence, Oil & gas producers, Gold-loan companies. Bad for: Airlines, Oil marketing (petrol pump) companies, Paints",
+     "simple": "A war or military conflict is making the world more tense. Investors usually sell shares for a while and buy safe things like gold. If the fighting is near oil-producing regions, oil prices jump, which hurts India because it imports most of its oil. Defence companies usually gain on expectations of more orders.",
+     "time": "17:58",
+     "source": "The Financial Express",
+     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNRDhYVkM0OWNvLVJFSF9OQlpPaHplclRKYnRhUURTTkVKVTlzcUlxVlcyaEJQMHN5elF3YUw5ZU8xNFNvWE9jd2Q3Y1o1UERTRnktNUpTZDhfZ1A4UUllXzU0bDJJNVdtaXVXWXJLdVFsUmROXzdzcW5QUjB0VVRnUk55cEQyX0pGaXdZM1pBcklOYW1SWHBNZzNFUUJCenU0SXVuN2lvTWZjSHU3UVlXT2FBSW5ud3VPV05hMUVXcm94X1VY0gHLAUFVX3lxTE9OLUNER183Z3FsYWdpX1Ezc1d0LThTWkFEbzdfNFZRd012aDJ6S0JRTlhIM3MyT2dJWGRDX1hRbVd6VUtDVWRkZWNkVzZyWURFNFFzMXM1Ylp6dDhmYzlsOFJxcmQ0cWZ5b0RHQzVOWTFEU3F0X2VWUUk4cUpwajhuUnN5b0c5Tk9hQnI4QVhxRi1DNjdWY0lydjBsRnVJcTJTT1BuTGtDOEI3c1Y5TzhhdFB0VFpfQS12REdsZWlRbk1IVDIxUnIzUXhz?oc=5"
+    },
     {
      "headline": "Trump escalates US-Iran war with fresh strikes: How it could impact India's crude oil, LPG, LNG, rupee, inflation and stock market",
      "topic": "⚔️ Wars & world tension",
@@ -212,29 +262,33 @@
      "time": "10:45",
      "source": "The Times of India",
      "link": "https://news.google.com/rss/articles/CBMiswJBVV95cUxONm5JOWMwT3FzdzBaSDJaZDhfVVlPcGZKTldUYXNWakhzdEhJRzJGTnc3Zlo2dHVDNElyeTI3SXlHMGdqZ3JZWmk5RzRzTTczcWRIeFdKT1VYTlJxeWNYQm9kZ19fa0hUU0VXcTVCcVRQTWJLekcydkRSNF9NQjBWZGhGUG4tanY2ZmlHQ1N0SXNxQ2owSE8xQ0VkcTg3c1BRbjJQUGQ0Y2ZuS21OdGlMUEYtdl9Zdjg5cTRrQWdIaTNnenJYTGlhMkswMWhLV0NHbU5IWlR4Wmg4djdHUVUxX2FYZl8wekxWU2VqMGZHUWxrXzA1TUpCZVIzZVJ3WUlQRHdfMG4xajdfU0RQd2RvM0V3WEQxVndMaURBY0dsQk5GZ0JhR3ZXemFpd3dETjZDUEFN0gG4AkFVX3lxTFBaMnNEV3luS2tmNmtDTUxjOUxqeWpoNTdZN3RTNk5GREtCV29QNWVybVRsOEtEZjZfQ0pkZGxQaElmNklnSHhxWTR1ZkRrRGlYUVByVHVDVDZoaXV3NmNxVnc4ejZ5bHNhRW9ZRnpMTlNDc2NtVDlXU1l3azFhazlSSFBPcHMtNkk1X1FCcVV1SzdnYVNEVTlFQ3F6dHg2eG9hUFFJRUcyV1dLb2FqaThjLVZtUktaa1ZmeTZQSkpydDJoZ3VLOTB3TVJ6dXdpeGhfMkRQLXFfbVZPWFlaM1pVSEpja2REN2c1cF9lcWVNcEJuV21DSGwyNHJMRk1ZazNOVnBORjVWOXVkMXBqRjhSeWRZMzVjVks0M2tGUkVmeEJQMVBmUUJmZU9vRFYtVFNhMEtONUIzUQ?oc=5"
-    },
-    {
-     "headline": "Indian Markets Flat on Final Trading Day of 2026 Amid Rising Oil Prices",
-     "topic": "🛢️ Oil, gold & rupee",
-     "mood": "neg",
-     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
-     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
-     "time": "10:03",
-     "source": "The CSR Journal",
-     "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQdTBnazROZW1LdkNHTnByaGtzeFlrRWpvOXYyeTBoQko4R2ZZRmJrLUZjX1FwTEM2MjVjZUpXU0lEcW1HNkNfUVdfQkdzNGxJS0FqZXRuRjFqeHVEcjZad0Q4VmRrcF91WGg0VEtlT1E1MHpiZktQNUFKRkF5aWVWeDI1dkFjNF8zaU5Xc0NSalpWbDRNeDY1U1lOQ2Q0b1NrcnhnX2ozUWlNUWJOZFVQZmtmUVhNYV8wVi1SWll4QWtRMEtrbzR3Z2tQUHU5Zl9PWFV5MF9UTnp2R3gzV29lRFFJaVh0VnY2Q19QS0taRW81eDM5QVR0RnBuYzgyNUV5MWpYeWpsWTk?oc=5"
-    },
-    {
-     "headline": "US-Iran War: What The Renewed Conflict Means For Brent Crude, Petrol Prices, Indian Rupee And Inflation",
-     "topic": "⚔️ Wars & world tension",
-     "mood": "neg",
-     "verdict": "🔴 Negative for the market. Good for: Defence, Oil & gas producers, Gold-loan companies. Bad for: Airlines, Oil marketing (petrol pump) companies, Paints",
-     "simple": "A war or military conflict is making the world more tense. Investors usually sell shares for a while and buy safe things like gold. If the fighting is near oil-producing regions, oil prices jump, which hurts India because it imports most of its oil. Defence companies usually gain on expectations of more orders.",
-     "time": "09:46",
-     "source": "NDTV Profit",
-     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNaV96UUxtTjdyZnNOY1VXdDY4bG9DTjYwSG9GbnhXV1pRTWwtMERRZmJsM2toVEk3VXVlTEtFT2J5VWNXODdaREZhMTZiWDhmczRUNDB0QU1MVVlWOTQwRVctcVFIWkpKS1pHR2dnNmdsS0FXMU5ad3o2eFptRHNyTjRkNnZTZDBWWkZLeHFVOGFKb2piOUZ1ZkFUbkdLbU9iUlY5cFdSRnRBeFZiWnNISlN1QVNvWHZXbW5OSC1fQVVoeG03Ql9nb2E1SzRMT0VFcmtSRjM2T2laWEFh0gHkAUFVX3lxTE9uZ0RoQWlqalVISDNMSEczUUI1bE5OWmZvUVBkNXhrVVo0VjJiZXNQbFJqX01WN3NrMEI2dkZvWk1ERzluUm9JQmV1ZUdmSFA5Qmp0eHFKcFJQWEU1ZzlleUlaaWNkSHpMSUlpTVdPQXFlbmFRVzVCNkxWcktLVlRNZThCcXNCYWVLZFVSUTBzeHB1YTNLV0k0STJSQzlEX0ROS284T1kwZ3dUR0ZueG90Tkd3dk5oZjUyem9uNkwtU2JtX21DdW5vN3A3dTRLVkJqdmZyTWZHU0lMWWFOSTVhM2RFdw?oc=5"
     }
    ],
    "company": [
+    {
+     "symbol": "QPOWER",
+     "company": "Quality Power Electrical Equipments Limited",
+     "tone": "negative",
+     "what": "Top executive quit",
+     "headline": "Resignation of Mr Sanjog Mhatre as Chief Executive Officer of the company w.e.f. January 02, 2027",
+     "verdict": "🔴 Top executive quit",
+     "analysis": "A senior leader leaving can signal trouble, or just a career move: check the reason given.",
+     "time": "18:31",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/QPOWER1234_02012027183018_IntimationOfResignationOfCEOSign.pdf"
+    },
+    {
+     "symbol": "SKIL",
+     "company": "SKIL Infrastructure Limited",
+     "tone": "negative",
+     "what": "Default / insolvency",
+     "headline": "The Pre Facto Intimation of the Seventeenth (17th) Committee of Creditors meeting to be held on Monday, January 04, 2027",
+     "verdict": "🔴 Default / insolvency",
+     "analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency.",
+     "time": "18:01",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/Skilinfra_02012027180117_SKIL_Letter_Intimation_17_COC.pdf"
+    },
     {
      "symbol": "GAYAHWS",
      "company": "Gayatri Highways Limited",
@@ -246,6 +300,18 @@
      "time": "12:33",
      "source": "NSE filing",
      "link": "https://nsearchives.nseindia.in/corporate/GAYAHWS_02012027123253_GHL_-_Bank_repayment_default_intimation_Quarterly_31122026.pdf"
+    },
+    {
+     "symbol": "LCCPROJECT",
+     "company": "LCC Projects Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/Receiving of orders/contracts",
+     "verdict": "🟢 Medium order",
+     "analysis": "Order worth about ₹242 Cr = 6% of a year's sales (about 23 days of sales): a useful win: adds to the order book but won't change the picture alone.",
+     "time": "19:18",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/LCCPROJECTS_02012027191715_Reg30_BaggingofOrder_02012027_SIGNED.pdf"
     },
     {
      "symbol": "HDFIRE",
@@ -380,16 +446,28 @@
      "link": "https://nsearchives.nseindia.in/corporate/TECHNOCRAFT_02012027121742_Intimation_of_receipt_of_Lowest_Bidder__L-1__status_from_UP_Jal_Nigam.pdf"
     },
     {
-     "symbol": "LCCPROJECT",
-     "company": "LCC Projects Limited",
-     "tone": "positive",
-     "what": "Order win",
-     "headline": "Bagging/Receiving of orders/contracts",
-     "verdict": "🟢 Medium order",
-     "analysis": "Order worth about ₹312 Cr = 8% of a year's sales (about 30 days of sales): a useful win: adds to the order book but won't change the picture alone.",
-     "time": "11:28",
+     "symbol": "INDIACEM",
+     "company": "The India Cements Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Action(s) taken or orders passed",
+     "verdict": "🔵 Tax / regulatory order (small)",
+     "analysis": "Amount about ₹38 Cr = 0.8% of the company's yearly sales: small for its size. Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "19:25",
      "source": "NSE filing",
-     "link": "https://nsearchives.nseindia.in/corporate/LCCPROJECTS_02012027111409_Reg30_BaggingofOrder02012027SecondSIGNED.pdf"
+     "link": "https://nsearchives.nseindia.in/corporate/INDIACEM_02012027192333_ImpositionofFineorPenaltybyAuthoritiesunderReg30ofLODR.pdf"
+    },
+    {
+     "symbol": "GUJVICTORY",
+     "company": "Gujarat Victory Forgings Limited",
+     "tone": "info",
+     "what": "Results out",
+     "headline": "Gujarat Victory Forgings Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026",
+     "verdict": "",
+     "analysis": "",
+     "time": "17:59",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/GVFL_02012027175358_Final_Financial_Results.pdf"
     },
     {
      "symbol": "RPTECH",
@@ -442,10 +520,22 @@
    ],
    "headlines": [
     {
-     "title": "Watch. Nifty and Nifty Bank Prediction for the Year 2027",
-     "source": "BusinessLine",
-     "time": "16:50",
-     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZk4wWGRib0VhUjFYRDZ5Q2VWRGVOY2I2NjVFWHhDbEl0NFBNU2Q5WHFKc3JUU055aU5NVFQ1LUJCeFI5SndBdVFzejBuckRzaEpjLTRjN2NIQUUyMWFJVnR1QTZDVjFFM1FWdWtHMU9ZRkpKQzFSUkZjbE93Q1RPWjR4SDhDZ1VpYlhNUXA1ODVKanlrUXp3VzVoMUxxcG03SWFmV0xJOTZNV3VieTV4bjBXTC16YmhWRTNWY09VelM?oc=5"
+     "title": "Bernstein retains Trading Buy on India, sets Nifty target at 28,600; bets on these 3 sectors",
+     "source": "The Economic Times",
+     "time": "19:41",
+     "link": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOVzlSSGEwN1JXQTNxVGdvbnZ1dTU2anlNQkhsOW1DQUFJSlp3UF9GcnlsLTFxaU92ajlxU0hYd3RjMnBPYkFDcFNrWDl1cHpBbEtJSVdhZDN0M3cxNjdwa2Q4ZUNheDlXbVhFX255R19BekZYSldFSkpWMGVaUFVpdDZqMnIteDBiQ1hFaTVfZmwxVmg0OFZrNk5iWFR4RUt5cmNrYkRhSlZHZTQ1d0RvQ1JMalY5bDBfTE4yTmg2UE1Ea05GbHpCbDlhLVdMOGE5ZTRzQnNjOWxjRmx6bG1wZXRQSG5yY2VNekhfRUdGOUJmOWx0dVHSAfsBQVVfeXFMTlhYeVlMU0RaTERSTGFjaHU1R0p0dzNNbFBCbXRBWHpsbXZsck93MGRWSWZVcEFGWjE0T1lJek9EMDBpUEVIcks2elI0c2hPSGdxaTUwVFJXYnFibDRmc3d3d3dGUGREQzUtXzNzNGdYZVB3dXJ2RE1GREp3VHc3NWZNckJnRkNPREU0N0pscTNGM1ExVGdEc1hZck1wZ2tuNWd5TjF0M2pyV2UwRWZkbDhaU2J3WXliUXNKbzFKV2JPMURxSl9lcGVlZFFtel83TFhGel9Qa3NELVctZjc3YVd0Tk81QXB4TzRxelNyR25mdndGUEpTVTVUN28?oc=5"
+    },
+    {
+     "title": "Nifty prediction for Monday: Experts see bearish trend continuing, flag downside risk to 24,300",
+     "source": "Livemint",
+     "time": "17:36",
+     "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxNZlg3UmpjWGJyWVdUaG53WTlZU3FqTDBBRUdZT0t4VWdBcmhSOFlGck1odDdpbGRULXQ1RjBQREEzcG1qQ3AwVkNoQ1lJeHNMVUlWdnlWdWZkWVVGc0tLQmRFQkRCT1o5TE5reFFiZ2ROTDBmTVpTYTBKNGE5aVNFUnV5alFzVy16MWRqY3Buc1NZUXkzU0Uwc012dC1jWm45SmxnS3czOF9jUGdBM29JZFRnNUZpQU5VdDk3ZEdFemIta0cwMFozdnpUUWs1eDRTV0I4SXhpMXVnaXE5cTFLSVhKNXZtREN1NmtqQWNjV2FQVFpv0gH6AUFVX3lxTE1fRHVwdUpJUDZ6dFBfa05oZXpxd2h5b1NaNzhqelpObWN0NEZsUGlrRXB2LTBrcDhRWVB6T01KYmNCV1ZKUWNrdFN6Q0JtN08waWNNb2VLV04xNkptNkR6ZHhYUlFtYUFNSnpNV092QU8tR2V0c3ZOQW10OXJGVjFtMWE4U2VFS0ZlUjJyWVZvdVBfZHlNNHlqR0QtdGN3aTVGc1JjeEZFLVVQUm42Z0NSVEdkdlVUV09NMGFqcV9RUGFQaFRETTd1bWlZMTdRN2ZiWi1wWFhrLXNXdkJZalEyOGh2Mkotc0ZfZmRLcHZfSGppVUNYcDlHR1E?oc=5"
+    },
+    {
+     "title": "Investment Outlook 2027: Gold, Stock Market and Real Estate Opportunities",
+     "source": "IPO Watch",
+     "time": "17:21",
+     "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNazMtWkRYVkVfWThSRHRFa0UyMDdFOGlMSDZBQk5BWjd5NXRsaU4yR2s0LS13U1JnT0RGVm1TMzc1Zko0WmhCUWpZN1lFS0c0ZnZIdXlXVmJCeTJwaTdtWUNsb2ZlN3ZzejhlX2VsSzdkWEhMR0F4TWoxYjM3LWtGdWdVcGN3bVBSZ29GbUhtXy1iUkJwNFYwS2RiUll3QQ?oc=5"
     },
     {
      "title": "Sectoral Valuation Correction in 2026: Nifty Media P/E Falls 38.50%, Metal and IT Follow",
@@ -454,16 +544,22 @@
      "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOMmFHYjN5NGN0UGdRYWVoVDZubWJOS0VTSUkwR181SnpBNFVMM3M5MUV5VlBsek04NnY4akp3elR4REIxdkUwX3ExT0g4ZmtVYmtiejJwUWQyenExcklRNUQwMmhEOVFNLVNEUWZxaldfNjJ2T0JnaWt4YjNld0UwbVJadWZEX1ljUHU1eGJYYk02RjhybTNPYXl4cVdzdEt3ci1oU1NuNUQwX1NKZlJhNmRsYm9XS3BvWngteUxZY09mZXZjT0JISjkta08?oc=5"
     },
     {
-     "title": "How will the stock market end 2026? Analysts weigh in - ABC News",
-     "source": "Breaking News, Latest News and Videos",
-     "time": "15:20",
-     "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWkxWM29mUzFNa0hZYWFpTWpSV1RhYkpqenR4bHg5TW92V0JEdzdkQlNYNlBMLTJCdnpfODRGcmdVYkpneVRYS1dUSHlrenN0UEZXRHRaY21TZHBxZjRkZi1HQkg3ZExLTkxzWmVPZGdVOEdlYl9wLVdyUzA5eWs5ZVA1cmZIdXA4Q3J3V1Ayb2ZfWi0xYnptVVVB0gGfAUFVX3lxTE5vRFJ3aHpkMURETkdBaHlGc3M2bTI1VzZSbUJsQ2VmYnA2VW1OREgzVlFZNjhzLWtSei13S1VaVFdrOFNLRVpUXzl6eDZpWmV4ZmhBVzg1TmwtTGc3SVFKYnNRSHZ4dHlFMnRoV1ZCcHNoWXJKZTRRbjlEY0sya2dsRWtYS3ZiZ3BzZzhZcXJFWVNlMncxTVNpMk9VanhuUQ?oc=5"
+     "title": "Nifty SME Emerge Index Live | NSE Nifty SME Emerge Index Index Today - S&P CNX Nifty SME Emerge Index",
+     "source": "The Economic Times",
+     "time": "15:47",
+     "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPb1dJVWxGNlNxZDNSQmxCOE1xbjIyWkpJXzd1djVVTzRFYW80dWtWSVdQSjdPOXhzTDNfU2tHclZyUFotU1lSRXlIajQxX3Y3ZW9sUnJ0TzN6VUVFbG5sMUFoNjBTQkkxR2s1LU50d1JfQ3VCRzcxSGU3VG1wc1dfVFNZQQ?oc=5"
     },
     {
-     "title": "US-Israel launch fresh attacks on Iran: How Sensex, Nifty may react on Monday",
+     "title": "Watch. Nifty and Nifty Bank Prediction for the Year 2027",
+     "source": "BusinessLine",
+     "time": "15:30",
+     "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOZk4wWGRib0VhUjFYRDZ5Q2VWRGVOY2I2NjVFWHhDbEl0NFBNU2Q5WHFKc3JUU055aU5NVFQ1LUJCeFI5SndBdVFzejBuckRzaEpjLTRjN2NIQUUyMWFJVnR1QTZDVjFFM1FWdWtHMU9ZRkpKQzFSUkZjbE93Q1RPWjR4SDhDZ1VpYlhNUXA1ODVKanlrUXp3VzVoMUxxcG03SWFmV0xJOTZNV3VieTV4bjBXTC16YmhWRTNWY09VelM?oc=5"
+    },
+    {
+     "title": "US-Israel launch fresh strikes on Iran: How Sensex, Nifty may react on Monday",
      "source": "Business Today",
      "time": "14:27",
-     "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSDM1bjhkSlZPYkFuOC16V2NLOGNjbDV5T2djVkhOOW53TnJpTE1uRGVyakFxbVNaMmo3M0hyM0tWY1FlUzgzbU1vTTFMZUM3X29mazl1UVhqV0wzcW9nbnFrWnY0VDFXdXBZbkwzQ3Nwd0ZTLVlKM2pSM0FtZWRWUmt5ZXJxZU51OFZBMTg1QkNfSU5VVUYtakJ6ZXBzR0drcUFTemFmNGJkNzJBUV9lSTdJS3YtMTVWNlhRODROVWhzXzBpdGlOZkd5Q0F6d2dKaHc?oc=5"
+     "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPSDM1bjhkSlZPYkFuOC16V2NLOGNjbDV5T2djVkhOOW53TnJpTE1uRGVyakFxbVNaMmo3M0hyM0tWY1FlUzgzbU1vTTFMZUM3X29mazl1UVhqV0wzcW9nbnFrWnY0VDFXdXBZbkwzQ3Nwd0ZTLVlKM2pSM0FtZWRWUmt5ZXJxZU51OFZBMTg1QkNfSU5VVUYtakJ6ZXBzR0drcUFTemFmNGJkNzJBUV9lSTdJS3YtMTVWNlhRODROVWhzXzBpdGlOZkd5Q0F6d2dKaHfSAdcBQVVfeXFMUEdUcHFva3pubDNjbk9DWmE2c1VwSGc5QV9uRXAtbGZ6VU5KSFVLbnBZVTNRY1JpTWxKdVcyb3ptekE0N0Nla3E1SURMMlFjalRieUl2YjFDSG5PTktGYnk5Q0lCck9ILUY0TEU3NFJzckJlV2JNSG41QVBzWGxVRF9iYS1mb29RU1JMcWdBeUhqQVNQOVNQVWJxR0gtMjhKREJPUkx4LWZ6b2dtLUpHT0RGMmlrTXc5enJZUzVjdDZuYzlqdkZxREp1bFdMTnBheTdNQW9IUFE?oc=5"
     },
     {
      "title": "TBO Tek - Weekly Winners! These 6 Nifty 500 stocks deliver double-digit gains; do you own any?",
@@ -512,24 +608,6 @@
      "source": "Economic Times",
      "time": "10:52",
      "link": "https://economictimes.indiatimes.com/markets/stocks/news/weekly-winners-these-6-nifty-500-stocks-deliver-double-digit-gains-do-you-own-any/slideshow/137240072.cms"
-    },
-    {
-     "title": "FII DII Activity Turns Negative on Day One of 2027 as Both Investor Groups Sell ₹1,899 Crore in Indian Equities",
-     "source": "Kotak Neo",
-     "time": "10:43",
-     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPaG1KSlowWGVsNEs3LWdzamh6aFZncHJLMWRlTDRhYVBnU3JuYWs2eklUcTdfN0tvTHJqSHNBcEg5ZkRQaHFEVlRaZVhZbFBnN2xsb0Yyd3BDUDJ6Z001MmxCT0s5UGRKSEhCR2h2SFBjRXoxU2hNZ0lyU1BJWm9yX2djRHg2WTcydktIVGZMZjlVTDU0ZlpNM3lJOVBmMUFhT0RqelN6OXEtSGdLOXI3YlgyZjR6Z2l1THRwX3dOZ3hGX3R4ZHZfcHIzOWM1dDI5STZkdE0zNk91cFNXMjJNcmVUTXBIMkk?oc=5"
-    },
-    {
-     "title": "Sensex, Nifty end lower while rupee slips to ₹93.55",
-     "source": "NewsBytes",
-     "time": "10:07",
-     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSDd1a0dKY1htbXFUakR6am1lZVlKYmhBai1NbmZnaW5NcFlycjA3WlFydDVnb3YzLWtFSXl5anoySXdhU0tGSjJSY0c3ZnhadjNZZDFTQ2ZEZmd2NWEzYy1LWmJhWExNQmtHN1NTVnNVOXBUcFd1NDRuWThxTWFZeVRtaUZQV0ZHRDZ1cElwcUFEeWs2ZUtxQkNzejVRVzA?oc=5"
-    },
-    {
-     "title": "Weekly Market Roundup: Nifty 50 Falls 3.14% in 2026; IPOs Raise Record Rs 1.98 Lakh Crore",
-     "source": "Dalal Street Investment Journal",
-     "time": "10:00",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNVGZGYzFIOWVWaEs4dkVXUUFYYmcwelpWTFp5TUdtTVhUQmh5ZGwxbUJrWVR4TmZ0S1NBRjNlcG1nZGZjODhyWF9lWkxJVmxYVk1vYUw1YWhBZlFjdGM3VGZHNEtmQmRxWWdaTnF3UThMOE1BRHFDcWRLdlMtOWNDd3htU2ZNamxCQXc3c3hadU12TTdPXzE3V2VxUy1MUWVCUzdDVTBaa09YOGp0aENqd19DQXBfZDdlVExaNE83c19zUFpCM1JPVlA3WlgyZw?oc=5"
     }
    ]
   }
@@ -538,9 +616,9 @@
   "📅 The market opens Monday, 4 Jan at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
   "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
   "🇺🇸 The US market (S&P 500) fell 0.9% at its last close. Indian shares often take a weak cue from that, but it is a hint, not a rule.",
-  "👀 Watch: ⚔️ Wars & world tension: Trump escalates US-Iran war with fresh strikes: How it could impact India's crude oil, LPG, LNG, rupee, inflation and stock market. 🔴 Negative for the market. Good for: Defence, Oil & gas producers, Gold-loan companies. Bad for: Airlines, Oil marketing (petrol pump) companies, Paints",
-  "👀 Watch: ⚔️ Wars & world tension: US-Iran war, Dubai strike impact on Indian OMC Stocks: Indian Oil, BPCL, HPCL in focus on Monday; crude hits $90/barrel. 🔴 Negative for the market. Good for: Defence, Oil & gas producers, Gold-loan companies. Bad for: Airlines, Oil marketing (petrol pump) companies, Paints",
-  "👀 Watch: ⚔️ Wars & world tension: UAE partially closes airspace after Iran conflict flares up. 🔴 Negative for the market. Good for: Defence, Oil & gas producers, Gold-loan companies. Bad for: Airlines, Oil marketing (petrol pump) companies, Paints",
+  "👀 Watch: 🌾 Monsoon & farming: El Nino: AP to provide cattle feed at 75% subsidy in drought-hit districts. 🔴 Negative for the market. Bad for: Tractors & rural demand, Fertilisers & agri inputs, FMCG (daily-use goods)",
+  "👀 Watch: 💸 Foreign investors (FII/FPI): FIIs become net buyers with Rs 64.7 billion inflows, DIIs sustain December buying momentum. 🟢 Positive for the market. Good for: Banks, IT services",
+  "👀 Watch: 🚢 Trade, tariffs & sanctions: India-UK trade deal to intensify liquor, luxury car competition but steep price cuts unlikely immediately: Economist. 🔴 Negative for the market. Bad for: Liquor, Autos, Textiles & garments",
   "Educational only, not investment advice."
  ]
 }
