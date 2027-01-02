@@ -1,5 +1,16 @@
 [
   {
+    "ep": 10,
+    "date": "2027-01-04",
+    "title": "What is a mutual fund?",
+    "summary": "Jai Veer is back from cricket! Anna explains mutual funds with a street fruit basket: many people pool money, a fund manager buys shares of many companies, and everyone gets units for a small yearly fee. An SIP is a small amount every month, like a piggy bank. India had about 10 crore SIP accounts in November 2026 (AMFI). Returns are never guaranteed.",
+    "files": {
+      "en": "videos/anna/class_ep10_en.mp4",
+      "te": "videos/anna/class_ep10_te.mp4",
+      "hi": "videos/anna/class_ep10_hi.mp4"
+    }
+  },
+  {
     "ep": 9,
     "date": "2027-01-03",
     "title": "What is SEBI?",
