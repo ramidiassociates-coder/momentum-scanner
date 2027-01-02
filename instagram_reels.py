@@ -372,6 +372,17 @@ def instagram_posts(me: dict | None = None) -> list[dict]:
     return posts
 
 
+def posted_on(post: dict) -> dt.datetime | None:
+    """When a Reel from instagram_posts() went up, in IST (Instagram gives e.g. 2027-01-02T03:30:12+0000)."""
+    ts = post.get("timestamp")
+    if not ts:
+        return None
+    try:
+        return dt.datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(IST)
+    except ValueError:
+        return None
+
+
 def on_instagram(item: dict, posts: list[dict]) -> dict | None:
     k = key_of_file(item["file"])
     return next((p for p in posts if k and p["key"] == k), None)
@@ -391,8 +402,18 @@ def publish(dry_run: bool = False, slot: str = "main") -> bool:
         print(f"[reels] {item['id']} is already on Instagram ({there.get('permalink')}, {there['how']}): skipped")
         if dry_run:
             return False
-        posted.append({"id": item["id"], "skipped": "already on Instagram", "permalink": there.get("permalink", ""),
-                       "checked_at": dt.datetime.now(IST).isoformat(timespec="minutes")})
+        rec = {"id": item["id"], "skipped": "already on Instagram", "permalink": there.get("permalink", ""),
+               "checked_at": dt.datetime.now(IST).isoformat(timespec="minutes")}
+        went_up = posted_on(there)
+        if went_up and went_up.date() == today_ist():
+            # It went up today (another run posted it a moment ago): this slot is done for today, so never post the
+            # next episode on top of it. posted_at lets posted_today() see the slot as used.
+            rec["posted_at"] = went_up.isoformat(timespec="minutes")
+            posted.append(rec)
+            save(POSTED, posted)
+            print(f"[reels] it went up today at {went_up:%H:%M} IST: the {slot} slot is done for today")
+            return False
+        posted.append(rec)
         save(POSTED, posted)
     caption = item["caption"].rstrip()
     if DISCLAIMER.lower() not in caption.lower():
