@@ -151,8 +151,14 @@
   },
   {
     "id": "2027-01-02-midday-weekend-w4-te",
-    "media_id": "18138133690824437",
+    "skipped": "already on Instagram",
     "permalink": "https://www.instagram.com/reel/DhrazGEKB7C/",
-    "posted_at": "2027-01-02T09:03+05:30"
+    "checked_at": "2027-01-02T09:04+05:30"
+  },
+  {
+    "id": "2027-01-03-midday-ep09-te",
+    "media_id": "18129720650284529",
+    "permalink": "https://www.instagram.com/reel/DhrbK9YugeQ/",
+    "posted_at": "2027-01-02T09:06+05:30"
   }
 ]
