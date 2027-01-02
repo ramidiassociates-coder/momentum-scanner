@@ -1,6 +1,6 @@
 {
  "date": "2027-01-02",
- "updated": "2027-01-02 03:54",
+ "updated": "2027-01-02 13:37",
  "reason": "Saturday",
  "title": "Market holiday today: it is Saturday",
  "line": "NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 4 Jan at 9:15 AM.",
@@ -19,24 +19,24 @@
  "summary": [
   "🏖️ NSE and BSE are closed on Saturday and Sunday. Tomorrow, Sunday, is also a holiday. Trading starts again Monday, 4 Jan at 9:15 AM.",
   "📊 Last trading day (Friday, 1 Jan): a quiet day, the market was mostly flat.",
-  "📈 Nifty 50 closed at 25,310 on Friday (+0.92% that day). Over the week it gained 0.1%, while small companies did worse (-1.6%).",
+  "📈 Nifty 50 closed at 25,276 on Friday (-0.14% that day). Over the week it lost 0.0%, while small companies did worse (-1.6%).",
   "🌎 US markets at their last close: S&P 500 -0.9%, Nasdaq -1.0%.",
-  "📰 6 news items so far today. A quiet news day: nothing big for the market came out."
+  "📰 28 news items so far today. Most of the news looks worrying for the market."
  ],
  "india_markets": [
   {
    "name": "Nifty 50",
-   "level": 25309.900390625,
-   "day": 0.009220990619433378,
-   "week": 0.0011669118979198423,
-   "date": "2026-12-31"
+   "level": 25275.5,
+   "day": -0.0013591673651052183,
+   "week": -0.000193841495754854,
+   "date": "2027-01-01"
   },
   {
    "name": "Sensex",
-   "level": 82249.1875,
-   "day": 0.008617982357058462,
-   "week": 0.0008516068827479906,
-   "date": "2026-12-31"
+   "level": 82154.546875,
+   "day": -0.0011506572633316337,
+   "week": -0.00030003028822866984,
+   "date": "2027-01-01"
   },
   {
    "name": "Bank Nifty",
@@ -98,10 +98,10 @@
   },
   {
    "name": "US dollar in ₹",
-   "level": 93.55500030517578,
-   "day": -0.0013481559362146234,
-   "week": 0.007603757597430594,
-   "date": "2027-01-01"
+   "level": 93.55000305175781,
+   "day": -0.0014014990640520697,
+   "week": 0.0075499363018805,
+   "date": "2027-01-02"
   }
  ],
  "last_day": {
@@ -118,66 +118,249 @@
    "date": "2027-01-02",
    "label": "Saturday, 2 Jan",
    "reason": "Saturday",
-   "mood": "quiet",
-   "mood_line": "A quiet news day: nothing big for the market came out.",
+   "mood": "neg",
+   "mood_line": "Most of the news looks worrying for the market.",
    "india": [],
-   "world": [],
+   "world": [
+    {
+     "headline": "After India-EU FTA signing, focus shifts to investment pact and rules for investors",
+     "topic": "🚢 Trade, tariffs & sanctions",
+     "mood": "pos",
+     "verdict": "🟢 Positive for the market. Good for: Textiles & garments, Seafood (shrimp) exporters, Jewellers",
+     "simple": "Countries agreed to cut tariffs (the tax on imported goods) or are close to a trade deal. Indian goods become cheaper for foreign buyers, so exporters can win more orders. Some Indian makers may also face more competition from imports covered by the deal. (The headline does not name the product, so open the link to see which sector it is.)",
+     "time": "12:43",
+     "source": "Economic Times",
+     "link": "https://economictimes.indiatimes.com/news/economy/foreign-trade/after-india-eu-fta-signing-focus-shifts-to-investment-pact-and-rules-for-investors/articleshow/137242024.cms"
+    },
+    {
+     "headline": "Rupee closes first trading session of 2027 down 10 paise at 93.56/USD on crude surge, geopolitical tensions",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
+     "time": "11:34",
+     "source": "ET Auto",
+     "link": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxNY0Y4b2Z6RW82MTRJcWVONF93YWhQSHZSTFZ5U1pmYV9YUWlSUVdnbG53RmJXXy1ZMFRYWGJvdUFaUTlsLUc2TFkwNFpwN0QtY0FIWlo2N2EteHVoSDh2eS1CeTFTS3JsUDBOMUdqSnpYcGFVWXJ4QU9mbkNHQ2tJTmVNR3Y1MEt5NlUzOW16R1FGY20tWjBFbzhsbVV3TUFtc2tjWVhvek1BMjVORjVIdVI4NTVSc2dVdk1iazFlT3JYanpFOUFlX0dvRWQ1YnFWR282eWpfNTREMTVldnZRSWhwUzJRdmFUdGx5Rlo3TVVlTGZ2djJzYXJib2VoWm9zNll1YkZFRFpSTXdyYTd2TGZkZ2dzelREQ0ZfMXJ0QnRvSjlVZHUxUEx4U0FoS09CWHdJRlBlVHI1ZHlVZDlzalo4TVozSTN0U24tNGNfZ3XSAY4CQVVfeXFMUG5WTE1UT1BoRkN6SmUzb2xfYmRsTy14Y0p5ZS1PNEhFaFVhZHRPQXV6N2k3VUl4Vk14Zl92a0RQcUM2ZW9rbTFzajhSMlNWWVVCSk82VlFrN09SOTRrQ01DTXhTamhhN2xnMHBDa2syOHZ6LV92a3EwNDVPTW9JcmlNaXJ5Z1d6TW96OFI0MU83bkxpQXVaWDBPbVdUQmh5bVp4QWNzR0xOdnh1YXJkXzcxeWNjdU5nbU1NTTBLdmhjS0tzOWI5T0hmQVNyaldMSU9JQ29ydlBRTHlwRUhHU3MzajNXaUowRlFVdmRwRGlBeTZ6ZU9QXzBzRDlGMUlmV3kzbHFYeHpuZk5hYkV3?oc=5"
+    },
+    {
+     "headline": "Trump escalates US-Iran war again with fresh strikes: What it means for India",
+     "topic": "⚔️ Wars & world tension",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Defence, Oil & gas producers, Gold-loan companies. Bad for: Airlines, Oil marketing (petrol pump) companies, Paints",
+     "simple": "A war or military conflict is making the world more tense. Investors usually sell shares for a while and buy safe things like gold. If the fighting is near oil-producing regions, oil prices jump, which hurts India because it imports most of its oil. Defence companies usually gain on expectations of more orders.",
+     "time": "10:45",
+     "source": "The Times of India",
+     "link": "https://news.google.com/rss/articles/CBMiswJBVV95cUxONm5JOWMwT3FzdzBaSDJaZDhfVVlPcGZKTldUYXNWakhzdEhJRzJGTnc3Zlo2dHVDNElyeTI3SXlHMGdqZ3JZWmk5RzRzTTczcWRIeFdKT1VYTlJxeWNYQm9kZ19fa0hUU0VXcTVCcVRQTWJLekcydkRSNF9NQjBWZGhGUG4tanY2ZmlHQ1N0SXNxQ2owSE8xQ0VkcTg3c1BRbjJQUGQ0Y2ZuS21OdGlMUEYtdl9Zdjg5cTRrQWdIaTNnenJYTGlhMkswMWhLV0NHbU5IWlR4Wmg4djdHUVUxX2FYZl8wekxWU2VqMGZHUWxrXzA1TUpCZVIzZVJ3WUlQRHdfMG4xajdfU0RQd2RvM0V3WEQxVndMaURBY0dsQk5GZ0JhR3ZXemFpd3dETjZDUEFN0gG4AkFVX3lxTFBaMnNEV3luS2tmNmtDTUxjOUxqeWpoNTdZN3RTNk5GREtCV29QNWVybVRsOEtEZjZfQ0pkZGxQaElmNklnSHhxWTR1ZkRrRGlYUVByVHVDVDZoaXV3NmNxVnc4ejZ5bHNhRW9ZRnpMTlNDc2NtVDlXU1l3azFhazlSSFBPcHMtNkk1X1FCcVV1SzdnYVNEVTlFQ3F6dHg2eG9hUFFJRUcyV1dLb2FqaThjLVZtUktaa1ZmeTZQSkpydDJoZ3VLOTB3TVJ6dXdpeGhfMkRQLXFfbVZPWFlaM1pVSEpja2REN2c1cF9lcWVNcEJuV21DSGwyNHJMRk1ZazNOVnBORjVWOXVkMXBqRjhSeWRZMzVjVks0M2tGUkVmeEJQMVBmUUJmZU9vRFYtVFNhMEtONUIzUQ?oc=5"
+    },
+    {
+     "headline": "Indian Markets Flat on Final Trading Day of 2026 Amid Rising Oil Prices",
+     "topic": "🛢️ Oil, gold & rupee",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+     "simple": "Crude oil got costlier. India buys about 85% of its oil from abroad, so costlier oil means a bigger import bill, a weaker rupee and higher prices for fuel and many goods. Companies that use oil or its products (petrol pumps, paints, airlines, tyres) see costs rise. Oil producers earn more.",
+     "time": "10:03",
+     "source": "The CSR Journal",
+     "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxQdTBnazROZW1LdkNHTnByaGtzeFlrRWpvOXYyeTBoQko4R2ZZRmJrLUZjX1FwTEM2MjVjZUpXU0lEcW1HNkNfUVdfQkdzNGxJS0FqZXRuRjFqeHVEcjZad0Q4VmRrcF91WGg0VEtlT1E1MHpiZktQNUFKRkF5aWVWeDI1dkFjNF8zaU5Xc0NSalpWbDRNeDY1U1lOQ2Q0b1NrcnhnX2ozUWlNUWJOZFVQZmtmUVhNYV8wVi1SWll4QWtRMEtrbzR3Z2tQUHU5Zl9PWFV5MF9UTnp2R3gzV29lRFFJaVh0VnY2Q19QS0taRW81eDM5QVR0RnBuYzgyNUV5MWpYeWpsWTk?oc=5"
+    },
+    {
+     "headline": "US-Iran War: What The Renewed Conflict Means For Brent Crude, Petrol Prices, Indian Rupee And Inflation",
+     "topic": "⚔️ Wars & world tension",
+     "mood": "neg",
+     "verdict": "🔴 Negative for the market. Good for: Defence, Oil & gas producers, Gold-loan companies. Bad for: Airlines, Oil marketing (petrol pump) companies, Paints",
+     "simple": "A war or military conflict is making the world more tense. Investors usually sell shares for a while and buy safe things like gold. If the fighting is near oil-producing regions, oil prices jump, which hurts India because it imports most of its oil. Defence companies usually gain on expectations of more orders.",
+     "time": "09:46",
+     "source": "NDTV Profit",
+     "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNaV96UUxtTjdyZnNOY1VXdDY4bG9DTjYwSG9GbnhXV1pRTWwtMERRZmJsM2toVEk3VXVlTEtFT2J5VWNXODdaREZhMTZiWDhmczRUNDB0QU1MVVlWOTQwRVctcVFIWkpKS1pHR2dnNmdsS0FXMU5ad3o2eFptRHNyTjRkNnZTZDBWWkZLeHFVOGFKb2piOUZ1ZkFUbkdLbU9iUlY5cFdSRnRBeFZiWnNISlN1QVNvWHZXbW5OSC1fQVVoeG03Ql9nb2E1SzRMT0VFcmtSRjM2T2laWEFh0gHkAUFVX3lxTE9uZ0RoQWlqalVISDNMSEczUUI1bE5OWmZvUVBkNXhrVVo0VjJiZXNQbFJqX01WN3NrMEI2dkZvWk1ERzluUm9JQmV1ZUdmSFA5Qmp0eHFKcFJQWEU1ZzlleUlaaWNkSHpMSUlpTVdPQXFlbmFRVzVCNkxWcktLVlRNZThCcXNCYWVLZFVSUTBzeHB1YTNLV0k0STJSQzlEX0ROS284T1kwZ3dUR0ZueG90Tkd3dk5oZjUyem9uNkwtU2JtX21DdW5vN3A3dTRLVkJqdmZyTWZHU0lMWWFOSTVhM2RFdw?oc=5"
+    }
+   ],
    "company": [
     {
+     "symbol": "GAYAHWS",
+     "company": "Gayatri Highways Limited",
+     "tone": "negative",
+     "what": "Default / insolvency",
+     "headline": "Disclosure of defaults on payment of interest/ repayment of principal amount on loans from financial institutions",
+     "verdict": "🔴 Default / insolvency",
+     "analysis": "Trouble repaying debt. Shareholders can lose most or all of their money in insolvency.",
+     "time": "12:33",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/GAYAHWS_02012027123253_GHL_-_Bank_repayment_default_intimation_Quarterly_31122026.pdf"
+    },
+    {
+     "symbol": "ARSSINFRA",
+     "company": "ARSS Infrastructure Projects Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/Receiving of orders/contracts",
+     "verdict": "🟢 Very big order",
+     "analysis": "Order worth about ₹71 Cr = 46% of a year's sales (about 5.5 months of sales): a very large win for this company: can change its growth for the year.",
+     "time": "13:18",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/ARSSINFRA_02012027131849_Cover_Disclosure_work_order_signed.pdf"
+    },
+    {
      "symbol": "STYLEBAAZA",
-     "company": "Baazar Style Retail Ltd",
+     "company": "Baazar Style Retail Limited",
      "tone": "positive",
      "what": "Bonus / split / buyback",
-     "headline": "Corporate Action-Intimation of Sub division / Stock Split",
+     "headline": "The Board of Directors at its meeting held on January 01, 2027, has considered and approved subdivision of 1 equity shares of Rs. 5 each into 447586765 equity shares of Re. 1 each",
      "verdict": "🟢 Bonus / split / buyback (big)",
      "analysis": "Amount about ₹400 Cr = 11.0% of the company's market value: big for its size. A buyback returns cash and shows the company thinks its shares are cheap. A bonus or split changes the share count, not the company's value, but often brings in more buyers.",
-     "time": "00:17",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/fc4d627a-364e-4b5b-9fab-d1fe563704ed.pdf"
+     "time": "12:32",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/BSRL2024_02012027122927_OutcomeofBM01012027.pdf"
     },
     {
      "symbol": "STYLEBAAZA",
-     "company": "Baazar Style Retail Ltd",
+     "company": "Baazar Style Retail Limited",
      "tone": "positive",
      "what": "Acquisition / merger",
-     "headline": "Acquisition",
+     "headline": "Acquisition of 100% of the share capital of High Spirit Commercial Ventures Private Limited",
      "verdict": "🟢 Acquisition / merger (big)",
      "analysis": "Amount about ₹400 Cr = 11.0% of the company's market value: big for its size. Buying another business can add sales and new markets quickly; the market likes it when the price paid is sensible and it fits the main business.",
-     "time": "00:12",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/9b73d112-ed7a-4fb2-a728-a302d0091852.pdf"
+     "time": "12:25",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/BSRL2024_02012027121017_OutcomeofBM01012027.pdf"
     },
     {
-     "symbol": "STYLEBAAZA",
-     "company": "Baazar Style Retail Ltd",
+     "symbol": "TECHNOCRAF",
+     "company": "Technocraft Ventures Limited",
      "tone": "positive",
-     "what": "Fund raise",
-     "headline": "Preferential Issue",
-     "verdict": "🟢 Fund raise (big)",
-     "analysis": "Amount about ₹400 Cr = 11.0% of the company's market value: big for its size. Fresh money for growth or to cut debt. New shares slightly reduce each existing holder's share (dilution), so the market watches what the money is for and the issue price.",
-     "time": "00:00",
-     "source": "BSE filing",
-     "link": "https://www.bseindia.com/xml-data/corpfiling/AttachLive/a649493b-3dde-4947-8c12-3f2f621a21bb.pdf"
+     "what": "Order win",
+     "headline": "Receipt of lowest bidder (L-1) for the tender invited by Uttar Pradesh Jal Nigam for Construction and Commissioning of 100 MLD Sewage Treatment Plant in replacement of the existing 78 MLD STP at Dhandhupura, Agra",
+     "verdict": "🟢 Big order",
+     "analysis": "Order worth about ₹89 Cr = 23% of a year's sales (about 2.7 months of sales): a meaningful win: can lift sales and profit noticeably.",
+     "time": "12:19",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/TECHNOCRAFT_02012027121742_Intimation_of_receipt_of_Lowest_Bidder__L-1__status_from_UP_Jal_Nigam.pdf"
+    },
+    {
+     "symbol": "LCCPROJECT",
+     "company": "LCC Projects Limited",
+     "tone": "positive",
+     "what": "Order win",
+     "headline": "Bagging/Receiving of orders/contracts",
+     "verdict": "🟢 Medium order",
+     "analysis": "Order worth about ₹312 Cr = 8% of a year's sales (about 30 days of sales): a useful win: adds to the order book but won't change the picture alone.",
+     "time": "11:28",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/LCCPROJECTS_02012027111409_Reg30_BaggingofOrder02012027SecondSIGNED.pdf"
+    },
+    {
+     "symbol": "KTKBANK",
+     "company": "The Karnataka Bank Limited",
+     "tone": "info",
+     "what": "Tax / regulatory order",
+     "headline": "Imposition of monetary penalty by RBI",
+     "verdict": "🔵 Tax / regulatory order",
+     "analysis": "Usually a routine tax or GST order; it matters only if the amount is large. Check the amount and whether the company will appeal.",
+     "time": "11:44",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/KTKBANK_02012027114243_PenaltySD.pdf"
+    },
+    {
+     "symbol": "BIRLACORPN",
+     "company": "Birla Corporation Limited",
+     "tone": "info",
+     "what": "Legal case",
+     "headline": "Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
+     "verdict": "🔵 Legal case (small)",
+     "analysis": "Amount about ₹10 Cr = 0.1% of the company's yearly sales: small for its size. A court case or dispute: it matters only if the amount or the business at stake is large.",
+     "time": "11:34",
+     "source": "NSE filing",
+     "link": "https://nsearchives.nseindia.in/corporate/BIRLACORP1_02012027113400_SE_intimation__02012027.pdf"
     }
    ],
    "headlines": [
     {
-     "title": "SENSEX, NIFTY ERASE OPENING LOSSES, END FLAT ON FIRST TRADING OF 2027 AMID GEOPOLITICAL CONCERNS, ELEVATED CRUDE | The Business Guardian - newspaper",
-     "source": "Magzter",
-     "time": "03:48",
-     "link": "https://news.google.com/rss/articles/CBMigwJBVV95cUxPNUNvbW00MUswUFcxR2M2WWlkS2Y3TE5Td1I5TmFNWWYwQkJoQnU2VC01SDdGZFRHOGZEU0hrd3pRaWpGcFQtdl90UmlCUVV6M2I2OVlYbmJEYkFrZHZHR19ySlhDSkEwbldXMTJ5MXJqNE10Zm92QlpPa25Vc2kxUFBWOWZ2eEpfMm0zdzVUeFo0YzhkSFlPSG1FQ2Q2NHFWWktWUm05aVQta2toNDE4ejF6OEFscFpKR0NRQVotZFVWRUZpVmRSbXZyVGJ1aDRJTGNtanBNbHRaTmxlVUpOdzlDVkVpb2RXaGdzUE9oNUNHMkI5QUM3UlIyMF9Ua0Ruc2Jr?oc=5"
+     "title": "Will escalating US-Iran tensions knock Nifty bulls off balance? Here's what analysts say",
+     "source": "The Economic Times",
+     "time": "13:12",
+     "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQZFJFRDZ4amxLTnNmRU5fWjhTLWZlNjdGMkhNWHotVVpwZmRNbkRwUjNkZlBSYzN3enJsUEFOdU1VZ1dOSUZ4OFc1TUdZel9mQk9wTU5iWFNKQVVycVBvNmMzdzRodzktTWphQjJFSU5OOFdtLTVYVmZlSjA5d0I3dkFlVjdvSy0xV29zQXNOLWxONUZieVByQ1J4QWpNWTk2eUttOTFvckFkaUZqNXRTX2cxcmRUY005dl9FUEwxZnNXdm9mSUtNWUxsVVdUQ2duWXJ2VXl6YllBemw4VXpVa2NUSE92cnZsR3RSM3dDOFdYdw?oc=5"
     },
     {
-     "title": "Nifty 50 falls 0.14% as oil surge clouds 2027 market start",
+     "title": "Beyond the Nifty: 10 numbers that tell India's stock market story",
+     "source": "Economic Times",
+     "time": "12:47",
+     "link": "https://economictimes.indiatimes.com/markets/stocks/news/beyond-the-nifty-10-numbers-that-tell-indias-stock-market-story/slideshow/137242451.cms"
+    },
+    {
+     "title": "Nifty 50 Index PCR at 0.88 Sits Below 76% of Sessions",
      "source": "Multibagg AI",
-     "time": "01:08",
-     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNaklZY09KR3lmSWRQbzJ6TzZyU3MzUEkyVW1lWUZHR3NqRG1HUjVrWDBhOFdBVkEwMm1PSklmeTVxUGVDTE9uT3FjYXVYX3YxY3h4U0dHT0ZLRGZSME5YWUpFMk9rblZCVlpEaTJiek9LbkZVZzhzRUtzR2JPWkQtV2xn?oc=5"
+     "time": "12:30",
+     "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1XX0VnRjA1ZExMT0l3cXNLZXh6RlVDcUJuYWttV0ZOWjgxckR1NnZwZ19PaHQtbUMzeFJ4cHBPWUk1N3hmSmdhcHpmRl9FOGhFWThHUU9CdWNNQUluNFNZWWVtdmY1TV9ZM0dXMUZMUFhiWUliTDdwUldmcw?oc=5"
     },
     {
-     "title": "Bulls see Nifty revival in 2027 as earnings, domestic demand and capex improve",
-     "source": "Informist",
-     "time": "00:31",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdGwzdmNCMERqVnJSbEM0eVhFcFlqSjVzNGhxNEJwRGlsREFXMHBOZkYxRVU5QktUcGNpVHphZWM2b0s2LXdnTXYtbTBTSnVFVHdYSGUyVDRPNmh3V2YwVDRmOGg1NTBHZ3FsYlEwZFVPVUNpQ2stQkRqa0NGTFpGWDhMVEY1aDkwWTMyWFdZbkRCa0xyZHB3UVM0SjIxTjNrNnUySWhUQmpYS2NUSjRCc1k2akJvc0VYY2oyQ0RmTQ?oc=5"
+     "title": "Groww, MCX and Lenskart among 7 midcap stocks to gain over 60% in 2026. Check details",
+     "source": "Economic Times",
+     "time": "12:28",
+     "link": "https://economictimes.indiatimes.com/markets/stocks/news/groww-mcx-and-lenskart-among-7-midcap-stocks-to-gain-over-60-in-2026-check-details/slideshow/137241873.cms"
+    },
+    {
+     "title": "Sensex Vs S&P 500, Kospi, Nikkei: How Far Could Markets Fall If The US-Iran War Escalates?",
+     "source": "NDTV Profit",
+     "time": "11:42",
+     "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNRGdSZktmckg5UUFLRVo5R0wtaDJ4M1JaaUViNzl1RWJGenNpTGNGUHNMOVNoOHRNNnpoeU10bGRrSFVkMHF6bFo1aEdXZ0o5UGpidmlzeXpCN0ZsYkhVZU8yay1yS0lVck9IYmNGYklmSU1rNGs4dFZWODJlSjVzekJhc2ROZG44NjdNcNIBlAFBVV95cUxOaTJqQm9WQ196QzR4dUMySTRFS1loVXhxd2IzWDFyZUt5YmNCT29wZnlHVnNqTlhsZll0YXQzOTJod0pySURsaG54VmVDQUotUzVfVWs2WmxjYWpablRnN0JodWI2VVJOTDVXb051OExLTkpQWE9vSzRiR1BIclY5T1NaSFRtT2ZMQ2ZwUzlPdmJvajVo?oc=5"
+    },
+    {
+     "title": "US-Iran War: Sensex, Nifty Crashed 11% When The Conflict Began In 2026. Will History Repeat In 2027?",
+     "source": "NDTV Profit",
+     "time": "11:04",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQNEU2LTR5QnR4ZHNIV2dvWVBEcklianp4a0N6SXlxaXhiaGJPaEpNODlNWkl5V1Q5TldtLU1BNmRrQUhIUXNvdng2c1dhQ281SnNJd2VFZ1BmWVYwZVZsWkUzdm1QN0ozYzVkd3ZoaUkySkNGRzlURjhvSmhLZ19GRmdYbE9Dc3FxQ3N1VXlreWVJeE0yR05uMkNRRWpXRjljRFNJNktGVnkzVzViNTBCU2JaZVVCRi1RNm5ZbVNzLURwS1dEZFlDNDFjX0NPQ3pvcElkemV30gHeAUFVX3lxTE83SWNvZFlRYVZXMi1jaDhTREJDOU9FNVdjbjNNZUlrOTNFTVROMU4yZ2EtbU9tTGhqUjdhVS1CM0M4RzJMNURSVEZrUG9HUko5dFNoaGZCSHRUb3FKUzVmeXZhNnRVS3dPYUc1MlBJaTN6Vzk3VjNLV0NpM29tZGlrTlJNbngyZFBheTJxcWpIbWlCYm9JWlp0Vjl6My1WbDJ2V1FjV3I4dnI2MU9vWVNWRXdrWm1IUmp4M2JCUDM0bUhOeFNxTjV6MlMxbE1KY2VVOHRWRFBIRUk0ZDN0dw?oc=5"
+    },
+    {
+     "title": "Weekly Winners! These 6 Nifty 500 stocks deliver double-digit gains; do you own any?",
+     "source": "Economic Times",
+     "time": "10:52",
+     "link": "https://economictimes.indiatimes.com/markets/stocks/news/weekly-winners-these-6-nifty-500-stocks-deliver-double-digit-gains-do-you-own-any/slideshow/137240072.cms"
+    },
+    {
+     "title": "FII DII Activity Turns Negative on Day One of 2027 as Both Investor Groups Sell ₹1,899 Crore in Indian Equities",
+     "source": "Kotak Neo",
+     "time": "10:43",
+     "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOZFlCdnowdkZ1SUxfSHpKYXhhWUdtRkEwc2pPZ3ZoNnlpSXcyeXlBVjlGM01CYklONGxSbFp5TjN4NnJZOHdza2FpSEFWQXZ3WVQycWVuMm9uVENXN1EwSnVuclpocm5ZeTlXLU1vZ2syVC1GVFM3WTJiU2U0LWpwZTczZTNUZG85NGROUVdsZE9waTE4eWh6dXVVUDR1NVp6RWkzeUZIX1NlNWtvTzh1UjVBYzUyM1JNZFhYUHozdF9ScVEteWc0T3dabEhkcE4tUTdzWmRVVkxZTjlGTUxGeG03dXU5dw?oc=5"
+    },
+    {
+     "title": "Sensex, Nifty end lower while rupee slips to ₹93.55",
+     "source": "NewsBytes",
+     "time": "10:07",
+     "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSDd1a0dKY1htbXFUakR6am1lZVlKYmhBai1NbmZnaW5NcFlycjA3WlFydDVnb3YzLWtFSXl5anoySXdhU0tGSjJSY0c3ZnhadjNZZDFTQ2ZEZmd2NWEzYy1LWmJhWExNQmtHN1NTVnNVOXBUcFd1NDRuWThxTWFZeVRtaUZQV0ZHRDZ1cElwcUFEeWs2ZUtxQkNzejVRVzA?oc=5"
+    },
+    {
+     "title": "Stock market outlook: Nifty trapped in a 500-point range as 5 big triggers loom",
+     "source": "The Economic Times",
+     "time": "09:59",
+     "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZzQwd1JEY3AyTEx5SWNMMU5ia21xamFzRTk3V28xNUduZUpRQ2dhZE5ma05YWkdEM0hmdjlyMXNZYlo0d0hvaHNiNmRia05zZlRLcWJtcXNLZVNaZzFiUnpZQWFsa2tULW80VXNpelVnaExpOF9RSXhnd1k0QnVhaHo5aGdFVVlEVFZiVFNDV1JkdFhqNUE2UkxYZTVQelk3b0lUQ2lEc3Y3OVY0UjRRcjJmV2c2VFdoZjZSSkN1alc5TXc0VWo3WFNsZ2VrOGg5WjFlOGFIZ1lBeHlnVVlsU3lvMjY5X0HSAewBQVVfeXFMUEV5bjF1M3JJUldwakZDa1hIaWxENnR3aFpOaWdDUHdSX2p6SWkzZV9JdkVYRWNHVGJyREZFSUNEcjBMX3UtUndSOVFkSHk1Z2QzdHFBQXZxZHRhVkk3VWNTMDdjeEYxOXdQeHh3NDNwZWNid3ZXY0lfYlR1QlZlcmxMa01TN2ZTNmVDWlV6QzRGd180MVFYUTdPNE05X1VQMEM4UWRNNDdUSy1aUlBZSjN0UWI2ajdxV201Sjg4YlM3czF3TWI5Y1N0TEpUaDZVY1A2WWFSY1E4Vl90c3RQMU1vN0RMU2dkVXhDR2k?oc=5"
+    },
+    {
+     "title": "Nifty, Sensex Weekly Wrap: Third Straight Weekly Loss",
+     "source": "HDFC Sky",
+     "time": "09:54",
+     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxONXRhWk1FRkVoN0gxWW5SVGl3THVXeDUwd1BGalJTeTc3R1k2V0NoN005OHoxaVlpLWJIZ2tMeGRYWEVsdjBVcVpJUVB5N3p6MGd6cGg5UldhYjRuVDV5MkR1UmFfNnM4LVNrNlR3b2dDMU4xSjBrYVUzclB3YmwxVnBTZGJ0RDR6UnpWcjZJWUd0aGZSQzVPRlJJd1dmTlhDUmkwVGJETEw?oc=5"
+    },
+    {
+     "title": "\"What Now for Monday's Stock Market?\" Bitcoin Had Barely Rebounded... Then Plunged More Than 4% on Iran Strikes",
+     "source": "아시아경제",
+     "time": "09:49",
+     "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1tNTBpM3RLa1pMczFUdFhlUmk0OU93Q3Z0enVPUTV2dUs3bVhoY2FRZko4enE4bHVZWW5ZYzZGLXZiaVhMQjJoekZjbXp6RTZPaVM2c3kyVzlKNElBZ1FiSlN3Q0g?oc=5"
+    },
+    {
+     "title": "Where to invest in 2027?: Gold at ₹2.25 lakh/10gm, Nifty to cross 30,000 & real estate to soar up to 10% — ...",
+     "source": "Bhaskar English",
+     "time": "06:08",
+     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQR0dvdURGc0RFUl85QzNyRjFwdHRlZ3BVYzJ1d1JSU3I1bWIzcTNoR1hHRVF0Vi1xOXJHVEtxdVZxSUhzTThSZnlaVzVBa25STmlqVHJmb3NDVFBXeFFXWmU4anV6Znp0YlBXZGNneG5JSG1pNnZsSjFneE9OVGFDZ2NSV05mTTFaYVR4blpwd1ZUY3VMVXpxVGRTblhaM2pVOXhjNDNXeVhEZEZveWxCamwzYk00SmdpZUgyeFZNT1hPYm9a0gHKAUFVX3lxTE9xUEp5Vl8yNnh5UFg0MXoxb1EwbGtaNEdQUEtJLWx6d2RNZlZLakhpRnpYN0dka3NnZXk2bjktRzNnZFZGQUkwQ2xQa0p5eHJUTzBiUmNnaWJVWjhlVVVoX0s3bFNpa1lDUjRXcnhoZmlzaGtJZ3FZSDZDVmhTOEh5SUJIeVVWSUdIWGhPT3QtRW5CanBVdmNTVmw5S2dKZlB0cEViMEt2R3FLQU9yUTYybDhqaG81aEcwbmJjMTZOTmh5TEZiM2pmdGc?oc=5"
+    },
+    {
+     "title": "Your Weekend Brew: The year Dalal Street broke its 10-yr winning streak & what 2027 holds",
+     "source": "The Financial Express",
+     "time": "06:00",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNRk5vRDlrNEgxbzNyTWF2bE1JZHZpUEFiT2xOQnBibDBqRkNjWFhCT21Ba25HR1BXSGNqS1lxcDZTWmhaZk85TGpldmo2SnY5NUFnRVFQbXYyYzFZOWdON3Z4LV9QOEJXTm9fQXBGM0ktMmhPaEU3azJUaGt1TkY5STVsWnZxNC12c2VqcndQX0dfMThXdDJ0NGY1WjBJRFVoLVBxaUxMSmN0bFphaGx6SnhzUWtVMllLZDhnalVWeURySXl0a3UyYkJtaVFDUFZMMXRibjhB0gHcAUFVX3lxTE44MkZTZDNaMTZqSnJLdVAzTnVQYUdKcXh0VW5RVnpqUWM4V0haRzV1VXl1N1AwRHNBdFoxclYzd3ZPQ1NfazBJeEdtR1lxWk5mWEdTOFhrV2c1WUx3a2hTd1NnUnhSSkp0ZnRnektiY01tTDRFakFfQ1Q0ZzJSbTFDV20tOHlNc1pEMlJPTmpzY1FxN2VPaEFxSDlJeWNkWDhGUUE0bFVfbzVTZ0VuNV9nUXhOUm9RRUNMbzJkSUVQNXlxbjhjWVpENkVRTUlsU2Y3aFJEck1nbTdjbUI?oc=5"
+    },
+    {
+     "title": "Stock market predictions 2027: How high can Nifty go and which stocks could make you money?",
+     "source": "The Economic Times",
+     "time": "05:11",
+     "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9XTkFjOU91aENyeThYeFZkX0hGaExvU0xYamZoV0xXZlNjOU0xbWFXbGVoclNKZjBhbGdETzdhNUI5Y0ZFRDdheGZxX1B6WGd6Y3pZektHZjllWEt0MjVkT05R?oc=5"
     }
    ]
   }
@@ -186,6 +369,9 @@
   "📅 The market opens Monday, 4 Jan at 9:15 AM (the pre-open session, where opening prices are set, starts at 9:00 AM).",
   "🔔 News that came out while the market was shut is priced in at the opening bell: good news can make a share open higher (a 'gap up'), bad news lower (a 'gap down'). The first 15 minutes are often jumpy, so many careful traders wait for prices to settle before buying or selling.",
   "🇺🇸 The US market (S&P 500) fell 0.9% at its last close. Indian shares often take a weak cue from that, but it is a hint, not a rule.",
+  "👀 Watch: 🚢 Trade, tariffs & sanctions: After India-EU FTA signing, focus shifts to investment pact and rules for investors. 🟢 Positive for the market. Good for: Textiles & garments, Seafood (shrimp) exporters, Jewellers",
+  "👀 Watch: 🛢️ Oil, gold & rupee: Rupee closes first trading session of 2027 down 10 paise at 93.56/USD on crude surge, geopolitical tensions. 🔴 Negative for the market. Good for: Oil & gas producers. Bad for: Oil marketing (petrol pump) companies, Paints, Airlines",
+  "👀 Watch: ⚔️ Wars & world tension: Trump escalates US-Iran war again with fresh strikes: What it means for India. 🔴 Negative for the market. Good for: Defence, Oil & gas producers, Gold-loan companies. Bad for: Airlines, Oil marketing (petrol pump) companies, Paints",
   "Educational only, not investment advice."
  ]
 }
